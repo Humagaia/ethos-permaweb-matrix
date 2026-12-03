@@ -318,7 +318,7 @@ renderRoute();
 async function initTestBed() {
 if (!TESTBED_PACK) {
 try {
-const res = await fetch("./ETHOS_Testbed_Fixture_&_Challenge_Pack.json");
+const res = await fetch("./ethos_testbed_fixtures.json");
 TESTBED_PACK = await res.json();
 } catch (e) {
 TESTBED_PACK = FALLBACK_TESTBED_PACK;

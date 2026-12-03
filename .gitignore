@@ -1,0 +1,17 @@
+# Cryptographic keys & environment secrets (NEVER COMMIT)
+*wallet*.json
+*.jwk
+*.pem
+.env
+
+# Confidential Post-NDA Uncompiled Source Scripts (released only after signed NDA)
+confidential-post-nda/
+Master_EBNF_Scripts*
+
+# Build artifacts & local logs
+node_modules/
+__pycache__/
+*.pyc
+ethos_exports/
+ethos_permaweb_deployment_receipt.json
+.DS_Store

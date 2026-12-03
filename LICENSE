@@ -1,0 +1,25 @@
+ETHOS OPEN-SOURCE INFRASTRUCTURE LICENSE (v1.1.0)
+GNU GENERAL PUBLIC LICENSE VERSION 3 WITH SPECIALIZED COMMERCIAL SHELL EXCEPTION
+Genesis Creator: Charles Fox (ETHOS-FOUNDER / 0x00-GENESIS-FOX)
+
+1. CORE OPEN-SOURCE & PUBLIC COMMONS GRANT (GNU GPLv3)
+All foundational ETHOS system specifications, EBNF-LIT-101 open-literacy manuals,
+and public-domain 0xCOMMONS modules are licensed under the GNU General Public
+License, version 3 (GPL-3.0-or-later), subject to the mandatory invariants below.
+
+2. SPECIALIZED COMMERCIAL SHELL EXCEPTION (SECTION 3.1)
+Enterprises, cooperatives, and independent developers may wrap ETHOS modules inside
+custom, unbranded commercial user interfaces ("Commercial Shells") without being
+required to open-source proprietary front-end branding, PROVIDED THAT:
+  (a) All core ETHOS system hooks, EBNF-IVM-2026 container boundaries (<= 64 KB),
+      and 0xCOMMONS interfaces remain free, open-source, and unencumbered;
+  (b) Unalterable Genesis Creator Attribution (Charles Fox / 0x00-GENESIS-FOX) and
+      downstream author metadata under Section 4.7 are preserved intact in all
+      block headers and metadata;
+  (c) Silicon-layer human sovereignty bitmasks (ETHOS-HUMAN-PRIME / 0xHUMAN-PRIME),
+      pre-launch integrity guards (0xPERTURBATION-GUARD), zero-PII privacy rules
+      (TASK-26), and fixed parity invariants (£0.01 = 1 $ETHOS) are never stripped,
+      circumvented, or altered; and
+  (d) No patent, utility model, or proprietary monopoly claim is filed over any
+      core ETHOS EBNF grammar, primitive syntax ([...] <...> ! ^ v), or public-commons
+      module (Section 3.3 Anti-Patent Covenant).

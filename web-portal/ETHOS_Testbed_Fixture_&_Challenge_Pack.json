@@ -1,6 +1,6 @@
 json
 {
-  "document_id": "ETHOS_Testbed_Fixture_&_Challenge_Pack.json",
+  "document_id": "ethos_testbed_fixtures.json",
   "version": "1.1.0",
   "companion_to": [
     "EBNF-SANDBOX-2026_Testbed_&_Learning_Centre.md",

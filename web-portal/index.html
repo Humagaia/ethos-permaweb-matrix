@@ -39,15 +39,17 @@ html
     ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
     li { margin-bottom: 0.45rem; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-    .btn { display: inline-block; background: var(--primary); color: #ffffff; text-decoration: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; }
+    .btn { display: inline-block; background: var(--primary); color: #ffffff; text-decoration: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 0.95rem; }
     .btn:hover { background: var(--primary-dark); }
     .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
     .btn-outline:hover { background: var(--primary); color: #ffffff; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
     .cohort-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
     .cohort-num { font-size: 0.85rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-    .search-box { width: 100%; padding: 0.8rem 1rem; font-size: 1rem; border: 2px solid var(--border); border-radius: 8px; margin-bottom: 1.25rem; background: var(--surface); color: var(--text); }
+    .search-box, select.testbed-select { width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 2px solid var(--border); border-radius: 8px; margin-bottom: 0.9rem; background: var(--surface); color: var(--text); }
+    textarea#ebnf-editor { width: 100%; min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; padding: 0.9rem; border: 2px solid var(--border); border-radius: 8px; background: #0f172a; color: #f8fafc; margin-bottom: 0.9rem; }
     .highlight-box { border-left: 5px solid var(--primary); background: var(--bg); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .node-pill { display: inline-block; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--primary); padding: 0.35rem 0.65rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin: 0.25rem 0; }
     footer { background: var(--surface); border-top: 2px solid var(--border); padding: 1.5rem 1rem; font-size: 0.92rem; color: var(--muted); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 0.75rem; }
     .footer-links a { color: var(--primary); font-weight: 600; text-decoration: none; }
@@ -116,7 +118,7 @@ html
       '<ol>',
       '<li><strong>Share Your Personal Invite Link &amp; Earn for Life:</strong> The moment you join, you receive your own invite link and QR code. Every friend, neighbor, shopkeeper, or business that joins through your link stays connected to you forever. Whenever they buy, sell, or book a job, you earn an automatic thank-you reward in <strong>$ETHOS</strong> for life—without taking a single penny away from their earnings.</li>',
       '<li><strong>Four Easy Ways to Convert $ETHOS Into Cash Anytime:</strong><ul>',
-      '<li><strong>1-for-1 Cash Swap at Local Shops:</strong> Walk into any participating neighborhood shop on ETHOS, tap swap, and your phone speaks the exact cash amount out loud so nobody can short-change you. The shopkeeper hands you local paper cash at the exact £0.01 rate.</li>',
+      '<li><strong>1-for-1 Cash Swap at Local Shops:</strong> Walk into any participating neighborhood shop on ETHOS, tap swap, and your phone sends $ETHOS while the shopkeeper hands you £1 notes or coins at exact 100-to-1 parity.</li>',
       '<li><strong>Direct Bank Transfer:</strong> Send surplus $ETHOS straight to your regular bank account at exact £0.01 parity with zero hidden fees.</li>',
       '<li><strong>105% Community Voucher Bonus:</strong> Local grocers and landlords who accept community subsistence vouchers get paid back 105% (100% value plus a 5% thank-you bonus).</li>',
       '<li><strong>Keep &amp; Spend Directly:</strong> Keep your balance in $ETHOS—it never gambles on stock markets or loses value overnight.</li>',
@@ -129,11 +131,10 @@ html
       '<div class="card" id="onboard">',
       '<h2>How to Join ETHOS in 60 Seconds (Banked, Unbanked Cash, or Sponsored)</h2>',
       '<ol>',
-      '<li><strong>Join With Your Phone or Browser (£1.00):</strong> Click an invite link (or join direct), pay a one-time £1.00 (or the same small amount in your local currency), and immediately receive <strong>100 $ETHOS</strong> welcome tokens in your account.</li>',
-      '<li><strong>No Bank Account or Card? Join With Paper Cash:</strong> Simply hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they will activate your 100 $ETHOS account on the spot.</li>',
-
+Use code with caution.
+'Join With Your Phone or Browser (£1.00): Click an invite link (or join direct), pay a one-time £1.00 (or the same small amount in your local currency), and immediately receive 100 $ETHOS welcome tokens in your account.',
+'No Bank Account or Card? Join With Paper Cash: Simply hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they will activate your 100 $ETHOS account on the spot.',
 'Free Community & Student Sponsorship: Students (16+), adult learners, villages without internet, and government pilot groups can be sponsored free with zero out-of-pocket cost.',
-'',
 'No Passwords or Seed Phrases to Lose: Your account is protected by your device's built-in security chip and 2-of-3 zero-knowledge recovery.',
 ''
 ].join("");
@@ -161,6 +162,26 @@ fixed_script: '[ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERC
 }
 ]
 };
+function escapeHtml(str) {
+return String(str || "")
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """);
+}
+function speakCurrentPage() {
+if (!("speechSynthesis" in window)) return;
+window.speechSynthesis.cancel();
+var main = document.getElementById("app-content");
+var utter = new SpeechSynthesisUtterance(main ? main.innerText : "");
+window.speechSynthesis.speak(utter);
+}
+function stopSpeaking() {
+if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+function toggleContrast() {
+document.body.classList.toggle("high-contrast");
+}
 function bindStaticControls() {
 var bSpeak = document.getElementById("btn-speak");
 var bStop = document.getElementById("btn-stop");
@@ -173,9 +194,12 @@ if (bPrint) bPrint.addEventListener("click", function() { window.print(); });
 }
 function loadDirectory() {
 fetch("./ethosdepot_cohorts_directory.json")
-.then(function(res) { return res.json(); })
+.then(function(res) {
+if (!res.ok) throw new Error("HTTP " + res.status);
+return res.json();
+})
 .then(function(json) {
-COHORT_DATA = json.cohorts || [];
+COHORT_DATA = json.cohorts || (Array.isArray(json) ? json : []);
 renderRoute();
 })
 .catch(function() {
@@ -190,9 +214,184 @@ plain_summary: "Be at the forefront of the Age of Aquarius—bring fellow studen
 renderRoute();
 });
 }
+function renderHome() {
+return '' +
+'Keep 100% of What You Earn. Zero Monthly Software Bills. Zero Card Fees.' +
+'ETHOS gives everyday shopkeepers, tradespeople, drivers, students, adult learners, and communities permanent digital tools that work simply by speaking in your own language or tapping clear buttons—with no big tech companies taking a cut.' +
+'Simple & Stable: 1 $ETHOS always equals £0.01 (100 $ETHOS = £1.00). Join once for £1.00 (by card or physical cash at a local shop), get 100 $ETHOS right away, and earn lifelong thank-you rewards every time people and businesses you invite use ETHOS.' +
+'' +
+'Find Your Job, Trade or Student Group (All ' + COHORT_DATA.length + ')' +
+'Open Learning Centre & Test Bed' +
+'Join in 60 Seconds (£1)' +
+'' + SHARED_EARNING_HTML + SHARED_ONBOARDING_HTML;
+}
+function renderAbout() {
+return '' +
+'About ETHOS Depot' +
+'ETHOS was created by Charles Fox as a permanent, public-good digital home owned by the people who use it—not by banks, venture capitalists, or big tech monopolies.' +
+'Why ETHOS Is Different' +
+'' +
+'Zero Monthly Hosting or App Rent: Once your shop, booking calendar, or receipt log is saved on ETHOS, it lives permanently across independent computers worldwide (Arweave) so nobody can charge you monthly rent or shut down your business.' +
+'No Corporate Bosses or Political Capture: At launch, the founder's override key permanently deletes itself—handing 100% of system rules over to transparent, unchangeable math (ETHOS-CONCILIUM) that no politician or corporation can alter.' +
+'Built for Every Language and Ability: Whether you are a 16-year-old student, a street-food vendor, a crane inspector, or an adult learner, you can set up tools using your native voice alone.' +
+'' +
+'Explore ETHOS & $ETHOS Browse All 112 Groups' +
+'';
+}
+function renderAquarius() {
+return '' +
+'ETHOS & $ETHOS: Moving From Old Web2 to the Age of Aquarius' +
+'1. Leaving Behind Old "Web2" Middlemen' +
+'For the last thirty years ("Web2"), a handful of giant tech companies and banks stood between every buyer and seller, every teacher and student, and every worker and customer. They collected your private personal data and sold it without permission, charged monthly software rent, and skimmed 3% to 30% off every transaction. ETHOS moves everyday life into true Web3 ownership without confusing crypto jargon or gambling.' +
+'2. What Is $ETHOS?' +
+'$ETHOS is a stable, everyday utility unit permanently anchored to £0.01 (so 100 $ETHOS always equals £1.00). Unlike speculative coins that shoot up and crash, $ETHOS is designed for real-world wages, groceries, utility bills, and business trade—and converts 1-for-1 into local cash anytime.' +
+'3. Entering the Age of Aquarius' +
+'Humanity is stepping into the Age of Aquarius—an era of shared abundance, clean local energy, open knowledge, and human freedom:' +
+'' +
+'Eliminating Debt, Welfare & Pension Crises: Microscopic background fractions from everyday network activity automatically fund public pensions, healthcare, and two global community reserves: The Disenfranchisement & Moravec Funds and The Humagaia Fund.' +
+'Humans Always in Charge of AI: A permanent safety lock (ETHOS-HUMAN-PRIME) ensures artificial intelligence can only serve as a helpful mirror and assistant—never locking accounts, restricting travel, or controlling human free will.' +
+'' +
+'Join the 16+ & Adult-Education Vanguard Find Your Business Group' +
+'';
+}
+    function renderLearningCentre() {
+      var starterCode = '(* ETHOS-SANDBOX-2026 Starter Container *)\nTestStorefront =\n    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AUTHOR:My_Anchor|PARITY:£0.01=1_$ETHOS" ]\n    < "->" >\n    [ "ITEM_1:Iced_Thai_Tea|PRICE:45_$ETHOS(£0.45)|VOUCHER_105:ENABLED" ] ,\n    [ "CHECKOUT_SETTLE:ETHOS-ASSET-FLOW_Direct_Port|CARD_FEE:0.00%" ]\n    < "=>" >\n    [ "Merchant_Wallet_Anchor" ] ;';
+
+      return '<div class="card">' +
+        '<h1>ETHOS Learning Centre &amp; Script Test Bed (EBNF-SANDBOX-2026)</h1>' +
+        '<p>Build, speak, visualize, and test your own ETHOS scripts safely in an isolated 64 KB ephemeral sandbox before deploying live. Zero gas fees, zero storage clutter, and 100% synthetic zero-PII test data.</p>' +
+        '<div class="highlight-box"><strong>How It Works:</strong> Speak what you want to build or edit the EBNF container below. Every script must clear all 6 Silicon Invariants before live deployment or ECTSC certification.</div>' +
+        '<h2>1. Four-Lab Progressive Curriculum</h2>' +
+        '<div class="grid">' +
+        '<div class="cohort-item"><div><div class="cohort-num">Lab 1 • 15 Mins • ECTSC-V1</div><h3>Voice Storefront &amp; 105% Voucher</h3><p>Speak a 3-item shop (EBNF-STORE-2929) and attach a 105% grocer voucher tag.</p></div><button type="button" class="btn-small" data-lab="lab1">Load Lab 1 Starter</button></div>' +
+        '<div class="cohort-item"><div><div class="cohort-num">Lab 2 • 30 Mins • ECTSC-V1 / B2</div><h3>Bookings &amp; Staged Escrow</h3><p>Wire ETHOS-BOOK slots with a 30/70 ETHOS-ESCROW catalyst trigger.</p></div><button type="button" class="btn-small" data-lab="lab2">Load Lab 2 Starter</button></div>' +
+        '<div class="cohort-item"><div><div class="cohort-num">Lab 3 • 60 Mins • ECTSC-B2</div><h3>SME CSV/SQL Migration</h3><p>Normalize spreadsheet rows into collision-free containers with TASK-26 hashing.</p></div><button type="button" class="btn-small" data-lab="lab3">Load Lab 3 Starter</button></div>' +
+        '<div class="cohort-item"><div><div class="cohort-num">Lab 4 • 90 Mins • ECTSC-A3</div><h3>Sovereign ERP Firewall Sidecar</h3><p>Configure EBNF-BRIDGE-2930 to strip PII in 0 ms and route 60/40 &amp; 50/50 yields.</p></div><button type="button" class="btn-small" data-lab="lab4">Load Lab 4 Starter</button></div>' +
+        '</div>' +
+        '<h2 style="margin-top:1.5rem;">2. Interactive 64 KB Script Test Bed &amp; Voice-to-Script Compiler</h2>' +
+        '<div class="cta-row" style="margin-bottom:0.8rem;">' +
+        '<button type="button" class="btn" id="btn-voice-compile">🎙 Speak Script Command (EBNF-VOICE-102)</button>' +
+        '</div>' +
+        '<p id="voice-status" style="font-size:0.92rem;color:var(--muted);"></p>' +
+        '<select id="challenge-select" class="testbed-select"><option value="">-- Load "Fix-the-Bug" Challenge --</option></select>' +
+        '<div id="challenge-hint-box" class="highlight-box" style="display:none;"></div>' +
+        '<select id="fixture-select" class="testbed-select"><option value="">-- Inspect Synthetic Dataset --</option></select>' +
+        '<label for="ebnf-editor"><strong>Draft EBNF Container (Max 65,536 Bytes / 64 KB):</strong></label>' +
+        '<textarea id="ebnf-editor">' + escapeHtml(starterCode) + '</textarea>' +
+        '<div class="cta-row">' +
+        '<button type="button" class="btn" id="btn-run-linter">✅ Run 6-Gate Silicon Linter</button>' +
+        '<button type="button" class="btn btn-outline" id="btn-run-dryrun">⚡ Simulate ao.dryrun (10,000 Test $ETHOS)</button>' +
+        '<button type="button" class="btn btn-outline" id="btn-run-surge">🌊 Inject 10,000-Tx Surge</button>' +
+        '<button type="button" class="btn-small" id="btn-show-fix">💡 Show Fix</button>' +
+        '</div>' +
+        '<div id="linter-output" class="highlight-box"></div>' +
+        '<pre id="dryrun-output" class="highlight-box" style="display:none;white-space:pre-wrap;font-family:monospace;"></pre>' +
+        '<h3>Live Visual Flowchart Mirror (ETHOS-BOARD)</h3>' +
+        '<div id="flowchart-nodes" class="highlight-box"></div>' +
+        '</div>';
+    }
+
+    function renderDirectory() {
+      var grouped = {};
+      COHORT_DATA.forEach(function(c) {
+        var cluster = c.cluster || "Community Groups";
+        if (!grouped[cluster]) grouped[cluster] = [];
+        grouped[cluster].push(c);
+      });
+
+      var sectionsHtml = "";
+      Object.keys(grouped).forEach(function(clusterName) {
+        var cards = grouped[clusterName].map(function(c) {
+          var searchStr = escapeHtml((c.id + " " + c.title + " " + c.plain_summary).toLowerCase());
+          return '<div class="cohort-item" data-search="' + searchStr + '">' +
+            '<div><div class="cohort-num">Group ' + escapeHtml(c.id) + '</div>' +
+            '<h3>' + escapeHtml(c.title) + '</h3>' +
+            '<p>' + escapeHtml(c.plain_summary) + '</p></div>' +
+            '<div class="cta-row"><a class="btn-small" href="#/cohort/' + encodeURIComponent(c.id) + '">Open Group ' + escapeHtml(c.id) + ' Guide →</a></div>' +
+            '</div>';
+        }).join("");
+        sectionsHtml += '<section class="cohort-cluster-section"><h2>' + escapeHtml(clusterName) + '</h2><div class="grid">' + cards + '</div></section>';
+      });
+
+      return '<div class="card">' +
+        '<h1>All ' + COHORT_DATA.length + ' ETHOS Groups — Find Your Job, Trade, Business or School</h1>' +
+        '<p>Tap or search for your work below. Every group has its own plain-English page showing what you can do today, how to join for £1, and how to earn lifelong $ETHOS rewards.</p>' +
+        '<input type="search" id="cohort-search-input" class="search-box" placeholder="Search by job, trade, keyword, or group number..." />' +
+        '</div>' + sectionsHtml;
+    }
+
+    function renderSingleCohort(id) {
+      var cohort = COHORT_DATA.find(function(c) { return Number(c.id) === Number(id); });
+      if (!cohort) {
+        return '<div class="card"><h1>Group Not Found</h1><p><a class="btn" href="#/cohorts">Back to All 112 Groups</a></p></div>';
+      }
+      var prevId = cohort.id > 1 ? cohort.id - 1 : 112;
+      var nextId = cohort.id < 112 ? cohort.id + 1 : 1;
+      var specialVanguard = Number(cohort.id) === 111
+        ? '<div class="highlight-box"><strong>Your Vanguard Mission:</strong> Be at the forefront of the Age of Aquarius—bring your fellow students, your broader family, and like-minded people with you. Use free tools generated by your native voice alone to set up every type of business, film your real wins and progress in short videos so others follow, and help transition businesses, communities, and governments into a system where welfare, pensions, and debt issues are eliminated.</div>'
+        : "";
+
+      return '<div class="card">' +
+        '<div class="cta-row" style="margin-top:0;margin-bottom:1rem;">' +
+        '<a class="btn-small" href="#/cohorts">← All 112 Groups</a>' +
+        '<a class="btn-small" href="#/cohort/' + prevId + '">Previous (#' + prevId + ')</a>' +
+        '<a class="btn-small" href="#/cohort/' + nextId + '">Next (#' + nextId + ')</a>' +
+        '</div>' +
+        '<div class="cohort-num">' + escapeHtml(cohort.cluster) + ' • Group #' + escapeHtml(cohort.id) + '</div>' +
+        '<h1>' + escapeHtml(cohort.title) + '</h1>' +
+        '<p><strong>What You Can Do With ETHOS:</strong> ' + escapeHtml(cohort.plain_summary) + '</p>' +
+        specialVanguard +
+        '<h2>Three Simple Steps to Get Started</h2>' +
+        '<ol>' +
+        '<li><strong>Stop Paying Monthly Software &amp; Card Fees:</strong> Set up your free ETHOS storefront, booking calendar, or receipt ledger by speaking in your own language—keeping 100% of every sale or job.</li>' +
+        '<li><strong>Give Customers &amp; Neighbors Tamper-Proof Receipts:</strong> Every booking, warranty, or delivery receipt is saved permanently so nobody can dispute your work.</li>' +
+        '<li><strong>Share Your Link &amp; Earn for Life:</strong> Invite other people in your trade, your customers, and your neighbors using your personal link to earn automatic $ETHOS rewards on every transaction.</li>' +
+        '</ol>' +
+        '<div class="cta-row">' +
+        '<a href="#/join" class="btn">Join Now for £1 (Get 100 $ETHOS)</a>' +
+        '<a href="#/learning-centre" class="btn btn-outline">Practice in Test Bed</a>' +
+        '<a href="#/how-it-works" class="btn btn-outline">How Cash-Out &amp; Payments Work</a>' +
+        '</div></div>' + SHARED_EARNING_HTML + SHARED_ONBOARDING_HTML;
+    }
+
+    function renderContact() {
+      return '<div class="card">' +
+        '<h1>Contact &amp; Local Neighborhood Help</h1>' +
+        '<p>ETHOS does not use corporate call centers or slow ticket queues. You can get help in three simple ways:</p>' +
+        '<ul>' +
+        '<li><strong>Find a Local Helper Near You:</strong> Open the local neighborhood map inside ETHOS to find an accredited community organizer, student ambassador, or 1:1 cash-exchange shop in your area.</li>' +
+        '<li><strong>Send an Encrypted Direct Message:</strong> Once onboarded, message any helper or team directly through ETHOS-MAIL or ETHOS-CHAT with zero spam or tracking.</li>' +
+        '<li><strong>Voice Assistance in Your Language:</strong> Tap the microphone on any ETHOS screen and say: "ETHOS, connect me with a local helper."</li>' +
+        '</ul>' +
+        '<div class="cta-row"><a href="#/join" class="btn">Join ETHOS in 60 Seconds</a> <a href="#/cohorts" class="btn btn-outline">Browse All 112 Groups</a></div>' +
+        '</div>';
+    }
+
+    function renderPrivacy() {
+      return '<div class="card">' +
+        '<h1>Your Privacy &amp; Money Safety Guarantee</h1>' +
+        '<ul>' +
+Use code with caution.
+'Your Personal Details Are Never Stored Online: When you sign up, ETHOS turns your ID or school number into a one-way secret mathematical seal (Argon2id + OPRF + SHA-256) and immediately shreds your raw personal details.' +
+'Nobody Can Freeze Your Account: Built-in safety rules (ETHOS-HUMAN-PRIME and ETHOS-AUTH) forbid machines or third parties from freezing your wallet. Even if you lose your phone, you recover your full balance using 2-of-3 zero-knowledge recovery.' +
+'Works Even in Power or Internet Blackouts: If the internet goes down, local shops and hubs print secure thermal paper receipts (ETHOS-PRINT) so neighborhood trade keeps running normally until the connection returns.' +
+'';
+}
+function filterCohorts(query) {
+var q = query.trim().toLowerCase();
+document.querySelectorAll(".cohort-item").forEach(function(el) {
+var hay = el.getAttribute("data-search") || "";
+el.style.display = !q || hay.indexOf(q) !== -1 ? "flex" : "none";
+});
+document.querySelectorAll(".cohort-cluster-section").forEach(function(sec) {
+var visible = Array.from(sec.querySelectorAll(".cohort-item")).filter(function(item) {
+return item.style.display !== "none";
+});
+sec.style.display = visible.length > 0 ? "block" : "none";
+});
+}
 function initTestBed() {
-var labBtns = document.querySelectorAll("[data-lab]");
-labBtns.forEach(function(btn) {
+document.querySelectorAll("[data-lab]").forEach(function(btn) {
 btn.addEventListener("click", function() {
 loadStarterTemplate(btn.getAttribute("data-lab"));
 });
@@ -215,7 +414,10 @@ if (bSurge) bSurge.addEventListener("click", simulateSurgeStress);
 if (bFix) bFix.addEventListener("click", showChallengeSolution);
 if (!TESTBED_PACK) {
 fetch("./ethos_testbed_fixtures.json")
-.then(function(res) { return res.json(); })
+.then(function(res) {
+if (!res.ok) throw new Error("HTTP " + res.status);
+return res.json();
+})
 .then(function(json) {
 TESTBED_PACK = json;
 populateTestBedSelectors();
@@ -230,134 +432,6 @@ runTestBedLinter();
 populateTestBedSelectors();
 runTestBedLinter();
 }
-}
-function renderHome() {
-return '' +
-'Keep 100% of What You Earn. Zero Monthly Software Bills. Zero Card Fees.' +
-'ETHOS gives everyday shopkeepers, tradespeople, drivers, students, adult learners, and communities permanent digital tools that work simply by speaking in your own language or tapping clear buttons—with no big tech companies taking a cut.' +
-'Simple & Stable: 1 $ETHOS always equals £0.01 (100 $ETHOS = £1.00). Join once for £1.00 (by card or physical cash at a local shop), get 100 $ETHOS right away, and earn lifelong thank-you rewards every time people and businesses you invite use ETHOS.' +
-'' +
-'Find Your Job, Trade or Student Group (All 112)' +
-'Open Learning Centre & Test Bed' +
-'Join in 60 Seconds (£1)' +
-'' + SHARED_EARNING_HTML + SHARED_ONBOARDING_HTML;
-}
-function renderAbout() {
-return 'About ETHOS Depot' +
-'ETHOS was created by Charles Fox as a permanent, public-good digital home owned by the people who use it—not by banks, venture capitalists, or big tech monopolies.' +
-'Why ETHOS Is Different' +
-'Zero Monthly Hosting or App Rent: Once your shop, booking calendar, or receipt log is saved on ETHOS, it lives permanently across independent computers worldwide (Arweave) so nobody can charge you monthly rent or shut down your business.' +
-'No Corporate Bosses or Political Capture: At launch, the founder's override key permanently deletes itself—handing 100% of system rules over to transparent, unchangeable math (ETHOS-CONCILIUM) that no politician or corporation can alter.' +
-'Built for Every Language and Ability: Whether you are a 16-year-old student, a street-food vendor, a crane inspector, or an adult learner, you can set up tools using your native voice alone.' +
-'Explore ETHOS & $ETHOS Browse All 112 Groups';
-}
-function renderAquarius() {
-return 'ETHOS & $ETHOS: Moving From Old Web2 to the Age of Aquarius' +
-'1. Leaving Behind Old "Web2" Middlemen' +
-'For the last thirty years ("Web2"), a handful of giant tech companies and banks stood between every buyer and seller, every teacher and student, and every worker and customer. They collected your private personal data and sold it without permission, charged monthly software rent, and skimmed 3% to 30% off every transaction. ETHOS moves everyday life into true Web3 ownership without confusing crypto jargon or gambling.' +
-'2. What Is $ETHOS?' +
-'$ETHOS is a stable, everyday utility unit permanently anchored to £0.01 (so 100 $ETHOS always equals £1.00). Unlike speculative coins that shoot up and crash, $ETHOS is designed for real-world wages, groceries, utility bills, and business trade—and converts 1-for-1 into local cash anytime.' +
-'3. Entering the Age of Aquarius' +
-'Humanity is stepping into the Age of Aquarius—an era of shared abundance, clean local energy, open knowledge, and human freedom:' +
-'Eliminating Debt, Welfare & Pension Crises: Microscopic background fractions from everyday network activity automatically fund public pensions, healthcare, and two global community reserves: The Disenfranchisement & Moravec Funds and The Humagaia Fund.' +
-'Humans Always in Charge of AI: A permanent safety lock (ETHOS-HUMAN-PRIME) ensures artificial intelligence can only serve as a helpful mirror and assistant—never locking accounts, restricting travel, or controlling human free will.' +
-'Join the 16+ & Adult-Education Vanguard Find Your Business Group';
-}
-function renderLearningCentre() {
-var starterCode = '(* ETHOS-SANDBOX-2026 Starter Container *)\nTestStorefront =\n    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AUTHOR:My_Anchor|PARITY:£0.01=1_$ETHOS" ]\n    < "->" >\n    [ "ITEM_1:Iced_Thai_Tea|PRICE:45_$ETHOS(£0.45)|VOUCHER_105:ENABLED" ] ,\n    [ "CHECKOUT_SETTLE:ETHOS-ASSET-FLOW_Direct_Port|CARD_FEE:0.00%" ]\n    < "=>" >\n    [ "Merchant_Wallet_Anchor" ] ;';
-return 'ETHOS Learning Centre & Script Test Bed (EBNF-SANDBOX-2026)' +
-'Build, speak, visualize, and test your own ETHOS scripts safely in an isolated 64 KB ephemeral sandbox before deploying live. Zero gas fees, zero storage clutter, and 100% synthetic zero-PII test data.' +
-'How It Works: Speak what you want to build or edit the EBNF container below. Every script must clear all 6 Silicon Invariants before live deployment or ECTSC certification.' +
-'1. Four-Lab Progressive Curriculum' +
-'Lab 1 • 15 Mins • ECTSC-V1Voice Storefront & 105% VoucherSpeak a 3-item shop (EBNF-STORE-2929) and attach a 105% grocer voucher tag.Load Lab 1 Starter' +
-'Lab 2 • 30 Mins • ECTSC-V1 / B2Bookings & Staged EscrowWire ETHOS-BOOK slots with a 30/70 ETHOS-ESCROW catalyst trigger.Load Lab 2 Starter' +
-'Lab 3 • 60 Mins • ECTSC-B2SME CSV/SQL MigrationNormalize spreadsheet rows into collision-free [...] containers with TASK-26 hashing.Load Lab 3 Starter' +
-'Lab 4 • 90 Mins • ECTSC-A3Sovereign ERP Firewall SidecarConfigure EBNF-BRIDGE-2930 to strip PII in 0 ms and route 60/40 & 50/50 yields.Load Lab 4 Starter' +
-'' +
-'2. Interactive 64 KB Script Test Bed & Voice-to-Script Compiler' +
-'' +
-'🎙 Speak Script Command (EBNF-VOICE-102)' +
-'-- Load "Fix-the-Bug" Challenge (1–10) --' +
-'-- Inspect Synthetic Dataset (1–5) --' +
-'' +
-'' +
-'' +
-'Draft EBNF Container (Max 65,536 Bytes / 64 KB):' +
-'' + starterCode + '' +
-'' +
-'✅ Run 6-Gate Silicon Linter' +
-'⚡ Simulate ao.dryrun (10,000 Test $ETHOS)' +
-'🌊 Inject 10,000-Tx Surge' +
-'💡 Show Fix' +
-'' +
-'' +
-'Live Visual Flowchart Mirror (ETHOS-BOARD)' +
-'';
-}
-function renderDirectory() {
-var grouped = {};
-COHORT_DATA.forEach(function(c) {
-if (!grouped[c.cluster]) grouped[c.cluster] = [];
-grouped[c.cluster].push(c);
-});
-var sectionsHtml = "";
-Object.keys(grouped).forEach(function(clusterName) {
-var cards = grouped[clusterName].map(function(c) {
-var searchStr = (c.id + " " + c.title + " " + c.plain_summary).toLowerCase().replace(/"/g, "");
-return 'Group ' + c.id + '' + c.title + '' + c.plain_summary + 'Open Group ' + c.id + ' Guide →';
-}).join("");
-sectionsHtml += '' + clusterName + '' + cards + '';
-});
-return 'All 112 ETHOS Groups — Find Your Job, Trade, Business or SchoolTap or search for your work below. Every group has its own plain-English page showing what you can do today, how to join for £1, and how to earn lifelong $ETHOS rewards.' + sectionsHtml;
-}
-function renderSingleCohort(id) {
-var cohort = COHORT_DATA.find(function(c) { return c.id === Number(id); });
-if (!cohort) {
-return 'Group Not FoundBack to All 112 Groups';
-}
-var prevId = cohort.id > 1 ? cohort.id - 1 : 112;
-var nextId = cohort.id < 112 ? cohort.id + 1 : 1;
-var specialVanguard = cohort.id === 111
-? 'Your Vanguard Mission: Be at the forefront of the Age of Aquarius—bring your fellow students, your broader family, and like-minded people with you. Use free tools generated by your native voice alone to set up every type of business, film your real wins and progress in short videos so others follow, and help transition businesses, communities, and governments into a system where welfare, pensions, and debt issues are eliminated.'
-: "";
-return '' +
-'← All 112 Groups' +
-'Previous (#' + prevId + ')' +
-'Next (#' + nextId + ')' +
-'' + cohort.cluster + ' • Group #' + cohort.id + '' +
-'' + cohort.title + '' +
-'What You Can Do With ETHOS: ' + cohort.plain_summary + '' + specialVanguard +
-'Three Simple Steps to Get Started' +
-'Stop Paying Monthly Software & Card Fees: Set up your free ETHOS storefront, booking calendar, or receipt ledger by speaking in your own language—keeping 100% of every sale or job.' +
-'Give Customers & Neighbors Tamper-Proof Receipts: Every booking, warranty, or delivery receipt is saved permanently so nobody can dispute your work.' +
-'Share Your Link & Earn for Life: Invite other people in your trade, your customers, and your neighbors using your personal link to earn automatic $ETHOS rewards on every transaction.' +
-'Join Now for £1 (Get 100 $ETHOS) Practice in Test Bed How Cash-Out & Payments Work' +
-SHARED_EARNING_HTML + SHARED_ONBOARDING_HTML;
-}
-function renderContact() {
-return 'Contact & Local Neighborhood HelpETHOS does not use corporate call centers or slow ticket queues. You can get help in three simple ways:' +
-'Find a Local Helper Near You: Open the local neighborhood map inside ETHOS to find an accredited community organizer, student ambassador, or 1:1 cash-exchange shop in your area.' +
-'Send an Encrypted Direct Message: Once onboarded, message any helper or team directly through ETHOS-MAIL or ETHOS-CHAT with zero spam or tracking.' +
-'Voice Assistance in Your Language: Tap the microphone on any ETHOS screen and say: "ETHOS, connect me with a local helper."' +
-'Join ETHOS in 60 Seconds Browse All 112 Groups';
-}
-function renderPrivacy() {
-return 'Your Privacy & Money Safety Guarantee' +
-'Your Personal Details Are Never Stored Online: When you sign up, ETHOS turns your ID or school number into a one-way secret mathematical seal (Argon2id + OPRF + SHA-256) and immediately shreds your raw personal details.' +
-'Nobody Can Freeze Your Account: Built-in safety rules (ETHOS-HUMAN-PRIME and ETHOS-AUTH) forbid machines or third parties from freezing your wallet. Even if you lose your phone, you recover your full balance using 2-of-3 zero-knowledge recovery.' +
-'Works Even in Power or Internet Blackouts: If the internet goes down, local shops and hubs print secure thermal paper receipts (ETHOS-PRINT) so neighborhood trade keeps running normally until the connection returns.' +
-'';
-}
-function filterCohorts(query) {
-var q = query.trim().toLowerCase();
-document.querySelectorAll(".cohort-item").forEach(function(el) {
-var hay = el.getAttribute("data-search") || "";
-el.style.display = !q || hay.indexOf(q) !== -1 ? "flex" : "none";
-});
-document.querySelectorAll(".cohort-cluster-section").forEach(function(sec) {
-var visible = sec.querySelectorAll('.cohort-item[style*="display: flex"], .cohort-item:not([style*="display: none"])');
-sec.style.display = visible.length > 0 ? "block" : "none";
-});
 }
 function populateTestBedSelectors() {
 if (!TESTBED_PACK) return;
@@ -399,8 +473,8 @@ if (idx === "" || !TESTBED_PACK) { hintBox.style.display = "none"; return; }
 var ch = TESTBED_PACK.debugging_challenges[Number(idx)];
 document.getElementById("ebnf-editor").value = ch.broken_script;
 hintBox.style.display = "block";
-hintBox.innerHTML = "" + ch.challenge_id + " (" + ch.gate_tested + "): " + ch.title + "
-Hint: " + ch.diagnostic_hint;
+hintBox.innerHTML = "" + escapeHtml(ch.challenge_id) + " (" + escapeHtml(ch.gate_tested) + "): " + escapeHtml(ch.title) + "
+Hint: " + escapeHtml(ch.diagnostic_hint);
 runTestBedLinter();
 }
 function showChallengeSolution() {
@@ -416,14 +490,14 @@ var out = document.getElementById("dryrun-output");
 if (!key || !TESTBED_PACK) { out.style.display = "none"; return; }
 var fx = TESTBED_PACK.synthetic_datasets[key];
 out.style.display = "block";
-out.innerHTML = "Loaded Synthetic Dataset: " + fx.title + "" + JSON.stringify(fx, null, 2) + "";
+out.textContent = "Loaded Synthetic Dataset: " + fx.title + "\n\n" + JSON.stringify(fx, null, 2);
 }
 function runTestBedLinter() {
 var code = document.getElementById("ebnf-editor").value;
 var byteLen = new TextEncoder().encode(code).length;
 var issues = [];
-var hasShell = /[^]+]/.test(code);
-var hasPort = /<\s*("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
+var hasShell = /[^]]/.test(code);
+var hasPort = /<\s("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
 if (!hasShell || !hasPort) {
 issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
 }
@@ -441,7 +515,7 @@ issues.push("Gate 2 (64 KB Stack): Container is " + byteLen.toLocaleString() + "
 if (/(freeze_wallet|block_travel|ai_executive|coerc|dispersant|mint_new_tokens.above)/i.test(code)) {
 issues.push("Gate 3 (0xHUMAN-PRIME / Safety): Coercive AI lock, toxic dispersant, or supply-cap breach detected.");
 }
-if (/(national_id\s:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:|sample_synthetic_id)/i.test(code)) {
+if (/(national_id\s*:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:|sample_synthetic_id)/i.test(code)) {
 issues.push("Gate 4 (Zero-PII TASK-26): Raw personal identifier field detected. Hash via Argon2id+OPRF+SHA-256 off-chain.");
 }
 if (code.indexOf("0x00-GENESIS-FOX") === -1) {
@@ -455,30 +529,30 @@ if (issues.length === 0) {
 out.innerHTML = '✅ ALL 6 SILICON INVARIANTS PASSED (100/100)
 Stack Footprint: ' + byteLen.toLocaleString() + ' / 65,536 bytes • Ready for ao.dryrun simulation or EBNF-LIT-101-EXAM.';
 } else {
-out.innerHTML = '⚠️ ' + issues.length + ' Linter Issue(s) Found (' + byteLen.toLocaleString() + ' / 65,536 bytes):' + issues.map(function(i) { return "" + i + ""; }).join("") + "";
+out.innerHTML = '⚠️ ' + issues.length + ' Linter Issue(s) Found (' + byteLen.toLocaleString() + ' / 65,536 bytes):' +
+issues.map(function(i) { return "" + escapeHtml(i) + ""; }).join("") + '';
 }
 renderFlowchartMirror(code);
 }
 function renderFlowchartMirror(code) {
 var box = document.getElementById("flowchart-nodes");
 if (!box) return;
-var shells = code.match(/[^]+]/g) || [];
+var shells = code.match(/[^]*]/g) || [];
 if (shells.length === 0) {
-box.innerHTML = "Add [...] Shell Containers to see live logic blocks.";
+box.textContent = "Add [...] Shell Containers to see live logic blocks.";
 return;
 }
 box.innerHTML = shells.map(function(s, i) {
 var label = s.replace(/[[]"]/g, "").slice(0, 68);
-var arrow = i < shells.length - 1 ? ' ➔ ' : "";
-return '' + label + "" + arrow;
+var arrow = i < shells.length - 1 ? " ➔ " : "";
+return '' + escapeHtml(label) + '' + arrow;
 }).join("");
 }
 function runEphemeralDryRun() {
 var out = document.getElementById("dryrun-output");
 out.style.display = "block";
 TEST_WALLET_ETHOS = Math.max(0, TEST_WALLET_ETHOS - 100);
-out.innerHTML = '⚡ Ephemeral ao.dryrun Complete (Zero Arweave Bytes Written)
-Simulated Checkout: 100 $ETHOS (£1.00 parity) transferred via ETHOS-ASSET-FLOW • Remaining Mock Balance: ' + TEST_WALLET_ETHOS.toLocaleString() + ' $ETHOS (£' + (TEST_WALLET_ETHOS * 0.01).toFixed(2) + ') • Sampling Split: 60% Sovereign/Macro-Reserves | 40% Arweave/AO Nodes.';
+out.textContent = '⚡ Ephemeral ao.dryrun Complete (Zero Arweave Bytes Written)\nSimulated Checkout: 100 $ETHOS (£1.00 parity) transferred via ETHOS-ASSET-FLOW • Remaining Mock Balance: ' + TEST_WALLET_ETHOS.toLocaleString() + ' $ETHOS (£' + (TEST_WALLET_ETHOS * 0.01).toFixed(2) + ') • Sampling Split: 60% Sovereign/Macro-Reserves | 40% Arweave/AO Nodes.';
 }
 function simulateSurgeStress() {
 var Vf = 10000;
@@ -486,8 +560,7 @@ var Ti = 2500;
 var S = Math.max(0, Vf - Ti);
 var out = document.getElementById("dryrun-output");
 out.style.display = "block";
-out.innerHTML = '🌊 10,000-Tx Surge Stress Simulation Passed
-Formula: S = max(0, Vf - Ti) = max(0, ' + Vf + ' - ' + Ti + ') = ' + S + ' • Parallel AO Compute Threads balanced • Parity held at £0.01 = 1 $ETHOS • Node Health: 99.99% (>= 99.98% floor).';
+out.textContent = '🌊 10,000-Tx Surge Stress Simulation Passed\nFormula: S = max(0, Vf - Ti) = max(0, ' + Vf + ' - ' + Ti + ') = ' + S + ' • Parallel AO Compute Threads balanced • Parity held at £0.01 = 1 $ETHOS • Node Health: 99.99% (>= 99.98% floor).';
 }
 function startVoiceToScript() {
 var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -523,31 +596,23 @@ else if (hash === "/about") main.innerHTML = renderAbout();
 else if (hash === "/ethos-and-aquarius") main.innerHTML = renderAquarius();
 else if (hash === "/how-it-works") main.innerHTML = 'How You Earn, Cash Out & Pay Bills' + SHARED_EARNING_HTML;
 else if (hash === "/join") main.innerHTML = 'Join ETHOS in 60 Seconds' + SHARED_ONBOARDING_HTML;
-else if (hash === "/learning-centre") { main.innerHTML = renderLearningCentre(); initTestBed(); }
-else if (hash === "/cohorts") {
+else if (hash === "/learning-centre") {
+main.innerHTML = renderLearningCentre();
+initTestBed();
+} else if (hash === "/cohorts") {
 main.innerHTML = renderDirectory();
 var sInput = document.getElementById("cohort-search-input");
 if (sInput) sInput.addEventListener("input", function() { filterCohorts(sInput.value); });
-}
-else if (hash.indexOf("/cohort/") === 0) main.innerHTML = renderSingleCohort(hash.split("/")[2]);
-else if (hash === "/contact") main.innerHTML = renderContact();
+} else if (hash.indexOf("/cohort/") === 0) {
+main.innerHTML = renderSingleCohort(hash.split("/")[2]);
+} else if (hash === "/contact") main.innerHTML = renderContact();
 else if (hash === "/privacy-and-safety") main.innerHTML = renderPrivacy();
 else main.innerHTML = renderHome();
 window.scrollTo(0, 0);
 }
-function speakCurrentPage() {
-if (!("speechSynthesis" in window)) { alert("Voice read-aloud is not supported in this browser."); return; }
-window.speechSynthesis.cancel();
-var text = document.getElementById("app-content").innerText;
-var utterance = new SpeechSynthesisUtterance(text);
-utterance.rate = 0.95;
-window.speechSynthesis.speak(utterance);
-}
-function stopSpeaking() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
-function toggleContrast() { document.body.classList.toggle("high-contrast"); }
 window.addEventListener("hashchange", renderRoute);
 bindStaticControls();
 loadDirectory();
-</script>
+  </script>
 </body>
 </html>

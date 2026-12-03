@@ -1,0 +1,16 @@
+json
+{
+  "name": "ethos-permaweb-tools",
+  "version": "1.1.0",
+  "description": "ETHOS ANS-104 Permaweb Bundler & AR.IO Manifest Deployment Tools",
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy_ethos_permaweb.js ../web-portal"
+  },
+  "dependencies": {
+    "@ardrive/turbo-sdk": "^1.18.0",
+    "arweave": "^1.15.1"
+  },
+  "author": "Charles Fox (0x00-GENESIS-FOX)",
+  "license": "GPL-3.0-or-later"
+}

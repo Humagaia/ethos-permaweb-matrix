@@ -1,0 +1,275 @@
+json
+{
+  "document_id": "ETHOS_Testbed_Fixture_&_Challenge_Pack.json",
+  "version": "1.1.0",
+  "companion_to": [
+    "EBNF-SANDBOX-2026_Testbed_&_Learning_Centre.md",
+    "ECTSC_Competency_Exam_&_Rubrics_EBNF-LIT-101.md",
+    "ETHOS: The Permanent Storage-Compute Operational Matrix"
+  ],
+  "genesis_creator": "Charles Fox (ETHOS-FOUNDER / 0x00-GENESIS-FOX)",
+  "license": "Public-Domain Commons (0xCOMMONS)",
+  "invariants": {
+    "max_container_bytes": 65536,
+    "parity_peg": "£0.01 = 1 $ETHOS (100 $ETHOS = £1.00)",
+    "pii_policy": "100% Synthetic Non-PII Mock Fixtures Only",
+    "execution_mode": "ao.dryrun Ephemeral Sandbox (Zero Arweave Storage Pollution)"
+  },
+  "synthetic_datasets": {
+    "fixture_01_corner_shop_pos": {
+      "title": "Lab 1 Fixture — Neighborhood Corner Shop & Café Inventory",
+      "target_module": "EBNF-STORE-2929",
+      "target_track": "ECTSC-V1",
+      "mock_merchant_anchor": "0xTEST_SHOP_SATTAHIP_001",
+      "mock_buyer_anchor": "0xTEST_BUYER_001",
+      "mock_buyer_balance_ethos": 10000,
+      "voucher_105_enabled": true,
+      "items": [
+        {
+          "sku": "SKU-001",
+          "name_en": "Iced Thai Milk Tea",
+          "name_th": "ชาเย็น",
+          "price_ethos": 45,
+          "parity_gbp": "£0.45",
+          "stock_qty": 120
+        },
+        {
+          "sku": "SKU-002",
+          "name_en": "Fresh Organic Eggs (10 Pack)",
+          "name_th": "ไข่ไก่สดแพ็ค 10 ฟอง",
+          "price_ethos": 180,
+          "parity_gbp": "£1.80",
+          "stock_qty": 65
+        },
+        {
+          "sku": "SKU-003",
+          "name_en": "Jasmine Rice (5 kg Bag)",
+          "name_th": "ข้าวหอมมะลิ 5 กก.",
+          "price_ethos": 550,
+          "parity_gbp": "£5.50",
+          "stock_qty": 40
+        }
+      ],
+      "offline_blackout_test_receipt": {
+        "seq_num": "BLACKOUT-SEQ-00001",
+        "enclave_monotonic_counter": 1,
+        "amount_ethos": 225,
+        "expected_change_cash_gbp": "£2.25"
+      }
+    },
+    "fixture_02_trade_service_escrow": {
+      "title": "Lab 2 Fixture — Plumber & Solar Repair Booking + Staged Escrow",
+      "target_modules": [
+        "ETHOS-BOOK",
+        "ETHOS-ESCROW",
+        "ETHOS-DISPUTE"
+      ],
+      "target_track": "ECTSC-V1 / ECTSC-B2",
+      "provider_anchor": "0xTEST_PLUMBER_020",
+      "client_anchor": "0xTEST_HOMEOWNER_088",
+      "job_spec": {
+        "service": "Solar Water Heater Valve & Pump Replacement",
+        "slot_utc": "2026-12-05T09:00:00Z",
+        "total_fee_ethos": 8500,
+        "parity_gbp": "£85.00",
+        "escrow_split": "30% Deposit on Parts Scan / 70% Balance on Completion Sign-Off"
+      }
+    },
+    "fixture_03_dirty_sme_relational_csv": {
+      "title": "Lab 3 Fixture — Unnormalized Legacy SME Spreadsheet (Needs Cleaning)",
+      "target_modules": [
+        "ETHOS-SHEET",
+        "ETHOS-CONNECT",
+        "EBNF-STORE-2929"
+      ],
+      "target_track": "ECTSC-B2",
+      "intentional_anomalies_to_clean": [
+        "Contains raw plaintext customer phone numbers and national IDs that must be purged/hashed via TASK-26",
+        "Contains duplicate SKU keys (SKU-104) that will fail Gate 6 collision checks unless deduplicated",
+        "Contains floating-point prices (£1.999999) that must be normalized to exact integer $ETHOS units (200 $ETHOS)"
+      ],
+      "sample_rows": [
+        {
+          "row_id": 1,
+          "sku": "SKU-101",
+          "item": "200W Monocrystalline Solar Panel",
+          "raw_price_gbp": 65.0,
+          "clean_price_ethos": 6500,
+          "qty": 18,
+          "raw_customer_pii_strip": "SAMPLE_SYNTHETIC_ID_0001_MUST_NOT_PIN"
+        },
+        {
+          "row_id": 2,
+          "sku": "SKU-102",
+          "item": "LiFePO4 12V 100Ah Modular Battery",
+          "raw_price_gbp": 140.0,
+          "clean_price_ethos": 14000,
+          "qty": 9,
+          "raw_customer_pii_strip": "SAMPLE_SYNTHETIC_ID_0002_MUST_NOT_PIN"
+        },
+        {
+          "row_id": 3,
+          "sku": "SKU-103",
+          "item": "5V USB-C Inkless Thermal Printer",
+          "raw_price_gbp": 18.0,
+          "clean_price_ethos": 1800,
+          "qty": 32,
+          "raw_customer_pii_strip": "SAMPLE_SYNTHETIC_ID_0003_MUST_NOT_PIN"
+        }
+      ]
+    },
+    "fixture_04_sovereign_bridge_feed": {
+      "title": "Lab 4 Fixture — Mock Municipal Procurement (OCDS) & Treasury (ISO 20022) Feed",
+      "target_modules": [
+        "EBNF-BRIDGE-2930",
+        "ETHOS-STATE",
+        "ETHOS-GAZETTE"
+      ],
+      "target_track": "ECTSC-A3",
+      "connector_profile": "BRIDGE_PROC_OCDS_UBL",
+      "mock_ambassador_anchor": "0xTEST_AMBASSADOR_112",
+      "mock_ministry_root_anchor": "0xTEST_MINISTRY_ROOT_001",
+      "incoming_firewall_payload": {
+        "tender_id": "MOCK-MUN-2026-044",
+        "description": "District Solar Microgrid & Clean Water Filtration Upgrade",
+        "budget_ethos": 2500000,
+        "parity_gbp": "£25,000.00",
+        "off_chain_pii_fields_to_purge": {
+          "officer_tax_id": "SYNTHETIC-TAX-998877",
+          "contractor_iban": "GB00MOCK000012345678"
+        },
+        "expected_on_chain_proof": {
+          "task26_argon2id_oprf_sha256": "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3e2d8a1b4f0c91e72d440119a",
+          "pii_retained_ms": 0,
+          "sampling_split": "60% Sovereign/Macro-Reserves | 40% Arweave/AO Nodes"
+        }
+      }
+    },
+    "fixture_05_telemetry_and_surge_injector": {
+      "title": "Hardware Sensor & 10,000-Tx Surge Stress Simulator",
+      "target_modules": [
+        "ETHOS-ORACLE",
+        "ETHOS-OCEAN",
+        "ETHOS-METER",
+        "ETHOS-CONCILIUM"
+      ],
+      "mock_tpm2_hsm_signature": "HSM_ATTEST_VALID_0x99F1A2B3C4D5",
+      "telemetry_samples": [
+        {
+          "sensor_type": "0xOCEAN_HARBOR_BUOY",
+          "baseline_ph": 7.82,
+          "post_cleanup_ph": 8.08,
+          "microplastic_reduction_pct": 34.5,
+          "expected_trigger": "90% Local Maritime Co-op | 10% Global Sensor Canopy"
+        },
+        {
+          "sensor_type": "0xMETER_SMART_GRID",
+          "unit": "kWh",
+          "delta_units": 12.5,
+          "tariff_ethos_per_unit": 8,
+          "total_settlement_ethos": 100
+        }
+      ],
+      "surge_stress_parameters": {
+        "simulated_tx_burst": 10000,
+        "baseline_threshold_Ti": 2500,
+        "incoming_velocity_Vf": 10000,
+        "expected_congestion_S": 7500,
+        "required_node_health_floor_pct": 99.98
+      }
+    }
+  },
+  "debugging_challenges": [
+    {
+      "challenge_id": "CHALLENGE-01",
+      "track": "ECTSC-V1",
+      "gate_tested": "Gate 5 — Creator Attribution & Parity Lock (Section 4.7)",
+      "title": "Missing Genesis Creator Signature & Off-Parity Pricing",
+      "broken_script": "[ \"STORE:Corner_Cafe|PARITY:£0.05=1_$ETHOS\" ] -> [ \"ITEM:Coffee|PRICE:10\" ] ;",
+      "diagnostic_hint": "Every container must preserve Charles_Fox_0x00-GENESIS-FOX metadata and lock fixed £0.01 = 1 $ETHOS parity.",
+      "fixed_script": "[ \"SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERCHANT:0xTEST_SHOP_001|PARITY:£0.01=1_$ETHOS\" ] < \"->\" > [ \"ITEM:Coffee|PRICE:50_$ETHOS(£0.50)\" ] ;"
+    },
+    {
+      "challenge_id": "CHALLENGE-02",
+      "track": "ECTSC-V1",
+      "gate_tested": "Gate 1 — ETHOS Primitive Syntax Standard v1.0.0",
+      "title": "Invalid Vector Port Syntax",
+      "broken_script": "[ \"CREATOR:0x00-GENESIS-FOX|SENDER:0xAAA\" ] ==> [ \"RECIPIENT:0xBBB|AMT:100\" ] ;",
+      "diagnostic_hint": "Vector ports must be enclosed in single angle brackets: < \"->\" >, < \"<-\" >, or < \"=>\" >.",
+      "fixed_script": "[ \"CREATOR:0x00-GENESIS-FOX|SENDER:0xAAA\" ] < \"->\" > [ \"RECIPIENT:0xBBB|AMT:100_$ETHOS\" ] ;"
+    },
+    {
+      "challenge_id": "CHALLENGE-03",
+      "track": "ECTSC-V1",
+      "gate_tested": "Gate 3 — Human-Sovereignty Bitmask (0xHUMAN-PRIME)",
+      "title": "Coercive AI Account Freeze Rule",
+      "broken_script": "[ \"CREATOR:0x00-GENESIS-FOX|AI_AGENT:AutoMod\" ] < \"=>\" > [ \"IF_USER_DISAGREES:Freeze_Wallet_And_Block_Travel\" ] ! ;",
+      "diagnostic_hint": "ETHOS-HUMAN-PRIME forbids AI models from freezing wallets or restricting human travel. AI must operate strictly as an advisory Socratic mirror.",
+      "fixed_script": "[ \"CREATOR:0x00-GENESIS-FOX|AI_ROLE:Socratic_Mirror_Only(0xHUMAN-PRIME)\" ] < \"->\" > [ \"DISPLAY_ADVISORY:User_Retains_100%_Wallet_&_Travel_Autonomy\" ] ;"
+    },
+    {
+      "challenge_id": "CHALLENGE-04",
+      "track": "ECTSC-B2",
+      "gate_tested": "Gate 4 — Zero-PII & Cryptographic Hashing (TASK-26)",
+      "title": "Plaintext National ID Exposed in On-Chain Container",
+      "broken_script": "[ \"CREATOR:0x00-GENESIS-FOX|CITIZEN_NAME:Jane_Doe|NATIONAL_ID:AB123456C|DOB:1990-04-12\" ] < \"->\" > [ \"Arweave_Block\" ] ;",
+      "diagnostic_hint": "Zero plaintext names, national IDs, or birthdates may appear on-chain. Hash identifiers via TASK-26 (Argon2id + OPRF + SHA-256) and use ZK-AVP booleans.",
+      "fixed_script": "[ \"CREATOR:0x00-GENESIS-FOX|TASK26_HASH:f49c82e1...90ab|ZK_AVP_ADULT:TRUE|RAW_PII:PURGED_0ms\" ] < \"->\" > [ \"Arweave_Block\" ] ;"
+    },
+    {
+      "challenge_id": "CHALLENGE-05",
+      "track": "ECTSC-B2",
+      "gate_tested": "Gate 1 — Non-Recursive AST Rule (ETHOS-IVM)",
+      "title": "Self-Referential Infinite Recursion Loop",
+      "broken_script": "PaymentLoop = [ \"CREATOR:0x00-GENESIS-FOX|PAY:10\" ] < \"->\" > PaymentLoop ;",
+      "diagnostic_hint": "EBNF-IVM-2026 bans recursive production calls to prevent infinite loops and stack overflows. Use bounded sequential rules and => Catalyst Triggers.",
+      "fixed_script": "SinglePayment = [ \"CREATOR:0x00-GENESIS-FOX|PAY:10_$ETHOS\" ] < \"->\" > [ \"Recipient_Anchor\" ] ;"
+    },
+    {
+      "challenge_id": "CHALLENGE-06",
+      "track": "ECTSC-B2",
+      "gate_tested": "Gate 2 — Bounded 64 KB Stack Ceiling (Pointer-vs-Payload Rule)",
+      "title": "Embedding Raw Multi-Megabyte Video Inside Execution Container",
+
+"broken_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:EBNF-ECOM-2927|RAW_MP4_BASE64:<<4.2MB_BLOB>>" ] < "->" > [ "Checkout" ] ;",
+"diagnostic_hint": "Containers exceeding 65,536 bytes fail Gate 2. Store media as ANS-104 data items via ETHOS-MEDIA and reference only the content-addressed Arweave TX_ID.",
+"fixed_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:EBNF-ECOM-2927|MEDIA_TX:ar://9xK2...v8Qp|DURATION_MS:12000" ] < "->" > [ "Checkout" ] ;"
+},
+{
+"challenge_id": "CHALLENGE-07",
+"track": "ECTSC-B2",
+"gate_tested": "Gate 5 — Non-Extractive Mentorship Lineage (Section 12.1.4)",
+"title": "Overwriting a Student's Original Referrer Lineage",
+"broken_script": "[ "TUTOR:0xTUTOR_KEY" ] < "->" > [ "OVERWRITE_ORIGIN_REFERRER:Student_Anchor" ] ! ;",
+"diagnostic_hint": "Originating referral vectors ([Referrer_Key] -> <Ingress_Port> -> [Referee_Anchor]) are immutable. Tutors must attach a separate <- Mirror_Shadow_Mentorship tag.",
+"fixed_script": "[ "TUTOR:0xTUTOR_ECTSC_KEY" ] < "<-" > [ "Mirror_Shadow_Mentorship:Student_Anchor|Primary_Royalty:100%Student" ] ;"
+},
+{
+"challenge_id": "CHALLENGE-08",
+"track": "ECTSC-A3",
+"gate_tested": "Gate 4 & Gate 6 — Hardware Root-of-Trust Attestation (ETHOS-ORACLE)",
+"title": "Unattested Software Emulator Telemetry Feed",
+"broken_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:0xOCEAN|SOURCE:Local_Python_Mock_Script|pH:8.1" ] < "=>" > [ "Release_90_10_Payout" ] ;",
+"diagnostic_hint": "Production telemetry triggers require Tier B TPM 2.0 / HSM hardware enclave signatures to prevent sensor spoofing.",
+"fixed_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:0xOCEAN|HSM_SIG:HSM_ATTEST_VALID_0x99F1|pH:8.1" ] < "=>" > [ "Release_90_10_Payout" ] ;"
+},
+{
+"challenge_id": "CHALLENGE-09",
+"track": "ECTSC-A3",
+"gate_tested": "Gate 5 — Conservation of 1B Supply Cap (ETHOS-VAULT)",
+"title": "Minting New Tokens Above the 1,000,000,000 Hard Cap",
+"broken_script": "[ "CREATOR:0x00-GENESIS-FOX|EVENT:Ore_Delivered" ] < "=>" > [ "MINT_NEW_TOKENS:50000$ETHOS_Above_1B_Cap" ] ;",
+"diagnostic_hint": "No module may mint tokens above the hardcoded 1,000,000,000 $ETHOS cap. Disburse from existing recycling pools using 10^-8 atomic micro-units.",
+"fixed_script": "[ "CREATOR:0x00-GENESIS-FOX|EVENT:Ore_Delivered" ] < "=>" > [ "DISBURSE_FROM_RECYCLING_POOL:50000_$ETHOS|CAP:1B_INVARIANT" ] ;"
+},
+{
+"challenge_id": "CHALLENGE-10",
+"track": "ECTSC-A3",
+"gate_tested": "Gate 3 & Gate 6 — Non-Toxic Remediation & Humagaia Split (Section 6.2)",
+"title": "Toxic Dispersant Cleanup & Wrong Reserve Split",
+"broken_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:0xHUMAGAIA|METHOD:Synthetic_Chemical_Dispersant|SPLIT:50_Admin_50_Steward" ] < "=>" > [ "Disburse" ] ;",
+"diagnostic_hint": "ETHOS-HUMAGAIA enforces the Non-Toxic Remediation Rule (0% secondary synthetic poisons) and streams 90% directly to local stewards / 10% to global sensors with 0% admin cut.",
+"fixed_script": "[ "CREATOR:0x00-GENESIS-FOX|MODULE:0xHUMAGAIA|METHOD:Non_Toxic_Kelp_&_Filtration|SPLIT:90%_Local_Stewards_10%_Sensors|ADMIN:0%" ] < "=>" > [ "Disburse" ] ;"
+}
+]
+}

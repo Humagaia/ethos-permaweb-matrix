@@ -163,12 +163,12 @@ fixed_script: '[ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERC
 ]
 };
 function escapeHtml(str) {
-return String(str || "")
-.replace(/&/g, "&")
-.replace(/</g, "<")
-.replace(/>/g, ">")
-.replace(/"/g, """);
-}
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    
 function speakCurrentPage() {
 if (!("speechSynthesis" in window)) return;
 window.speechSynthesis.cancel();
@@ -413,7 +413,7 @@ if (bDry) bDry.addEventListener("click", runEphemeralDryRun);
 if (bSurge) bSurge.addEventListener("click", simulateSurgeStress);
 if (bFix) bFix.addEventListener("click", showChallengeSolution);
 if (!TESTBED_PACK) {
-fetch("./ethos_testbed_fixtures.json")
+fetch("./ETHOS_Testbed_Fixture_%26_Challenge_Pack.json")
 .then(function(res) {
 if (!res.ok) throw new Error("HTTP " + res.status);
 return res.json();
@@ -457,11 +457,11 @@ fSel.appendChild(opt);
 function loadStarterTemplate(lab) {
 var ed = document.getElementById("ebnf-editor");
 var templates = {
-lab1: '(* Lab 1: Voice Storefront & 105% Community Voucher )\nLab1Store =\n    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERCHANT:0xTEST_SHOP_001|PARITY:£0.01=1_$ETHOS" ]\n    < "->" >\n    [ "CATALOG:Iced_Tea=45_$ETHOS|Eggs=180_$ETHOS|Rice=550_$ETHOS|VOUCHER_105:TRUE" ] ;',
-lab2: '( Lab 2: Service Booking & 30/70 Staged Escrow )\nLab2Escrow =\n    [ "SPEC:ETHOS-BOOK+ETHOS-ESCROW|CREATOR:Charles_Fox_0x00-GENESIS-FOX|PARITY:£0.01=1_$ETHOS" ]\n    < "=>" >\n    [ "TRANCHE_1_30%:Release_On_Parts_Scan|TRANCHE_2_70%:Release_On_ETHOS-SIGN_Completion" ] ;',
-lab3: '( Lab 3: Collision-Free SME Inventory Migration with TASK-26 )\nLab3Migration =\n    [ "SPEC:ETHOS-SHEET+EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|TASK26_PII:PURGED_0ms" ]\n    < "->" >\n    [ "SKUS:[SKU-101:6500_$ETHOS|SKU-102:14000_$ETHOS|SKU-103:1800_$ETHOS]|COLLISIONS:0" ] ;',
-lab4: '( Lab 4: Sovereign ERP Sidecar & 60/40 + 50/50 Routing *)\nLab4Bridge =\n    [ "SPEC:EBNF-BRIDGE-2930|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMBASSADOR:0xTEST_AMBASSADOR_112" ]\n    < "=>" >\n    [ "PII_GATE:TASK26_Argon2id_OPRF_0ms_Wipe|PARITY:£0.01=1_$ETHOS|MACRO_SPLIT:50_50_Disenfranchise_Humagaia" ] ;'
-};
+        lab1: '(* Lab 1: Voice Storefront & 105% Community Voucher *)\nLab1Store =\n    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERCHANT:0xTEST_SHOP_001|PARITY:£0.01=1_$ETHOS" ]\n    < "->" >\n    [ "CATALOG:Iced_Tea=45_$ETHOS|Eggs=180_$ETHOS|Rice=550_$ETHOS|VOUCHER_105:TRUE" ] ;',
+        lab2: '(* Lab 2: Service Booking & 30/70 Staged Escrow *)\nLab2Escrow =\n    [ "SPEC:ETHOS-BOOK+ETHOS-ESCROW|CREATOR:Charles_Fox_0x00-GENESIS-FOX|PARITY:£0.01=1_$ETHOS" ]\n    < "=>" >\n    [ "TRANCHE_1_30%:Release_On_Parts_Scan|TRANCHE_2_70%:Release_On_ETHOS-SIGN_Completion" ] ;',
+        lab3: '(* Lab 3: Collision-Free SME Inventory Migration with TASK-26 *)\nLab3Migration =\n    [ "SPEC:ETHOS-SHEET+EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|TASK26_PII:PURGED_0ms" ]\n    < "->" >\n    [ "SKUS:[SKU-101:6500_$ETHOS|SKU-102:14000_$ETHOS|SKU-103:1800_$ETHOS]|COLLISIONS:0" ] ;',
+        lab4: '(* Lab 4: Sovereign ERP Sidecar & 60/40 + 50/50 Routing *)\nLab4Bridge =\n    [ "SPEC:EBNF-BRIDGE-2930|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMBASSADOR:0xTEST_AMBASSADOR_112" ]\n    < "=>" >\n    [ "PII_GATE:TASK26_Argon2id_OPRF_0ms_Wipe|PARITY:£0.01=1_$ETHOS|MACRO_SPLIT:50_50_Disenfranchise_Humagaia" ] ;'
+      };
 ed.value = templates[lab] || templates.lab1;
 document.getElementById("challenge-hint-box").style.display = "none";
 runTestBedLinter();
@@ -502,28 +502,28 @@ if (!hasShell || !hasPort) {
 issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
 }
 var lhsMatch = code.match(/^([A-Za-z0-9_]+)\s*=/m);
-if (lhsMatch) {
-var ruleName = lhsMatch[1];
-var rhs = code.slice(code.indexOf("=") + 1);
-if (new RegExp("\b" + ruleName + "\b").test(rhs)) {
-issues.push("Gate 1 (Non-Recursive AST): Rule '" + ruleName + "' calls itself recursively. Loops are forbidden.");
-}
-}
-if (byteLen > 65536) {
-issues.push("Gate 2 (64 KB Stack): Container is " + byteLen.toLocaleString() + " bytes (exceeds 65,536-byte limit).");
-}
-if (/(freeze_wallet|block_travel|ai_executive|coerc|dispersant|mint_new_tokens.above)/i.test(code)) {
-issues.push("Gate 3 (0xHUMAN-PRIME / Safety): Coercive AI lock, toxic dispersant, or supply-cap breach detected.");
-}
-if (/(national_id\s*:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:|sample_synthetic_id)/i.test(code)) {
-issues.push("Gate 4 (Zero-PII TASK-26): Raw personal identifier field detected. Hash via Argon2id+OPRF+SHA-256 off-chain.");
-}
-if (code.indexOf("0x00-GENESIS-FOX") === -1) {
-issues.push("Gate 5 (Section 4.7 Attribution): Missing genesis creator signature '0x00-GENESIS-FOX'.");
-}
-if (/£0.(?!01\b)\d+/.test(code)) {
-issues.push("Gate 5 (Parity Lock): Off-parity rate detected. Fixed rate must be £0.01 = 1 $ETHOS.");
-}
+      if (lhsMatch) {
+        var ruleName = lhsMatch[1];
+        var rhs = code.slice(code.indexOf("=") + 1);
+        if (new RegExp("\\b" + ruleName + "\\b").test(rhs)) {
+          issues.push("Gate 1 (Non-Recursive AST): Rule '" + ruleName + "' calls itself recursively. Loops are forbidden.");
+        }
+      }
+      if (byteLen > 65536) {
+        issues.push("Gate 2 (64 KB Stack): Container is " + byteLen.toLocaleString() + " bytes (exceeds 65,536-byte limit).");
+      }
+      if (/(freeze_wallet|block_travel|ai_executive|coerc|dispersant|mint_new_tokens\.above)/i.test(code)) {
+        issues.push("Gate 3 (0xHUMAN-PRIME / Safety): Coercive AI lock, toxic dispersant, or supply-cap breach detected.");
+      }
+      if (/(national_id\s*:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:|sample_synthetic_id)/i.test(code)) {
+        issues.push("Gate 4 (Zero-PII TASK-26): Raw personal identifier field detected. Hash via Argon2id+OPRF+SHA-256 off-chain.");
+      }
+      if (code.indexOf("0x00-GENESIS-FOX") === -1) {
+        issues.push("Gate 5 (Section 4.7 Attribution): Missing genesis creator signature '0x00-GENESIS-FOX'.");
+      }
+      if (/£0\.(?!01\b)\d+/.test(code)) {
+        issues.push("Gate 5 (Parity Lock): Off-parity rate detected. Fixed rate must be £0.01 = 1 $ETHOS.");
+      }
 var out = document.getElementById("linter-output");
 if (issues.length === 0) {
 out.innerHTML = '✅ ALL 6 SILICON INVARIANTS PASSED (100/100)

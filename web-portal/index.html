@@ -493,11 +493,11 @@ out.style.display = "block";
 out.textContent = "Loaded Synthetic Dataset: " + fx.title + "\n\n" + JSON.stringify(fx, null, 2);
 }
 function runTestBedLinter() {
-var code = document.getElementById("ebnf-editor").value;
-var byteLen = new TextEncoder().encode(code).length;
-var issues = [];
-var hasShell = /[^]]/.test(code);
-var hasPort = /<\s("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
+  var code = document.getElementById("ebnf-editor").value;
+  var byteLen = new TextEncoder().encode(code).length;
+  var issues = [];
+  var hasShell = /\[[^\]]*\]/.test(code);
+  var hasPort = /<\s*("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
 if (!hasShell || !hasPort) {
 issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
 }
@@ -537,7 +537,7 @@ renderFlowchartMirror(code);
 function renderFlowchartMirror(code) {
 var box = document.getElementById("flowchart-nodes");
 if (!box) return;
-var shells = code.match(/[^]*]/g) || [];
+var shells = code.match(/\[[^\]]*\]/g) || [];
 if (shells.length === 0) {
 box.textContent = "Add [...] Shell Containers to see live logic blocks.";
 return;

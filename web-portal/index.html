@@ -802,7 +802,9 @@ return '' + escapeHtml(label) + '' + arrow;
       };
       rec.start();
     }
-function renderRoute() {
+    }
+
+    function renderRoute() {
 var rawHash = window.location.hash.replace(/^#/, "") || "/";
 var pathOnly = rawHash.split("?")[0] || "/";
 var main = document.getElementById("app-content");
@@ -829,7 +831,6 @@ main.innerHTML = renderSingleCohort(pathOnly.split("/")[2]);
 else if (pathOnly === "/privacy-and-safety") main.innerHTML = renderPrivacy();
 else main.innerHTML = renderHome();
       window.scrollTo(0, 0);
-    }
     }
 
     window.addEventListener("hashchange", renderRoute);

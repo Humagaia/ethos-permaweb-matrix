@@ -828,11 +828,13 @@ main.innerHTML = renderSingleCohort(pathOnly.split("/")[2]);
 } else if (pathOnly === "/contact") main.innerHTML = renderContact();
 else if (pathOnly === "/privacy-and-safety") main.innerHTML = renderPrivacy();
 else main.innerHTML = renderHome();
-window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", renderRoute);
-bindStaticControls();
-loadDirectory();
-    </script>
+      window.scrollTo(0, 0);
+    }
+    }
+
+    window.addEventListener("hashchange", renderRoute);
+    bindStaticControls();
+    loadDirectory();
+  </script>
 </body>
 </html>

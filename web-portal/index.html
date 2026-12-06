@@ -740,43 +740,58 @@ var arrow = i < shells.length - 1 ? " ➔ " : "";
 return '' + escapeHtml(label) + '' + arrow;
 }).join("");
 }
-function runEphemeralDryRun() {
-var out = document.getElementById("dryrun-output");
-out.style.display = "block";
-TEST_WALLET_ETHOS = Math.max(0, TEST_WALLET_ETHOS - 100);
-out.textContent = '⚡ Ephemeral ao.dryrun Complete (Zero Arweave Bytes Written)\nSimulated Checkout: 100 $ETHOS (£1.00 parity) transferred via ETHOS-ASSET-FLOW • Remaining Mock Balance: ' + TEST_WALLET_ETHOS.toLocaleString() + ' $ETHOS (£' + (TEST_WALLET_ETHOS * 0.01).toFixed(2) + ') • Sampling Split: 60% Sovereign/Macro-Reserves | 40% Arweave/AO Nodes.';
-}
-function simulateSurgeStress() {
-var Vf = 10000;
-var Ti = 2500;
-var S = Math.max(0, Vf - Ti);
-var out = document.getElementById("dryrun-output");
-out.style.display = "block";
-out.textContent = '🌊 10,000-Tx Surge Stress Simulation Passed\nFormula: S = max(0, Vf - Ti) = max(0, ' + Vf + ' - ' + Ti + ') = ' + S + ' • Parallel AO Compute Threads balanced • Parity held at £0.01 = 1 $ETHOS • Node Health: 99.99% (>= 99.98% floor).';
-}
-function startVoiceToScript() {
-var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-var status = document.getElementById("voice-status");
-if (!SpeechRec) {
-status.textContent = "Browser speech recognition unavailable here—type or paste your command directly in the box below.";
-return;
-}
-var rec = new SpeechRec();
-rec.lang = "en-GB";
-status.textContent = "🎙 Listening... Speak your shop, booking, or escrow rule aloud (raw audio purged in 0 ms).";
-rec.onresult = function(event) {
-var spoken = event.results[0][0].transcript;
-status.textContent = 'Heard: "' + spoken + '" — Compiled into bounded 64 KB EBNF container (audio RAM zeroed).';
-var cleanSlug = spoken.replace(/[^a-zA-Z0-9\s]/g, "").trim().replace(/\s+/g, "").slice(0, 80);
-document.getElementById("ebnf-editor").value =
-'(* Voice-Compiled via EBNF-VOICE-102 *)\nVoiceCompiledScript =\n    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|PARITY:£0.01=1$ETHOS" ]\n    < "->" >\n    [ "VOICE_INTENT:' + cleanSlug + '" ]\n    < "=>" >\n    [ "SETTLE:ETHOS-ASSET-FLOW_Zero_Card_Fee" ] ;';
-runTestBedLinter();
-};
-rec.onerror = function() {
-status.textContent = "Microphone unavailable or permission denied. You can edit the EBNF container directly below.";
-};
-rec.start();
-}
+    function runEphemeralDryRun() {
+      var out = document.getElementById("dryrun-output");
+      out.style.display = "block";
+      TEST_WALLET_ETHOS = Math.max(0, TEST_WALLET_ETHOS - 100);
+      out.textContent = [
+        "⚡ Ephemeral ao.dryrun Complete (Zero Arweave Bytes Written)",
+        "Simulated Checkout: 100 $ETHOS (£1.00 parity) transferred via ETHOS-ASSET-FLOW • Remaining Mock Balance: " + TEST_WALLET_ETHOS.toLocaleString() + " $ETHOS (£" + (TEST_WALLET_ETHOS * 0.01).toFixed(2) + ") • Sampling Split: 60% Sovereign/Macro-Reserves | 40% Arweave/AO Nodes."
+      ].join("\n");
+    }
+
+    function simulateSurgeStress() {
+      var Vf = 10000;
+      var Ti = 2500;
+      var S = Math.max(0, Vf - Ti);
+      var out = document.getElementById("dryrun-output");
+      out.style.display = "block";
+      out.textContent = [
+        "🌊 10,000-Tx Surge Stress Simulation Passed",
+        "Formula: S = max(0, Vf - Ti) = max(0, " + Vf + " - " + Ti + ") = " + S + " • Parallel AO Compute Threads balanced • Parity held at £0.01 = 1 $ETHOS • Node Health: 99.99% (>= 99.98% floor)."
+      ].join("\n");
+    }
+
+    function startVoiceToScript() {
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var status = document.getElementById("voice-status");
+      if (!SpeechRec) {
+        status.textContent = "Browser speech recognition unavailable here—type or paste your command directly in the box below.";
+        return;
+      }
+      var rec = new SpeechRec();
+      rec.lang = "en-GB";
+      status.textContent = "🎙 Listening... Speak your shop, booking, or escrow rule aloud (raw audio purged in 0 ms).";
+      rec.onresult = function(event) {
+        var spoken = event.results[0][0].transcript;
+        status.textContent = 'Heard: "' + spoken + '" — Compiled into bounded 64 KB EBNF container (audio RAM zeroed).';
+        var cleanSlug = spoken.replace(new RegExp("[^a-zA-Z0-9\\s]", "g"), "").trim().replace(new RegExp("\\s+", "g"), "_").slice(0, 80);
+        document.getElementById("ebnf-editor").value = [
+          "(* Voice-Compiled via EBNF-VOICE-102 *)",
+          "VoiceCompiledScript =",
+          '    [ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|PARITY:£0.01=1_$ETHOS" ]',
+          '    < "->" >',
+          '    [ "VOICE_INTENT:' + cleanSlug + '" ]',
+          '    < "=>" >',
+          '    [ "SETTLE:ETHOS-ASSET-FLOW_Zero_Card_Fee" ] ;'
+        ].join("\n");
+        runTestBedLinter();
+      };
+      rec.onerror = function() {
+        status.textContent = "Microphone unavailable or permission denied. You can edit the EBNF container directly below.";
+      };
+      rec.start();
+    }
 function renderRoute() {
 var rawHash = window.location.hash.replace(/^#/, "") || "/";
 var pathOnly = rawHash.split("?")[0] || "/";

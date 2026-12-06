@@ -689,7 +689,7 @@ function runTestBedLinter() {
 var code = document.getElementById("ebnf-editor").value;
 var byteLen = new TextEncoder().encode(code).length;
 var issues = [];
-var hasShell = /[^]]/.test(code);
+var hasShell = new RegExp("\\x5b[^\\x5d]*\\x5d").test(code);
 var hasPort = /<\s("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
 if (!hasShell || !hasPort) {
 issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
@@ -730,13 +730,13 @@ renderFlowchartMirror(code);
 function renderFlowchartMirror(code) {
 var box = document.getElementById("flowchart-nodes");
 if (!box) return;
-var shells = code.match(/[^]*]/g) || [];
+var shells = code.match(new RegExp("\\x5b[^\\x5d]*\\x5d", "g")) || [];
 if (shells.length === 0) {
 box.textContent = "Add [...] Shell Containers to see live logic blocks.";
 return;
 }
 box.innerHTML = shells.map(function(s, i) {
-var label = s.replace(/[[]"]/g, "").slice(0, 68);
+var label = s.replace(new RegExp('[\\x5b\\x5d"]', "g"), "").slice(0, 68);
 var arrow = i < shells.length - 1 ? " ➔ " : "";
 return '' + escapeHtml(label) + '' + arrow;
 }).join("");

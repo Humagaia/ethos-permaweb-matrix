@@ -19,7 +19,7 @@
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: var(--font-base); line-height: 1.6; background: var(--bg); color: var(--text); }
     .a11y-bar { background: #0f172a; color: #f8fafc; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; font-size: 0.9rem; }
     .a11y-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .btn-small { background: #1e293b; color: #ffffff; border: 1px solid #475569; padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.88rem; text-decoration: none; display: inline-block; }
+    .btn-small { background: #1e293b; color: #ffffff; border: 1px solid #475569; padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
     .btn-small:hover { background: #334155; }
     header { background: var(--surface); border-bottom: 2px solid var(--border); padding: 1rem; }
     .container { max-width: 1040px; margin: 0 auto; padding: 0 1rem; }
@@ -48,8 +48,8 @@
     .search-box, select.testbed-select { width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 2px solid var(--border); border-radius: 8px; margin-bottom: 0.9rem; background: var(--surface); color: var(--text); }
     textarea#ebnf-editor { width: 100%; min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; padding: 0.9rem; border: 2px solid var(--border); border-radius: 8px; background: #0f172a; color: #f8fafc; margin-bottom: 0.9rem; }
     .highlight-box { border-left: 5px solid var(--primary); background: var(--bg); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    .warn-box { border-left: 5px solid #b45309; background: #fef3c7; color: #78350f; padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.92rem; }
     .node-pill { display: inline-block; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--primary); padding: 0.35rem 0.65rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin: 0.25rem 0; }
-    .search-status { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.75rem; font-weight: 600; }
     footer { background: var(--surface); border-top: 2px solid var(--border); padding: 1.5rem 1rem; font-size: 0.92rem; color: var(--muted); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 0.75rem; }
     .footer-links a { color: var(--primary); font-weight: 600; text-decoration: none; }
@@ -108,7 +108,7 @@
   </footer>
   <script>
     var COHORT_DATA = [];
-    var DIRECTORY_LOADED = false;
+    var DIRECTORY_STATUS = "";
     var TESTBED_PACK = null;
     var TEST_WALLET_ETHOS = 10000;
 
@@ -135,7 +135,7 @@
       '<li><strong>Join With Your Phone or Browser (£1.00):</strong> Click an invite link (or join direct), pay a one-time £1.00 (or the same small amount in your local currency), and immediately receive <strong>100 $ETHOS</strong> welcome tokens in your account.</li>',
       '<li><strong>No Bank Account or Card? Join With Paper Cash:</strong> Simply hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they will activate your 100 $ETHOS account on the spot.</li>',
       '<li><strong>Free Community &amp; Student Sponsorship:</strong> Students (16+), adult learners, villages without internet, and government pilot groups can be sponsored free with zero out-of-pocket cost.</li>',
-      '<li><strong>No Passwords or Seed Phrases to Lose:</strong> Your account is protected by your device\'s built-in security chip and 2-of-3 zero-knowledge recovery.</li>',
+      '<li><strong>No Passwords or Seed Phrases to Lose:</strong> Your account is protected by your device's built-in security chip and 2-of-3 zero-knowledge recovery.</li>',
       '</ol></div>'
     ].join("");
 
@@ -165,27 +165,11 @@
     };
 
     function escapeHtml(str) {
-      return String(str == null ? "" : str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function normalizeCohorts(raw) {
-      var list = Array.isArray(raw)
-        ? raw
-        : (raw && (raw.cohorts || raw.groups || raw.directory || raw.items)) || [];
-      return list.map(function(item, idx) {
-        var numericId = Number(item.id != null ? item.id : (item.cohort_id != null ? item.cohort_id : (idx + 1)));
-        if (isNaN(numericId)) numericId = idx + 1;
-        return {
-          id: numericId,
-          cluster: String(item.cluster || item.category || item.sector || "Community Groups"),
-          title: String(item.title || item.name || ("Group #" + numericId)),
-          plain_summary: String(item.plain_summary || item.summary || item.description || "Zero-fee peer-to-peer trade and community service group.")
-        };
-      });
     }
 
     function speakCurrentPage() {
@@ -219,30 +203,74 @@
       if (bPrint) bPrint.addEventListener("click", function() { window.print(); });
     }
 
-    function loadDirectory() {
-      fetch("./ethosdepot_cohorts_directory.json")
-        .then(function(res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(json) {
-          COHORT_DATA = normalizeCohorts(json);
-          DIRECTORY_LOADED = true;
+    function normalizeCohortList(json) {
+      var raw = [];
+      if (Array.isArray(json)) raw = json;
+      else if (json && Array.isArray(json.cohorts)) raw = json.cohorts;
+      else if (json && Array.isArray(json.groups)) raw = json.groups;
+      else if (json && Array.isArray(json.directory)) raw = json.directory;
+      return raw.map(function(item, idx) {
+        return {
+          id: item.id !== undefined ? Number(item.id) : (idx + 1),
+          cluster: item.cluster || item.category || "ETHOS Community Groups",
+          title: item.title || item.name || ("Group #" + (idx + 1)),
+          plain_summary: item.plain_summary || item.summary || item.description || "Zero-fee peer-to-peer trade and community directory group."
+        };
+      });
+    }
+
+    async function fetchJsonWithDiagnostics(urls) {
+      var log = [];
+      for (var i = 0; i < urls.length; i++) {
+        var u = urls[i];
+        try {
+          var res = await fetch(u, { cache: "no-store" });
+          if (!res.ok) {
+            log.push(u + " -> HTTP " + res.status);
+            continue;
+          }
+          var text = await res.text();
+          text = text.replace(/^﻿/, "").trim();
+          var parsed = JSON.parse(text);
+          return { data: parsed, url: u, log: log };
+        } catch (err) {
+          log.push(u + " -> " + err.message);
+        }
+      }
+      return { data: null, url: null, log: log };
+    }
+
+    async function loadDirectory() {
+      var candidates = [
+        "./ethosdepot_cohorts_directory.json",
+        "ethosdepot_cohorts_directory.json",
+        "../ethosdepot_cohorts_directory.json",
+        "/ethos-permaweb-matrix/web-portal/ethosdepot_cohorts_directory.json",
+        "/ethos-permaweb-matrix/ethosdepot_cohorts_directory.json"
+      ];
+      var result = await fetchJsonWithDiagnostics(candidates);
+      if (result.data) {
+        var normalized = normalizeCohortList(result.data);
+        if (normalized.length > 0) {
+          COHORT_DATA = normalized;
+          DIRECTORY_STATUS = "";
           renderRoute();
-        })
-        .catch(function(err) {
-          console.error("Could not load ethosdepot_cohorts_directory.json:", err);
-          COHORT_DATA = [
-            {
-              id: 111,
-              cluster: "0. Age of Aquarius Vanguard & Global Leaders",
-              title: "16+ Students, Universities & Adult Education (Age of Aquarius Vanguard)",
-              plain_summary: "Be at the forefront of the Age of Aquarius—bring fellow students, your broader family, and like-minded people with you. Set up every type of business generated by your native voice alone."
-            }
-          ];
-          DIRECTORY_LOADED = true;
-          renderRoute();
-        });
+          return;
+        }
+        DIRECTORY_STATUS = "Loaded " + result.url + " but found 0 cohort records inside JSON.";
+      } else {
+        DIRECTORY_STATUS = "Could not load directory JSON. Checked: " + result.log.join(" | ");
+      }
+
+      COHORT_DATA = [
+        {
+          id: 111,
+          cluster: "0. Age of Aquarius Vanguard & Global Leaders",
+          title: "16+ Students, Universities & Adult Education (Age of Aquarius Vanguard)",
+          plain_summary: "Be at the forefront of the Age of Aquarius—bring fellow students, your broader family, and like-minded people with you. Set up every type of business generated by your native voice alone."
+        }
+      ];
+      renderRoute();
     }
 
     function renderHome() {
@@ -264,7 +292,7 @@
         '<h2>Why ETHOS Is Different</h2>' +
         '<ul>' +
         '<li><strong>Zero Monthly Hosting or App Rent:</strong> Once your shop, booking calendar, or receipt log is saved on ETHOS, it lives permanently across independent computers worldwide (Arweave) so nobody can charge you monthly rent or shut down your business.</li>' +
-        '<li><strong>No Corporate Bosses or Political Capture:</strong> At launch, the founder\'s override key permanently deletes itself—handing 100% of system rules over to transparent, unchangeable math (ETHOS-CONCILIUM) that no politician or corporation can alter.</li>' +
+        '<li><strong>No Corporate Bosses or Political Capture:</strong> At launch, the founder's override key permanently deletes itself—handing 100% of system rules over to transparent, unchangeable math (ETHOS-CONCILIUM) that no politician or corporation can alter.</li>' +
         '<li><strong>Built for Every Language and Ability:</strong> Whether you are a 16-year-old student, a street-food vendor, a crane inspector, or an adult learner, you can set up tools using your native voice alone.</li>' +
         '</ul>' +
         '<div class="cta-row"><a href="#/ethos-and-aquarius" class="btn">Explore ETHOS &amp; $ETHOS</a> <a href="#/cohorts" class="btn btn-outline">Browse All 112 Groups</a></div>' +
@@ -326,10 +354,6 @@
     }
 
     function renderDirectory() {
-      if (!DIRECTORY_LOADED) {
-        return '<div class="card"><h1>All 112 ETHOS Groups — Find Your Job, Trade, Business or School</h1><p>Loading all 112 directory groups...</p></div>';
-      }
-
       var grouped = {};
       COHORT_DATA.forEach(function(c) {
         var cluster = c.cluster || "Community Groups";
@@ -340,7 +364,7 @@
       var sectionsHtml = "";
       Object.keys(grouped).forEach(function(clusterName) {
         var cards = grouped[clusterName].map(function(c) {
-          var searchStr = escapeHtml((c.id + " " + c.cluster + " " + c.title + " " + c.plain_summary).toLowerCase());
+          var searchStr = escapeHtml((c.id + " " + c.title + " " + c.cluster + " " + c.plain_summary).toLowerCase());
           return '<div class="cohort-item" data-search="' + searchStr + '">' +
             '<div><div class="cohort-num">Group ' + escapeHtml(c.id) + '</div>' +
             '<h3>' + escapeHtml(c.title) + '</h3>' +
@@ -351,27 +375,30 @@
         sectionsHtml += '<section class="cohort-cluster-section"><h2>' + escapeHtml(clusterName) + '</h2><div class="grid">' + cards + '</div></section>';
       });
 
+      var statusBanner = DIRECTORY_STATUS
+        ? '<div class="warn-box"><strong>Directory Loader Notice:</strong> ' + escapeHtml(DIRECTORY_STATUS) + '</div>'
+        : "";
+
       return '<div class="card">' +
         '<h1>All 112 ETHOS Groups — Find Your Job, Trade, Business or School</h1>' +
         '<p>Tap or search for your work below. Every group has its own plain-English page showing what you can do today, how to join for £1, and how to earn lifelong $ETHOS rewards.</p>' +
-        '<input type="search" id="cohort-search-input" class="search-box" placeholder="Search by job, trade, keyword, or group number..." />' +
-        '<div id="cohort-search-status" class="search-status">Showing ' + COHORT_DATA.length + ' of 112 groups</div>' +
+        statusBanner +
+        '<input type="search" id="cohort-search-input" class="search-box" placeholder="Search by job, trade, keyword, or group number (e.g., plumber, 23, student)..." />' +
+        '<p id="cohort-search-status" style="font-size:0.92rem;color:var(--muted);margin:0;">Showing ' + COHORT_DATA.length + ' of ' + COHORT_DATA.length + ' loaded groups</p>' +
         '</div>' + sectionsHtml;
     }
 
     function renderSingleCohort(id) {
-      if (!DIRECTORY_LOADED) {
-        return '<div class="card"><p>Loading group details...</p></div>';
-      }
       var targetId = Number(id);
       var idx = COHORT_DATA.findIndex(function(c) { return Number(c.id) === targetId; });
       if (idx === -1) {
-        return '<div class="card"><h1>Group #' + escapeHtml(id) + ' Not Found</h1><p><a class="btn" href="#/cohorts">Back to All 112 Groups</a></p></div>';
+        return '<div class="card"><h1>Group #' + escapeHtml(id) + ' Not Found</h1>' +
+          (DIRECTORY_STATUS ? '<div class="warn-box">' + escapeHtml(DIRECTORY_STATUS) + '</div>' : '') +
+          '<p><a class="btn" href="#/cohorts">Back to All 112 Groups</a></p></div>';
       }
       var cohort = COHORT_DATA[idx];
       var prevCohort = COHORT_DATA[(idx - 1 + COHORT_DATA.length) % COHORT_DATA.length];
       var nextCohort = COHORT_DATA[(idx + 1) % COHORT_DATA.length];
-
       var specialVanguard = Number(cohort.id) === 111
         ? '<div class="highlight-box"><strong>Your Vanguard Mission:</strong> Be at the forefront of the Age of Aquarius—bring your fellow students, your broader family, and like-minded people with you. Use free tools generated by your native voice alone to set up every type of business, film your real wins and progress in short videos so others follow, and help transition businesses, communities, and governments into a system where welfare, pensions, and debt issues are eliminated.</div>'
         : "";
@@ -424,36 +451,25 @@
 
     function filterCohorts(query) {
       var q = String(query || "").trim().toLowerCase();
-      var items = document.querySelectorAll(".cohort-item");
-      var shownCount = 0;
-
-      for (var i = 0; i < items.length; i++) {
-        var el = items[i];
-        var hay = el.getAttribute("data-search") || "";
-        var match = !q || hay.indexOf(q) !== -1;
-        el.style.display = match ? "flex" : "none";
-        if (match) shownCount++;
-      }
-
-      var sections = document.querySelectorAll(".cohort-cluster-section");
-      for (var j = 0; j < sections.length; j++) {
-        var sec = sections[j];
-        var cards = sec.querySelectorAll(".cohort-item");
-        var anyVisible = false;
-        for (var k = 0; k < cards.length; k++) {
-          if (cards[k].style.display !== "none") {
-            anyVisible = true;
-            break;
+      var totalShown = 0;
+      document.querySelectorAll(".cohort-cluster-section").forEach(function(sec) {
+        var sectionVisible = 0;
+        sec.querySelectorAll(".cohort-item").forEach(function(el) {
+          var hay = el.getAttribute("data-search") || "";
+          var match = !q || hay.indexOf(q) !== -1;
+          el.style.display = match ? "flex" : "none";
+          if (match) {
+            sectionVisible++;
+            totalShown++;
           }
-        }
-        sec.style.display = anyVisible ? "block" : "none";
-      }
-
+        });
+        sec.style.display = sectionVisible > 0 ? "block" : "none";
+      });
       var statusEl = document.getElementById("cohort-search-status");
       if (statusEl) {
         statusEl.textContent = q
-          ? ('Showing ' + shownCount + ' matching group(s) for "' + query.trim() + '"')
-          : ('Showing ' + shownCount + ' of 112 groups');
+          ? 'Showing ' + totalShown + ' matching group(s) for "' + query.trim() + '"'
+          : 'Showing ' + COHORT_DATA.length + ' of ' + COHORT_DATA.length + ' loaded groups';
       }
     }
 
@@ -481,21 +497,15 @@
       if (bFix) bFix.addEventListener("click", showChallengeSolution);
 
       if (!TESTBED_PACK) {
-        fetch("./ETHOS_Testbed_Fixture_&_Challenge_Pack.json")
-          .then(function(res) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          })
-          .then(function(json) {
-            TESTBED_PACK = json;
-            populateTestBedSelectors();
-            runTestBedLinter();
-          })
-          .catch(function() {
-            TESTBED_PACK = FALLBACK_TESTBED_PACK;
-            populateTestBedSelectors();
-            runTestBedLinter();
-          });
+        fetchJsonWithDiagnostics([
+          "./ETHOS_Testbed_Fixture_&_Challenge_Pack.json",
+          "ETHOS_Testbed_Fixture_&_Challenge_Pack.json",
+          "../ETHOS_Testbed_Fixture_&_Challenge_Pack.json"
+        ]).then(function(res) {
+          TESTBED_PACK = res.data || FALLBACK_TESTBED_PACK;
+          populateTestBedSelectors();
+          runTestBedLinter();
+        });
       } else {
         populateTestBedSelectors();
         runTestBedLinter();
@@ -664,13 +674,13 @@
       rec.start();
     }
 
+    var searchDebounce = null;
     function renderRoute() {
       var hash = window.location.hash.replace(/^#/, "") || "/";
       var main = document.getElementById("app-content");
       document.querySelectorAll("#main-nav a").forEach(function(a) {
-        var route = a.getAttribute("data-route");
-        var isActive = route === hash || (route === "/cohorts" && hash.indexOf("/cohort/") === 0);
-        a.classList.toggle("active", isActive);
+        var r = a.getAttribute("data-route");
+        a.classList.toggle("active", r === hash || (r === "/cohorts" && hash.indexOf("/cohort/") === 0));
       });
 
       if (hash === "/") main.innerHTML = renderHome();
@@ -685,12 +695,11 @@
         main.innerHTML = renderDirectory();
         var sInput = document.getElementById("cohort-search-input");
         if (sInput) {
-          var searchTimer = null;
           sInput.addEventListener("input", function() {
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(function() {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(function() {
               filterCohorts(sInput.value);
-            }, 60);
+            }, 80);
           });
         }
       } else if (hash.indexOf("/cohort/") === 0) {

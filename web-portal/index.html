@@ -548,7 +548,7 @@ return '' + rects.join("") + '';
       try { savedPass = JSON.parse(localStorage.getItem(TESTBED_PASS_KEY) || "null"); } catch (e) {}
 
       var refBanner = incomingRef
-         '<div class="highlight-box"><strong>Why £1.00? You Join Effectively for Free:</strong> The nominal £1.00 is converted 100% into <strong>100 $ETHOS (£1.00 equivalent value)</strong> in your own account—not kept as a fee. Having those 100 $ETHOS in your account activates your ledger anchor so you earn $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
+        ? '<div class="highlight-box"><strong>Scanned Referral Payload Detected:</strong> Referrer ID <code>' + escapeHtml(incomingRef) + '</code>' + (incomingCohort ? ' • Pre-selected Group <strong>#' + escapeHtml(incomingCohort) + '</strong>' : '') + '</div>'
         : "";
 
       var cohortOptions = ['<option value="">-- Choose Your Primary Trade, Job, or Student Group (Optional) --</option>']
@@ -567,11 +567,11 @@ return '' + rects.join("") + '';
         '<input type="text" id="join-ref-input" class="search-box" value="' + escapeHtml(incomingRef) + '" placeholder="e.g., TEST-ETHOS-8A4F2C (or leave blank for direct join)" />',
         '<label for="join-cohort-select"><strong>2. Select Your Group (1–112):</strong></label>',
         '<select id="join-cohort-select" class="testbed-select">' + cohortOptions + '</select>',
-                '<div class="highlight-box"><strong>Why £1.00? You Join Effectively for Free:</strong> The nominal £1.00 is converted 100% into <strong>100 $ETHOS (£1.00 equivalent value)</strong> in your own account—not kept as a fee. Having those 100 $ETHOS in your account activates your ledger anchor so you can earn $ETHOS rewards from every action you undertake and complete.</div>',
+        '<div class="highlight-box"><strong>Why £1.00? You Join Effectively for Free:</strong> The nominal £1.00 is converted 100% into <strong>100 $ETHOS (£1.00 equivalent value)</strong> in your own account—not kept as a fee. Having those 100 $ETHOS in your account activates your ledger anchor so you earn $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
         '<label for="join-method-select"><strong>3. Simulated Activation Method (Nominal £1.00 → 100 Test $ETHOS):</strong></label>',
         '<select id="join-method-select" class="testbed-select">',
-        '<option value="CARD_GBP1">Simulated Card / Instant Checkout (£1.00 → 100 Test $ETHOS)</option>',
-        '<option value="LOCAL_SHOP_CASH">Simulated Local Shop Paper Cash (£1.00 → 6-Digit Steward Code)</option>',
+        '<option value="CARD_GBP1">Simulated Card / Instant Checkout (Nominal £1.00 → 100 Test $ETHOS)</option>',
+        '<option value="LOCAL_SHOP_CASH">Simulated Local Shop Paper Cash (Nominal £1.00 → 6-Digit Steward Code)</option>',
         '<option value="STUDENT_SPONSOR">Simulated Free 16+ Student / Community Sponsorship</option>',
         '</select>',
         '<div class="cta-row">',

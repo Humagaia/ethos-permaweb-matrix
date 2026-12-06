@@ -669,17 +669,16 @@ ed.value = templates[lab] || templates.lab1;
 document.getElementById("challenge-hint-box").style.display = "none";
 runTestBedLinter();
 }
-function loadSelectedChallenge() {
-var idx = document.getElementById("challenge-select").value;
-var hintBox = document.getElementById("challenge-hint-box");
-if (idx === "" || !TESTBED_PACK) { hintBox.style.display = "none"; return; }
-var ch = TESTBED_PACK.debugging_challenges[Number(idx)];
-document.getElementById("ebnf-editor").value = ch.broken_script;
-hintBox.style.display = "block";
-hintBox.innerHTML = "" + escapeHtml(ch.challenge_id) + " (" + escapeHtml(ch.gate_tested) + "): " + escapeHtml(ch.title) + "
-Hint: " + escapeHtml(ch.diagnostic_hint);
-runTestBedLinter();
-}
+    function loadSelectedChallenge() {
+      var idx = document.getElementById("challenge-select").value;
+      var hintBox = document.getElementById("challenge-hint-box");
+      if (idx === "" || !TESTBED_PACK) { hintBox.style.display = "none"; return; }
+      var ch = TESTBED_PACK.debugging_challenges[Number(idx)];
+      document.getElementById("ebnf-editor").value = ch.broken_script;
+      hintBox.style.display = "block";
+      hintBox.innerHTML = "<strong>" + escapeHtml(ch.challenge_id) + " (" + escapeHtml(ch.gate_tested) + "): " + escapeHtml(ch.title) + "</strong><br>Hint: " + escapeHtml(ch.diagnostic_hint);
+      runTestBedLinter();
+    }
 function showChallengeSolution() {
 var idx = document.getElementById("challenge-select").value;
 if (idx === "" || !TESTBED_PACK) return;

@@ -127,19 +127,20 @@ mkdir -p web-portal && cat << 'EOF_ETHOS_INDEX' > web-portal/index.html
       '<li><strong>105% Community Voucher Bonus:</strong> Local grocers and landlords who accept community subsistence vouchers get paid back 105% (100% value plus a 5% thank-you bonus).</li>',
       '<li><strong>Keep &amp; Spend Directly:</strong> Keep your balance in $ETHOS—it never gambles on stock markets or loses value overnight.</li>',
       '</ul></li>',
-'Pay Directly for Food, Utilities & Business Expenses: Spend your $ETHOS directly on groceries and meals, electricity, water, gas, internet, wholesale stock, delivery drivers, and staff wages—with 0% card-machine fees.',
-''
-].join("");
-var SHARED_ONBOARDING_HTML = [
-'',
-'How Joining ETHOS Works (Banked, Unbanked Cash, or Sponsored)',
-'',
-'Join With Your Phone or Browser (£1.00): Click an invite link or scan a referrer QR code, pay a one-time £1.00 (or local equivalent), and immediately receive 100 $ETHOS welcome tokens.',
-'No Bank Account or Card? Join With Paper Cash: Hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they activate your 100 $ETHOS account on the spot.',
-'Free Community & Student Sponsorship: Students (16+), adult learners, villages without internet, and government pilot groups can be sponsored free with zero out-of-pocket cost.',
-"No Passwords or Seed Phrases to Lose: Your account is protected by your device's built-in security chip and 2-of-3 zero-knowledge recovery.",
-''
-].join("");
+      '<li><strong>Pay Directly for Food, Utilities &amp; Business Expenses:</strong> Spend your $ETHOS directly on groceries and meals, electricity, water, gas, internet, wholesale stock, delivery drivers, and staff wages—with 0% card-machine fees.</li>',
+      '</ol></div>'
+    ].join("");
+
+    var SHARED_ONBOARDING_HTML = [
+      '<div class="card" id="onboard">',
+      '<h2>How Joining ETHOS Works (Banked, Unbanked Cash, or Sponsored)</h2>',
+      '<ol>',
+      '<li><strong>Join With Your Phone or Browser (£1.00):</strong> Click an invite link or scan a referrer QR code, pay a one-time £1.00 (or local equivalent), and immediately receive <strong>100 $ETHOS</strong> welcome tokens.</li>',
+      '<li><strong>No Bank Account or Card? Join With Paper Cash:</strong> Hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they activate your 100 $ETHOS account on the spot.</li>',
+      '<li><strong>Free Community &amp; Student Sponsorship:</strong> Students (16+), adult learners, villages without internet, and government pilot groups can be sponsored free with zero out-of-pocket cost.</li>',
+      "<li><strong>No Passwords or Seed Phrases to Lose:</strong> Your account is protected by your device's built-in security chip and 2-of-3 zero-knowledge recovery.</li>",
+      '</ol></div>'
+    ].join("");
 var FALLBACK_TESTBED_PACK = {
 synthetic_datasets: {
 fixture_01_corner_shop_pos: {

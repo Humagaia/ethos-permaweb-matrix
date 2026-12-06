@@ -443,7 +443,7 @@ var params = {};
 if (qIdx === -1) return params;
 hash.slice(qIdx + 1).split("&").forEach(function(pair) {
 var kv = pair.split("=");
-if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/+/g, " "));
+if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(new RegExp("\\x2b", "g"), " "));
 });
 return params;
 }

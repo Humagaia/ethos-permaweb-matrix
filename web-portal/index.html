@@ -542,18 +542,19 @@ return '' + rects.join("") + '';
         SHARED_ONBOARDING_HTML
       ].join("");
     }
-function renderGeneratedPassHtml(pass) {
-var baseUrl = window.location.origin + window.location.pathname;
-var inviteUrl = baseUrl + "#/join?mode=testbed&ref=" + encodeURIComponent(pass.memberId) + (pass.cohort ? "&cohort=" + encodeURIComponent(pass.cohort) : "");
-return '' +
-'✅ Simulated Test-Bed Starter Pass Issued (100 Test $ETHOS / £1.00 Parity)' +
-'Your Test Referrer Key: ' + escapeHtml(pass.memberId) + ' • Mode: ' + escapeHtml(pass.method) + (pass.cohort ? ' • Group: #' + escapeHtml(pass.cohort) : '') + '' +
-'Self-Contained Test Invite Link (Includes Referrer & Group Payload):
-' + escapeHtml(inviteUrl) + '' +
-'' + generateOfflineQrSvg(inviteUrl) + '' +
-'📋 Copy Test Invite Link' +
-'';
-}
+    function renderGeneratedPassHtml(pass) {
+      var baseUrl = window.location.origin + window.location.pathname;
+      var inviteUrl = baseUrl + "#/join?mode=testbed&ref=" + encodeURIComponent(pass.memberId) + (pass.cohort ? "&cohort=" + encodeURIComponent(pass.cohort) : "");
+      return [
+        '<div class="highlight-box">',
+        '<h3>✅ Simulated Test-Bed Starter Pass Issued (100 Test $ETHOS / £1.00 Parity)</h3>',
+        '<p><strong>Your Test Referrer Key:</strong> <code>' + escapeHtml(pass.memberId) + '</code> • <strong>Mode:</strong> ' + escapeHtml(pass.method) + (pass.cohort ? ' • <strong>Group:</strong> #' + escapeHtml(pass.cohort) : '') + '</p>',
+        '<p><strong>Self-Contained Test Invite Link (Includes Referrer &amp; Group Payload):</strong><br><code id="generated-invite-url" style="word-break:break-all;">' + escapeHtml(inviteUrl) + '</code></p>',
+        '<div style="margin:0.8rem 0;">' + generateOfflineQrSvg(inviteUrl) + '</div>',
+        '<div class="cta-row"><button type="button" class="btn-small" id="btn-copy-invite">📋 Copy Test Invite Link</button></div>',
+        '</div>'
+      ].join("");
+    }
 function initJoinTestBed() {
 var btnJoin = document.getElementById("btn-simulate-join");
 var btnClear = document.getElementById("btn-clear-pass");

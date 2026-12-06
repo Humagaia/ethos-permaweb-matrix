@@ -135,7 +135,7 @@ mkdir -p web-portal && cat << 'EOF_ETHOS_INDEX' > web-portal/index.html
       '<div class="card" id="onboard">',
       '<h2>How Joining ETHOS Works (Banked, Unbanked Cash, or Sponsored)</h2>',
       '<ol>',
-      '<li><strong>Join Effectively for Free — Your £1.00 Converts 100% Into 100 $ETHOS:</strong> The nominal £1.00 (or local equivalent) is not a fee taken from you—it converts directly into <strong>100 $ETHOS (worth £1.00)</strong> inside your own account. You join effectively for free, and this initial 100 $ETHOS activation ensures your account is live so you can earn $ETHOS rewards from every action, sale, booking, or referral you undertake and complete.</li>',
+      '<li><strong>Join Effectively for Free — Your £1.00 Converts 100% Into 100 $ETHOS:</strong> The nominal £1.00 (or local equivalent) is not a fee taken from you—it converts directly into <strong>100 $ETHOS (worth £1.00)</strong> inside your own account. You join effectively for free, and this initial 100 $ETHOS activation ensures your account is live so you earn $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</li>',
       '<li><strong>No Bank Account or Card? Join With Paper Cash:</strong> Hand £1.00 equivalent in physical paper cash to any participating local ETHOS shopkeeper, community organizer, or student ambassador—they activate your 100 $ETHOS account on the spot.</li>',
       '<li><strong>Free Community &amp; Student Sponsorship:</strong> Students (16+), adult learners, villages without internet, and government pilot groups can be sponsored free with zero out-of-pocket cost.</li>',
       "<li><strong>No Passwords or Seed Phrases to Lose:</strong> Your account is protected by your device's built-in security chip and 2-of-3 zero-knowledge recovery.</li>",
@@ -262,7 +262,7 @@ renderRoute();
         '<div class="card">',
         '<h1>Keep 100% of What You Earn. Zero Monthly Software Bills. Zero Card Fees.</h1>',
         '<p>ETHOS gives everyday shopkeepers, tradespeople, drivers, students, adult learners, and communities permanent digital tools that work simply by speaking in your own language or tapping clear buttons—with no big tech companies taking a cut.</p>',
-        '<div class="highlight-box"><strong>Join Effectively for Free:</strong> 1 $ETHOS always equals £0.01 (100 $ETHOS = £1.00). Your nominal £1.00 entry is not a fee—it converts 100% into <strong>100 $ETHOS (£1.00 value)</strong> in your own wallet, activating your account so you earn $ETHOS from every action you undertake and complete.</div>',
+'<div class="highlight-box"><strong>Join Effectively for Free:</strong> 1 $ETHOS always equals £0.01 (100 $ETHOS = £1.00). Your nominal £1.00 entry is not a fee—it converts 100% into <strong>100 $ETHOS (£1.00 value)</strong> in your own wallet, activating your account so you earn $ETHOS from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
         '<div class="cta-row">',
         '<a href="#/cohorts" class="btn">Find Your Job, Trade or Student Group (All 112)</a>',
         '<a href="#/learning-centre" class="btn btn-outline">Open Learning Centre &amp; Test Bed</a>',
@@ -548,7 +548,7 @@ return '' + rects.join("") + '';
       try { savedPass = JSON.parse(localStorage.getItem(TESTBED_PASS_KEY) || "null"); } catch (e) {}
 
       var refBanner = incomingRef
-        ? '<div class="highlight-box"><strong>Scanned Referral Payload Detected:</strong> Referrer ID <code>' + escapeHtml(incomingRef) + '</code>' + (incomingCohort ? ' • Pre-selected Group <strong>#' + escapeHtml(incomingCohort) + '</strong>' : '') + '</div>'
+         '<div class="highlight-box"><strong>Why £1.00? You Join Effectively for Free:</strong> The nominal £1.00 is converted 100% into <strong>100 $ETHOS (£1.00 equivalent value)</strong> in your own account—not kept as a fee. Having those 100 $ETHOS in your account activates your ledger anchor so you earn $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
         : "";
 
       var cohortOptions = ['<option value="">-- Choose Your Primary Trade, Job, or Student Group (Optional) --</option>']

@@ -720,21 +720,21 @@ issues.push("Gate 3 (0xHUMAN-PRIME / Safety): Coercive AI lock, toxic dispersant
 if (/(national_id\s*:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:|sample_synthetic_id)/i.test(code)) {
 issues.push("Gate 4 (Zero-PII TASK-26): Raw personal identifier field detected. Hash via Argon2id+OPRF+SHA-256 off-chain.");
 }
-if (code.indexOf("0x00-GENESIS-FOX") === -1) {
-issues.push("Gate 5 (Section 4.7 Attribution): Missing genesis creator signature '0x00-GENESIS-FOX'.");
-}
-if (/£0.(?!01\b)\d+/.test(code)) {
-issues.push("Gate 5 (Parity Lock): Off-parity rate detected. Fixed rate must be £0.01 = 1 $ETHOS.");
-}
-var out = document.getElementById("linter-output");
-if (issues.length === 0) {
-out.innerHTML = '✅ ALL 6 SILICON INVARIANTS PASSED (100/100)
-Stack Footprint: ' + byteLen.toLocaleString() + ' / 65,536 bytes • Ready for ao.dryrun simulation or EBNF-LIT-101-EXAM.';
-} else {
-out.innerHTML = '⚠️ ' + issues.length + ' Linter Issue(s) Found (' + byteLen.toLocaleString() + ' / 65,536 bytes):' +
-issues.map(function(i) { return "" + escapeHtml(i) + ""; }).join("") + '';
-}
-renderFlowchartMirror(code);
+      if (code.indexOf("0x00-GENESIS-FOX") === -1) {
+        issues.push("Gate 5 (Section 4.7 Attribution): Missing genesis creator signature '0x00-GENESIS-FOX'.");
+      }
+      if (/£0\.(?!01\b)\d+/.test(code)) {
+        issues.push("Gate 5 (Parity Lock): Off-parity rate detected. Fixed rate must be £0.01 = 1 $ETHOS.");
+      }
+
+      var out = document.getElementById("linter-output");
+      if (issues.length === 0) {
+        out.innerHTML = '<strong>✅ ALL 6 SILICON INVARIANTS PASSED (100/100)</strong><br>Stack Footprint: ' + byteLen.toLocaleString() + ' / 65,536 bytes • Ready for ao.dryrun simulation or EBNF-LIT-101-EXAM.';
+      } else {
+        out.innerHTML = '<strong>⚠️ ' + issues.length + ' Linter Issue(s) Found (' + byteLen.toLocaleString() + ' / 65,536 bytes):</strong><ul>' +
+          issues.map(function(i) { return "<li>" + escapeHtml(i) + "</li>"; }).join("") + '</ul>';
+      }
+      renderFlowchartMirror(code);
 }
 function renderFlowchartMirror(code) {
 var box = document.getElementById("flowchart-nodes");

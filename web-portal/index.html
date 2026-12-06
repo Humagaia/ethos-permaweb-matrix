@@ -535,6 +535,9 @@ refBanner +
 '' + (savedPass ? renderGeneratedPassHtml(savedPass) : "") + '' +
 '' + SHARED_ONBOARDING_HTML;
 }
+'' + (savedPass ? renderGeneratedPassHtml(savedPass) : "") + '' +
+'' + SHARED_ONBOARDING_HTML;
+}
 function renderGeneratedPassHtml(pass) {
 var baseUrl = window.location.origin + window.location.pathname;
 var inviteUrl = baseUrl + "#/join?mode=testbed&ref=" + encodeURIComponent(pass.memberId) + (pass.cohort ? "&cohort=" + encodeURIComponent(pass.cohort) : "");
@@ -547,6 +550,9 @@ return '' +
 '📋 Copy Test Invite Link' +
 '';
 }
+function initJoinTestBed() {
+var btnJoin = document.getElementById("btn-simulate-join");
+var btnClear = document.getElementById("btn-clear-pass");
 function initJoinTestBed() {
 var btnJoin = document.getElementById("btn-simulate-join");
 var btnClear = document.getElementById("btn-clear-pass");

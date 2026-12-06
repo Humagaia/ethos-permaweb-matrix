@@ -165,12 +165,12 @@ fixed_script: '[ "SPEC:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX|MERC
 ]
 };
 function escapeHtml(str) {
-return String(str || "")
-.replace(/&/g, "&")
-.replace(/</g, "<")
-.replace(/>/g, ">")
-.replace(/"/g, """);
-}
+      return String(str || "")
+        .replace(new RegExp("&", "g"), "&amp;")
+        .replace(new RegExp("<", "g"), "&lt;")
+        .replace(new RegExp(">", "g"), "&gt;")
+        .replace(new RegExp('"', "g"), "&quot;");
+    } 
 function speakCurrentPage() {
 if (!("speechSynthesis" in window)) {
 alert("Voice read-aloud is not supported in this browser.");

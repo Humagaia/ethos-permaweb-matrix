@@ -1,0 +1,60 @@
+{
+  "site": "ethosebnf.com",
+  "spec": "ETHOS-EBNF-PORTAL-2026",
+  "version": "v1.0.0-PILOT",
+  "pre_mainnet_sandbox": "https://github.io",
+  "production_cutover_url": "https://ethosebnf.com",
+  "companion_portal_url": "https://ethosdepot.com",
+  "nda_released": false,
+  "arweave_graphql_endpoint": "https://arweave.net",
+  "arweave_app_tag": "ETHOS-EBNF-SCRIPT",
+  "categories": [
+    { "id": "CAT-D", "name": "Category D: Global Retail, Auctions & P2P Marketplaces (0xCOMMONS)", "count": 10 },
+    { "id": "CAT-A", "name": "Category A: Core Identity, Security & Network Routing (0xCOMMONS)", "count": 13 },
+    { "id": "CAT-B", "name": "Category B: Productivity, Documents & Data Storage (0xCOMMONS)", "count": 11 },
+    { "id": "CAT-C", "name": "Category C: Communications, Conferencing & Publishing (0xCOMMONS)", "count": 7 },
+    { "id": "CAT-E", "name": "Category E: Gig Economy, Labor & Freelance Exchanges (0xCOMMONS)", "count": 5 },
+    { "id": "CAT-F", "name": "Category F: Enterprise, SME Operations & Accounting (0xCOMMONS)", "count": 7 },
+    { "id": "CAT-G", "name": "Category G: Legal, Contracts, Escrow & Governance (0xCOMMONS)", "count": 8 },
+    { "id": "CAT-H", "name": "Category H: Food, Hospitality, Real Estate & Travel (0xCOMMONS)", "count": 13 },
+    { "id": "CAT-I", "name": "Category I: Public Utilities & Infrastructure Micropayments (0xCOMMONS)", "count": 10 },
+    { "id": "CAT-J", "name": "Category J: Community Mutual Aid, Trust & Crowdfunding (0xCOMMONS)", "count": 6 },
+    { "id": "CAT-K", "name": "Category K: Healthcare, Education, Media & Accessibility (0xCOMMONS)", "count": 13 },
+    { "id": "CAT-L", "name": "Category L: Civic Administration & Municipal Services (0xCOMMONS)", "count": 5 },
+    { "id": "GAIA", "name": "Planetary Consonance & Biosphere Envelope (0xGAIA)", "count": 10 },
+    { "id": "EXT", "name": "Systemic Extensions & Macro-Reserves (0x19–0x38 & Concilium)", "count": 43 }
+  ],
+  "scripts": [
+    {
+      "module_num": 97,
+      "id": "EBNF-STORE-2929",
+      "anchor": "0xSTORE",
+      "name": "ETHOS-STORE",
+      "category_id": "CAT-D",
+      "dependency_tier": "Tier 6 (Depends on ETHOS-DRIVE, ETHOS-ASSET-FLOW, ETHOS-ERASER & ETHOS-SCAN)",
+      "nda_gated": false,
+      "creator": "Charles Fox (ETHOS-FOUNDER / 0x00-GENESIS-FOX)",
+      "summary": "Sovereign relational merchant storefront, SKU inventory mapper, and zero-spread point-of-sale (POS) checkout terminal replacing Shopify, Square, and AWS hosting with 0.00% card swipe fees and £0.01 = 1 $ETHOS parity.",
+      "native_language_triggers": {
+        "en-GB": "ETHOS, open my shop — add Iced Thai Milk Tea 45 tokens, Fresh Eggs 180 tokens, Jasmine Rice 550 tokens.",
+        "th-TH": "ETHOS เปิดร้านค้าของฉัน — เพิ่มชาเย็น 45 โทเคน, ไข่ไก่สด 180 โทเคน, ข้าวหอมมะลิ 550 โทเคน",
+        "es-ES": "ETHOS, abre mi tienda — añade Té Helado 45 tokens, Huevos Frescos 180 tokens, Arroz Jazmín 550 tokens.",
+        "fr-FR": "ETHOS, ouvre ma boutique — ajoute Thé Glacé 45 jetons, Œufs Frais 180 jetons, Riz Jasmin 550 jetons.",
+        "de-DE": "ETHOS, öffne meinen Laden — füge Eistee 45 Token, Frische Eier 180 Token, Jasminreis 550 Token hinzu.",
+        "hi-IN": "ETHOS, मेरी दुकान खोलें — आइस टी 45 टोकन, ताज़े अंडे 180 टोकन, बासमती चावल 550 टोकन जोड़ें।"
+      },
+      "frontend_ebnf": "(* USER-FACING FRONTEND EBNF SCRIPT — HUMAN INTERFACE LAYER — HIL *)\nETHOS_Store_User_Frontend =\n    [ \"VOICE_INIT:ETHOS_open_my_shop_OR_Import_Spreadsheet(ETHOS-SHEET)\" ]\n    < \"->\" >\n    [ \"LIVE_STOREFRONT:Instant_QR_&_Link_Catalog_Pinned_To_Arweave|RENT:Zero\" ] ,\n    [ \"POS_CHECKOUT:Customer_Pays_Via_ETHOS-ASSET-FLOW_Or_ETHOS-VOUCHER(105%)\" ]\n    < \"=>\" >\n    [ \"MERCHANT_KEEP:100%_Of_Sale_Proceeds|Card_Swipe_Fees:0.00%\" ] ;",
+      "backend_ebnf": "(* CORE UNCOMPILED BACKEND EBNF SCRIPT — EBNF-STORE-2929 *)\nETHOS_Store_Core_Backend =\n    GenesisAttributionHeader_ST2 ,\n    RelationalCatalogBlockCompiler ,\n    ZeroFeePOSCheckoutEngine ,\n    StorefrontCreatorAttributionLock ;\n\nGenesisAttributionHeader_ST2 =\n    [ \"MODULE:ETHOS-STORE|ANCHOR:0xSTORE|CODE:EBNF-STORE-2929|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ]\n    < \"<-\" >\n    [ \"SUBSTRATE:ETHOS-DRIVE+ETHOS-ASSET-FLOW+ETHOS-ERASER+ETHOS-SCAN|FEE:0.00%\" ] ;\n\nRelationalCatalogBlockCompiler =\n    [ \"CATALOG_INPUT:Voice_Items|ETHOS-SHEET_Table|Legacy_SQL_Inventory\" ]\n    < \"->\" >\n    [ \"PACK_SKUS:[Item_ID|Title|Parity_Price_$ETHOS|Stock_Qty|Media_TX]\" ] ;\n\nZeroFeePOSCheckoutEngine =\n    [ \"CUSTOMER_SCAN_OR_TAP:Cart_Items+Payment_Proof(0xASSET-FLOW_Or_0xVOUCHER)\" ]\n    < \"=>\" >\n    [ \"SETTLE_INSTANTLY:Transfer_100%_To_Merchant_Anchor_&_Decrement_Stock\" ] ->\n    [ \"Merchant_Wallet_Anchor\" ] ;\n\nStorefrontCreatorAttributionLock =\n    [ \"DEPLOYER_SIGNATURE:ECTSC_Developer_Or_Community_Pioneer_Key\" ]\n    < \"->\" >\n    [ \"FUSE_METADATA:Lock_Section_4.7_Attribution_For_20%_Incentives_Micro_Yield\" ] ;",
+      "ui_schema": {
+        "app_type": "pos_storefront",
+        "store_name": "Neighborhood Corner Shop & Café (Pilot Demo)",
+        "merchant_anchor": "0xTEST_SHOP_001",
+        "items": [
+          { "sku": "SKU-001", "name": "Iced Thai Milk Tea (ชาเย็น)", "price_ethos": 45, "stock": 120 },
+          { "sku": "SKU-002", "name": "Fresh Organic Eggs — 10 Pack (ไข่ไก่สด)", "price_ethos": 180, "stock": 65 },
+          { "sku": "SKU-003", "name": "Jasmine Rice — 5 kg Bag (ข้าวหอมมะลิ)", "price_ethos": 550, "stock": 40 }
+        ]
+      }
+    }
+  ]
+}

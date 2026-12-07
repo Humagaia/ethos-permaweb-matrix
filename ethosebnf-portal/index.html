@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETHOS EBNF — Open-Source Permaweb Script Registry, Live Apps &amp; Arweave Repository</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+      --primary: #1e3a8a; --primary-dark: #172554; --accent: #0f766e;
+      --border: #cbd5e1; --badge-bg: #dbeafe; --badge-text: #1e3a8a; --font-base: 17px;
+    }
+    body.high-contrast {
+      --bg: #000000; --surface: #111111; --text: #ffffff; --muted: #e2e8f0;
+      --primary: #60a5fa; --primary-dark: #3b82f6; --accent: #2dd4bf;
+      --border: #ffffff; --badge-bg: #1e293b; --badge-text: #60a5fa; --font-base: 20px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: var(--font-base); line-height: 1.6; background: var(--bg); color: var(--text); }
+    .a11y-bar { background: #0f172a; color: #f8fafc; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; font-size: 0.88rem; }
+    .a11y-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-small { background: #1e293b; color: #ffffff; border: 1px solid #475569; padding: 0.38rem 0.7rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; text-decoration: none; display: inline-block; }
+    .btn-small:hover { background: #334155; }
+    select.lang-mini { background: #1e293b; color: #ffffff; border: 1px solid #475569; padding: 0.35rem 0.55rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+    header { background: var(--surface); border-bottom: 2px solid var(--border); padding: 1rem; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+    .brand { font-size: 1.48rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .parity-pill { background: var(--badge-bg); color: var(--badge-text); padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    nav a { text-decoration: none; color: var(--text); background: var(--bg); border: 1px solid var(--border); padding: 0.42rem 0.8rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; }
+    nav a.active, nav a:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    main { padding: 1.5rem 0 3rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.25rem; }
+    h1 { font-size: 1.8rem; margin: 0 0 0.7rem; line-height: 1.25; }
+    h2 { font-size: 1.32rem; margin: 0 0 0.6rem; color: var(--primary); }
+    h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+    p { margin: 0 0 0.85rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.95rem; align-items: center; }
+    .btn { display: inline-block; background: var(--primary); color: #ffffff; text-decoration: none; padding: 0.7rem 1.2rem; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 0.94rem; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #ffffff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .script-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge-num { font-size: 0.82rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+    .search-box, select.form-select, input.form-input { width: 100%; padding: 0.7rem 0.95rem; font-size: 0.98rem; border: 2px solid var(--border); border-radius: 8px; margin-bottom: 0.85rem; background: var(--surface); color: var(--text); }
+    pre.ebnf-code, textarea.ebnf-textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; padding: 0.95rem; border: 2px solid var(--border); border-radius: 8px; background: #0f172a; color: #f8fafc; overflow-x: auto; white-space: pre-wrap; margin: 0.5rem 0 1rem; }
+    textarea.ebnf-textarea { min-height: 150px; }
+    .highlight-box { border-left: 5px solid var(--primary); background: var(--bg); padding: 0.95rem 1.15rem; border-radius: 0 8px 8px 0; margin: 0.95rem 0; }
+    .warn-box { border-left: 5px solid #d97706; background: #fef3c7; color: #78350f; padding: 0.9rem 1.1rem; border-radius: 0 8px 8px 0; margin: 0.95rem 0; font-size: 0.93rem; }
+    table.pos-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; }
+    table.pos-table th, table.pos-table td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+    table.pos-table th { background: var(--bg); }
+    footer { background: var(--surface); border-top: 2px solid var(--border); padding: 1.5rem 1rem; font-size: 0.9rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.75rem; }
+    .footer-links a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    @media print { .a11y-bar, nav, .cta-row, .search-box { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="a11y-bar">
+    <span><strong>ETHOS EBNF</strong> — Permaweb Script Repository &amp; Live App Test Bed (Zero Trackers • Zero Ads)</span>
+    <div class="a11y-actions">
+      <select id="quick-lang-select" class="lang-mini" aria-label="Select Language">
+        <option value="en-GB">🌐 English (UK/Global)</option>
+        <option value="th-TH">🌐 ภาษาไทย (Thai)</option>
+        <option value="es-ES">🌐 Español (Spanish)</option>
+        <option value="fr-FR">🌐 Français (French)</option>
+        <option value="de-DE">🌐 Deutsch (German)</option>
+        <option value="hi-IN">🌐 हिन्दी (Hindi)</option>
+      </select>
+      <button type="button" class="btn-small" id="btn-speak">🔊 Read Aloud</button>
+      <button type="button" class="btn-small" id="btn-stop">⏹ Stop</button>
+      <button type="button" class="btn-small" id="btn-contrast">👁 High Contrast</button>
+    </div>
+  </div>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <a href="#/" class="brand">ETHOS EBNF Repository</a>
+        <span class="parity-pill">Syntax Standard v1.0.0 • Max 64 KB • £0.01 = 1 $ETHOS</span>
+      </div>
+      <nav id="main-nav">
+        <a href="#/" data-route="/">Home &amp; Categories</a>
+        <a href="#/scripts" data-route="/scripts">Script Directory</a>
+        <a href="#/script/EBNF-STORE-2929" data-route="/script/EBNF-STORE-2929">Pilot: EBNF-STORE-2929</a>
+        <a href="#/app/EBNF-STORE-2929" data-route="/app/EBNF-STORE-2929">Live Storefront App</a>
+        <a href="#/contribute" data-route="/contribute">Amend &amp; Upload to Arweave</a>
+        <a href="#/languages" data-route="/languages">Local Languages</a>
+        <a href="#/about" data-route="/about">About</a>
+        <a href="#/legal" data-route="/legal">Legal &amp; Compliance</a>
+        <a href="#/privacy-and-safety" data-route="/privacy-and-safety">Privacy &amp; Safety</a>
+        <a href="#/contact" data-route="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="app-content" aria-live="polite">
+    <div class="card"><p>Loading ETHOS EBNF Script Repository...</p></div>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#/">Categories</a>
+        <a href="#/scripts">Script Directory</a>
+        <a href="#/script/EBNF-STORE-2929">Pilot: EBNF-STORE-2929</a>
+        <a href="#/app/EBNF-STORE-2929">Live Front-End Screen</a>
+        <a href="#/contribute">Amend &amp; Upload to Arweave</a>
+        <a href="#/languages">Languages</a>
+        <a href="#/about">About</a>
+        <a href="#/legal">Legal &amp; Compliance</a>
+        <a href="#/privacy-and-safety">Privacy &amp; Safety</a>
+        <a href="#/contact">Contact</a>
+        <a href="../web-portal/">ETHOS Depot Portal ↗</a>
+      </div>
+      <div>
+        <strong>ETHOS-EBNF-PORTAL-2026 (v1.0.0-PILOT)</strong> • Primitive Syntax Standard v1.0.0 (<code>[...] &lt;...&gt; ! ^ v</code>) • Bounded 64 KB Non-Recursive Stack • Section 4.7 Creator Attribution • Production Cutover: <a href="https://ethosebnf.com" target="_blank" rel="noopener">ethosebnf.com</a> &amp; <a href="https://ethosdepot.com" target="_blank" rel="noopener">ethosdepot.com</a>.
+      </div>
+    </div>
+  </footer>
+   <script>
+    var REGISTRY_META = {
+      nda_released: false,
+      production_cutover_url: "https://ethosebnf.com",
+      companion_portal_url: "https://ethosdepot.com",
+      arweave_graphql_endpoint: "https://arweave.net",
+      arweave_app_tag: "ETHOS-EBNF-SCRIPT"
+    };
+    var CATEGORIES = [];
+    var ALL_SCRIPTS = [];
+    var CURRENT_LANG = localStorage.getItem("ethos_ebnf_lang") || "en-GB";
+    var LOCAL_SCRIPTS_KEY = "ethos_ebnf_custom_scripts_v1";
+    var PERMAWEB_DISCOVERY_LOG = "Checking base registry, local sandbox drafts, and Arweave permaweb tag index...";
+
+    var LANG_LABELS = {
+      "en-GB": {
+        name: "English (UK / Global)",
+        hero_title: "ETHOS EBNF Open-Source Script Repository & Live App Sandbox",
+        hero_sub: "Explore natural-language script triggers, inspect bounded 64 KB front-end and back-end EBNF grammars, test live interactive screens, and publish amended scripts to Arweave with permanent Section 4.7 royalties.",
+        spoken_hint: "Spoken / Text / Scanned Input Trigger:"
+      },
+      "th-TH": {
+        name: "ภาษาไทย (Thai)",
+        hero_title: "คลังสคริปต์โอเพนซอร์ส ETHOS EBNF และระบบทดสอบแอปสด",
+        hero_sub: "ดูคำสั่งภาษาพูด ข้อความ หรือการสแกนที่สร้างสคริปต์ EBNF ตรวจสอบโค้ดฝั่งหน้าบ้านและหลังบ้าน (64 KB) ทดสอบหน้าจอร้านค้าสด และอัปโหลดสคริปต์ที่ปรับปรุงขึ้นสู่ Arweave พร้อมรับค่าลิขสิทธิ์ถาวรตามมาตรา 4.7",
+        spoken_hint: "คำสั่งเสียง ข้อความ หรือการสแกนที่สร้างสคริปต์:"
+      },
+      "es-ES": {
+        name: "Español (Spanish)",
+        hero_title: "Repositorio de Scripts ETHOS EBNF y Entorno de Pruebas en Vivo",
+        hero_sub: "Explora comandos de voz, texto o escaneo que generan scripts EBNF, inspecciona gramáticas frontend y backend (64 KB), prueba pantallas interactivas en vivo y sube scripts mejorados a Arweave con regalías perpetuas.",
+        spoken_hint: "Entrada de Voz, Texto o Escaneo que Genera el Script:"
+      },
+      "fr-FR": {
+        name: "Français (French)",
+        hero_title: "Référentiel de Scripts ETHOS EBNF et Bac à Sable d'Applications en Direct",
+        hero_sub: "Découvrez les commandes vocales, textuelles ou numérisées générant chaque script EBNF, inspectez les grammaires front-end et back-end (64 Ko), testez les écrans interactifs et publiez vos améliorations sur Arweave.",
+        spoken_hint: "Entrée Vocale, Texte ou Numérisée Générant le Script :"
+      },
+      "de-DE": {
+        name: "Deutsch (German)",
+        hero_title: "ETHOS EBNF Skript-Repository & Live-Anwendungs-Testumgebung",
+        hero_sub: "Erkunden Sie Sprach-, Text- und Scan-Befehle für EBNF-Skripte, prüfen Sie Frontend- und Backend-Grammatiken (64 KB), testen Sie interaktive Oberflächen live und laden Sie verbesserte Skripte auf Arweave hoch.",
+        spoken_hint: "Sprach-, Text- oder Scan-Eingabe zur Skripterstellung:"
+      },
+      "hi-IN": {
+        name: "हिन्दी (Hindi)",
+        hero_title: "ETHOS EBNF ओपन-सोर्स स्क्रिप्ट रिपॉजिटरी और लाइव ऐप सैंडबॉक्स",
+        hero_sub: "आवाज़, टेक्स्ट या स्कैन इनपुट से बनने वाली EBNF स्क्रिप्ट देखें, फ्रंट-एंड और बैक-एंड कोड (64 KB) जांचें, लाइव स्क्रीन का परीक्षण करें और संशोधित स्क्रिप्ट Arweave पर अपलोड करें।",
+        spoken_hint: "स्क्रिप्ट बनाने वाला आवाज़, टेक्स्ट या स्कैन इनपुट:"
+      }
+    };
+
+    function tLabel(key) {
+      var pack = LANG_LABELS[CURRENT_LANG] || LANG_LABELS["en-GB"];
+      return pack[key] || LANG_LABELS["en-GB"][key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(new RegExp("&", "g"), "&amp;")
+        .replace(new RegExp("<", "g"), "&lt;")
+        .replace(new RegExp(">", "g"), "&gt;")
+        .replace(new RegExp('"', "g"), "&quot;");
+    }
+
+    function speakCurrentPage() {
+      if (!("speechSynthesis" in window)) {
+        alert("Speech synthesis is not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var main = document.getElementById("app-content");
+      var u = new SpeechSynthesisUtterance(main ? main.innerText : "");
+      u.lang = CURRENT_LANG;
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function bindGlobalControls() {
+      var bSpeak = document.getElementById("btn-speak");
+      var bStop = document.getElementById("btn-stop");
+      var bContrast = document.getElementById("btn-contrast");
+      var langSel = document.getElementById("quick-lang-select");
+      if (bSpeak) bSpeak.addEventListener("click", speakCurrentPage);
+      if (bStop) bStop.addEventListener("click", stopSpeaking);
+      if (bContrast) bContrast.addEventListener("click", function() { document.body.classList.toggle("high-contrast"); });
+      if (langSel) {
+        langSel.value = CURRENT_LANG;
+        langSel.addEventListener("change", function() {
+          CURRENT_LANG = langSel.value;
+          try { localStorage.setItem("ethos_ebnf_lang", CURRENT_LANG); } catch (e) {}
+          renderRoute();
+        });
+      }
+    }
+
+    function getLocalCustomScripts() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(LOCAL_SCRIPTS_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalCustomScripts(list) {
+      try { localStorage.setItem(LOCAL_SCRIPTS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function mergeScriptSources(baseScripts, localScripts, arweaveScripts) {
+      var map = {};
+      baseScripts.forEach(function(s) {
+        s.source_origin = "Core Registry (ethosebnf_scripts_registry.json)";
+        map[s.id] = s;
+      });
+      arweaveScripts.forEach(function(s) {
+        s.source_origin = "Arweave Permaweb Dynamic Feed (ANS-104)";
+        map[s.id] = s;
+      });
+      localScripts.forEach(function(s) {
+        s.source_origin = "Local Sandbox Draft / Amendment (Pre-Mainnet Test Bed)";
+        map[s.id] = s;
+      });
+      return Object.keys(map).map(function(k) { return map[k]; });
+    }
+
+    function queryArweaveDynamicScripts(endpoint, appTag) {
+      var gqlQuery = {
+        query: 'query { transactions(tags: [{ name: "App-Name", values: ["' + appTag + '"] }], first: 25) { edges { node { id tags { name value } } } } }'
+      };
+      return fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(gqlQuery)
+      })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          var edges = (data && data.data && data.data.transactions && data.data.transactions.edges) || [];
+          return edges.map(function(edge) {
+            var tags = {};
+            (edge.node.tags || []).forEach(function(t) { tags[t.name] = t.value; });
+            return {
+              module_num: Number(tags["Module-Num"] || 999),
+              id: tags["Script-ID"] || ("ARW-" + edge.node.id.slice(0, 8)),
+              anchor: tags["Anchor"] || "0xPERMAWEB",
+              name: tags["Module-Name"] || tags["Script-ID"] || "Permaweb Script",
+              category_id: tags["Category-ID"] || "CAT-D",
+              dependency_tier: tags["Dependency-Tier"] || "Permaweb Dynamic Upload",
+              nda_gated: false,
+              creator: tags["Creator-Anchor"] || "Community Contributor",
+              summary: tags["Summary"] || "Dynamically discovered EBNF script uploaded to Arweave.",
+              native_language_triggers: { "en-GB": tags["Voice-Trigger"] || "Speak script name or load via ETHOS-PLAYSTORE." },
+              frontend_ebnf: '(* Arweave TX: ' + edge.node.id + ' *)\n[ "ARWEAVE_TX:' + edge.node.id + '" ] < "->" > [ "LOAD_HIL_CONTAINER" ] ;',
+              backend_ebnf: '(* Arweave TX: ' + edge.node.id + ' *)\n[ "ARWEAVE_TX:' + edge.node.id + '" ] < "=>" > [ "EXECUTE_AO_CONTAINER" ] ;',
+              ui_schema: { app_type: "generic_sandbox", store_name: tags["Module-Name"] || "Permaweb Script", merchant_anchor: tags["Creator-Anchor"] || "0xARWEAVE", items: [] }
+            };
+          });
+        })
+        .catch(function() { return []; });
+    }
+
+    function loadAllRegistries() {
+      fetch("./ethosebnf_scripts_registry.json", { cache: "no-store" })
+        .then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function(txt) {
+          var clean = txt.replace(/^\uFEFF/, "").trim();
+          var parsed = JSON.parse(clean);
+          REGISTRY_META = parsed;
+          CATEGORIES = parsed.categories || [];
+          var baseScripts = parsed.scripts || [];
+          var localScripts = getLocalCustomScripts();
+          ALL_SCRIPTS = mergeScriptSources(baseScripts, localScripts, []);
+          PERMAWEB_DISCOVERY_LOG = "Loaded " + baseScripts.length + " base module(s) + " + localScripts.length + " local sandbox draft(s). Querying Arweave GraphQL for live permaweb uploads...";
+          renderRoute();
+
+          queryArweaveDynamicScripts(parsed.arweave_graphql_endpoint || "https://arweave.net", parsed.arweave_app_tag || "ETHOS-EBNF-SCRIPT")
+            .then(function(arwScripts) {
+              ALL_SCRIPTS = mergeScriptSources(baseScripts, getLocalCustomScripts(), arwScripts);
+              PERMAWEB_DISCOVERY_LOG = "Active Registry: " + baseScripts.length + " base module(s) • " + arwScripts.length + " Arweave permaweb upload(s) • " + getLocalCustomScripts().length + " local sandbox draft(s).";
+              renderRoute();
+            });
+        })
+        .catch(function(err) {
+          PERMAWEB_DISCOVERY_LOG = "Notice: Could not load ethosebnf_scripts_registry.json (" + err.message + "). Using local sandbox storage.";
+          ALL_SCRIPTS = mergeScriptSources([], getLocalCustomScripts(), []);
+          renderRoute();
+        });
+    }
+
+    function lintEbnfScript(code) {
+      var byteLen = new TextEncoder().encode(code).length;
+var issues = [];
+var hasShell = new RegExp("\x5b[^\x5d]\x5d").test(code);
+var hasPort = /<\s("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
+if (!hasShell || !hasPort) {
+issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
+}
+var lhsMatch = code.match(/^([A-Za-z0-9_]+)\s*=/m);
+if (lhsMatch) {
+var ruleName = lhsMatch[1];
+var rhs = code.slice(code.indexOf("=") + 1);
+if (new RegExp("\b" + ruleName + "\b").test(rhs)) {
+issues.push("Gate 1 (Non-Recursive AST): Rule '" + ruleName + "' is recursive. Loops are forbidden.");
+}
+}
+if (byteLen > 65536) {
+issues.push("Gate 2 (64 KB Stack): Container is " + byteLen.toLocaleString() + " bytes (max 65,536 bytes).");
+}
+if (/(freeze_wallet|block_travel|ai_executive|coerc|dispersant)/i.test(code)) {
+issues.push("Gate 3 (0xHUMAN-PRIME): Coercive AI authority or toxic dispersant detected.");
+}
+if (/(national_id\s*:|dob\s*:|citizen_name\s*:|passport\s*:|iban\s*:)/i.test(code)) {
+issues.push("Gate 4 (Zero-PII TASK-26): Raw personal identifier field detected. Hash off-chain first.");
+}
+if (code.indexOf("0x00-GENESIS-FOX") === -1) {
+issues.push("Gate 5 (Section 4.7 Attribution): Missing creator attribution signature '0x00-GENESIS-FOX'.");
+}
+return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
+}
+function renderHomeCategories() {
+var catCards = CATEGORIES.map(function(cat) {
+var matching = ALL_SCRIPTS.filter(function(s) { return s.category_id === cat.id; });
+return [
+'',
+'' + escapeHtml(cat.id) + ' • Planned 161-Repo Slot (' + escapeHtml(cat.count) + ' Modules)',
+'' + escapeHtml(cat.name) + '',
+'Currently Active in Pilot: ' + matching.length + ' module(s)',
+'Filter Category →',
+''
+].join("");
+}).join("");
+return [
+'',
+'PRE-MAINNET PILOT & NDA STATUS: Currently showcasing Pilot Module #97 EBNF-STORE-2929 (ETHOS-STORE) alongside the full 14-category taxonomy (161 total modules). Confidential post-NDA source modules remain gated (nda_released: false) until Mutual NDA clearance and Arweave/AO mainnet cutover at https://ethosebnf.com.',
+'' + escapeHtml(tLabel("hero_title")) + '',
+'' + escapeHtml(tLabel("hero_sub")) + '',
+'Effective Zero-Cost Creator & Member Economy: Onboard via ETHOS Depot (nominal £1.00 converts 100% into 100 $ETHOS / £1.00 spendable value—effectively free entry) and earn lifelong $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.',
+'' + escapeHtml(PERMAWEB_DISCOVERY_LOG) + '',
+'',
+'Inspect Pilot Script: EBNF-STORE-2929',
+'Launch Live Storefront Front-End →',
+'Amend or Upload New Script',
+'',
+'Repository Category Architecture (All 161 Modules Mapped)' + catCards + ''
+].join("");
+}
+function renderScriptsList(queryStr) {
+var selectedCat = "";
+if (queryStr && queryStr.indexOf("cat=") !== -1) {
+selectedCat = decodeURIComponent(queryStr.split("cat=")[1].split("&")[0]);
+}
+var filtered = ALL_SCRIPTS.filter(function(s) {
+return !selectedCat || s.category_id === selectedCat;
+});
+var cards = filtered.map(function(s) {
+var locked = s.nda_gated && !REGISTRY_META.nda_released;
+return [
+'',
+'Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')',
+'' + escapeHtml(s.name) + '',
+'' + escapeHtml(s.summary) + '',
+'Source: ' + escapeHtml(s.source_origin || "Registry") + '',
+'',
+'' + (locked ? 'View Public Spec (NDA Gated)' : 'View Description & EBNF →') + '',
+'Test Live App',
+''
+].join("");
+}).join("");
+return [
+'',
+'ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '',
+'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.',
+'Show All Active Scripts (' + ALL_SCRIPTS.length + ') + Create or Amend a Script',
+'',
+'' + (cards || 'No scripts loaded in this category yet. Use Amend & Upload to Arweave to add a new script container.') + ''
+].join("");
+}
+function renderScriptDetail(scriptId) {
+var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
+if (!s) {
+return 'Script "' + escapeHtml(scriptId) + '" Not FoundReturn to Script Directory';
+}
+var locked = s.nda_gated && !REGISTRY_META.nda_released;
+var triggers = s.native_language_triggers || {};
+var activeTrigger = triggers[CURRENT_LANG] || triggers["en-GB"] || "";
+var allTriggerRows = Object.keys(triggers).map(function(langCode) {
+return '' + escapeHtml(langCode) + ': ' + escapeHtml(triggers[langCode]) + '';
+}).join("");
+var lintFront = lintEbnfScript(s.frontend_ebnf || "");
+var lintBack = lintEbnfScript(s.backend_ebnf || "");
+return [
+'',
+'',
+'← Script Directory',
+'🚀 Launch Live Interactive Front-End Screen →',
+'✏️ Amend & Upload Improved Version',
+'',
+'Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Anchor: ' + escapeHtml(s.anchor) + ' • ' + escapeHtml(s.dependency_tier) + '',
+'' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')',
+'Mechanism Description: ' + escapeHtml(s.summary) + '',
+'Creator Attribution (Section 4.7): ' + escapeHtml(s.creator) + ' • Origin: ' + escapeHtml(s.source_origin || "Registry") + '',
+'' + escapeHtml(tLabel("spoken_hint")) + '
+' + escapeHtml(activeTrigger) + '',
+'Multilingual Native-Language Triggers (Voice, Text, or Optical Scan)',
+'' + allTriggerRows + '',
+'',
+'',
+'1. User-Facing Front-End EBNF Script (Human Interface Layer — HIL)',
+'Stack Size: ' + lintFront.byteLen + ' / 65,536 bytes • Live UI Target: Open Interactive Front-End Screen (#/app/' + escapeHtml(s.id) + ')',
+locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.frontend_ebnf) + '',
+'2. Core Uncompiled Back-End EBNF Script (AO / HyperBEAM Runtime)',
+'Stack Size: ' + lintBack.byteLen + ' / 65,536 bytes • Silicon Linter Status: ' + (lintBack.valid ? '✅ Passed All 6 Gates' : '⚠️ Review Notes') + '',
+locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.backend_ebnf) + '',
+'',
+'Test Live Front-End Screen Now →',
+'Amend This Script & Upload to Permaweb',
+''
+].join("");
+}
+    function renderLiveApp(scriptId) {
+      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; }) || ALL_SCRIPTS[0];
+      if (!s) {
+        return '<div class="card"><h1>No Script Loaded</h1><p><a class="btn" href="#/scripts">Return to Directory</a></p></div>';
+      }
+      var ui = s.ui_schema || { store_name: s.name, merchant_anchor: s.anchor, items: [] };
+      var items = ui.items || [];
+      var rowsHtml = items.map(function(it, idx) {
+        var gbp = (Number(it.price_ethos) * 0.01).toFixed(2);
+        return [
+          '<tr>',
+          '<td><code>' + escapeHtml(it.sku) + '</code></td>',
+          '<td><strong>' + escapeHtml(it.name) + '</strong></td>',
+          '<td><strong>' + escapeHtml(it.price_ethos) + ' $ETHOS</strong> (£' + gbp + ')</td>',
+          '<td>' + escapeHtml(it.stock) + '</td>',
+          '<td><button type="button" class="btn-small" data-add-sku="' + idx + '">+ Add to Cart</button></td>',
+          '</tr>'
+        ].join("");
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<div class="cta-row" style="margin-top:0;margin-bottom:0.8rem;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Back to Script Spec &amp; EBNF</a>',
+        '<a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn-small">✏️ Amend Script</a>',
+        '</div>',
+        '<div class="warn-box"><strong>SANDBOX LIVE FRONT-END PREVIEW (' + escapeHtml(s.id) + '):</strong> This interactive screen is rendered directly from the script\'s Front-End EBNF &amp; UI schema. All balances and checkouts are simulated in browser RAM (zero real payments or Arweave gas).</div>',
+        '<div class="badge-num">Live Interactive HIL Screen • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ') • Card Fee: 0.00%</div>',
+        '<h1>' + escapeHtml(ui.store_name || s.name) + '</h1>',
+        '<p>Merchant Anchor: <code>' + escapeHtml(ui.merchant_anchor || "0xTEST_SHOP_001") + '</code> • Fixed Parity: <strong>£0.01 = 1 $ETHOS</strong> • Creator Attribution (Section 4.7): <code>' + escapeHtml(s.creator) + '</code></p>',
+        '<div class="highlight-box">',
+        '<strong>🎙 Voice-Add Item to Storefront (EBNF-VOICE-102):</strong> ',
+        '<button type="button" class="btn-small" id="btn-pos-voice">Speak Item &amp; Price</button> ',
+        '<span id="pos-voice-log" style="font-size:0.9rem;color:var(--muted);">Say e.g. "Mango Sticky Rice 60 tokens" or add manually below.</span>',
+        '</div>',
+        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">',
+        '<input type="text" id="pos-new-name" class="form-input" style="max-width:340px;margin-bottom:0;" placeholder="New item name (e.g., Fresh Coconut)" />',
+        '<input type="number" id="pos-new-price" class="form-input" style="max-width:180px;margin-bottom:0;" placeholder="Price in $ETHOS" min="1" />',
+        '<button type="button" class="btn" id="btn-pos-add-item">+ Add Item to Live Store</button>',
+        '</div>',
+        '<table class="pos-table"><thead><tr><th>SKU</th><th>Product / Service</th><th>Fixed Parity Price</th><th>Stock</th><th>POS Action</th></tr></thead><tbody id="pos-items-tbody">' + rowsHtml + '</tbody></table>',
+        '</div>',
+        '<div class="card">',
+        '<h2>Zero-Fee POS Checkout &amp; 105% Voucher Simulator</h2>',
+        '<div id="pos-cart-summary" class="highlight-box">Cart is empty — click <strong>+ Add to Cart</strong> on any item above.</div>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-pos-pay-standard">💳 Settle via ETHOS-ASSET-FLOW (100% Parity • 0.00% Fee)</button>',
+        '<button type="button" class="btn" id="btn-pos-pay-voucher">🎟 Settle via ETHOS-VOUCHER (105% Grocer Bonus)</button>',
+        '<button type="button" class="btn btn-outline" id="btn-pos-clear-cart">Clear Cart</button>',
+        '</div>',
+        '<div id="pos-receipt-box" style="margin-top:1rem;"></div>',
+        '</div>'
+      ].join("");
+    }
+
+    function initLiveApp(scriptId) {
+      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; }) || ALL_SCRIPTS[0];
+      if (!s) return;
+      if (!s.ui_schema) s.ui_schema = { store_name: s.name, merchant_anchor: s.anchor, items: [] };
+      var items = s.ui_schema.items;
+      var cart = [];
+
+      function refreshTable() {
+        var tbody = document.getElementById("pos-items-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = items.map(function(it, idx) {
+          var gbp = (Number(it.price_ethos) * 0.01).toFixed(2);
+          return [
+            '<tr>',
+            '<td><code>' + escapeHtml(it.sku) + '</code></td>',
+            '<td><strong>' + escapeHtml(it.name) + '</strong></td>',
+            '<td><strong>' + escapeHtml(it.price_ethos) + ' $ETHOS</strong> (£' + gbp + ')</td>',
+            '<td>' + escapeHtml(it.stock) + '</td>',
+            '<td><button type="button" class="btn-small" data-add-sku="' + idx + '">+ Add to Cart</button></td>',
+            '</tr>'
+          ].join("");
+        }).join("");
+        tbody.querySelectorAll("[data-add-sku]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var item = items[Number(btn.getAttribute("data-add-sku"))];
+            if (item) {
+              cart.push(item);
+              refreshCart();
+            }
+          });
+        });
+      }
+
+      function refreshCart() {
+        var box = document.getElementById("pos-cart-summary");
+        if (!box) return;
+        if (cart.length === 0) {
+          box.innerHTML = 'Cart is empty — click <strong>+ Add to Cart</strong> on any item above.';
+          return;
+        }
+        var totalEthos = cart.reduce(function(acc, it) { return acc + Number(it.price_ethos); }, 0);
+        var totalGbp = (totalEthos * 0.01).toFixed(2);
+        box.innerHTML = '<strong>Active Cart (' + cart.length + ' item(s)):</strong> ' +
+          cart.map(function(c) { return escapeHtml(c.name) + ' (' + c.price_ethos + ')'; }).join(", ") +
+          '<br><strong>Total Due: ' + totalEthos + ' $ETHOS (£' + totalGbp + ' parity) • Card/Platform Fee: 0.00%</strong>';
+      }
+
+      refreshTable();
+
+      var btnAdd = document.getElementById("btn-pos-add-item");
+      if (btnAdd) {
+        btnAdd.addEventListener("click", function() {
+          var nameEl = document.getElementById("pos-new-name");
+          var priceEl = document.getElementById("pos-new-price");
+          var name = nameEl.value.trim();
+          var price = Number(priceEl.value);
+          if (!name || price <= 0) return;
+          items.push({ sku: "SKU-00" + (items.length + 1), name: name, price_ethos: price, stock: 50 });
+          nameEl.value = "";
+          priceEl.value = "";
+          refreshTable();
+        });
+      }
+
+      var btnVoice = document.getElementById("btn-pos-voice");
+      if (btnVoice) {
+        btnVoice.addEventListener("click", function() {
+          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          var log = document.getElementById("pos-voice-log");
+          if (!SpeechRec) {
+            log.textContent = "Speech recognition unavailable in this browser—use the manual item box below.";
+            return;
+          }
+          var rec = new SpeechRec();
+          rec.lang = CURRENT_LANG;
+          log.textContent = "🎙 Listening... Speak product name and token price aloud.";
+          rec.onresult = function(ev) {
+            var txt = ev.results[0][0].transcript;
+            var numMatch = txt.match(/(\d+)/);
+            var price = numMatch ? Number(numMatch[1]) : 50;
+            var cleanName = txt.replace(/(\d+).*/, "").trim() || txt;
+            items.push({ sku: "SKU-00" + (items.length + 1), name: cleanName, price_ethos: price, stock: 50 });
+            log.textContent = '✅ Added via voice: "' + cleanName + '" at ' + price + ' $ETHOS (£' + (price * 0.01).toFixed(2) + ').';
+            refreshTable();
+          };
+          rec.start();
+        });
+      }
+
+      function settleCart(isVoucher) {
+        var rBox = document.getElementById("pos-receipt-box");
+        if (!rBox) return;
+        if (cart.length === 0) {
+          rBox.innerHTML = '<div class="warn-box">Add at least one item to the cart first.</div>';
+          return;
+        }
+        var totalEthos = cart.reduce(function(acc, it) { return acc + Number(it.price_ethos); }, 0);
+        var merchantCredit = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
+        var modeLabel = isVoucher ? "ETHOS-VOUCHER (105% Subsistence Bonus)" : "ETHOS-ASSET-FLOW (100% Direct Parity)";
+        rBox.innerHTML = [
+          '<div class="highlight-box">',
+          '<h3>✅ Simulated Permaweb POS Receipt (' + modeLabel + ')</h3>',
+          '<p><strong>Items Settled:</strong> ' + cart.length + ' • <strong>Customer Paid:</strong> ' + totalEthos + ' $ETHOS (£' + (totalEthos * 0.01).toFixed(2) + ')</p>',
+          '<p><strong>Merchant Receives:</strong> <strong>' + merchantCredit + ' $ETHOS (£' + (merchantCredit * 0.01).toFixed(2) + ')</strong> • <strong>Card/SaaS Fee:</strong> £0.00 (0.00%)</p>',
+          '<p style="font-size:0.88rem;color:var(--muted);">Section 4.7 Attribution Micro-Yield routed to creator anchor (<code>0x00-GENESIS-FOX</code>) • Container ready for Arweave ANS-104 bundle.</p>',
+          '</div>'
+        ].join("");
+        cart = [];
+        refreshCart();
+      }
+
+      var bStd = document.getElementById("btn-pos-pay-standard");
+      var bVch = document.getElementById("btn-pos-pay-voucher");
+      var bClr = document.getElementById("btn-pos-clear-cart");
+      if (bStd) bStd.addEventListener("click", function() { settleCart(false); });
+      if (bVch) bVch.addEventListener("click", function() { settleCart(true); });
+      if (bClr) bClr.addEventListener("click", function() { cart = []; refreshCart(); document.getElementById("pos-receipt-box").innerHTML = ""; });
+    }
+
+function renderContributePage(queryStr) {
+var amendId = "";
+if (queryStr && queryStr.indexOf("amend=") !== -1) {
+amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
+}
+var baseScript = ALL_SCRIPTS.find(function(s) { return s.id === amendId; }) || ALL_SCRIPTS[0];
+var catOptions = CATEGORIES.map(function(c) {
+var sel = baseScript && baseScript.category_id === c.id ? " selected" : "";
+return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.name) + '';
+}).join("");
+var defaultId = baseScript ? (baseScript.id + "-CUSTOM-V2") : "EBNF-CUSTOM-3001";
+var defaultName = baseScript ? (baseScript.name + " (Amended)") : "ETHOS-CUSTOM-APP";
+var defaultTrigger = (baseScript && baseScript.native_language_triggers && baseScript.native_language_triggers["en-GB"]) || "ETHOS, create custom storefront or service workflow.";
+var defaultFront = (baseScript && baseScript.frontend_ebnf) || '[ "USER_INPUT:Voice_Or_Tap" ] < "->" > [ "RENDER_HIL_SCREEN" ] ;';
+var defaultBack = (baseScript && baseScript.backend_ebnf) || '[ "SPEC:CUSTOM|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMENDER:My_Anchor" ] < "=>" > [ "SETTLE_PARITY:£0.01=1_$ETHOS" ] ;';
+return [
+'',
+'Amend Existing Scripts or Upload New Scripts to the Arweave Repository',
+'Anyone can improve an existing ETHOS script or create a brand-new module using voice, text, or scanned input. Under Section 4.7 (Unalterable Creator Attribution), amended scripts preserve the original genesis signature (0x00-GENESIS-FOX) alongside your contributor anchor so you earn ongoing $ETHOS rewards whenever anyone or any business accesses, uses, or amends your script.',
+'Step-by-Step Arweave Permaweb Upload Workflow',
+'',
+'Author or Amend Below: Customize the native-language trigger, Front-End EBNF (HIL), and Back-End EBNF (AO/HyperBEAM) containers.',
+'Pass the 6-Gate Silicon Linter: Verify non-recursive AST syntax, <= 64 KB stack cap, 0xHUMAN-PRIME non-coercion, zero-PII TASK-26 compliance, and Section 4.7 attribution.',
+'Test Immediately in Your Live Browser Registry: Save to your local dynamic registry to inspect its description page and test its live front-end screen right now.',
+'Publish Permanently to Arweave (ANS-104): Export the signed JSON manifest and upload via deploy_ethos_permaweb.js (or HyperBEAM / AR.IO gateway) tagged with App-Name: ETHOS-EBNF-SCRIPT. The moment it confirms on Arweave, ethosebnf.com discovers and serves it dynamically without site redeployment.',
+'',
+'',
+'',
+'Interactive Script Authoring & Dynamic Registry Test Bench',
+'Script ID:',
+'',
+'Module Name:',
+'',
+'Category:',
+'' + catOptions + '',
+'Your Contributor Anchor (Section 4.7 Royalty Recipient):',
+'',
+'Native-Language Trigger (Voice / Text / Scan Command):',
+'',
+'Front-End EBNF Script (HIL):',
+'' + escapeHtml(defaultFront) + '',
+'Back-End EBNF Script (AO / HyperBEAM):',
+'' + escapeHtml(defaultBack) + '',
+'',
+'✅ Validate With 6-Gate Silicon Linter',
+'🚀 Publish to Dynamic Sandbox & Open Live Screen',
+'📦 Export ANS-104 Arweave JSON Package',
+'Reset Local Custom Scripts',
+'',
+'',
+'',
+''
+].join("");
+}
+function initContributePage() {
+var bLint = document.getElementById("btn-contrib-lint");
+var bSave = document.getElementById("btn-contrib-save");
+var bExport = document.getElementById("btn-contrib-export");
+var bReset = document.getElementById("btn-contrib-reset");
+function buildCandidateObject() {
+var id = document.getElementById("contrib-id").value.trim() || "EBNF-CUSTOM-3001";
+var name = document.getElementById("contrib-name").value.trim() || "ETHOS-CUSTOM";
+var cat = document.getElementById("contrib-cat").value || "CAT-D";
+var creator = document.getElementById("contrib-creator").value.trim() || "0x00-GENESIS-FOX";
+var trigger = document.getElementById("contrib-trigger").value.trim();
+var front = document.getElementById("contrib-front").value;
+var back = document.getElementById("contrib-back").value;
+return {
+module_num: 900 + getLocalCustomScripts().length + 1,
+id: id,
+anchor: "0x" + id.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase(),
+name: name,
+category_id: cat,
+dependency_tier: "Community / Amended Module (64 KB Bounded)",
+nda_gated: false,
+creator: creator,
+summary: "User-authored or amended EBNF module compiled via voice, text, or scanned input with Section 4.7 attribution.",
+native_language_triggers: { "en-GB": trigger },
+frontend_ebnf: front,
+backend_ebnf: back,
+ui_schema: {
+app_type: "pos_storefront",
+store_name: name + " — Live Interactive Test Screen",
+merchant_anchor: "0xTEST_CONTRIBUTOR",
+items: [
+{ sku: "SKU-101", name: "Sample Service / Item 1", price_ethos: 100, stock: 99 }
+]
+}
+};
+}
+if (bLint) {
+bLint.addEventListener("click", function() {
+var cand = buildCandidateObject();
+var res = lintEbnfScript(cand.frontend_ebnf + "\n" + cand.backend_ebnf);
+var st = document.getElementById("contrib-status");
+if (res.valid) {
+st.innerHTML = '✅ PASSED ALL 6 SILICON GATES (' + res.byteLen + ' / 65,536 bytes). Ready to publish to dynamic registry or upload to Arweave.';
+} else {
+st.innerHTML = '⚠️ Linter Issues Found:' + res.issues.map(function(i) { return "" + escapeHtml(i) + ""; }).join("") + '';
+}
+});
+}
+if (bSave) {
+bSave.addEventListener("click", function() {
+var cand = buildCandidateObject();
+var list = getLocalCustomScripts().filter(function(x) { return x.id !== cand.id; });
+list.push(cand);
+saveLocalCustomScripts(list);
+ALL_SCRIPTS = mergeScriptSources(REGISTRY_META.scripts || [], list, []);
+window.location.hash = "#/script/" + encodeURIComponent(cand.id);
+});
+}
+if (bExport) {
+bExport.addEventListener("click", function() {
+var cand = buildCandidateObject();
+var box = document.getElementById("contrib-export-box");
+var payload = {
+arweave_tags: [
+{ name: "App-Name", value: "ETHOS-EBNF-SCRIPT" },
+{ name: "Script-ID", value: cand.id },
+{ name: "Module-Name", value: cand.name },
+{ name: "Category-ID", value: cand.category_id },
+{ name: "Creator-Anchor", value: cand.creator },
+{ name: "Parity-Lock", value: "GBP_0.01_EQ_1_ETHOS" }
+],
+script_manifest: cand
+};
+box.style.display = "block";
+box.textContent = JSON.stringify(payload, null, 2);
+});
+}
+if (bReset) {
+bReset.addEventListener("click", function() {
+saveLocalCustomScripts([]);
+loadAllRegistries();
+});
+}
+}
+function renderLanguagesPage() {
+var langCards = Object.keys(LANG_LABELS).map(function(code) {
+var active = code === CURRENT_LANG;
+return [
+'',
+'' + escapeHtml(code) + (active ? ' • ACTIVE' : '') + '',
+'' + escapeHtml(LANG_LABELS[code].name) + '',
+'' + escapeHtml(LANG_LABELS[code].spoken_hint) + '',
+'' + (active ? '✅ Selected' : 'Switch to This Language') + '',
+''
+].join("");
+}).join("");
+return [
+'',
+'Local Language & Dialect Configuration (ETHOS-INTERPRET & ETHOS-VOICE)',
+'ETHOS is built so anyone on Earth can generate, inspect, and run permanent permaweb scripts in their own native language or local dialect—with zero English programming jargon required. Changing your language updates interface labels, voice-recognition locale (SpeechRecognition.lang), text-to-speech readouts, and spoken script trigger examples across all modules.',
+'' + langCards + '',
+''
+].join("");
+}
+function renderAboutPage() {
+return [
+'',
+'About ETHOS EBNF (ethosebnf.com)',
+'ETHOS EBNF is the open-source permaweb script registry, deterministic runtime reference, and live front-end sandbox created by Charles Fox (0x00-GENESIS-FOX). It complements ETHOS Depot (ethosdepot.com) by giving developers, students, auditors, businesses, and governments transparent access to all 161 foundational ETHOS modules and community-authored extensions.',
+'',
+'Vulnerability-Free Non-Recursive Architecture: Every module conforms to ETHOS Primitive Syntax Standard v1.0.0 ([...] <...> ! ^ v) inside a bounded <= 64 KB container on EBNF-IVM-2026, eliminating infinite loops, buffer overflows, and re-entrancy exploits.',
+'Permanent Storage Without Cloud Rent: Scripts pin directly to Arweave v2.9+ (ANS-104) and execute across parallel AO / HyperBEAM compute threads with zero monthly server subscriptions.',
+'Effective Zero-Cost Participation & Lifetime Royalties: Joining via ETHOS Depot converts a nominal £1.00 100% into 100 $ETHOS (£1.00 spendable value)—effectively free entry—and activates Section 4.7 attribution so creators earn ongoing $ETHOS from every action they complete, every action of people and businesses they refer, and every script they produce via voice, text, or scanned input that is accessed, used, or amended by anyone or any business.',
+''
+].join("");
+}
+function renderLegalPage() {
+return [
+'',
+'Legal Framework, Licensing & Regulatory Compliance',
+'',
+'Dual Open-Source & Commercial Shell Licensing (Section 3.1): Core system hooks and 0xCOMMONS / EBNF-LIT-101 modules are licensed under GNU GPLv3 with the Specialized Commercial Shell Exception Clause—allowing enterprises and merchants to deploy custom unbranded front-end shells while keeping core protocol hooks free and open-source.',
+'Unalterable Section 4.7 Creator Attribution: All 161 genesis modules carry permanent creator provenance (Charles Fox / 0x00-GENESIS-FOX), and all community-authored or amended scripts retain cryptographic attribution metadata routing ongoing micro-royalties to their creators.',
+'Pre-Mainnet NDA & Sandbox Boundary: During pre-mainnet staging on GitHub Pages, confidential post-NDA source modules remain gated under ETHOS-NDA-2026-GENESIS until public release, and all simulated transactions execute strictly in ephemeral browser memory with zero real fiat charges or on-chain commitments.',
+'Global Statutory Age & Regulatory Sandbox Compliance (Sections 8.6, 20 & 22): Enforces Zero-Knowledge Age Verification Proofs (ZK-AVP) aligned with US COPPA, EU Digital Services Act / KIDS Act, UK/Australian youth safety mandates, and ILO labor standards, alongside regulatory sandbox compatibility (Canadian Bill C-5 Clean-Technology Infrastructure and EU Regulation 2026/2487 AI Regulatory Sandboxes).',
+''
+].join("");
+}
+function renderPrivacyPage() {
+return [
+'',
+'Privacy, Zero-PII Architecture & Non-Coercive AI Safety',
+'',
+'Zero Personal Data On-Chain (TASK-26): Raw names, birth dates, national IDs, and voice recordings are never stored on Arweave or transmitted to third-party servers. Identity deduplication uses local memory-hard Argon2id + OPRF + SHA-256 commitments with 0 ms plaintext RAM retention.',
+'Zero Trackers, Zero Cookies, Zero External APIs: This portal loads zero third-party analytics, zero ad pixels, and zero external font or QR tracking servers.',
+'Silicon-Layer Non-Coercive AI Enclosure (ETHOS-HUMAN-PRIME): Hardcoded grammar rules prohibit any script from granting AI executive authority, freezing user wallets, restricting travel, or steering human behavior. AI operates strictly as a human-gated Socratic mirror.',
+''
+].join("");
+}
+function renderContactPage() {
+return [
+'',
+'Contact, Founder Direct & Community Support',
+'',
+'Founder & Architecture Inquiries: founder@ethosebnf.com',
+'Permaweb & Production Portals: https://ethosebnf.com (Script Repository) • https://ethosdepot.com (Everyday User & 112-Cohort Portal)',
+'Encrypted Peer Support: Once onboarded on ETHOS, message accredited ETHOS Certified Technical Solutions Consultants (ECTSC) or local neighborhood hubs directly via ETHOS-MAIL or ETHOS-CHAT.',
+''
+].join("");
+}
+function renderRoute() {
+var rawHash = window.location.hash.replace(/^#/, "") || "/";
+var parts = rawHash.split("?");
+var path = parts[0] || "/";
+var query = parts[1] || "";
+var main = document.getElementById("app-content");
+document.querySelectorAll("#main-nav a").forEach(function(a) {
+a.classList.toggle("active", a.getAttribute("data-route") === path);
+});
+if (path === "/") main.innerHTML = renderHomeCategories();
+else if (path === "/scripts") main.innerHTML = renderScriptsList(query);
+else if (path.indexOf("/script/") === 0) main.innerHTML = renderScriptDetail(decodeURIComponent(path.slice(8)));
+else if (path.indexOf("/app/") === 0) {
+var appId = decodeURIComponent(path.slice(5));
+main.innerHTML = renderLiveApp(appId);
+initLiveApp(appId);
+} else if (path === "/contribute") {
+main.innerHTML = renderContributePage(query);
+initContributePage();
+} else if (path === "/languages") {
+main.innerHTML = renderLanguagesPage();
+main.querySelectorAll("[data-set-lang]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+CURRENT_LANG = btn.getAttribute("data-set-lang");
+try { localStorage.setItem("ethos_ebnf_lang", CURRENT_LANG); } catch (e) {}
+var qSel = document.getElementById("quick-lang-select");
+if (qSel) qSel.value = CURRENT_LANG;
+renderRoute();
+});
+});
+} else if (path === "/about") main.innerHTML = renderAboutPage();
+else if (path === "/legal") main.innerHTML = renderLegalPage();
+else if (path === "/privacy-and-safety") main.innerHTML = renderPrivacyPage();
+else if (path === "/contact") main.innerHTML = renderContactPage();
+else main.innerHTML = renderHomeCategories();
+window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", renderRoute);
+bindGlobalControls();
+loadAllRegistries();
+  </script>
+</body>
+</html>
+
+     

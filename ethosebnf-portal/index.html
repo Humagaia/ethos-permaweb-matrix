@@ -348,33 +348,67 @@ issues.push("Gate 5 (Section 4.7 Attribution): Missing creator attribution signa
 }
 return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
 }
-function renderHomeCategories() {
-var catCards = CATEGORIES.map(function(cat) {
-var matching = ALL_SCRIPTS.filter(function(s) { return s.category_id === cat.id; });
-return [
-'',
-'' + escapeHtml(cat.id) + ' • Planned 161-Repo Slot (' + escapeHtml(cat.count) + ' Modules)',
-'' + escapeHtml(cat.name) + '',
-'Currently Active in Pilot: ' + matching.length + ' module(s)',
-'Filter Category →',
-''
-].join("");
-}).join("");
-return [
-'',
-'PRE-MAINNET PILOT & NDA STATUS: Currently showcasing Pilot Module #97 EBNF-STORE-2929 (ETHOS-STORE) alongside the full 14-category taxonomy (161 total modules). Confidential post-NDA source modules remain gated (nda_released: false) until Mutual NDA clearance and Arweave/AO mainnet cutover at https://ethosebnf.com.',
-'' + escapeHtml(tLabel("hero_title")) + '',
-'' + escapeHtml(tLabel("hero_sub")) + '',
-'Effective Zero-Cost Creator & Member Economy: Onboard via ETHOS Depot (nominal £1.00 converts 100% into 100 $ETHOS / £1.00 spendable value—effectively free entry) and earn lifelong $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.',
-'' + escapeHtml(PERMAWEB_DISCOVERY_LOG) + '',
-'',
-'Inspect Pilot Script: EBNF-STORE-2929',
-'Launch Live Storefront Front-End →',
-'Amend or Upload New Script',
-'',
-'Repository Category Architecture (All 161 Modules Mapped)' + catCards + ''
-].join("");
-}
+    function renderHomeCategories() {
+      var catCards = CATEGORIES.map(function(cat) {
+        var matching = ALL_SCRIPTS.filter(function(s) { return s.category_id === cat.id; });
+        return [
+          '<div class="script-card">',
+          '<div><div class="badge-num">' + escapeHtml(cat.id) + ' • Planned 161-Repo Slot (' + escapeHtml(cat.count) + ' Modules)</div>',
+          '<h3>' + escapeHtml(cat.name) + '</h3>',
+          '<p style="font-size:0.92rem;color:var(--muted);">Currently Active in Pilot: <strong>' + matching.length + ' module(s)</strong></p></div>',
+          '<div class="cta-row"><a class="btn-small" href="#/scripts?cat=' + encodeURIComponent(cat.id) + '">Filter Category →</a></div>',
+          '</div>'
+        ].join("");
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<div class="warn-box"><strong>PRE-MAINNET PILOT &amp; NDA STATUS:</strong> Currently showcasing Pilot Module <strong>#97 EBNF-STORE-2929 (ETHOS-STORE)</strong> alongside the full 14-category taxonomy (161 total modules). Confidential post-NDA source modules remain gated (<code>nda_released: false</code>) until Mutual NDA clearance and Arweave/AO mainnet cutover at <strong>https://ethosebnf.com</strong>.</div>',
+        '<h1>' + escapeHtml(tLabel("hero_title")) + '</h1>',
+        '<p>' + escapeHtml(tLabel("hero_sub")) + '</p>',
+        '<div class="highlight-box"><strong>Effective Zero-Cost Creator &amp; Member Economy:</strong> Onboard via <a href="../web-portal/#/join"><strong>ETHOS Depot</strong></a> (nominal £1.00 converts 100% into <strong>100 $ETHOS / £1.00 spendable value</strong>—effectively free entry) and earn lifelong $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
+        '<p style="font-size:0.9rem;color:var(--muted);">' + escapeHtml(PERMAWEB_DISCOVERY_LOG) + '</p>',
+        '<div class="cta-row">',
+        '<a href="#/script/EBNF-STORE-2929" class="btn">Inspect Pilot Script: EBNF-STORE-2929</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn btn-accent">Launch Live Storefront Front-End →</a>',
+        '<a href="#/contribute" class="btn btn-outline">Amend or Upload New Script</a>',
+        '</div></div>',
+        '<div class="card"><h2>Repository Category Architecture (All 161 Modules Mapped)</h2><div class="grid">' + catCards + '</div></div>'
+      ].join("");
+    }
+
+    function renderScriptsList(queryStr) {
+      var selectedCat = "";
+      if (queryStr && queryStr.indexOf("cat=") !== -1) {
+        selectedCat = decodeURIComponent(queryStr.split("cat=")[1].split("&")[0]);
+      }
+      var filtered = ALL_SCRIPTS.filter(function(s) {
+        return !selectedCat || s.category_id === selectedCat;
+      });
+      var cards = filtered.map(function(s) {
+        var locked = s.nda_gated && !REGISTRY_META.nda_released;
+        return [
+          '<div class="script-card">',
+          '<div><div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')</div>',
+          '<h3>' + escapeHtml(s.name) + '</h3>',
+          '<p>' + escapeHtml(s.summary) + '</p>',
+          '<p style="font-size:0.85rem;color:var(--muted);">Source: ' + escapeHtml(s.source_origin || "Registry") + '</p></div>',
+          '<div class="cta-row">',
+          '<a class="btn-small" href="#/script/' + encodeURIComponent(s.id) + '">' + (locked ? 'View Public Spec (NDA Gated)' : 'View Description &amp; EBNF →') + '</a>',
+          '<a class="btn-small" href="#/app/' + encodeURIComponent(s.id) + '">Test Live App</a>',
+          '</div></div>'
+        ].join("");
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '</h1>',
+        '<p>Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.</p>',
+        '<div class="cta-row"><a href="#/scripts" class="btn-small">Show All Active Scripts (' + ALL_SCRIPTS.length + ')</a> <a href="#/contribute" class="btn-small">+ Create or Amend a Script</a></div>',
+        '</div>',
+        '<div class="grid">' + (cards || '<div class="card"><p>No scripts loaded in this category yet. Use <strong>Amend &amp; Upload to Arweave</strong> to add a new script container.</p></div>') + '</div>'
+      ].join("");
+    }
 function renderScriptsList(queryStr) {
 var selectedCat = "";
 if (queryStr && queryStr.indexOf("cat=") !== -1) {
@@ -450,56 +484,58 @@ return [
       ].join("");
     }
     function renderLiveApp(scriptId) {
-      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; }) || ALL_SCRIPTS[0];
+      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s) {
-        return '<div class="card"><h1>No Script Loaded</h1><p><a class="btn" href="#/scripts">Return to Directory</a></p></div>';
+        return '<div class="card"><h1>Live App "' + escapeHtml(scriptId) + '" Not Found</h1><p><a class="btn" href="#/scripts">Return to Script Directory</a></p></div>';
       }
-      var ui = s.ui_schema || { store_name: s.name, merchant_anchor: s.anchor, items: [] };
+      var ui = s.ui_schema || { app_type: "generic_sandbox", store_name: s.name, merchant_anchor: "0xTEST_ANCHOR", items: [] };
       var items = ui.items || [];
-      var rowsHtml = items.map(function(it, idx) {
-        var gbp = (Number(it.price_ethos) * 0.01).toFixed(2);
-        return [
-          '<tr>',
-          '<td><code>' + escapeHtml(it.sku) + '</code></td>',
-          '<td><strong>' + escapeHtml(it.name) + '</strong></td>',
-          '<td><strong>' + escapeHtml(it.price_ethos) + ' $ETHOS</strong> (£' + gbp + ')</td>',
-          '<td>' + escapeHtml(it.stock) + '</td>',
-          '<td><button type="button" class="btn-small" data-add-sku="' + idx + '">+ Add to Cart</button></td>',
-          '</tr>'
-        ].join("");
-      }).join("");
+
+      var rowsHtml = items.length
+        ? items.map(function(it, idx) {
+            return [
+              '<tr>',
+              '<td><code>' + escapeHtml(it.sku) + '</code></td>',
+              '<td><strong>' + escapeHtml(it.name) + '</strong></td>',
+              '<td>' + escapeHtml(it.price_ethos) + ' $ETHOS (£' + (Number(it.price_ethos) * 0.01).toFixed(2) + ')</td>',
+              '<td><span id="stock-' + idx + '">' + escapeHtml(it.stock) + '</span></td>',
+              '<td><button type="button" class="btn-small" data-add-idx="' + idx + '">+ Add to Cart</button></td>',
+              '</tr>'
+            ].join("");
+          }).join("")
+        : '<tr><td colspan="5">Custom / Amended EBNF Container Sandbox — Use the Voice/Text Input or Add Custom Item below to test live state transitions.</td></tr>';
 
       return [
         '<div class="card">',
-        '<div class="cta-row" style="margin-top:0;margin-bottom:0.8rem;">',
-        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Back to Script Spec &amp; EBNF</a>',
+        '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Back to Script Description &amp; EBNF</a>',
         '<a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn-small">✏️ Amend Script</a>',
         '</div>',
-        '<div class="warn-box"><strong>SANDBOX LIVE FRONT-END PREVIEW (' + escapeHtml(s.id) + '):</strong> This interactive screen is rendered directly from the script\'s Front-End EBNF &amp; UI schema. All balances and checkouts are simulated in browser RAM (zero real payments or Arweave gas).</div>',
+        '<div class="warn-box"><strong>SANDBOX LIVE FRONT-END PREVIEW (' + escapeHtml(s.id) + '):</strong> Rendered directly from the Front-End EBNF &amp; UI schema. All balances and checkouts run in ephemeral browser RAM (zero real payments or Arweave gas).</div>',
         '<div class="badge-num">Live Interactive HIL Screen • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ') • Card Fee: 0.00%</div>',
         '<h1>' + escapeHtml(ui.store_name || s.name) + '</h1>',
         '<p>Merchant Anchor: <code>' + escapeHtml(ui.merchant_anchor || "0xTEST_SHOP_001") + '</code> • Fixed Parity: <strong>£0.01 = 1 $ETHOS</strong> • Creator Attribution (Section 4.7): <code>' + escapeHtml(s.creator) + '</code></p>',
         '<div class="highlight-box">',
-        '<strong>🎙 Voice-Add Item to Storefront (EBNF-VOICE-102):</strong> ',
-        '<button type="button" class="btn-small" id="btn-pos-voice">Speak Item &amp; Price</button> ',
-        '<span id="pos-voice-log" style="font-size:0.9rem;color:var(--muted);">Say e.g. "Mango Sticky Rice 60 tokens" or add manually below.</span>',
+        '<strong>Simulated Buyer Wallet:</strong> <span id="sim-buyer-bal">500</span> $ETHOS (£<span id="sim-buyer-gbp">5.00</span>) &nbsp;|&nbsp; ',
+        '<strong>Merchant Till Balance:</strong> <span id="sim-merchant-bal">0</span> $ETHOS (£<span id="sim-merchant-gbp">0.00</span>)',
         '</div>',
-        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">',
-        '<input type="text" id="pos-new-name" class="form-input" style="max-width:340px;margin-bottom:0;" placeholder="New item name (e.g., Fresh Coconut)" />',
-        '<input type="number" id="pos-new-price" class="form-input" style="max-width:180px;margin-bottom:0;" placeholder="Price in $ETHOS" min="1" />',
-        '<button type="button" class="btn" id="btn-pos-add-item">+ Add Item to Live Store</button>',
-        '</div>',
-        '<table class="pos-table"><thead><tr><th>SKU</th><th>Product / Service</th><th>Fixed Parity Price</th><th>Stock</th><th>POS Action</th></tr></thead><tbody id="pos-items-tbody">' + rowsHtml + '</tbody></table>',
-        '</div>',
-        '<div class="card">',
-        '<h2>Zero-Fee POS Checkout &amp; 105% Voucher Simulator</h2>',
-        '<div id="pos-cart-summary" class="highlight-box">Cart is empty — click <strong>+ Add to Cart</strong> on any item above.</div>',
+        '<h2>1. Spoken / Text Quick-Add Item (EBNF-VOICE-102 HIL)</h2>',
         '<div class="cta-row">',
-        '<button type="button" class="btn btn-accent" id="btn-pos-pay-standard">💳 Settle via ETHOS-ASSET-FLOW (100% Parity • 0.00% Fee)</button>',
-        '<button type="button" class="btn" id="btn-pos-pay-voucher">🎟 Settle via ETHOS-VOUCHER (105% Grocer Bonus)</button>',
-        '<button type="button" class="btn btn-outline" id="btn-pos-clear-cart">Clear Cart</button>',
+        '<input type="text" id="pos-new-name" class="form-input" style="max-width:340px;margin-bottom:0;" placeholder="New item name (e.g., Fresh Mango)" />',
+        '<input type="number" id="pos-new-price" class="form-input" style="max-width:160px;margin-bottom:0;" placeholder="Price ($ETHOS)" value="60" />',
+        '<button type="button" class="btn-small" id="btn-pos-add-item">+ Add SKU to Storefront</button>',
         '</div>',
-        '<div id="pos-receipt-box" style="margin-top:1rem;"></div>',
+        '<h2 style="margin-top:1.2rem;">2. Live Storefront Catalog &amp; Point-of-Sale Checkout</h2>',
+        '<table class="pos-table"><thead><tr><th>SKU</th><th>Item</th><th>Parity Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="pos-items-body">' + rowsHtml + '</tbody></table>',
+        '<div class="highlight-box">',
+        '<h3>Current Checkout Cart: <span id="cart-total-ethos">0</span> $ETHOS (£<span id="cart-total-gbp">0.00</span>)</h3>',
+        '<p id="cart-summary-text">Cart is empty. Tap "+ Add to Cart" above to test zero-fee checkout.</p>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-pay-standard">⚡ Pay via ETHOS-ASSET-FLOW (100% Par • 0% Card Fee)</button>',
+        '<button type="button" class="btn" id="btn-pay-voucher">🎟 Pay via ETHOS-VOUCHER (105% Grocer Bonus)</button>',
+        '<button type="button" class="btn btn-outline" id="btn-clear-cart">Clear Cart</button>',
+        '</div></div>',
+        '<pre id="pos-receipt-log" class="ebnf-code" style="display:none;"></pre>',
         '</div>'
       ].join("");
     }

@@ -659,60 +659,63 @@ return [
       if (bClr) bClr.addEventListener("click", function() { cart = []; refreshCart(); document.getElementById("pos-receipt-box").innerHTML = ""; });
     }
 
-function renderContributePage(queryStr) {
-var amendId = "";
-if (queryStr && queryStr.indexOf("amend=") !== -1) {
-amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
-}
-var baseScript = ALL_SCRIPTS.find(function(s) { return s.id === amendId; }) || ALL_SCRIPTS[0];
-var catOptions = CATEGORIES.map(function(c) {
-var sel = baseScript && baseScript.category_id === c.id ? " selected" : "";
-return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.name) + '';
-}).join("");
-var defaultId = baseScript ? (baseScript.id + "-CUSTOM-V2") : "EBNF-CUSTOM-3001";
-var defaultName = baseScript ? (baseScript.name + " (Amended)") : "ETHOS-CUSTOM-APP";
-var defaultTrigger = (baseScript && baseScript.native_language_triggers && baseScript.native_language_triggers["en-GB"]) || "ETHOS, create custom storefront or service workflow.";
-var defaultFront = (baseScript && baseScript.frontend_ebnf) || '[ "USER_INPUT:Voice_Or_Tap" ] < "->" > [ "RENDER_HIL_SCREEN" ] ;';
-var defaultBack = (baseScript && baseScript.backend_ebnf) || '[ "SPEC:CUSTOM|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMENDER:My_Anchor" ] < "=>" > [ "SETTLE_PARITY:£0.01=1_$ETHOS" ] ;';
-return [
-'',
-'Amend Existing Scripts or Upload New Scripts to the Arweave Repository',
-'Anyone can improve an existing ETHOS script or create a brand-new module using voice, text, or scanned input. Under Section 4.7 (Unalterable Creator Attribution), amended scripts preserve the original genesis signature (0x00-GENESIS-FOX) alongside your contributor anchor so you earn ongoing $ETHOS rewards whenever anyone or any business accesses, uses, or amends your script.',
-'Step-by-Step Arweave Permaweb Upload Workflow',
-'',
-'Author or Amend Below: Customize the native-language trigger, Front-End EBNF (HIL), and Back-End EBNF (AO/HyperBEAM) containers.',
-'Pass the 6-Gate Silicon Linter: Verify non-recursive AST syntax, <= 64 KB stack cap, 0xHUMAN-PRIME non-coercion, zero-PII TASK-26 compliance, and Section 4.7 attribution.',
-'Test Immediately in Your Live Browser Registry: Save to your local dynamic registry to inspect its description page and test its live front-end screen right now.',
-'Publish Permanently to Arweave (ANS-104): Export the signed JSON manifest and upload via deploy_ethos_permaweb.js (or HyperBEAM / AR.IO gateway) tagged with App-Name: ETHOS-EBNF-SCRIPT. The moment it confirms on Arweave, ethosebnf.com discovers and serves it dynamically without site redeployment.',
-'',
-'',
-'',
-'Interactive Script Authoring & Dynamic Registry Test Bench',
-'Script ID:',
-'',
-'Module Name:',
-'',
-'Category:',
-'' + catOptions + '',
-'Your Contributor Anchor (Section 4.7 Royalty Recipient):',
-'',
-'Native-Language Trigger (Voice / Text / Scan Command):',
-'',
-'Front-End EBNF Script (HIL):',
-'' + escapeHtml(defaultFront) + '',
-'Back-End EBNF Script (AO / HyperBEAM):',
-'' + escapeHtml(defaultBack) + '',
-'',
-'✅ Validate With 6-Gate Silicon Linter',
-'🚀 Publish to Dynamic Sandbox & Open Live Screen',
-'📦 Export ANS-104 Arweave JSON Package',
-'Reset Local Custom Scripts',
-'',
-'',
-'',
-''
-].join("");
-}
+    function renderContributePage(queryStr) {
+      var amendId = "";
+      if (queryStr && queryStr.indexOf("amend=") !== -1) {
+        amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
+      }
+      var existing = ALL_SCRIPTS.find(function(s) { return s.id === amendId; });
+      var defaultId = existing ? (existing.id + "-AMENDED") : "EBNF-CUSTOM-3001";
+      var defaultName = existing ? (existing.name + " (Community Amendment)") : "CUSTOM-COMMUNITY-APP";
+      var defaultCat = existing ? existing.category_id : "CAT-D";
+      var defaultTrigger = existing && existing.native_language_triggers ? (existing.native_language_triggers["en-GB"] || "") : "ETHOS, create my custom community workflow.";
+      var defaultFront = existing ? existing.frontend_ebnf : '(* User-Facing Frontend EBNF — HIL *)\nCustom_User_Frontend =\n    [ "VOICE_OR_TAP_INPUT:Speak_Or_Select_Action" ]\n    < "->" >\n    [ "DISPLAY_RESULT:Instant_Confirmation|Zero_Trackers" ] ;';
+      var defaultBack = existing ? existing.backend_ebnf : '(* Core Uncompiled Backend EBNF — AO / HyperBEAM *)\nCustom_Core_Backend =\n    [ "MODULE:CUSTOM-APP|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMENDER:My_Anchor" ]\n    < "->" >\n    [ "SETTLE:ETHOS-ASSET-FLOW|PARITY:£0.01=1_$ETHOS" ] ;';
+
+      var catOptions = CATEGORIES.map(function(c) {
+        var sel = c.id === defaultCat ? " selected" : "";
+        return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.name) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>Amend Existing Scripts or Upload New Scripts to Arweave</h1>',
+        '<p>Anyone can improve an existing ETHOS script or create a brand-new script using voice, text, or optical scan input—and earn lifelong <strong>$ETHOS</strong> rewards (Section 4.7) whenever anyone or any business accesses, uses, or amends your script.</p>',
+        '<div class="highlight-box">',
+        '<h3>4-Step Permaweb Amendment &amp; Upload Workflow</h3>',
+        '<ol>',
+        '<li><strong>Draft or Amend Below (Voice, Text, or Scan):</strong> Load any existing script (via its <em>Amend</em> button) or author a new bounded &le; 64 KB non-recursive EBNF container. Preserve <code>Charles_Fox_0x00-GENESIS-FOX</code> genesis lineage alongside your own creator anchor.</li>',
+        '<li><strong>Validate Through the 6-Gate Silicon Linter:</strong> Confirm non-recursive AST syntax, &le; 65,536-byte stack size, zero raw PII (<code>TASK-26</code>), and <code>0xHUMAN-PRIME</code> non-coercion rules.</li>',
+        '<li><strong>Test Live in Browser Sandbox (Immediate Dynamic Availability):</strong> Saving below immediately publishes your script into the live directory and generates an interactive front-end test screen.</li>',
+        '<li><strong>Upload ANS-104 Bundle to Arweave (<code>App-Name: ETHOS-EBNF-SCRIPT</code>):</strong> Once Arweave/AO mainnet cutover completes, pin your exported JSON/EBNF bundle via <code>deploy_ethos_permaweb.js</code> or any HyperBEAM/AR.IO node—and this portal automatically discovers and lists it live via Arweave GraphQL with zero site redeployment.</li>',
+        '</ol></div>',
+        '<h2>Interactive Script Amendment &amp; Permaweb Publisher</h2>',
+        '<label for="contrib-id"><strong>Script ID:</strong></label>',
+        '<input type="text" id="contrib-id" class="form-input" value="' + escapeHtml(defaultId) + '" />',
+        '<label for="contrib-name"><strong>Module Name:</strong></label>',
+        '<input type="text" id="contrib-name" class="form-input" value="' + escapeHtml(defaultName) + '" />',
+        '<label for="contrib-cat"><strong>Repository Category:</strong></label>',
+        '<select id="contrib-cat" class="form-select">' + catOptions + '</select>',
+        '<label for="contrib-creator"><strong>Your Creator / Amender Anchor (Section 4.7):</strong></label>',
+        '<input type="text" id="contrib-creator" class="form-input" value="Community_Contributor (Genesis Lineage: Charles_Fox_0x00-GENESIS-FOX)" />',
+        '<label for="contrib-trigger"><strong>Native-Language Input Trigger (What spoken, typed, or scanned command creates this script):</strong></label>',
+        '<input type="text" id="contrib-trigger" class="form-input" value="' + escapeHtml(defaultTrigger) + '" />',
+        '<label for="contrib-summary"><strong>Plain-English Description:</strong></label>',
+        '<input type="text" id="contrib-summary" class="form-input" value="' + escapeHtml(existing ? existing.summary : "Community-authored bounded 64 KB EBNF module.") + '" />',
+        '<label for="contrib-front"><strong>Front-End EBNF Script (Human Interface Layer — HIL):</strong></label>',
+        '<textarea id="contrib-front" class="ebnf-textarea">' + escapeHtml(defaultFront) + '</textarea>',
+        '<label for="contrib-back"><strong>Back-End EBNF Script (AO / HyperBEAM Runtime):</strong></label>',
+        '<textarea id="contrib-back" class="ebnf-textarea">' + escapeHtml(defaultBack) + '</textarea>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-save-script">✅ Lint, Save &amp; Publish Dynamically to Portal</button>',
+        '<button type="button" class="btn btn-outline" id="btn-export-json">📦 Export ANS-104 / Arweave JSON Payload</button>',
+        '<button type="button" class="btn-small" id="btn-clear-custom">Reset Local Custom Scripts</button>',
+        '</div>',
+        '<div id="contrib-status" class="highlight-box" style="display:none;"></div>',
+        '<pre id="contrib-export-box" class="ebnf-code" style="display:none;"></pre>',
+        '</div>'
+      ].join("");
+    }
 function initContributePage() {
 var bLint = document.getElementById("btn-contrib-lint");
 var bSave = document.getElementById("btn-contrib-save");
@@ -797,72 +800,70 @@ loadAllRegistries();
 });
 }
 }
-function renderLanguagesPage() {
-var langCards = Object.keys(LANG_LABELS).map(function(code) {
-var active = code === CURRENT_LANG;
-return [
-'',
-'' + escapeHtml(code) + (active ? ' • ACTIVE' : '') + '',
-'' + escapeHtml(LANG_LABELS[code].name) + '',
-'' + escapeHtml(LANG_LABELS[code].spoken_hint) + '',
-'' + (active ? '✅ Selected' : 'Switch to This Language') + '',
-''
-].join("");
-}).join("");
-return [
-'',
-'Local Language & Dialect Configuration (ETHOS-INTERPRET & ETHOS-VOICE)',
-'ETHOS is built so anyone on Earth can generate, inspect, and run permanent permaweb scripts in their own native language or local dialect—with zero English programming jargon required. Changing your language updates interface labels, voice-recognition locale (SpeechRecognition.lang), text-to-speech readouts, and spoken script trigger examples across all modules.',
-'' + langCards + '',
-''
-].join("");
-}
-function renderAboutPage() {
-return [
-'',
-'About ETHOS EBNF (ethosebnf.com)',
-'ETHOS EBNF is the open-source permaweb script registry, deterministic runtime reference, and live front-end sandbox created by Charles Fox (0x00-GENESIS-FOX). It complements ETHOS Depot (ethosdepot.com) by giving developers, students, auditors, businesses, and governments transparent access to all 161 foundational ETHOS modules and community-authored extensions.',
-'',
-'Vulnerability-Free Non-Recursive Architecture: Every module conforms to ETHOS Primitive Syntax Standard v1.0.0 ([...] <...> ! ^ v) inside a bounded <= 64 KB container on EBNF-IVM-2026, eliminating infinite loops, buffer overflows, and re-entrancy exploits.',
-'Permanent Storage Without Cloud Rent: Scripts pin directly to Arweave v2.9+ (ANS-104) and execute across parallel AO / HyperBEAM compute threads with zero monthly server subscriptions.',
-'Effective Zero-Cost Participation & Lifetime Royalties: Joining via ETHOS Depot converts a nominal £1.00 100% into 100 $ETHOS (£1.00 spendable value)—effectively free entry—and activates Section 4.7 attribution so creators earn ongoing $ETHOS from every action they complete, every action of people and businesses they refer, and every script they produce via voice, text, or scanned input that is accessed, used, or amended by anyone or any business.',
-''
-].join("");
-}
-function renderLegalPage() {
-return [
-'',
-'Legal Framework, Licensing & Regulatory Compliance',
-'',
-'Dual Open-Source & Commercial Shell Licensing (Section 3.1): Core system hooks and 0xCOMMONS / EBNF-LIT-101 modules are licensed under GNU GPLv3 with the Specialized Commercial Shell Exception Clause—allowing enterprises and merchants to deploy custom unbranded front-end shells while keeping core protocol hooks free and open-source.',
-'Unalterable Section 4.7 Creator Attribution: All 161 genesis modules carry permanent creator provenance (Charles Fox / 0x00-GENESIS-FOX), and all community-authored or amended scripts retain cryptographic attribution metadata routing ongoing micro-royalties to their creators.',
-'Pre-Mainnet NDA & Sandbox Boundary: During pre-mainnet staging on GitHub Pages, confidential post-NDA source modules remain gated under ETHOS-NDA-2026-GENESIS until public release, and all simulated transactions execute strictly in ephemeral browser memory with zero real fiat charges or on-chain commitments.',
-'Global Statutory Age & Regulatory Sandbox Compliance (Sections 8.6, 20 & 22): Enforces Zero-Knowledge Age Verification Proofs (ZK-AVP) aligned with US COPPA, EU Digital Services Act / KIDS Act, UK/Australian youth safety mandates, and ILO labor standards, alongside regulatory sandbox compatibility (Canadian Bill C-5 Clean-Technology Infrastructure and EU Regulation 2026/2487 AI Regulatory Sandboxes).',
-''
-].join("");
-}
-function renderPrivacyPage() {
-return [
-'',
-'Privacy, Zero-PII Architecture & Non-Coercive AI Safety',
-'',
-'Zero Personal Data On-Chain (TASK-26): Raw names, birth dates, national IDs, and voice recordings are never stored on Arweave or transmitted to third-party servers. Identity deduplication uses local memory-hard Argon2id + OPRF + SHA-256 commitments with 0 ms plaintext RAM retention.',
-'Zero Trackers, Zero Cookies, Zero External APIs: This portal loads zero third-party analytics, zero ad pixels, and zero external font or QR tracking servers.',
-'Silicon-Layer Non-Coercive AI Enclosure (ETHOS-HUMAN-PRIME): Hardcoded grammar rules prohibit any script from granting AI executive authority, freezing user wallets, restricting travel, or steering human behavior. AI operates strictly as a human-gated Socratic mirror.',
-''
-].join("");
-}
-function renderContactPage() {
-return [
-'',
-'Contact, Founder Direct & Community Support',
-'',
-'Founder & Architecture Inquiries: founder@ethosebnf.com',
-'Permaweb & Production Portals: https://ethosebnf.com (Script Repository) • https://ethosdepot.com (Everyday User & 112-Cohort Portal)',
-'Encrypted Peer Support: Once onboarded on ETHOS, message accredited ETHOS Certified Technical Solutions Consultants (ECTSC) or local neighborhood hubs directly via ETHOS-MAIL or ETHOS-CHAT.',
-''
-].join("");
-}
+    function renderLanguages() {
+      var langItems = Object.keys(LANG_LABELS).map(function(code) {
+        var activeBadge = code === CURRENT_LANG ? ' <strong>(Currently Active)</strong>' : '';
+        return '<li><strong>' + escapeHtml(LANG_LABELS[code].name) + '</strong> (<code>' + escapeHtml(code) + '</code>)' + activeBadge + ' <button type="button" class="btn-small" data-set-lang="' + escapeHtml(code) + '">Switch to This Language</button></li>';
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>Local Language &amp; Dialect Configuration (ETHOS-INTERPRET &amp; ETHOS-VOICE)</h1>',
+        '<p>ETHOS is built so anyone on Earth can generate, inspect, and run EBNF scripts using their own native spoken language, typed text, or scanned handwritten notes—without needing to know English or computer programming.</p>',
+        '<div class="highlight-box"><strong>How Multilingual EBNF Works:</strong> Underlying EBNF syntax primitives (<code>[...] &lt;...&gt; ! ^ v</code>) remain 100% deterministic across every country, while the Human Interface Layer (<code>ETHOS-VOICE</code> &amp; <code>ETHOS-INTERPRET</code>) translates labels, spoken prompts, and natural-language script triggers into your chosen local language locally on your device with zero cloud surveillance.</div>',
+        '<h2>Select Your Preferred Portal &amp; Voice Language</h2>',
+        '<ul>' + langItems + '</ul>',
+        '<div class="cta-row"><a href="#/script/EBNF-STORE-2929" class="btn">View Pilot Script in Selected Language →</a></div>',
+        '</div>'
+      ].join("");
+    }
+    function renderAboutPage() {
+      return [
+        '<div class="card">',
+        '<h1>About ETHOS EBNF Repository (ethosebnf.com)</h1>',
+        '<p>Founded by Charles Fox (<code>0x00-GENESIS-FOX</code>), the ETHOS EBNF Repository is the permanent, open-source technical registry for the <strong>Invariant Virtual Machine (EBNF-IVM-2026)</strong> and all <strong>161 foundational ETHOS-[NAME] modules</strong>.</p>',
+        '<h2>Architectural Principles</h2>',
+        '<ul>',
+        '<li><strong>Non-Recursive, Memory-Safe Execution:</strong> Every script is evaluated as a static, bounded &le; 64 KB mathematical container (<code>[...] &lt;...&gt; ! ^ v</code>), eliminating infinite loops, buffer overflows, and re-entrancy exploits.</li>',
+        '<li><strong>Zero-Cost Permaweb Hosting:</strong> Scripts pinned to Arweave v2.9+ (ANS-104) and executed across AO Mainnet / HyperBEAM compute units operate permanently with zero monthly cloud rent.</li>',
+        '<li><strong>Companion Portal Architecture:</strong> Everyday citizens, merchants, and students onboard and browse the 112 cohort guides at <a href="../web-portal/"><strong>ethosdepot.com</strong></a>, while builders, auditors, and local communities inspect, test, and extend the underlying EBNF blueprints here at <strong>ethosebnf.com</strong>.</li>',
+        '</ul></div>'
+      ].join("");
+    }
+    function renderLegalPage() {
+      return [
+        '<div class="card">',
+        '<h1>Legal Framework, Open-Source Licensing &amp; Regulatory Compliance</h1>',
+        '<ul>',
+        '<li><strong>Dual Open-Source &amp; Enterprise License (GNU GPLv3 + Commercial Shell Exception):</strong> Core EBNF system hooks and <code>0xCOMMONS</code> modules remain permanently free and open-source under GNU GPLv3, while a Commercial Shell Exception permits enterprises to build unbranded internal workflows provided Section 4.7 creator metadata and <code>0xHUMAN-PRIME</code> safety gates remain intact.</li>',
+        '<li><strong>Section 4.7 Creator Attribution &amp; Royalties:</strong> Every script produced via voice, text, or scanned input and uploaded to ETHOS permanently embeds its creator anchor in block metadata—routing ongoing <code>$ETHOS</code> rewards (£0.01 = 1 <code>$ETHOS</code> fixed parity) whenever anyone or any business accesses, uses, or amends the script.</li>',
+        '<li><strong>Confidentiality &amp; Mutual NDA Boundary (<code>ETHOS-NDA-2026-GENESIS</code>):</strong> Prior to public mainnet release (<code>nda_released: false</code>), proprietary post-NDA modules remain gated under Mutual Non-Disclosure protection while open-literacy guides (<code>EBNF-LIT-101</code>) and pilot modules operate in the public commons.</li>',
+        '<li><strong>Global Regulatory &amp; Youth Compliance (<code>ETHOS-GATE</code> &amp; <code>ZK-AVP</code>):</strong> Enforces jurisdiction-specific age thresholds (US COPPA, EU DSA / KIDS Act, UK/AU/ASEAN frameworks) via Zero-Knowledge Age Verification Proofs (<code>ZK-AVP</code>) and supports Clean-Technology and SME regulatory sandboxes (Canadian Bill C-5 &amp; EU Regulation 2026/2487).</li>',
+        '</ul></div>'
+      ].join("");
+    }
+    function renderPrivacypPage() {
+      return [
+        '<div class="card">',
+        '<h1>Privacy, Zero-PII Guarantee &amp; Non-Coercive AI Safety</h1>',
+        '<ul>',
+        '<li><strong>Zero Personal Data On-Chain (<code>TASK-26</code>):</strong> Raw national IDs, birth dates, names, and biometric audio are processed strictly inside the user\'s local hardware secure enclave using memory-hard Argon2id + blinded OPRF + SHA-256 hashing and purged from RAM in 0 milliseconds.</li>',
+        '<li><strong>Hardcoded Non-Coercive AI Enclosure (<code>0xHUMAN-PRIME</code>):</strong> Silicon-layer logit bitmasks physically forbid any script from granting AI models authority to freeze wallets, restrict human travel (<code>ETHOS-SKY</code>), or coerce behavior.</li>',
+        '<li><strong>Zero Trackers, Zero Cookies, Zero Ads:</strong> This portal sets zero tracking cookies, loads zero third-party ad or analytics scripts, and executes all voice/text compilation locally in your browser.</li>',
+        '</ul></div>'
+      ].join("");
+    }
+    function renderContactPage() {
+      return [
+        '<div class="card">',
+        '<h1>Contact, Technical Coordination &amp; Community Support</h1>',
+        '<ul>',
+        '<li><strong>Founder &amp; Protocol Architecture Inquiries:</strong> <code>founder@ethosebnf.com</code> (Permaweb Anchor: <code>genesis.ethos</code> / <code>0x00-GENESIS-FOX</code>).</li>',
+        '<li><strong>Local Neighborhood &amp; Onboarding Support:</strong> Visit <a href="../web-portal/#/contact"><strong>ETHOS Depot Contact &amp; Local Help</strong></a> to connect with regional community organizers, student ambassadors (Cohort 111), or 1:1 parity cash-exchange shops.</li>',
+        '<li><strong>Encrypted Permaweb Messaging:</strong> Once onboarded, message builders and coordinators directly via <code>ETHOS-MAIL</code> (<code>EBNF-MAIL-2933</code>) or <code>ETHOS-CHAT</code> with end-to-end hardware enclave encryption.</li>',
+        '</ul></div>'
+      ].join("");
+    }
 function renderRoute() {
 var rawHash = window.location.hash.replace(/^#/, "") || "/";
 var parts = rawHash.split("?");

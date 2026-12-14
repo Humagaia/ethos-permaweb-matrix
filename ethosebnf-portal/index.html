@@ -543,17 +543,21 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       }
 
       function refreshCart() {
-        var box = document.getElementById("pos-cart-summary");
-        if (!box) return;
-        if (cart.length === 0) {
-          box.innerHTML = 'Cart is empty — click <strong>+ Add to Cart</strong> on any item above.';
-          return;
-        }
+        var sumEl = document.getElementById("cart-summary-text");
+        var ethosEl = document.getElementById("cart-total-ethos");
+        var gbpEl = document.getElementById("cart-total-gbp");
         var totalEthos = cart.reduce(function(acc, it) { return acc + Number(it.price_ethos); }, 0);
         var totalGbp = (totalEthos * 0.01).toFixed(2);
-        box.innerHTML = '<strong>Active Cart (' + cart.length + ' item(s)):</strong> ' +
+        if (ethosEl) ethosEl.textContent = totalEthos;
+        if (gbpEl) gbpEl.textContent = totalGbp;
+        if (!sumEl) return;
+        if (cart.length === 0) {
+          sumEl.innerHTML = 'Cart is empty. Tap "+ Add to Cart" above to test zero-fee checkout.';
+          return;
+        }
+        sumEl.innerHTML = '<strong>Active Cart (' + cart.length + ' item(s)):</strong> ' +
           cart.map(function(c) { return escapeHtml(c.name) + ' (' + c.price_ethos + ')'; }).join(", ") +
-          '<br><strong>Total Due: ' + totalEthos + ' $ETHOS (£' + totalGbp + ' parity) • Card/Platform Fee: 0.00%</strong>';
+          '<br><strong>Card/Platform Fee: 0.00%</strong>';
       }
 
       refreshTable();
@@ -598,36 +602,25 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
         });
       }
 
-      function settleCart(isVoucher) {
-        var rBox = document.getElementById("pos-receipt-box");
+            function settleCart(isVoucher) {
+        var rBox = document.getElementById("pos-receipt-log");
         if (!rBox) return;
+        rBox.style.display = "block";
         if (cart.length === 0) {
-          rBox.innerHTML = '<div class="warn-box">Add at least one item to the cart first.</div>';
+          rBox.textContent = "⚠️ Add at least one item to the cart first.";
           return;
         }
         var totalEthos = cart.reduce(function(acc, it) { return acc + Number(it.price_ethos); }, 0);
         var merchantCredit = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
         var modeLabel = isVoucher ? "ETHOS-VOUCHER (105% Subsistence Bonus)" : "ETHOS-ASSET-FLOW (100% Direct Parity)";
-        rBox.innerHTML = [
-          '<div class="highlight-box">',
-          '<h3>✅ Simulated Permaweb POS Receipt (' + modeLabel + ')</h3>',
-          '<p><strong>Items Settled:</strong> ' + cart.length + ' • <strong>Customer Paid:</strong> ' + totalEthos + ' $ETHOS (£' + (totalEthos * 0.01).toFixed(2) + ')</p>',
-          '<p><strong>Merchant Receives:</strong> <strong>' + merchantCredit + ' $ETHOS (£' + (merchantCredit * 0.01).toFixed(2) + ')</strong> • <strong>Card/SaaS Fee:</strong> £0.00 (0.00%)</p>',
-          '<p style="font-size:0.88rem;color:var(--muted);">Section 4.7 Attribution Micro-Yield routed to creator anchor (<code>0x00-GENESIS-FOX</code>) • Container ready for Arweave ANS-104 bundle.</p>',
-          '</div>'
-        ].join("");
+        rBox.textContent = [
+          "✅ SIMULATED PERMAWEB POS RECEIPT (" + modeLabel + ")",
+          "Items Settled: " + cart.length + " | Customer Paid: " + totalEthos + " $ETHOS (£" + (totalEthos * 0.01).toFixed(2) + ")",
+          "Merchant Receives: " + merchantCredit + " $ETHOS (£" + (merchantCredit * 0.01).toFixed(2) + ") | Card/SaaS Fee: £0.00 (0.00%)",
+          "Section 4.7 Attribution Micro-Yield routed to creator anchor (0x00-GENESIS-FOX) • Ready for Arweave ANS-104 bundle."
+        ].join("\n");
         cart = [];
-        refreshCart();
-      }
-
-      var bStd = document.getElementById("btn-pos-pay-standard");
-      var bVch = document.getElementById("btn-pos-pay-voucher");
-      var bClr = document.getElementById("btn-pos-clear-cart");
-      if (bStd) bStd.addEventListener("click", function() { settleCart(false); });
-      if (bVch) bVch.addEventListener("click", function() { settleCart(true); });
-      if (bClr) bClr.addEventListener("click", function() { cart = []; refreshCart(); document.getElementById("pos-receipt-box").innerHTML = ""; });
-    }
-
+        refre
     function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

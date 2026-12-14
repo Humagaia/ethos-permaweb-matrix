@@ -404,42 +404,11 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
         '<div class="card">',
         '<h1>ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '</h1>',
         '<p>Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.</p>',
-        '<div class="cta-row"><a href="#/scripts" class="btn-small">Show All Active Scripts (' + ALL_SCRIPTS.length + ')</a> <a href="#/contribute" class="btn-small">+ Create or Amend a Script</a></div>',
+                '<div class="cta-row"><a href="#/scripts" class="btn-small">Show All Active Scripts (' + ALL_SCRIPTS.length + ')</a> <a href="#/contribute" class="btn-small">+ Create or Amend a Script</a></div>',
         '</div>',
         '<div class="grid">' + (cards || '<div class="card"><p>No scripts loaded in this category yet. Use <strong>Amend &amp; Upload to Arweave</strong> to add a new script container.</p></div>') + '</div>'
       ].join("");
     }
-function renderScriptsList(queryStr) {
-var selectedCat = "";
-if (queryStr && queryStr.indexOf("cat=") !== -1) {
-selectedCat = decodeURIComponent(queryStr.split("cat=")[1].split("&")[0]);
-}
-var filtered = ALL_SCRIPTS.filter(function(s) {
-return !selectedCat || s.category_id === selectedCat;
-});
-var cards = filtered.map(function(s) {
-var locked = s.nda_gated && !REGISTRY_META.nda_released;
-return [
-'',
-'Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')',
-'' + escapeHtml(s.name) + '',
-'' + escapeHtml(s.summary) + '',
-'Source: ' + escapeHtml(s.source_origin || "Registry") + '',
-'',
-'' + (locked ? 'View Public Spec (NDA Gated)' : 'View Description & EBNF →') + '',
-'Test Live App',
-''
-].join("");
-}).join("");
-return [
-'',
-'ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '',
-'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.',
-'Show All Active Scripts (' + ALL_SCRIPTS.length + ') + Create or Amend a Script',
-'',
-'' + (cards || 'No scripts loaded in this category yet. Use Amend & Upload to Arweave to add a new script container.') + ''
-].join("");
-}
     function renderScriptDetail(scriptId) {
       var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s) {

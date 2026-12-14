@@ -320,20 +320,20 @@
 
     function lintEbnfScript(code) {
       var byteLen = new TextEncoder().encode(code).length;
-var issues = [];
-var hasShell = new RegExp("\x5b[^\x5d]\x5d").test(code);
-var hasPort = /<\s("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
-if (!hasShell || !hasPort) {
-issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
-}
-var lhsMatch = code.match(/^([A-Za-z0-9_]+)\s*=/m);
-if (lhsMatch) {
-var ruleName = lhsMatch[1];
-var rhs = code.slice(code.indexOf("=") + 1);
-if (new RegExp("\b" + ruleName + "\b").test(rhs)) {
-issues.push("Gate 1 (Non-Recursive AST): Rule '" + ruleName + "' is recursive. Loops are forbidden.");
-}
-}
+      var issues = [];
+      var hasShell = /\[[^\]]+\]/.test(code);
+      var hasPort = /<\s*("->"|'->'|->|"<-"|'<-'|<-|"=>"|'=>'|=>)\s*>/.test(code);
+      if (!hasShell || !hasPort) {
+        issues.push('Gate 1 (Syntax): Missing valid [...] Shell Container or < "->" | "<-" | "=>" > Vector Port.');
+      }
+      var lhsMatch = code.match(/^([A-Za-z0-9_]+)\s*=/m);
+      if (lhsMatch) {
+        var ruleName = lhsMatch[1];
+        var rhs = code.slice(code.indexOf("=") + 1);
+        if (new RegExp("\\b" + ruleName + "\\b").test(rhs)) {
+          issues.push("Gate 1 (Non-Recursive AST): Rule '" + ruleName + "' is recursive. Loops are forbidden.");
+        }
+      }
 if (byteLen > 65536) {
 issues.push("Gate 2 (64 KB Stack): Container is " + byteLen.toLocaleString() + " bytes (max 65,536 bytes).");
 }

@@ -132,38 +132,29 @@
         hero_title: "ETHOS EBNF Open-Source Script Repository & Live App Sandbox",
         hero_sub: "Explore natural-language script triggers, inspect bounded 64 KB front-end and back-end EBNF grammars, test live interactive screens, and publish amended scripts to Arweave with permanent Section 4.7 royalties.",
         spoken_hint: "Spoken / Text / Scanned Input Trigger:"
-      },
-      "th-TH": {
-        name: "ภาษาไทย (Thai)",
-        hero_title: "คลังสคริปต์โอเพนซอร์ส ETHOS EBNF และระบบทดสอบแอปสด",
-        hero_sub: "ดูคำสั่งภาษาพูด ข้อความ หรือการสแกนที่สร้างสคริปต์ EBNF ตรวจสอบโค้ดฝั่งหน้าบ้านและหลังบ้าน (64 KB) ทดสอบหน้าจอร้านค้าสด และอัปโหลดสคริปต์ที่ปรับปรุงขึ้นสู่ Arweave พร้อมรับค่าลิขสิทธิ์ถาวรตามมาตรา 4.7",
-        spoken_hint: "คำสั่งเสียง ข้อความ หรือการสแกนที่สร้างสคริปต์:"
-      },
-      "es-ES": {
-        name: "Español (Spanish)",
-        hero_title: "Repositorio de Scripts ETHOS EBNF y Entorno de Pruebas en Vivo",
-        hero_sub: "Explora comandos de voz, texto o escaneo que generan scripts EBNF, inspecciona gramáticas frontend y backend (64 KB), prueba pantallas interactivas en vivo y sube scripts mejorados a Arweave con regalías perpetuas.",
-        spoken_hint: "Entrada de Voz, Texto o Escaneo que Genera el Script:"
-      },
-      "fr-FR": {
-        name: "Français (French)",
-        hero_title: "Référentiel de Scripts ETHOS EBNF et Bac à Sable d'Applications en Direct",
-        hero_sub: "Découvrez les commandes vocales, textuelles ou numérisées générant chaque script EBNF, inspectez les grammaires front-end et back-end (64 Ko), testez les écrans interactifs et publiez vos améliorations sur Arweave.",
-        spoken_hint: "Entrée Vocale, Texte ou Numérisée Générant le Script :"
-      },
-      "de-DE": {
-        name: "Deutsch (German)",
-        hero_title: "ETHOS EBNF Skript-Repository & Live-Anwendungs-Testumgebung",
-        hero_sub: "Erkunden Sie Sprach-, Text- und Scan-Befehle für EBNF-Skripte, prüfen Sie Frontend- und Backend-Grammatiken (64 KB), testen Sie interaktive Oberflächen live und laden Sie verbesserte Skripte auf Arweave hoch.",
-        spoken_hint: "Sprach-, Text- oder Scan-Eingabe zur Skripterstellung:"
-      },
-      "hi-IN": {
-        name: "हिन्दी (Hindi)",
-        hero_title: "ETHOS EBNF ओपन-सोर्स स्क्रिप्ट रिपॉजिटरी और लाइव ऐप सैंडबॉक्स",
-        hero_sub: "आवाज़, टेक्स्ट या स्कैन इनपुट से बनने वाली EBNF स्क्रिप्ट देखें, फ्रंट-एंड और बैक-एंड कोड (64 KB) जांचें, लाइव स्क्रीन का परीक्षण करें और संशोधित स्क्रिप्ट Arweave पर अपलोड करें।",
-        spoken_hint: "स्क्रिप्ट बनाने वाला आवाज़, टेक्स्ट या स्कैन इनपुट:"
       }
     };
+
+    function loadSharedLanguages() {
+      return fetch("./languages.json", { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data || !Array.isArray(data.languages)) return;
+          var sel = document.getElementById("quick-lang-select");
+          if (sel) sel.innerHTML = "";
+          data.languages.forEach(function(item) {
+            LANG_LABELS[item.code] = item;
+            if (sel) {
+              var opt = document.createElement("option");
+              opt.value = item.code;
+              opt.textContent = item.label || item.name || item.code;
+              sel.appendChild(opt);
+            }
+          });
+          if (sel) sel.value = LANG_LABELS[CURRENT_LANG] ? CURRENT_LANG : (data.default_lang || "en-GB");
+        })
+        .catch(function() {});
+    }
 
     function tLabel(key) {
       var pack = LANG_LABELS[CURRENT_LANG] || LANG_LABELS["en-GB"];
@@ -833,10 +824,10 @@ loadAllRegistries();
         '<div class="card">',
         '<h1>Local Language &amp; Dialect Configuration (ETHOS-INTERPRET &amp; ETHOS-VOICE)</h1>',
         '<p>ETHOS is built so anyone on Earth can generate, inspect, and run EBNF scripts using their own native spoken language, typed text, or scanned handwritten notes—without needing to know English or computer programming.</p>',
-        '<div class="highlight-box"><strong>How Multilingual EBNF Works:</strong> Underlying EBNF syntax primitives (<code>[...] &lt;...&gt; ! ^ v</code>) remain 100% deterministic across every country, while the Human Interface Layer (<code>ETHOS-VOICE</code> &amp; <code>ETHOS-INTERPRET</code>) translates labels, spoken prompts, and natural-language script triggers into your chosen local language locally on your device with zero cloud surveillance.</div>',
+      '<div class="highlight-box"><strong>How Multilingual EBNF Works:</strong> Underlying EBNF syntax primitives (<code>[...] &lt;...&gt; ! ^ v</code>) remain 100% deterministic across every country, while the Human Interface Layer (<code>ETHOS-VOICE</code> &amp; <code>ETHOS-INTERPRET</code>) translates labels, spoken prompts, and natural-language script triggers into your chosen local language locally on your device with zero cloud surveillance.</div>',
         '<h2>Select Your Preferred Portal &amp; Voice Language</h2>',
         '<ul>' + langItems + '</ul>',
-        '<div class="cta-row"><a href="#/script/EBNF-STORE-2929" class="btn">View Pilot Script in Selected Language →</a></div>',
+        '<div class="cta-row"><a href="#/scripts" class="btn">Browse Module Directory in Selected Language →</a></div>',
         '</div>'
       ].join("");
     }
@@ -947,7 +938,7 @@ function renderRoute() {
 
     window.addEventListener("hashchange", renderRoute);
     bindGlobalControls();
-    loadAllRegistries();
+    loadSharedLanguages().then(loadAllRegistries);
   </script>
 </body>
 </html>

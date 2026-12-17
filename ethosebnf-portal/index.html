@@ -793,125 +793,131 @@ if (!catMatch) return false;
 if (!searchTerm) return true;
 return JSON.stringify(it).toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1;
 });
-grid.innerHTML = filtered.map(function(it) {
-var realIdx = items.indexOf(it);
-return [
-'',
-'',
-'' + escapeHtml(it.sku) + '',
-'' + escapeHtml(it.badge || getCatEn(it)) + '',
-'',
-'',
-'',
-'' + biText(it.category, showBi) + '',
-'' + biText(it.name, showBi) + '',
-'' + biText(it.description, showBi) + '',
-'',
-'',
-'',
-'' + escapeHtml(it.price_ethos) + ' $ETHOS
-' + formatFiatFromEthos(it.price_ethos) + ' • Stock: ' + escapeHtml(it.stock) + '',
-'+ Add to Bag',
-''
-].join("");
-}).join("") || 'No matching products found.';
-grid.querySelectorAll("[data-sf-add]").forEach(function(btn) {
-btn.addEventListener("click", function() {
-var it = items[Number(btn.getAttribute("data-sf-add"))];
-if (!it) return;
-var existing = cart.find(function(c) { return c.item.sku === it.sku; });
-if (existing) existing.qty += 1;
-else cart.push({ item: it, qty: 1 });
-updateBagUI();
-});
-});
-}
-function updateBagUI() {
-var countEl = document.getElementById("sf-bag-count");
-var runEthosEl = document.getElementById("sf-running-ethos");
-var runFiatEl = document.getElementById("sf-running-fiat");
-var listEl = document.getElementById("sf-bag-items");
-var chkListEl = document.getElementById("sf-checkout-items-list");
-var totEthosEl = document.getElementById("sf-bag-total-ethos");
-var totFiatEl = document.getElementById("sf-bag-total-fiat");
-var chkEthosEl = document.getElementById("sf-chk-total-ethos");
-var chkFiatEl = document.getElementById("sf-chk-total-fiat");
-var chkGbpEl = document.getElementById("sf-chk-total-gbp");
-var totalQty = cart.reduce(function(acc, c) { return acc + c.qty; }, 0);
-var totalEthos = cart.reduce(function(acc, c) { return acc + (Number(c.item.price_ethos) * c.qty); }, 0);
-var fiatStr = formatFiatFromEthos(totalEthos);
-var gbpStr = (totalEthos * 0.01).toFixed(2);
-if (countEl) countEl.textContent = totalQty;
-if (runEthosEl) runEthosEl.textContent = totalEthos;
-if (runFiatEl) runFiatEl.textContent = fiatStr;
-if (totEthosEl) totEthosEl.textContent = totalEthos;
-if (totFiatEl) totFiatEl.textContent = fiatStr;
-if (chkEthosEl) chkEthosEl.textContent = totalEthos;
-if (chkFiatEl) chkFiatEl.textContent = fiatStr;
-if (chkGbpEl) chkGbpEl.textContent = gbpStr;
-if (chkListEl) {
-chkListEl.innerHTML = !cart.length
-? 'Your cart is empty. Return to the storefront to select items.'
-: 'ItemUnit PriceQtyLine Total' +
-cart.map(function(c) {
-var lineEthos = Number(c.item.price_ethos) * c.qty;
-return '' + biText(c.item.name, showBi) + '' + c.item.price_ethos + ' $ETHOS (' + formatFiatFromEthos(c.item.price_ethos) + ')' + c.qty + '' + lineEthos + ' $ETHOS (' + formatFiatFromEthos(lineEthos) + ')';
-}).join("") + '';
-}
-if (!listEl) return;
-if (!cart.length) {
-listEl.innerHTML = 'Your shopping bag is empty.';
-return;
-}
-listEl.innerHTML = cart.map(function(c, idx) {
-return [
-'',
-'' + biText(c.item.name, showBi) + '
-' + c.item.price_ethos + ' $ETHOS (' + formatFiatFromEthos(c.item.price_ethos) + ') × ' + c.qty + '',
-'',
-'- ',
-'+',
-''
-].join("");
-}).join("");
-listEl.querySelectorAll("[data-bag-dec]").forEach(function(b) {
-b.addEventListener("click", function() {
-var i = Number(b.getAttribute("data-bag-dec"));
-cart[i].qty -= 1;
-if (cart[i].qty <= 0) cart.splice(i, 1);
-updateBagUI();
-});
-});
-listEl.querySelectorAll("[data-bag-inc]").forEach(function(b) {
-b.addEventListener("click", function() {
-cart[Number(b.getAttribute("data-bag-inc"))].qty += 1;
-updateBagUI();
-});
-});
-}
-function settleBag(isVoucher) {
-var rOut = document.getElementById("sf-receipt-out");
-var rChk = document.getElementById("sf-chk-receipt-out");
-if (!cart.length) {
-var emptyMsg = "⚠️ Add at least one item to your bag first.";
-if (rOut) { rOut.style.display = "block"; rOut.textContent = emptyMsg; }
-if (rChk) { rChk.style.display = "block"; rChk.textContent = emptyMsg; }
-return;
-}
-var totalEthos = cart.reduce(function(acc, c) { return acc + (Number(c.item.price_ethos) * c.qty); }, 0);
-var credited = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
-var receiptTxt = [
-"✅ SOVEREIGN STOREFRONT RECEIPT (" + (isVoucher ? "ETHOS-VOUCHER 105%" : "ETHOS-ASSET-FLOW 100%") + ")",
-"Customer Paid: " + totalEthos + " $ETHOS (" + formatFiatFromEthos(totalEthos) + ")",
-"Merchant Settled: " + credited + " $ETHOS (" + formatFiatFromEthos(credited) + ") | Card Fee: £0.00",
-"Creator Attribution (Section 4.7): " + (s.creator || "0x00-GENESIS-FOX")
-].join("\n");
-if (rOut) { rOut.style.display = "block"; rOut.textContent = receiptTxt; }
-if (rChk) { rChk.style.display = "block"; rChk.textContent = receiptTxt; }
-cart = [];
-updateBagUI();
-}
-var drawer = document.getElementById("sf-cart-drawer");
+        grid.innerHTML = filtered.map(function(it) {
+          var realIdx = items.indexOf(it);
+          return [
+            '<div class="sf-prod-card">',
+            '<div class="sf-prod-banner" style="background:' + escapeHtml(primaryColor) + ';">',
+            '<span>' + escapeHtml(it.sku) + '</span>',
+            '<span style="background:rgba(255,255,255,0.2);padding:0.2rem 0.6rem;border-radius:999px;font-size:0.78rem;">' + escapeHtml(it.badge || getCatEn(it)) + '</span>',
+            '</div>',
+            '<div class="sf-prod-body">',
+            '<div>',
+            '<div style="font-size:0.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;">' + biText(it.category, showBi) + '</div>',
+            '<h3 style="margin:0.25rem 0 0.45rem;">' + biText(it.name, showBi) + '</h3>',
+            '<p style="font-size:0.9rem;color:var(--muted);">' + biText(it.description, showBi) + '</p>',
+            '</div>',
+            '<div>',
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin:0.75rem 0;">',
+            '<div><strong style="font-size:1.15rem;">' + escapeHtml(it.price_ethos) + ' $ETHOS</strong><br><span style="font-size:0.84rem;color:var(--muted);">' + formatFiatFromEthos(it.price_ethos) + ' • Stock: ' + escapeHtml(it.stock) + '</span></div>',
+            '<button type="button" class="btn btn-accent" data-sf-add="' + realIdx + '">+ Add to Bag</button>',
+            '</div></div></div></div>'
+          ].join("");
+        }).join("") || '<div class="card"><p>No matching products found.</p></div>';
+
+        grid.querySelectorAll("[data-sf-add]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var it = items[Number(btn.getAttribute("data-sf-add"))];
+            if (!it) return;
+            var existing = cart.find(function(c) { return c.item.sku === it.sku; });
+            if (existing) existing.qty += 1;
+            else cart.push({ item: it, qty: 1 });
+            updateBagUI();
+          });
+        });
+      }
+
+      function updateBagUI() {
+        var countEl = document.getElementById("sf-bag-count");
+        var runEthosEl = document.getElementById("sf-running-ethos");
+        var runFiatEl = document.getElementById("sf-running-fiat");
+        var listEl = document.getElementById("sf-bag-items");
+        var chkListEl = document.getElementById("sf-checkout-items-list");
+        var totEthosEl = document.getElementById("sf-bag-total-ethos");
+        var totFiatEl = document.getElementById("sf-bag-total-fiat");
+        var chkEthosEl = document.getElementById("sf-chk-total-ethos");
+        var chkFiatEl = document.getElementById("sf-chk-total-fiat");
+        var chkGbpEl = document.getElementById("sf-chk-total-gbp");
+
+        var totalQty = cart.reduce(function(acc, c) { return acc + c.qty; }, 0);
+        var totalEthos = cart.reduce(function(acc, c) { return acc + (Number(c.item.price_ethos) * c.qty); }, 0);
+        var fiatStr = formatFiatFromEthos(totalEthos);
+        var gbpStr = (totalEthos * 0.01).toFixed(2);
+
+        if (countEl) countEl.textContent = totalQty;
+        if (runEthosEl) runEthosEl.textContent = totalEthos;
+        if (runFiatEl) runFiatEl.textContent = fiatStr;
+        if (totEthosEl) totEthosEl.textContent = totalEthos;
+        if (totFiatEl) totFiatEl.textContent = fiatStr;
+        if (chkEthosEl) chkEthosEl.textContent = totalEthos;
+        if (chkFiatEl) chkFiatEl.textContent = fiatStr;
+        if (chkGbpEl) chkGbpEl.textContent = gbpStr;
+
+        if (chkListEl) {
+          chkListEl.innerHTML = !cart.length
+            ? '<div class="warn-box">Your cart is empty. Return to the storefront to select items.</div>'
+            : '<table class="pos-table"><thead><tr><th>Item</th><th>Unit Price</th><th>Qty</th><th>Line Total</th></tr></thead><tbody>' +
+              cart.map(function(c) {
+                var lineEthos = Number(c.item.price_ethos) * c.qty;
+                return '<tr><td>' + biText(c.item.name, showBi) + '</td><td>' + c.item.price_ethos + ' $ETHOS (' + formatFiatFromEthos(c.item.price_ethos) + ')</td><td>' + c.qty + '</td><td><strong>' + lineEthos + ' $ETHOS (' + formatFiatFromEthos(lineEthos) + ')</strong></td></tr>';
+              }).join("") + '</tbody></table>';
+        }
+
+        if (!listEl) return;
+        if (!cart.length) {
+          listEl.innerHTML = '<p style="color:var(--muted);">Your shopping bag is empty.</p>';
+          return;
+        }
+        listEl.innerHTML = cart.map(function(c, idx) {
+          return [
+            '<div style="border-bottom:1px solid var(--border);padding:0.65rem 0;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">',
+            '<div><strong>' + biText(c.item.name, showBi) + '</strong><br><span style="font-size:0.85rem;color:var(--muted);">' + c.item.price_ethos + ' $ETHOS (' + formatFiatFromEthos(c.item.price_ethos) + ') × ' + c.qty + '</span></div>',
+            '<div>',
+            '<button type="button" class="btn-small" data-bag-dec="' + idx + '">-</button> ',
+            '<button type="button" class="btn-small" data-bag-inc="' + idx + '">+</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+        listEl.querySelectorAll("[data-bag-dec]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            var i = Number(b.getAttribute("data-bag-dec"));
+            cart[i].qty -= 1;
+            if (cart[i].qty <= 0) cart.splice(i, 1);
+            updateBagUI();
+          });
+        });
+        listEl.querySelectorAll("[data-bag-inc]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            cart[Number(b.getAttribute("data-bag-inc"))].qty += 1;
+            updateBagUI();
+          });
+        });
+      }
+
+      function settleBag(isVoucher) {
+        var rOut = document.getElementById("sf-receipt-out");
+        var rChk = document.getElementById("sf-chk-receipt-out");
+        if (!cart.length) {
+          var emptyMsg = "⚠️ Add at least one item to your bag first.";
+          if (rOut) { rOut.style.display = "block"; rOut.textContent = emptyMsg; }
+          if (rChk) { rChk.style.display = "block"; rChk.textContent = emptyMsg; }
+          return;
+        }
+        var totalEthos = cart.reduce(function(acc, c) { return acc + (Number(c.item.price_ethos) * c.qty); }, 0);
+        var credited = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
+        var receiptTxt = [
+          "✅ SOVEREIGN STOREFRONT RECEIPT (" + (isVoucher ? "ETHOS-VOUCHER 105%" : "ETHOS-ASSET-FLOW 100%") + ")",
+          "Customer Paid: " + totalEthos + " $ETHOS (" + formatFiatFromEthos(totalEthos) + ")",
+          "Merchant Settled: " + credited + " $ETHOS (" + formatFiatFromEthos(credited) + ") | Card Fee: £0.00",
+          "Creator Attribution (Section 4.7): " + (s.creator || "0x00-GENESIS-FOX")
+        ].join("\\n");
+        if (rOut) { rOut.style.display = "block"; rOut.textContent = receiptTxt; }
+        if (rChk) { rChk.style.display = "block"; rChk.textContent = receiptTxt; }
+        cart = [];
+        updateBagUI();
+      }
+
+      var drawer = document.getElementById("sf-cart-drawer");
 function openCheckoutScreen() {
 var sfBody = document.getElementById("sf-storefront-body");
 var chkScreen = document.getElementById("sf-checkout-screen");

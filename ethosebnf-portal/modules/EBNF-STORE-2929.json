@@ -1,0 +1,52 @@
+{
+  "id": "EBNF-STORE-2929",
+  "module_num": 97,
+  "anchor": "0xSTORE2929",
+  "name": "ETHOS-STORE",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 1 Pilot • Sovereign Storefront",
+  "nda_gated": false,
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Connects local shop inventories directly to immutable Arweave storage blocks with zero cloud fees or card fees, providing instant merchant settlement at £0.01 = 1 $ETHOS parity.",
+  "native_language_triggers": {
+    "en-GB": "ETHOS, open my zero-fee community storefront and point-of-sale terminal.",
+    "th-TH": "ETHOS เปิดหน้าร้านค้าชุมชนปลอดค่าธรรมเนียมและระบบขายหน้าร้านของฉัน",
+    "es-ES": "ETHOS, abre mi tienda comunitaria sin comisiones y mi terminal punto de venta.",
+    "fr-FR": "ETHOS, ouvre ma boutique communautaire sans frais et mon terminal de point de vente.",
+    "de-DE": "ETHOS, öffne meinen gebührenfreien Gemeinschaftsladen und mein Kassenterminal.",
+    "hi-IN": "ETHOS, मेरा शून्य-शुल्क सामुदायिक स्टोरफ्रंट और पॉइंट-ऑफ़-सेल टर्मिनल खोलें।"
+  },
+  "frontend_ebnf": "(* User-Facing Front-End EBNF — Human Interface Layer (HIL) *)\n(* Module: EBNF-STORE-2929 | Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Storefront_HIL =\n    [ \"STORE_INIT:0xSTORE2929|PARITY:GBP_0.01_EQ_1_ETHOS|CARD_FEE:0.00%\" ]\n    < \"->\" >\n    [ \"RENDER_CATALOG:Local_Shop_Inventory|VOICE_QUICK_ADD:EBNF-VOICE-102\" ]\n    < \"->\" >\n    [ \"CART_CHECKOUT:ETHOS-ASSET-FLOW|VOUCHER_BONUS:105%\" ]\n    < \"->\" >\n    [ \"DISPLAY_RECEIPT:Instant_Settlement|ZERO_TRACKERS\" ] ;",
+  "backend_ebnf": "(* Core Uncompiled Back-End EBNF — AO / HyperBEAM Runtime *)\n(* Module: EBNF-STORE-2929 | Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Storefront_Core =\n    [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|CREATOR:0x00-GENESIS-FOX\" ]\n    < \"=>\" >\n    [ \"VERIFY_INVARIANT:Zero_Cloud_Host_Dependency|STACK_LIMIT:65536_BYTES\" ]\n    < \"=>\" >\n    [ \"SETTLE_LEDGER:100%_Direct_Merchant_Par|ATTRIBUTION_YIELD:Section_4.7\" ]\n    < \"=>\" >\n    [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Block\" ] ;",
+  "ui_schema": {
+    "app_type": "pos_storefront",
+    "store_name": "ETHOS Sovereign Community Storefront (Pilot #97)",
+    "merchant_anchor": "0xTEST_SHOP_001",
+    "items": [
+      {
+        "sku": "SKU-001",
+        "name": "Local Farm Organic Honey (350g)",
+        "price_ethos": 250,
+        "stock": 24
+      },
+      {
+        "sku": "SKU-002",
+        "name": "Artisan Sourdough Loaf",
+        "price_ethos": 180,
+        "stock": 15
+      },
+      {
+        "sku": "SKU-003",
+        "name": "Fresh Free-Range Eggs (Box of 6)",
+        "price_ethos": 150,
+        "stock": 30
+      },
+      {
+        "sku": "SKU-004",
+        "name": "Community Roasted Coffee Beans (250g)",
+        "price_ethos": 320,
+        "stock": 18
+      }
+    ]
+  }
+}

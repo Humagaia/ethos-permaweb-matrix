@@ -1,13 +1,29 @@
+{
+  "nda_released": false,
+  "production_cutover_url": "https://ethosebnf.com",
+  "companion_portal_url": "https://ethosdepot.com",
+  "arweave_graphql_endpoint": "https://arweave.net",
+  "arweave_app_tag": "ETHOS-EBNF-SCRIPT",
+  "categories": [
+    {
+      "id": "CAT-D",
+      "name": "Sovereign Commerce, Storefronts & Point-of-Sale",
+      "count": 14
+    }
+  ],
+  "scripts": [
     {
       "module_num": 97,
       "id": "EBNF-STORE-2929",
       "anchor": "0xSTORE2929",
       "name": "ETHOS-STORE",
       "category_id": "CAT-D",
-      "dependency_tier": "Tier 1 Pilot",
+      "dependency_tier": "Tier 1 Pilot • Sovereign Storefront",
       "nda_gated": false,
       "status": "active",
       "module_file": "./modules/EBNF-STORE-2929.json",
       "creator": "Charles_Fox_0x00-GENESIS-FOX",
-      "summary": "Zero-fee community storefront and point-of-sale module."
+      "summary": "Connects local shop inventories directly to immutable Arweave storage blocks with zero cloud fees or card fees, providing instant merchant settlement at £0.01 = 1 $ETHOS parity."
     }
+  ]
+}

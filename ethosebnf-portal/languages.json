@@ -1,39 +1,220 @@
 {
-  "default_lang": "en-GB",
-  "languages": [
-    {
-      "code": "en-GB",
-      "label": "🌐 English (UK/Global)",
-      "name": "English (UK / Global)",
+  "default_locale": "en-GB",
+  "base_languages": {
+    "en": {
+      "name": "English",
       "hero_title": "ETHOS EBNF Open-Source Script Repository & Live App Sandbox",
       "hero_sub": "Explore natural-language script triggers, inspect bounded 64 KB front-end and back-end EBNF grammars, test live interactive screens, and publish amended scripts to Arweave with permanent Section 4.7 royalties.",
       "spoken_hint": "Spoken / Text / Scanned Input Trigger:"
     },
-    {
-      "code": "th-TH",
-      "label": "🌐 ภาษาไทย (Thai)",
-      "name": "ภาษาไทย (Thai)",
-      "hero_title": "คลังสคริปต์โอเพนซอร์ส ETHOS EBNF และระบบทดสอบแอปสด",
-      "hero_sub": "ดูคำสั่งภาษาพูด ข้อความ หรือการสแกนที่สร้างสคริปต์ EBNF ตรวจสอบโค้ดฝั่งหน้าบ้านและหลังบ้าน (64 KB) ทดสอบหน้าจอร้านค้าสด และอัปโหลดสคริปต์ที่ปรับปรุงขึ้นสู่ Arweave พร้อมรับค่าลิขสิทธิ์ถาวรตามมาตรา 4.7",
-      "spoken_hint": "คำสั่งเสียง ข้อความ หรือการสแกนที่สร้างสคริปต์:"
-    },
-    {
-      "code": "es-ES",
-      "label": "🌐 Español (Spanish)",
+    "es": {
       "name": "Español (Spanish)",
       "hero_title": "Repositorio de Scripts ETHOS EBNF y Entorno de Pruebas en Vivo",
       "hero_sub": "Explora comandos de voz, texto o escaneo que generan scripts EBNF, inspecciona gramáticas frontend y backend (64 KB), prueba pantallas interactivas en vivo y sube scripts mejorados a Arweave con regalías perpetuas.",
       "spoken_hint": "Entrada de Voz, Texto o Escaneo que Genera el Script:"
     },
-    {
-      "code": "fr-FR",
-      "label": "🌐 Français (French)",
+    "zh": {
+      "name": "中文 (Chinese)",
+      "hero_title": "ETHOS EBNF 开源脚本库与实时应用沙盒",
+      "hero_sub": "探索自然语言脚本触发器，检查有界 64 KB 前端和后端 EBNF 语法，测试实时交互界面，并将修改后的脚本发布到 Arweave 以获得永久第 4.7 条版税。",
+      "spoken_hint": "语音 / 文本 / 扫描输入触发指令："
+    },
+    "ar": {
+      "name": "العربية (Arabic)",
+      "hero_title": "مستودع نصوص ETHOS EBNF مفتوح المصدر وبيئة التطبيقات الحية",
+      "hero_sub": "استكشف مشغلات النصوص باللغة الطبيعية، وافحص قواعد EBNF الأمامية والخلفية (64 كيلوبايت)، واختبر الشاشات التفاعلية مباشرة، وانشر النصوص المعدلة على Arweave.",
+      "spoken_hint": "إدخال الصوت أو النص أو المسح الضوئي المنشئ للنص:"
+    },
+    "fr": {
       "name": "Français (French)",
       "hero_title": "Référentiel de Scripts ETHOS EBNF et Bac à Sable d'Applications en Direct",
       "hero_sub": "Découvrez les commandes vocales, textuelles ou numérisées générant chaque script EBNF, inspectez les grammaires front-end et back-end (64 Ko), testez les écrans interactifs et publiez vos améliorations sur Arweave.",
       "spoken_hint": "Entrée Vocale, Texte ou Numérisée Générant le Script :"
     },
-    {
+    "pt": {
+      "name": "Português (Portuguese)",
+      "hero_title": "Repositório de Scripts ETHOS EBNF e Sandbox de Aplicativos ao Vivo",
+      "hero_sub": "Explore gatilhos de scripts em linguagem natural, inspecione gramáticas EBNF front-end e back-end (64 KB), teste telas interativas ao vivo e publique scripts na Arweave.",
+      "spoken_hint": "Entrada de Voz, Texto ou Digitalização que Gera o Script:"
+    },
+    "de": {
+      "name": "Deutsch (German)",
+      "hero_title": "ETHOS EBNF Skript-Repository & Live-Anwendungs-Testumgebung",
+      "hero_sub": "Erkunden Sie Sprach-, Text- und Scan-Befehle für EBNF-Skripte, prüfen Sie Frontend- und Backend-Grammatiken (64 KB), testen Sie interaktive Oberflächen live und laden Sie verbesserte Skripte auf Arweave hoch.",
+      "spoken_hint": "Sprach-, Text- oder Scan-Eingabe zur Skripterstellung:"
+    },
+    "hi": {
+      "name": "हिन्दी (Hindi)",
+      "hero_title": "ETHOS EBNF ओपन-सोर्स स्क्रिप्ट रिपॉजिटरी और लाइव ऐप सैंडबॉक्स",
+      "hero_sub": "आवाज़, टेक्स्ट या स्कैन इनपुट से बनने वाली EBNF स्क्रिप्ट देखें, फ्रंट-एंड और बैक-एंड कोड (64 KB) जांचें, लाइव स्क्रीन का परीक्षण करें और संशोधित स्क्रिप्ट Arweave पर अपलोड करें।",
+      "spoken_hint": "स्क्रिप्ट बनाने वाला आवाज़, टेक्स्ट या स्कैन इनपुट:"
+    },
+    "ur": {
+      "name": "اردو (Urdu)",
+      "hero_title": "ETHOS EBNF اوپن سورس اسکرپٹ ریپوزٹری اور لائیو ایپ سینڈ باکس",
+      "hero_sub": "قدرتی زبان کے اسکرپٹ ٹرگرز دریافت کریں، 64 KB فرنٹ اینڈ اور بیک اینڈ EBNF گرامر کا معائنہ کریں، لائیو اسکرینز آزمائیں اور Arweave پر اپ لوڈ کریں۔",
+      "spoken_hint": "اسکرپٹ بنانے والا صوتی، تحریری یا اسکین ان پٹ:"
+    },
+    "ms": {
+      "name": "Bahasa Melayu / Indonesia",
+      "hero_title": "Repositori Skrip Sumber Terbuka ETHOS EBNF & Kotak Pasir Aplikasi Langsung",
+      "hero_sub": "Terokai pencetus skrip bahasa semula jadi, periksa tatabahasa EBNF bahagian hadapan dan belakang (64 KB), uji skrin interaktif langsung, dan terbitkan skrip ke Arweave.",
+      "spoken_hint": "Input Suara / Teks / Imbasan Pencetus Skrip:"
+    },
+    "ru": {
+      "name": "Русский (Russian)",
+      "hero_title": "Репозиторий скриптов ETHOS EBNF с открытым исходным кодом",
+      "hero_sub": "Изучайте голосовые и текстовые триггеры скриптов, проверяйте грамматики EBNF (64 КБ), тестируйте интерактивные экраны и публикуйте скрипты в Arweave.",
+      "spoken_hint": "Голосовой, текстовый или сканированный ввод для создания скрипта:"
+    },
+    "nl": {
+      "name": "Nederlands (Dutch)",
+      "hero_title": "ETHOS EBNF Open-Source Scriptrepository & Live App-Sandbox",
+      "hero_sub": "Verken natuurlijke-taaltriggers, inspecteer begrensde 64 KB front-end en back-end EBNF-grammatica's, test interactieve schermen live en publiceer scripts op Arweave.",
+      "spoken_hint": "Spraak-, tekst- of scaninvoer die het script activeert:"
+    },
+    "ko": {
+      "name": "한국어 (Korean)",
+      "hero_title": "ETHOS EBNF 오픈소스 스크립트 저장소 및 라이브 앱 샌드박스",
+      "hero_sub": "자연어 스크립트 트리거를 탐색하고, 64KB 프론트엔드 및 백엔드 EBNF 문법을 검사하며, 실시간 대화형 화면을 테스트하고 Arweave에 게시하세요.",
+      "spoken_hint": "스크립트를 생성하는 음성 / 텍스트 / 스캔 입력:"
+    },
+    "ta": {
+      "name": "தமிழ் (Tamil)",
+      "hero_title": "ETHOS EBNF திறந்த மூல ஸ்கிரிப்ட் களஞ்சியம் & நேரடி செயலி சோதனை",
+      "hero_sub": "இயற்கை மொழி தூண்டுதல்களை ஆராயுங்கள், 64 KB EBNF இலக்கணங்களைச் சரிபார்த்து, நேரடி திரைகளைச் சோதித்து Arweave-இல் வெளியிடுங்கள்.",
+      "spoken_hint": "ஸ்கிரிப்டை உருவாக்கும் குரல் / உரை / ஸ்கேன் உள்ளீடு:"
+    },
+    "sw": {
+      "name": "Kiswahili (Swahili)",
+      "hero_title": "Hifadhi ya Hati Huria ya ETHOS EBNF na Mazingira ya Majaribio",
+      "hero_sub": "Gundua vichochezi vya lugha asilia, kagua sarufi za EBNF za KB 64, jaribu skrini shirikishi moja kwa moja, na uchapishe kwenye Arweave.",
+      "spoken_hint": "Ingizo la Sauti / Maandishi / Skani Linalounda Hati:"
+    },
+    "it": {
+      "name": "Italiano (Italian)",
+      "hero_title": "Repository di Script Open-Source ETHOS EBNF e Sandbox Live",
+      "hero_sub": "Esplora i trigger in linguaggio naturale, ispeziona le grammatiche EBNF front-end e back-end (64 KB), testa le schermate interattive e pubblica su Arweave.",
+      "spoken_hint": "Input Vocale, Testuale o Scansionato che Genera lo Script:"
+    },
+    "th": {
+      "name": "ภาษาไทย (Thai)",
+      "hero_title": "คลังสคริปต์โอเพนซอร์ส ETHOS EBNF และระบบทดสอบแอปสด",
+      "hero_sub": "ดูคำสั่งภาษาพูด ข้อความ หรือการสแกนที่สร้างสคริปต์ EBNF ตรวจสอบโค้ดฝั่งหน้าบ้านและหลังบ้าน (64 KB) ทดสอบหน้าจอร้านค้าสด และอัปโหลดสคริปต์ที่ปรับปรุงขึ้นสู่ Arweave พร้อมรับค่าลิขสิทธิ์ถาวรตามมาตรา 4.7",
+      "spoken_hint": "คำสั่งเสียง ข้อความ หรือการสแกนที่สร้างสคริปต์:"
+    },
+    "ja": {
+      "name": "日本語 (Japanese)",
+      "hero_title": "ETHOS EBNF オープンソース・スクリプトリポジトリ＆ライブアプリ環境",
+      "hero_sub": "自然言語トリガーの探索、64KB制限のフロントエンド・バックエンドEBNF構文の検証、ライブ画面のテスト、Arweaveへの公開が可能です。",
+      "spoken_hint": "スクリプトを生成する音声・テキスト・スキャン入力："
+    },
+    "vi": {
+      "name": "Tiếng Việt (Vietnamese)",
+      "hero_title": "Kho Mã Nguồn Mở ETHOS EBNF & Môi Trường Thử Nghiệm Trực Tiếp",
+      "hero_sub": "Khám phá trình kích hoạt ngôn ngữ tự nhiên, kiểm tra ngữ pháp EBNF 64 KB, thử nghiệm màn hình tương tác trực tiếp và xuất bản lên Arweave.",
+      "spoken_hint": "Đầu vào Giọng nói / Văn bản / Quét tạo Tập lệnh:"
+    },
+    "pl": {
+      "name": "Polski (Polish)",
+      "hero_title": "Repozytorium Skryptów Open-Source ETHOS EBNF i Piaskownica Aplikacji",
+      "hero_sub": "Przeglądaj wyzwalacze języka naturalnego, sprawdzaj gramatyki EBNF (64 KB), testuj interaktywne ekrany na żywo i publikuj skrypty w sieci Arweave.",
+      "spoken_hint": "Polecenie głosowe, tekstowe lub skan generujący skrypt:"
+    },
+    "sv": {
+      "name": "Svenska (Swedish)",
+      "hero_title": "ETHOS EBNF Skriptarkiv med Öppen Källkod & Live-Testmiljö",
+      "hero_sub": "Utforska naturliga språkutlösare, granska 64 KB EBNF-grammatiker, testa interaktiva skärmar live och publicera på Arweave.",
+      "spoken_hint": "Röst-, text- eller skanningsinmatning som skapar skriptet:"
+    },
+    "da": {
+      "name": "Dansk (Danish)",
+      "hero_title": "ETHOS EBNF Open-Source Scriptarkiv & Live App-Sandkasse",
+      "hero_sub": "Udforsk naturlige sprogudløsere, inspicer 64 KB EBNF-grammatikker, test interaktive skærme live og udgiv på Arweave.",
+      "spoken_hint": "Tale-, tekst- eller scanningsinput der opretter scriptet:"
+    },
+    "tr": {
+      "name": "Türkçe (Turkish)",
+      "hero_title": "ETHOS EBNF Açık Kaynak Komut Dosyası Deposu ve Canlı Uygulama Ortamı",
+      "hero_sub": "Doğal dil tetikleyicilerini keşfedin, 64 KB EBNF dilbilgilerini inceleyin, etkileşimli ekranları canlı test edin ve Arweave üzerinde yayınlayın.",
+      "spoken_hint": "Komut Dosyasını Oluşturan Ses / Metin / Tarama Girişi:"
+    },
+    "bn": {
+      "name": "বাংলা (Bengali)",
+      "hero_title": "ETHOS EBNF ওপেন-সোর্স স্ক্রিপ্ট রিপোজিটরি এবং লাইভ অ্যাপ স্যান্ডবক্স",
+      "hero_sub": "প্রাকৃতিক ভাষার ট্রিগার দেখুন, ৬৪ কেবি ফ্রন্ট-এন্ড ও ব্যাক-এন্ড EBNF ব্যাকরণ পরীক্ষা করুন এবং Arweave-এ প্রকাশ করুন।",
+      "spoken_hint": "স্ক্রিপ্ট তৈরির ভয়েস / টেক্সট / স্ক্যান ইনপুট:"
+    },
+    "tl": {
+      "name": "Tagalog / Filipino",
+      "hero_title": "ETHOS EBNF Open-Source Script Repository at Live App Sandbox",
+      "hero_sub": "Tuklasin ang mga natural-language trigger, suriin ang 64 KB EBNF grammar, subukan ang mga live screen, at i-publish sa Arweave.",
+      "spoken_hint": "Boses / Teksto / Scan na Input na Lumilikha ng Script:"
+    }
+  },
+  "locales": [
+    { "code": "en-GB", "base": "en", "group": "English", "label": "🌐 English (UK)", "name": "English (United Kingdom)" },
+    { "code": "en-US", "base": "en", "group": "English", "label": "🌐 English (US)", "name": "English (United States)" },
+    { "code": "en-CA", "base": "en", "group": "English", "label": "🌐 English (Canada)", "name": "English (Canada)" },
+{ "code": "en-AU", "base": "en", "group": "English", "label": "🌐 English (Australia)", "name": "English (Australia)" },
+{ "code": "en-NZ", "base": "en", "group": "English", "label": "🌐 English (New Zealand)", "name": "English (New Zealand)" },
+{ "code": "en-IN", "base": "en", "group": "English", "label": "🌐 English (India)", "name": "English (India)" },
+{ "code": "en-SG", "base": "en", "group": "English", "label": "🌐 English (Singapore)", "name": "English (Singapore)" },
+{ "code": "en-ZA", "base": "en", "group": "English", "label": "🌐 English (South Africa)", "name": "English (South Africa)" },
+{ "code": "es-ES", "base": "es", "group": "Español", "label": "🌐 Español (España)", "name": "Español (España)" },
+{ "code": "es-MX", "base": "es", "group": "Español", "label": "🌐 Español (México)", "name": "Español (México)" },
+{ "code": "es-AR", "base": "es", "group": "Español", "label": "🌐 Español (Argentina)", "name": "Español (Argentina)" },
+{ "code": "es-CO", "base": "es", "group": "Español", "label": "🌐 Español (Colombia)", "name": "Español (Colombia)" },
+{ "code": "es-CL", "base": "es", "group": "Español", "label": "🌐 Español (Chile)", "name": "Español (Chile)" },
+{ "code": "es-PE", "base": "es", "group": "Español", "label": "🌐 Español (Perú)", "name": "Español (Perú)" },
+{ "code": "es-US", "base": "es", "group": "Español", "label": "🌐 Español (EE. UU.)", "name": "Español (Estados Unidos)" },
+{ "code": "zh-Hans-CN", "base": "zh", "group": "中文", "label": "🌐 中文 (简体 · 中国)", "name": "中文 (简体 · 中国大陆)" },
+{ "code": "zh-Hans-SG", "base": "zh", "group": "中文", "label": "🌐 中文 (简体 · 新加坡)", "name": "中文 (简体 · 新加坡)" },
+{ "code": "zh-Hant-TW", "base": "zh", "group": "中文", "label": "🌐 中文 (繁體 · 台灣)", "name": "中文 (繁體 · 台灣)", "hero_title": "ETHOS EBNF 開源腳本庫與即時應用沙盒" },
+{ "code": "zh-Hant-HK", "base": "zh", "group": "中文", "label": "🌐 中文 (繁體 · 香港)", "name": "中文 (繁體 · 香港)", "hero_title": "ETHOS EBNF 開源腳本庫與即時應用沙盒" },
+{ "code": "ar-SA", "base": "ar", "group": "العربية", "label": "🌐 العربية (السعودية)", "name": "العربية (المملكة العربية السعودية)" },
+{ "code": "ar-AE", "base": "ar", "group": "العربية", "label": "🌐 العربية (الإمارات)", "name": "العربية (الإمارات العربية المتحدة)" },
+{ "code": "ar-EG", "base": "ar", "group": "العربية", "label": "🌐 العربية (مصر)", "name": "العربية (مصر)" },
+{ "code": "ar-MA", "base": "ar", "group": "العربية", "label": "🌐 العربية (المغرب)", "name": "العربية (المغرب)" },
+{ "code": "fr-FR", "base": "fr", "group": "Français", "label": "🌐 Français (France)", "name": "Français (France)" },
+{ "code": "fr-CA", "base": "fr", "group": "Français", "label": "🌐 Français (Canada)", "name": "Français (Canada / Québec)" },
+{ "code": "fr-BE", "base": "fr", "group": "Français", "label": "🌐 Français (Belgique)", "name": "Français (Belgique)" },
+{ "code": "fr-CH", "base": "fr", "group": "Français", "label": "🌐 Français (Suisse)", "name": "Français (Suisse)" },
+{ "code": "fr-SN", "base": "fr", "group": "Français", "label": "🌐 Français (Sénégal)", "name": "Français (Sénégal)" },
+{ "code": "pt-BR", "base": "pt", "group": "Português", "label": "🌐 Português (Brasil)", "name": "Português (Brasil)" },
+{ "code": "pt-PT", "base": "pt", "group": "Português", "label": "🌐 Português (Portugal)", "name": "Português (Portugal)" },
+{ "code": "pt-AO", "base": "pt", "group": "Português", "label": "🌐 Português (Angola)", "name": "Português (Angola)" },
+{ "code": "de-DE", "base": "de", "group": "Deutsch", "label": "🌐 Deutsch (Deutschland)", "name": "Deutsch (Deutschland)" },
+{ "code": "de-AT", "base": "de", "group": "Deutsch", "label": "🌐 Deutsch (Österreich)", "name": "Deutsch (Österreich)" },
+{ "code": "de-CH", "base": "de", "group": "Deutsch", "label": "🌐 Deutsch (Schweiz)", "name": "Deutsch (Schweiz)" },
+{ "code": "hi-IN", "base": "hi", "group": "हिन्दी / اردو", "label": "🌐 हिन्दी (भारत)", "name": "हिन्दी (भारत)" },
+{ "code": "ur-PK", "base": "ur", "group": "हिन्दी / اردو", "label": "🌐 اردو (پاکستان)", "name": "اردو (پاکستان)" },
+{ "code": "id-ID", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Indonesia", "name": "Bahasa Indonesia (Indonesia)" },
+{ "code": "ms-MY", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Melayu (Malaysia)", "name": "Bahasa Melayu (Malaysia)" },
+{ "code": "ms-SG", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Melayu (Singapura)", "name": "Bahasa Melayu (Singapura)" },
+{ "code": "ru-RU", "base": "ru", "group": "Русский", "label": "🌐 Русский (Россия)", "name": "Русский (Россия)" },
+{ "code": "ru-KZ", "base": "ru", "group": "Русский", "label": "🌐 Русский (Казахстан)", "name": "Русский (Казахстан)" },
+{ "code": "nl-NL", "base": "nl", "group": "Nederlands", "label": "🌐 Nederlands (Nederland)", "name": "Nederlands (Nederland)" },
+{ "code": "nl-BE", "base": "nl", "group": "Nederlands", "label": "🌐 Nederlands (België)", "name": "Nederlands (België / Vlaanderen)" },
+{ "code": "ko-KR", "base": "ko", "group": "한국어", "label": "🌐 한국어 (대한민국)", "name": "한국어 (대한민국)" },
+{ "code": "ta-IN", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (இந்தியா)", "name": "தமிழ் (இந்தியா)" },
+{ "code": "ta-LK", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (இலங்கை)", "name": "தமிழ் (இலங்கை)" },
+{ "code": "ta-SG", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (சிங்கப்பூர்)", "name": "தமிழ் (சிங்கப்பூர்)" },
+{ "code": "sw-KE", "base": "sw", "group": "Kiswahili", "label": "🌐 Kiswahili (Kenya)", "name": "Kiswahili (Kenya)" },
+{ "code": "sw-TZ", "base": "sw", "group": "Kiswahili", "label": "🌐 Kiswahili (Tanzania)", "name": "Kiswahili (Tanzania)" },
+{ "code": "it-IT", "base": "it", "group": "Italiano", "label": "🌐 Italiano (Italia)", "name": "Italiano (Italia)" },
+{ "code": "it-CH", "base": "it", "group": "Italiano", "label": "🌐 Italiano (Svizzera)", "name": "Italiano (Svizzera)" },
+{ "code": "th-TH", "base": "th", "group": "Single-Region", "label": "🌐 ภาษาไทย (Thai)", "name": "ภาษาไทย (ประเทศไทย)" },
+{ "code": "ja-JP", "base": "ja", "group": "Single-Region", "label": "🌐 日本語 (Japanese)", "name": "日本語 (日本)" },
+{ "code": "vi-VN", "base": "vi", "group": "Single-Region", "label": "🌐 Tiếng Việt (Vietnamese)", "name": "Tiếng Việt (Việt Nam)" },
+{ "code": "pl-PL", "base": "pl", "group": "Single-Region", "label": "🌐 Polski (Polish)", "name": "Polski (Polska)" },
+{ "code": "sv-SE", "base": "sv", "group": "Single-Region", "label": "🌐 Svenska (Swedish)", "name": "Svenska (Sverige)" },
+{ "code": "da-DK", "base": "da", "group": "Single-Region", "label": "🌐 Dansk (Danish)", "name": "Dansk (Danmark)" },
+{ "code": "tr-TR", "base": "tr", "group": "Single-Region", "label": "🌐 Türkçe (Turkish)", "name": "Türkçe (Türkiye)" },
+{ "code": "bn-BD", "base": "bn", "group": "Single-Region", "label": "🌐 বাংলা (Bengali)", "name": "বাংলা (বাংলাদেশ / ভারত)" },
+{ "code": "fil-PH", "base": "tl", "group": "Single-Region", "label": "🌐 Filipino / Tagalog", "name": "Filipino / Tagalog (Pilipinas)" }
+]
+}
       "code": "de-DE",
       "label": "🌐 Deutsch (German)",
       "name": "Deutsch (German)",
@@ -41,13 +222,31 @@
       "hero_sub": "Erkunden Sie Sprach-, Text- und Scan-Befehle für EBNF-Skripte, prüfen Sie Frontend- und Backend-Grammatiken (64 KB), testen Sie interaktive Oberflächen live und laden Sie verbesserte Skripte auf Arweave hoch.",
       "spoken_hint": "Sprach-, Text- oder Scan-Eingabe zur Skripterstellung:"
     },
-    {
-      "code": "hi-IN",
-      "label": "🌐 हिन्दी (Hindi)",
-      "name": "हिन्दी (Hindi)",
-      "hero_title": "ETHOS EBNF ओपन-सोर्स स्क्रिप्ट रिपॉजिटरी और लाइव ऐप सैंडबॉक्स",
-      "hero_sub": "आवाज़, टेक्स्ट या स्कैन इनपुट से बनने वाली EBNF स्क्रिप्ट देखें, फ्रंट-एंड और बैक-एंड कोड (64 KB) जांचें, लाइव स्क्रीन का परीक्षण करें और संशोधित स्क्रिप्ट Arweave पर अपलोड करें।",
-      "spoken_hint": "स्क्रिप्ट बनाने वाला आवाज़, टेक्स्ट या स्कैन इनपुट:"
-    }
-  ]
+{ "code": "hi-IN", "base": "hi", "group": "हिन्दी / اردو", "label": "🌐 हिन्दी (भारत)", "name": "हिन्दी (भारत)" },
+{ "code": "ur-PK", "base": "ur", "group": "हिन्दी / اردو", "label": "🌐 اردو (پاکستان)", "name": "اردو (پاکستان)" },
+{ "code": "id-ID", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Indonesia", "name": "Bahasa Indonesia (Indonesia)" },
+{ "code": "ms-MY", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Melayu (Malaysia)", "name": "Bahasa Melayu (Malaysia)" },
+{ "code": "ms-SG", "base": "ms", "group": "Melayu / Indonesia", "label": "🌐 Bahasa Melayu (Singapura)", "name": "Bahasa Melayu (Singapura)" },
+{ "code": "ru-RU", "base": "ru", "group": "Русский", "label": "🌐 Русский (Россия)", "name": "Русский (Россия)" },
+{ "code": "ru-KZ", "base": "ru", "group": "Русский", "label": "🌐 Русский (Казахстан)", "name": "Русский (Казахстан)" },
+{ "code": "nl-NL", "base": "nl", "group": "Nederlands", "label": "🌐 Nederlands (Nederland)", "name": "Nederlands (Nederland)" },
+{ "code": "nl-BE", "base": "nl", "group": "Nederlands", "label": "🌐 Nederlands (België)", "name": "Nederlands (België / Vlaanderen)" },
+{ "code": "ko-KR", "base": "ko", "group": "한국어", "label": "🌐 한국어 (대한민국)", "name": "한국어 (대한민국)" },
+{ "code": "ta-IN", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (இந்தியா)", "name": "தமிழ் (இந்தியா)" },
+{ "code": "ta-LK", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (இலங்கை)", "name": "தமிழ் (இலங்கை)" },
+{ "code": "ta-SG", "base": "ta", "group": "தமிழ்", "label": "🌐 தமிழ் (சிங்கப்பூர்)", "name": "தமிழ் (சிங்கப்பூர்)" },
+{ "code": "sw-KE", "base": "sw", "group": "Kiswahili", "label": "🌐 Kiswahili (Kenya)", "name": "Kiswahili (Kenya)" },
+{ "code": "sw-TZ", "base": "sw", "group": "Kiswahili", "label": "🌐 Kiswahili (Tanzania)", "name": "Kiswahili (Tanzania)" },
+{ "code": "it-IT", "base": "it", "group": "Italiano", "label": "🌐 Italiano (Italia)", "name": "Italiano (Italia)" },
+{ "code": "it-CH", "base": "it", "group": "Italiano", "label": "🌐 Italiano (Svizzera)", "name": "Italiano (Svizzera)" },
+{ "code": "th-TH", "base": "th", "group": "Single-Region", "label": "🌐 ภาษาไทย (Thai)", "name": "ภาษาไทย (ประเทศไทย)" },
+{ "code": "ja-JP", "base": "ja", "group": "Single-Region", "label": "🌐 日本語 (Japanese)", "name": "日本語 (日本)" },
+{ "code": "vi-VN", "base": "vi", "group": "Single-Region", "label": "🌐 Tiếng Việt (Vietnamese)", "name": "Tiếng Việt (Việt Nam)" },
+{ "code": "pl-PL", "base": "pl", "group": "Single-Region", "label": "🌐 Polski (Polish)", "name": "Polski (Polska)" },
+{ "code": "sv-SE", "base": "sv", "group": "Single-Region", "label": "🌐 Svenska (Swedish)", "name": "Svenska (Sverige)" },
+{ "code": "da-DK", "base": "da", "group": "Single-Region", "label": "🌐 Dansk (Danish)", "name": "Dansk (Danmark)" },
+{ "code": "tr-TR", "base": "tr", "group": "Single-Region", "label": "🌐 Türkçe (Turkish)", "name": "Türkçe (Türkiye)" },
+{ "code": "bn-BD", "base": "bn", "group": "Single-Region", "label": "🌐 বাংলা (Bengali)", "name": "বাংলা (বাংলাদেশ / ভারত)" },
+{ "code": "fil-PH", "base": "tl", "group": "Single-Region", "label": "🌐 Filipino / Tagalog", "name": "Filipino / Tagalog (Pilipinas)" }
+]
 }

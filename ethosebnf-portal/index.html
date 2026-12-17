@@ -714,42 +714,43 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
         '<li><strong>Stage 3 — Retire the .com Renewal (£0/year forever):</strong> Print your permanent Arweave/ETHOS QR code for your counter and receipts. Once repeat customers use your permanent ETHOS address or voice command (<em>"ETHOS, open ' + escapeHtml((ui.store_name && ui.store_name.en) || "my shop") + '"</em>), let the .com domain expire—eliminating every recurring fee permanently.</li>',     
 '',
 '',
-'',
-'',
-'🎙 Voice Instructions: How to Use, Create, Clone & Amend This Storefront',
-'',
-'1. Use Storefront:
-"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_use && s.voice_guide.how_to_use.voice_command) || "ETHOS, add item to bag and pay.") + '"',
-'2. Create Tailored Shop:
-"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_create && s.voice_guide.how_to_create.voice_command) || "ETHOS, create my custom storefront.") + '"',
-'3. Clone .com Site:
-"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_clone && s.voice_guide.how_to_clone.voice_command) || "ETHOS, clone myshop.com to Arweave.") + '"',
-'4. Amend Features:
-"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_amend && s.voice_guide.how_to_amend.voice_command) || "ETHOS, amend store module.") + '"',
-'',
-'',
-'',
-'',
-'',
-'',
-'🛍 Your Shopping Bag',
-'✕ Close',
-'',
-'',
-'',
-'Total: 0 $ETHOS (' + formatFiatFromEthos(0) + ')',
-'Card Processing Fee: £0.00 (0.00%) • Instant Settlement',
-'',
-'',
-'💳 Proceed to Checkout Screen →',
-'⚡ Quick Pay: ETHOS-ASSET-FLOW (100% Par)',
-'🎟 Quick Pay: ETHOS-VOUCHER (105% Bonus)',
-'Clear Bag',
-'',
-'',
-''
-].join("");
-}
+        '</ol>',
+        '</div>',
+        '</div>',
+
+        '<div id="sf-voice-panel" class="card" style="display:none;border:2px solid var(--accent);">',
+        '<h2>🎙 Voice Instructions: How to Use, Create, Clone &amp; Amend This Storefront</h2>',
+        '<div class="grid">',
+        '<div class="highlight-box"><strong>1. Use Storefront:</strong><br><code>"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_use && s.voice_guide.how_to_use.voice_command) || "ETHOS, add item to bag and pay.") + '"</code></div>',
+        '<div class="highlight-box"><strong>2. Create Tailored Shop:</strong><br><code>"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_create && s.voice_guide.how_to_create.voice_command) || "ETHOS, create my custom storefront.") + '"</code></div>',
+        '<div class="highlight-box"><strong>3. Clone .com Site:</strong><br><code>"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_clone && s.voice_guide.how_to_clone.voice_command) || "ETHOS, clone myshop.com to Arweave.") + '"</code></div>',
+        '<div class="highlight-box"><strong>4. Amend Features:</strong><br><code>"' + escapeHtml((s.voice_guide && s.voice_guide.how_to_amend && s.voice_guide.how_to_amend.voice_command) || "ETHOS, amend store module.") + '"</code></div>',
+        '</div></div>',
+
+        '<div id="sf-category-bar" class="cta-row" style="margin-top:0;margin-bottom:1.25rem;"></div>',
+        '<div id="sf-product-grid" class="sf-grid"></div>',
+        '</div></div>',
+
+        '<div id="sf-cart-drawer" class="sf-drawer" aria-label="Shopping Bag">',
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.75rem;margin-bottom:1rem;">',
+        '<h2 style="margin:0;">🛍 Your Shopping Bag</h2>',
+        '<button type="button" class="btn-small" id="btn-sf-close-bag">✕ Close</button>',
+        '</div>',
+        '<div id="sf-bag-items"></div>',
+        '<div class="highlight-box" style="margin-top:1rem;">',
+        '<div><strong>Total: <span id="sf-bag-total-ethos">0</span> $ETHOS (<span id="sf-bag-total-fiat">' + formatFiatFromEthos(0) + '</span>)</strong></div>',
+        '<div style="font-size:0.84rem;color:var(--muted);">Card Processing Fee: £0.00 (0.00%) • Instant Settlement</div>',
+        '</div>',
+        '<div class="cta-row" style="flex-direction:column;align-items:stretch;">',
+        '<button type="button" class="btn btn-accent" id="btn-sf-drawer-checkout">💳 Proceed to Checkout Screen →</button>',
+        '<button type="button" class="btn" id="btn-sf-pay-std">⚡ Quick Pay: ETHOS-ASSET-FLOW (100% Par)</button>',
+        '<button type="button" class="btn" id="btn-sf-pay-vch">🎟 Quick Pay: ETHOS-VOUCHER (105% Bonus)</button>',
+        '<button type="button" class="btn btn-outline" id="btn-sf-clear-bag">Clear Bag</button>',
+        '</div>',
+        '<pre id="sf-receipt-out" class="ebnf-code" style="display:none;margin-top:1rem;"></pre>',
+        '</div>'
+      ].join("");
+    }
 function initLiveApp(scriptId) {
 var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
 if (!s || !s.ui_schema) return;

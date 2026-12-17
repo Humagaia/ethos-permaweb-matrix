@@ -84,11 +84,9 @@
         <a href="#/" class="brand">ETHOS EBNF Repository</a>
         <span class="parity-pill">Syntax Standard v1.0.0 • Max 64 KB • £0.01 = 1 $ETHOS</span>
       </div>
-      <nav id="main-nav">
+<nav id="main-nav">
         <a href="#/" data-route="/">Home &amp; Categories</a>
         <a href="#/scripts" data-route="/scripts">Script Directory</a>
-        <a href="#/script/EBNF-STORE-2929" data-route="/script/EBNF-STORE-2929">Pilot: EBNF-STORE-2929</a>
-        <a href="#/app/EBNF-STORE-2929" data-route="/app/EBNF-STORE-2929">Live Storefront App</a>
         <a href="#/contribute" data-route="/contribute">Amend &amp; Upload to Arweave</a>
         <a href="#/languages" data-route="/languages">Local Languages</a>
         <a href="#/about" data-route="/about">About</a>
@@ -106,8 +104,6 @@
       <div class="footer-links">
         <a href="#/">Categories</a>
         <a href="#/scripts">Script Directory</a>
-        <a href="#/script/EBNF-STORE-2929">Pilot: EBNF-STORE-2929</a>
-        <a href="#/app/EBNF-STORE-2929">Live Front-End Screen</a>
         <a href="#/contribute">Amend &amp; Upload to Arweave</a>
         <a href="#/languages">Languages</a>
         <a href="#/about">About</a>
@@ -287,6 +283,38 @@
         .catch(function() { return []; });
     }
 
+    var MODULE_CACHE = {};
+
+    function loadExternalModule(scriptId, callback) {
+      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
+      if (!s) {
+        callback(null);
+        return;
+      }
+      if (s.frontend_ebnf || s.backend_ebnf || MODULE_CACHE[scriptId]) {
+        callback(s);
+        return;
+      }
+      var fileUrl = s.module_file || ("./modules/" + encodeURIComponent(s.id) + ".json");
+      fetch(fileUrl, { cache: "no-store" })
+        .then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function(txt) {
+          var payload = JSON.parse(txt.replace(/^\uFEFF/, "").trim());
+          Object.assign(s, payload);
+          s._module_loaded = true;
+          s._module_missing = false;
+          MODULE_CACHE[scriptId] = true;
+          callback(s);
+        })
+        .catch(function() {
+          s._module_missing = true;
+          callback(s);
+        });
+    }
+
     function loadAllRegistries() {
       fetch("./ethosebnf_scripts_registry.json", { cache: "no-store" })
         .then(function(r) {
@@ -363,15 +391,14 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
 
       return [
         '<div class="card">',
-        '<div class="warn-box"><strong>PRE-MAINNET PILOT &amp; NDA STATUS:</strong> Currently showcasing Pilot Module <strong>#97 EBNF-STORE-2929 (ETHOS-STORE)</strong> alongside the full 14-category taxonomy (161 total modules). Confidential post-NDA source modules remain gated (<code>nda_released: false</code>) until Mutual NDA clearance and Arweave/AO mainnet cutover at <strong>https://ethosebnf.com</strong>.</div>',
+        '<div class="warn-box"><strong>PRE-MAINNET ARCHITECTURE &amp; NDA STATUS:</strong> Full 14-category modular pointer registry (161 total modules) with on-demand external module loading. Confidential post-NDA source modules remain gated (<code>nda_released: false</code>) until Mutual NDA clearance and Arweave/AO mainnet cutover at <strong>https://ethosebnf.com</strong>.</div>',
         '<h1>' + escapeHtml(tLabel("hero_title")) + '</h1>',
         '<p>' + escapeHtml(tLabel("hero_sub")) + '</p>',
         '<div class="highlight-box"><strong>Effective Zero-Cost Creator &amp; Member Economy:</strong> Onboard via <a href="../web-portal/#/join"><strong>ETHOS Depot</strong></a> (nominal £1.00 converts 100% into <strong>100 $ETHOS / £1.00 spendable value</strong>—effectively free entry) and earn lifelong $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.</div>',
         '<p style="font-size:0.9rem;color:var(--muted);">' + escapeHtml(PERMAWEB_DISCOVERY_LOG) + '</p>',
         '<div class="cta-row">',
-        '<a href="#/script/EBNF-STORE-2929" class="btn">Inspect Pilot Script: EBNF-STORE-2929</a>',
-        '<a href="#/app/EBNF-STORE-2929" class="btn btn-accent">Launch Live Storefront Front-End →</a>',
-        '<a href="#/contribute" class="btn btn-outline">Amend or Upload New Script</a>',
+        '<a href="#/scripts" class="btn">Browse All Module Pointers (' + ALL_SCRIPTS.length + ')</a>',
+        '<a href="#/contribute" class="btn btn-outline">Construct or Upload New Module</a>',
         '</div></div>',
         '<div class="card"><h2>Repository Category Architecture (All 161 Modules Mapped)</h2><div class="grid">' + catCards + '</div></div>'
       ].join("");
@@ -387,15 +414,17 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       });
       var cards = filtered.map(function(s) {
         var locked = s.nda_gated && !REGISTRY_META.nda_released;
+        var isPlanned = s.status === "planned" || s._module_missing;
+        var pointerBadge = isPlanned ? '🚧 Pointer Registered (In Construction)' : '✅ Module Ready';
         return [
           '<div class="script-card">',
           '<div><div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')</div>',
           '<h3>' + escapeHtml(s.name) + '</h3>',
           '<p>' + escapeHtml(s.summary) + '</p>',
-          '<p style="font-size:0.85rem;color:var(--muted);">Source: ' + escapeHtml(s.source_origin || "Registry") + '</p></div>',
+          '<p style="font-size:0.85rem;color:var(--muted);">Status: <strong>' + pointerBadge + '</strong><br>Pointer: <code>' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '</code></p></div>',
           '<div class="cta-row">',
-          '<a class="btn-small" href="#/script/' + encodeURIComponent(s.id) + '">' + (locked ? 'View Public Spec (NDA Gated)' : 'View Description &amp; EBNF →') + '</a>',
-          '<a class="btn-small" href="#/app/' + encodeURIComponent(s.id) + '">Test Live App</a>',
+          '<a class="btn-small" href="#/script/' + encodeURIComponent(s.id) + '">' + (isPlanned ? 'Inspect Pointer Spec →' : (locked ? 'View Public Spec (NDA Gated)' : 'View Description &amp; EBNF →')) + '</a>',
+          isPlanned ? '<a class="btn-small" href="#/contribute?amend=' + encodeURIComponent(s.id) + '">Construct Module</a>' : '<a class="btn-small" href="#/app/' + encodeURIComponent(s.id) + '">Test Live App</a>',
           '</div></div>'
         ].join("");
       }).join("");
@@ -413,6 +442,18 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s) {
         return '<div class="card"><h1>Script "' + escapeHtml(scriptId) + '" Not Found</h1><p><a class="btn" href="#/scripts">Return to Script Directory</a></p></div>';
+      }
+      if (s._module_missing || (s.status === "planned" && !s.frontend_ebnf)) {
+        return [
+          '<div class="card">',
+          '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;"><a href="#/scripts" class="btn-small">← Script Directory</a></div>',
+          '<div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Anchor: ' + escapeHtml(s.anchor) + '</div>',
+          '<h1>' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')</h1>',
+          '<div class="warn-box"><strong>MODULE IN CONSTRUCTION (POINTER REGISTERED):</strong> This module is mapped in the master registry at <code>' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '</code>, but its external EBNF file has not yet been published to <code>/modules/</code>.</div>',
+          '<p><strong>Planned Mechanism:</strong> ' + escapeHtml(s.summary) + '</p>',
+          '<div class="cta-row"><a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn btn-accent">✏️ Construct &amp; Test This Module in Sandbox →</a></div>',
+          '</div>'
+        ].join("");
       }
       var locked = s.nda_gated && !REGISTRY_META.nda_released;
       var triggers = s.native_language_triggers || {};
@@ -456,6 +497,16 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s) {
         return '<div class="card"><h1>Live App "' + escapeHtml(scriptId) + '" Not Found</h1><p><a class="btn" href="#/scripts">Return to Script Directory</a></p></div>';
+      }
+      if (s._module_missing || (s.status === "planned" && !s.ui_schema)) {
+        return [
+          '<div class="card">',
+          '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;"><a href="#/scripts" class="btn-small">← Script Directory</a></div>',
+          '<h1>' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ') — Pending Construction</h1>',
+          '<div class="warn-box"><strong>EXTERNAL MODULE FILE NOT YET CONSTRUCTED:</strong> Expected external file at <code>' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '</code>. Once constructed and placed in <code>/modules/</code>, its interactive screen will render here automatically.</div>',
+          '<div class="cta-row"><a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn btn-accent">✏️ Construct Module Payload Now →</a></div>',
+          '</div>'
+        ].join("");
       }
       var ui = s.ui_schema || { app_type: "generic_sandbox", store_name: s.name, merchant_anchor: "0xTEST_ANCHOR", items: [] };
       var items = ui.items || [];
@@ -857,11 +908,18 @@ function renderRoute() {
       } else if (pathOnly === "/scripts") {
         main.innerHTML = renderScriptsList(queryStr);
       } else if (pathOnly.indexOf("/script/") === 0) {
-        main.innerHTML = renderScriptDetail(decodeURIComponent(pathOnly.slice(8)));
+        var detId = decodeURIComponent(pathOnly.slice(8));
+        main.innerHTML = '<div class="card"><p>Loading external module <code>' + escapeHtml(detId) + '</code>...</p></div>';
+        loadExternalModule(detId, function() {
+          main.innerHTML = renderScriptDetail(detId);
+        });
       } else if (pathOnly.indexOf("/app/") === 0) {
         var appId = decodeURIComponent(pathOnly.slice(5));
-        main.innerHTML = renderLiveApp(appId);
-        initLiveApp(appId);
+        main.innerHTML = '<div class="card"><p>Loading live screen for <code>' + escapeHtml(appId) + '</code>...</p></div>';
+        loadExternalModule(appId, function() {
+          main.innerHTML = renderLiveApp(appId);
+          initLiveApp(appId);
+        });
       } else if (pathOnly === "/contribute") {
         main.innerHTML = renderContributePage(queryStr);
         if (typeof initContributePage === "function") initContributePage();

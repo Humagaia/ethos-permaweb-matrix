@@ -617,13 +617,28 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
           "✅ SIMULATED PERMAWEB POS RECEIPT (" + modeLabel + ")",
           "Items Settled: " + cart.length + " | Customer Paid: " + totalEthos + " $ETHOS (£" + (totalEthos * 0.01).toFixed(2) + ")",
           "Merchant Receives: " + merchantCredit + " $ETHOS (£" + (merchantCredit * 0.01).toFixed(2) + ") | Card/SaaS Fee: £0.00 (0.00%)",
-          "Section 4.7 Attribution Micro-Yield routed to creator anchor (0x00-GENESIS-FOX) • Ready for Arweave ANS-104 bundle."
+         "Section 4.7 Attribution Micro-Yield routed to creator anchor (0x00-GENESIS-FOX) • Ready for Arweave ANS-104 bundle."
         ].join("\n");
         cart = [];
-        refre
+        refreshCart();
+      }
+
+      var bStd = document.getElementById("btn-pay-standard");
+      var bVch = document.getElementById("btn-pay-voucher");
+      var bClr = document.getElementById("btn-clear-cart");
+      if (bStd) bStd.addEventListener("click", function() { settleCart(false); });
+      if (bVch) bVch.addEventListener("click", function() { settleCart(true); });
+      if (bClr) bClr.addEventListener("click", function() {
+        cart = [];
+        refreshCart();
+        var rBox = document.getElementById("pos-receipt-log");
+        if (rBox) { rBox.style.display = "none"; rBox.textContent = ""; }
+      });
+    }
+
     function renderContributePage(queryStr) {
       var amendId = "";
-      if (queryStr && queryStr.indexOf("amend=") !== -1) {
+      if (queryStr && queryStr.indexOf("amend=") !== -1) { 
         amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
       }
       var existing = ALL_SCRIPTS.find(function(s) { return s.id === amendId; });

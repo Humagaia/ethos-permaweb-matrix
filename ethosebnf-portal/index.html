@@ -123,12 +123,15 @@
     var CATEGORIES = [];
     var ALL_SCRIPTS = [];
     var CURRENT_LANG = localStorage.getItem("ethos_ebnf_lang") || "en-GB";
-    var LOCAL_SCRIPTS_KEY = "ethos_ebnf_custom_scripts_v1";
+ var LOCAL_SCRIPTS_KEY = "ethos_ebnf_custom_scripts_v1";
     var PERMAWEB_DISCOVERY_LOG = "Checking base registry, local sandbox drafts, and Arweave permaweb tag index...";
 
     var LANG_LABELS = {
       "en-GB": {
-        name: "English (UK / Global)",
+        code: "en-GB",
+        base: "en",
+        group: "English",
+        name: "English (United Kingdom)",
         hero_title: "ETHOS EBNF Open-Source Script Repository & Live App Sandbox",
         hero_sub: "Explore natural-language script triggers, inspect bounded 64 KB front-end and back-end EBNF grammars, test live interactive screens, and publish amended scripts to Arweave with permanent Section 4.7 royalties.",
         spoken_hint: "Spoken / Text / Scanned Input Trigger:"
@@ -139,21 +142,36 @@
       return fetch("./languages.json", { cache: "no-store" })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(data) {
-          if (!data || !Array.isArray(data.languages)) return;
+          if (!data || !Array.isArray(data.locales)) return;
+          var bases = data.base_languages || {};
           var sel = document.getElementById("quick-lang-select");
           if (sel) sel.innerHTML = "";
-          data.languages.forEach(function(item) {
-            LANG_LABELS[item.code] = item;
+          var groups = {};
+          data.locales.forEach(function(loc) {
+            var basePack = bases[loc.base] || {};
+            LANG_LABELS[loc.code] = Object.assign({}, basePack, loc);
             if (sel) {
+              var grpName = loc.group || "Other";
+              if (!groups[grpName]) {
+                groups[grpName] = document.createElement("optgroup");
+                groups[grpName].label = grpName;
+                sel.appendChild(groups[grpName]);
+              }
               var opt = document.createElement("option");
-              opt.value = item.code;
-              opt.textContent = item.label || item.name || item.code;
-              sel.appendChild(opt);
+              opt.value = loc.code;
+              opt.textContent = loc.label || loc.name || loc.code;
+              groups[grpName].appendChild(opt);
             }
           });
-          if (sel) sel.value = LANG_LABELS[CURRENT_LANG] ? CURRENT_LANG : (data.default_lang || "en-GB");
+          if (sel) sel.value = LANG_LABELS[CURRENT_LANG] ? CURRENT_LANG : (data.default_locale || "en-GB");
         })
         .catch(function() {});
+    }
+
+    function getModuleTrigger(triggers) {
+      if (!triggers) return "";
+      var baseCode = CURRENT_LANG.split("-")[0];
+      return triggers[CURRENT_LANG] || triggers[baseCode] || triggers["en-GB"] || triggers["en"] || "";
     }
 
     function tLabel(key) {
@@ -443,7 +461,7 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       }
       var locked = s.nda_gated && !REGISTRY_META.nda_released;
       var triggers = s.native_language_triggers || {};
-      var activeTrigger = triggers[CURRENT_LANG] || triggers["en-GB"] || "";
+      var activeTrigger = getModuleTrigger(triggers);
       var allTriggerRows = Object.keys(triggers).map(function(langCode) {
         return '<li><strong>' + escapeHtml(langCode) + ':</strong> <code>' + escapeHtml(triggers[langCode]) + '</code></li>';
       }).join("");

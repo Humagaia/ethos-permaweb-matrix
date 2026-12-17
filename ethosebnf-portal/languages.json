@@ -1,0 +1,53 @@
+{
+  "default_lang": "en-GB",
+  "languages": [
+    {
+      "code": "en-GB",
+      "label": "🌐 English (UK/Global)",
+      "name": "English (UK / Global)",
+      "hero_title": "ETHOS EBNF Open-Source Script Repository & Live App Sandbox",
+      "hero_sub": "Explore natural-language script triggers, inspect bounded 64 KB front-end and back-end EBNF grammars, test live interactive screens, and publish amended scripts to Arweave with permanent Section 4.7 royalties.",
+      "spoken_hint": "Spoken / Text / Scanned Input Trigger:"
+    },
+    {
+      "code": "th-TH",
+      "label": "🌐 ภาษาไทย (Thai)",
+      "name": "ภาษาไทย (Thai)",
+      "hero_title": "คลังสคริปต์โอเพนซอร์ส ETHOS EBNF และระบบทดสอบแอปสด",
+      "hero_sub": "ดูคำสั่งภาษาพูด ข้อความ หรือการสแกนที่สร้างสคริปต์ EBNF ตรวจสอบโค้ดฝั่งหน้าบ้านและหลังบ้าน (64 KB) ทดสอบหน้าจอร้านค้าสด และอัปโหลดสคริปต์ที่ปรับปรุงขึ้นสู่ Arweave พร้อมรับค่าลิขสิทธิ์ถาวรตามมาตรา 4.7",
+      "spoken_hint": "คำสั่งเสียง ข้อความ หรือการสแกนที่สร้างสคริปต์:"
+    },
+    {
+      "code": "es-ES",
+      "label": "🌐 Español (Spanish)",
+      "name": "Español (Spanish)",
+      "hero_title": "Repositorio de Scripts ETHOS EBNF y Entorno de Pruebas en Vivo",
+      "hero_sub": "Explora comandos de voz, texto o escaneo que generan scripts EBNF, inspecciona gramáticas frontend y backend (64 KB), prueba pantallas interactivas en vivo y sube scripts mejorados a Arweave con regalías perpetuas.",
+      "spoken_hint": "Entrada de Voz, Texto o Escaneo que Genera el Script:"
+    },
+    {
+      "code": "fr-FR",
+      "label": "🌐 Français (French)",
+      "name": "Français (French)",
+      "hero_title": "Référentiel de Scripts ETHOS EBNF et Bac à Sable d'Applications en Direct",
+      "hero_sub": "Découvrez les commandes vocales, textuelles ou numérisées générant chaque script EBNF, inspectez les grammaires front-end et back-end (64 Ko), testez les écrans interactifs et publiez vos améliorations sur Arweave.",
+      "spoken_hint": "Entrée Vocale, Texte ou Numérisée Générant le Script :"
+    },
+    {
+      "code": "de-DE",
+      "label": "🌐 Deutsch (German)",
+      "name": "Deutsch (German)",
+      "hero_title": "ETHOS EBNF Skript-Repository & Live-Anwendungs-Testumgebung",
+      "hero_sub": "Erkunden Sie Sprach-, Text- und Scan-Befehle für EBNF-Skripte, prüfen Sie Frontend- und Backend-Grammatiken (64 KB), testen Sie interaktive Oberflächen live und laden Sie verbesserte Skripte auf Arweave hoch.",
+      "spoken_hint": "Sprach-, Text- oder Scan-Eingabe zur Skripterstellung:"
+    },
+    {
+      "code": "hi-IN",
+      "label": "🌐 हिन्दी (Hindi)",
+      "name": "हिन्दी (Hindi)",
+      "hero_title": "ETHOS EBNF ओपन-सोर्स स्क्रिप्ट रिपॉजिटरी और लाइव ऐप सैंडबॉक्स",
+      "hero_sub": "आवाज़, टेक्स्ट या स्कैन इनपुट से बनने वाली EBNF स्क्रिप्ट देखें, फ्रंट-एंड और बैक-एंड कोड (64 KB) जांचें, लाइव स्क्रीन का परीक्षण करें और संशोधित स्क्रिप्ट Arweave पर अपलोड करें।",
+      "spoken_hint": "स्क्रिप्ट बनाने वाला आवाज़, टेक्स्ट या स्कैन इनपुट:"
+    }
+  ]
+}

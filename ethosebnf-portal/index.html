@@ -323,12 +323,13 @@ var pack = LANG_LABELS[CURRENT_LANG] || LANG_LABELS["en-GB"];
 return pack[key] || LANG_LABELS["en-GB"][key] || key;
 }
 function escapeHtml(str) {
-return String(str || "")
-.replace(/&/g, "&")
-.replace(/</g, "<")
-.replace(/>/g, ">")
-.replace(/"/g, """);
-}
+      var amp = String.fromCharCode(38);
+      return String(str || "")
+        .replace(/&/g, amp + "amp;")
+        .replace(/</g, amp + "lt;")
+        .replace(/>/g, amp + "gt;")
+        .replace(/"/g, amp + "quot;");
+    }
 function speakCurrentPage() {
 if (!("speechSynthesis" in window)) {
 alert("Speech synthesis is not supported in this browser.");

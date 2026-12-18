@@ -562,69 +562,76 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
         renderVoiceGuideCard(vg)
       ].join("");
     }
-    var LOCAL_FIAT_RATES = {
-      "en-GB": { code: "GBP", symbol: "£", per_ethos: 0.01, decimals: 2 },
-      "th-TH": { code: "THB", symbol: "฿", per_ethos: 0.44, decimals: 2 },
-      "en-US": { code: "USD", symbol: "$", per_ethos: 0.0127, decimals: 2 },
-      "en-CA": { code: "CAD", symbol: "CA$", per_ethos: 0.0175, decimals: 2 },
-      "en-AU": { code: "AUD", symbol: "A$", per_ethos: 0.0195, decimals: 2 },
-      "en-NZ": { code: "NZD", symbol: "NZ$", per_ethos: 0.0215, decimals: 2 },
-      "en-IN": { code: "INR", symbol: "₹", per_ethos: 1.07, decimals: 2 },
-      "hi-IN": { code: "INR", symbol: "₹", per_ethos: 1.07, decimals: 2 },
-      "en-SG": { code: "SGD", symbol: "S$", per_ethos: 0.017, decimals: 2 },
-      "es-ES": { code: "EUR", symbol: "€", per_ethos: 0.0118, decimals: 2 },
-      "fr-FR": { code: "EUR", symbol: "€", per_ethos: 0.0118, decimals: 2 },
-      "de-DE": { code: "EUR", symbol: "€", per_ethos: 0.0118, decimals: 2 },
-      "it-IT": { code: "EUR", symbol: "€", per_ethos: 0.0118, decimals: 2 },
-      "nl-NL": { code: "EUR", symbol: "€", per_ethos: 0.0118, decimals: 2 },
-      "ja-JP": { code: "JPY", symbol: "¥", per_ethos: 1.95, decimals: 0 },
-      "ko-KR": { code: "KRW", symbol: "₩", per_ethos: 17.5, decimals: 0 },
-      "zh-Hans-CN": { code: "CNY", symbol: "¥", per_ethos: 0.092, decimals: 2 }
-    };
+    var ETHOS_GLOBAL_CORE = null;
+    var ACTIVE_STORE_CURRENCY = null;
+    var TRAVELER_OVERRIDE_LANG = null;
+    var TRAVELER_HOME_COUNTRY = "GB";
+
+    function getCountryObj(iso2) {
+      var countries = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.countries) || {};
+      return countries[String(iso2 || "").toUpperCase()] || countries["GB"] || {
+        name: "United Kingdom",
+        currency: { code: "GBP", symbol: "£", per_ethos: 0.01, decimals: 2 },
+        official_languages: ["en"]
+      };
+    }
+
+    function getCurrencyByCode(code) {
+      if (!code || !ETHOS_GLOBAL_CORE || !ETHOS_GLOBAL_CORE.countries) return null;
+      var up = String(code).toUpperCase();
+      var keys = Object.keys(ETHOS_GLOBAL_CORE.countries);
+      for (var i = 0; i < keys.length; i++) {
+        var cur = ETHOS_GLOBAL_CORE.countries[keys[i]].currency;
+        if (cur && cur.code === up) return cur;
+      }
+      return null;
+    }
 
     function getLocalFiatInfo() {
-      if (LOCAL_FIAT_RATES[CURRENT_LANG]) return LOCAL_FIAT_RATES[CURRENT_LANG];
-      var base = CURRENT_LANG.split("-")[0];
-      if (base === "th") return LOCAL_FIAT_RATES["th-TH"];
-      if (base === "es" || base === "fr" || base === "de" || base === "it" || base === "nl") return LOCAL_FIAT_RATES["es-ES"];
-      if (base === "hi") return LOCAL_FIAT_RATES["hi-IN"];
-      if (base === "ja") return LOCAL_FIAT_RATES["ja-JP"];
-      if (base === "ko") return LOCAL_FIAT_RATES["ko-KR"];
-      if (base === "zh") return LOCAL_FIAT_RATES["zh-Hans-CN"];
-      return LOCAL_FIAT_RATES["en-GB"];
+      if (ACTIVE_STORE_CURRENCY) {
+        var storeCur = getCurrencyByCode(ACTIVE_STORE_CURRENCY);
+        if (storeCur) return storeCur;
+      }
+      return getCountryObj(TRAVELER_HOME_COUNTRY).currency;
+    }
+
+    function formatCurrencyAmount(ethosAmount, curObj) {
+      var c = curObj || getLocalFiatInfo();
+      var val = (Number(ethosAmount) * c.per_ethos).toFixed(c.decimals);
+      return c.symbol + val + " " + c.code;
     }
 
     function formatFiatFromEthos(ethosAmount) {
-      var f = getLocalFiatInfo();
-      var val = (Number(ethosAmount) * f.per_ethos).toFixed(f.decimals);
-      return f.symbol + val + " " + f.code;
+      return formatCurrencyAmount(ethosAmount, getLocalFiatInfo());
     }
 
     function getItemPrices(it) {
-      var activeFiat = getLocalFiatInfo();
+      var storeCur = getLocalFiatInfo();
+      var travelerCur = getCountryObj(TRAVELER_HOME_COUNTRY).currency;
+      var ethosCalc = 0;
+      var storeFiatText = "";
+
       if (it.price_mode === "fiat" && it.price_fiat != null) {
-        var itemCur = getCurrencyByCode(it.price_currency) || activeFiat;
+        var itemCur = getCurrencyByCode(it.price_currency) || storeCur;
         var fiatNum = Number(it.price_fiat);
-        var ethosCalc = Math.round(fiatNum / itemCur.per_ethos);
-        var displayFiat = (itemCur.code === activeFiat.code)
+        ethosCalc = Math.round(fiatNum / itemCur.per_ethos);
+        storeFiatText = (itemCur.code === storeCur.code)
           ? itemCur.symbol + fiatNum.toFixed(itemCur.decimals) + " " + itemCur.code
-          : formatFiatFromEthos(ethosCalc);
-        return {
-          mode: "fiat",
-          ethos: ethosCalc,
-          fiatText: displayFiat,
-          primaryText: displayFiat,
-          secondaryText: ethosCalc + " $ETHOS"
-        };
+          : formatCurrencyAmount(ethosCalc, storeCur);
+      } else {
+        ethosCalc = Number(it.price_ethos) || 0;
+        storeFiatText = formatCurrencyAmount(ethosCalc, storeCur);
       }
-      var ethosDirect = Number(it.price_ethos) || 0;
-      var fiatConverted = formatFiatFromEthos(ethosDirect);
+
+      var travelerSuffix = (travelerCur && travelerCur.code !== storeCur.code)
+        ? " • ≈ " + formatCurrencyAmount(ethosCalc, travelerCur)
+        : "";
+
       return {
-        mode: "ethos",
-        ethos: ethosDirect,
-        fiatText: fiatConverted,
-        primaryText: ethosDirect + " $ETHOS",
-        secondaryText: fiatConverted
+        ethos: ethosCalc,
+        fiatText: storeFiatText,
+        primaryText: storeFiatText,
+        secondaryText: ethosCalc + " $ETHOS" + travelerSuffix
       };
     }
 
@@ -633,10 +640,16 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
       if (typeof val === "string") return escapeHtml(val);
       var en = val.en || "";
       var nat = val.native || en;
-      if (!showBilingual || !nat || nat === en) {
+      var targetLang = TRAVELER_OVERRIDE_LANG || "en";
+      var translated = val[targetLang] || en;
+      var flagBadge = targetLang === "en" ? "🇬🇧" : ("🌐 " + targetLang.toUpperCase());
+      if (!showBilingual && !TRAVELER_OVERRIDE_LANG) {
         return escapeHtml(en || nat);
       }
-      return escapeHtml(nat) + '<span class="sf-bilingual-sub">🇬🇧 ' + escapeHtml(en) + '</span>';
+      if (!nat || nat === translated) {
+        return escapeHtml(translated || nat);
+      }
+      return escapeHtml(nat) + '<span class="sf-bilingual-sub">' + flagBadge + ' ' + escapeHtml(translated) + '</span>';
     }
 
     function renderLiveApp(scriptId) {
@@ -707,7 +720,9 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
         '<h1 id="sf-store-title" style="font-size:2.1rem;margin:0.35rem 0 0.5rem;color:#ffffff;">' + biText(ui.store_name || s.name, showBi) + '</h1>',
         '<p id="sf-store-tagline" style="max-width:760px;font-size:1.02rem;opacity:0.95;margin-bottom:1rem;">' + biText(ui.tagline || s.summary, showBi) + '</p>',
         '<div class="cta-row">',
-        '<input type="text" id="sf-search-input" class="search-box" style="max-width:360px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Search products (English or local language)..." />',
+        '<input type="text" id="sf-search-input" class="search-box" style="max-width:320px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Search products (English or local)..." />',
+        '<input type="text" id="sf-lang-cmd-input" class="search-box" style="max-width:290px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Say/type e.g. Portuguese please..." />',
+        '<button type="button" class="btn" style="background:#ffffff;color:#0f172a;" id="btn-sf-voice-lang">🎙 Voice / Apply Language</button>',
         '</div></div></div>',
 
         '<div class="sf-wrap">',
@@ -1331,9 +1346,101 @@ function renderRoute() {
       window.scrollTo(0, 0);
     }
 
+    function detectZeroPiiDeviceCountry() {
+      var navLangs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en-GB"];
+      var rules = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.language_to_currency_rules) || {};
+      for (var i = 0; i < navLangs.length; i++) {
+        var tag = String(navLangs[i] || "");
+        var base = tag.split("-")[0].toLowerCase();
+        if (rules[base]) {
+          if (rules[base].country_variants && rules[base].country_variants[tag]) {
+            return rules[base].country_variants[tag];
+          }
+          var parts = tag.split("-");
+          if (parts.length > 1 && parts[parts.length - 1].length === 2) {
+            return parts[parts.length - 1].toUpperCase();
+          }
+        }
+      }
+      return "GB";
+    }
+
+    function applyVoiceLanguageOverride(rawPhrase) {
+      if (!rawPhrase || !ETHOS_GLOBAL_CORE) return false;
+      var clean = String(rawPhrase).toLowerCase().trim();
+      var overrides = ETHOS_GLOBAL_CORE.voice_language_overrides || {};
+      var rules = ETHOS_GLOBAL_CORE.language_to_currency_rules || {};
+      var matchedLang = null;
+
+      Object.keys(overrides).forEach(function(langCode) {
+        var entry = overrides[langCode];
+        var list = Array.isArray(entry) ? entry : (entry && entry.triggers ? entry.triggers : []);
+        for (var i = 0; i < list.length; i++) {
+          if (clean.indexOf(String(list[i]).toLowerCase()) !== -1) {
+            matchedLang = langCode;
+          }
+        }
+      });
+
+      if (!matchedLang) return false;
+      TRAVELER_OVERRIDE_LANG = (matchedLang === "en") ? null : matchedLang;
+      if (rules[matchedLang] && rules[matchedLang].default_country) {
+        TRAVELER_HOME_COUNTRY = rules[matchedLang].default_country;
+      }
+      renderRoute();
+      return true;
+    }
+
+    function bindStorefrontVoiceOverride() {
+      var cmdInput = document.getElementById("sf-lang-cmd-input");
+      var cmdBtn = document.getElementById("btn-sf-voice-lang");
+      if (cmdInput) {
+        cmdInput.addEventListener("keydown", function(ev) {
+          if (ev.key === "Enter") applyVoiceLanguageOverride(cmdInput.value);
+        });
+      }
+      if (cmdBtn) {
+        cmdBtn.addEventListener("click", function() {
+          if (cmdInput && cmdInput.value.trim()) {
+            applyVoiceLanguageOverride(cmdInput.value);
+            return;
+          }
+          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            alert("Type a language command such as 'Portuguese please' or 'English please' into the box next to the button.");
+            return;
+          }
+          var rec = new SpeechRec();
+          rec.onresult = function(ev) {
+            var spoken = ev.results[0][0].transcript;
+            if (cmdInput) cmdInput.value = spoken;
+            applyVoiceLanguageOverride(spoken);
+          };
+          rec.start();
+        });
+      }
+    }
+
+    function loadGlobalCore() {
+      return fetch("./ethos_global_core.json", { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data) return;
+          ETHOS_GLOBAL_CORE = data;
+          TRAVELER_HOME_COUNTRY = detectZeroPiiDeviceCountry();
+        })
+        .catch(function() {});
+    }
+
+    var _origInitLiveApp = initLiveApp;
+    initLiveApp = function(scriptId) {
+      _origInitLiveApp(scriptId);
+      bindStorefrontVoiceOverride();
+    };
+
     window.addEventListener("hashchange", renderRoute);
     bindGlobalControls();
-    loadSharedLanguages().then(loadAllRegistries);
+    loadGlobalCore().then(loadSharedLanguages).then(loadAllRegistries);
   </script>
 </body>
 </html>

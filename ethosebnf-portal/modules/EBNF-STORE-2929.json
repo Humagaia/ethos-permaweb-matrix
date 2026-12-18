@@ -7,10 +7,10 @@
   "dependency_tier": "Tier 1 Pilot • Sovereign Storefront",
   "nda_gated": false,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
+  "latest_version": "1.3.0",
   "primary_language": "en",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Transforms any traditional .com storefront or spoken business idea into a sovereign, zero-fee Arweave web store with built-in bilingual (Native + English) listings for travelers/expats and instant £0.01 = 1 $ETHOS settlement.",
+  "summary": "Transforms any traditional .com storefront or spoken business idea into a sovereign, zero-fee Arweave web store where merchants price directly in local fiat currency (with automatic $ETHOS parity calculation) and include mandatory bilingual (Native + English) listings for travelers and expats.",
   "native_language_triggers": {
     "en": "ETHOS, open my zero-fee sovereign storefront or clone my .com shop onto Arweave.",
     "th": "ETHOS เปิดร้านค้าปลอดค่าธรรมเนียมของฉัน หรือโคลนเว็บไซต์ .com ของฉันขึ้นสู่ Arweave",
@@ -19,8 +19,8 @@
     "de": "ETHOS, öffne meinen gebührenfreien Shop oder klone meine .com-Website auf Arweave.",
     "hi": "ETHOS, मेरा शून्य-शुल्क स्टोरफ्रंट खोलें या मेरी .com वेबसाइट को Arweave पर क्लोन करें।"
   },
-  "frontend_ebnf": "(* Latest Consolidated Front-End EBNF — Human Interface Layer (HIL) <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.2.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_HIL =\n    [ \"STORE_SHELL:Full_Bleed_Ecommerce|THEME:Custom_Brand_Palette|PARITY:GBP_0.01_EQ_1_ETHOS\" ]\n    < \"->\" >\n    [ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers|VOICE_QUICK_ADD:EBNF-VOICE-102\" ]\n    < \"->\" >\n    [ \"STOREFRONT_CLONER:Import_DotCom_Catalog_Or_Voice_Generate|CART_DRAWER:Slide_Out_Bag\" ]\n    < \"->\" >\n    [ \"CHECKOUT_SETTLE:ETHOS-ASSET-FLOW_100%_Par|VOUCHER_105%|CARD_FEE:0.00%|ZERO_TRACKERS\" ] ;",
-  "backend_ebnf": "(* Latest Consolidated Back-End EBNF — AO / HyperBEAM Runtime <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.2.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_Core =\n    [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|GENESIS:0x00-GENESIS-FOX\" ]\n    < \"=>\" >\n    [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback_When_Lang_Non_EN|STACK_MAX:65536_BYTES\" ]\n    < \"=>\" >\n    [ \"SETTLE_PARITY_LEDGER:100%_Direct_Merchant_Settlement|ATTRIBUTION_SPLIT:Section_4.7\" ]\n    < \"=>\" >\n    [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Storefront_Bundle\" ] ;",
+  "frontend_ebnf": "(* Latest Consolidated Front-End EBNF — Human Interface Layer (HIL) <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_HIL =\n    [ \"STORE_SHELL:Full_Bleed_Ecommerce|THEME:Custom_Brand_Palette|PRICING:Local_Fiat_First_Or_ETHOS\" ]\n    < \"->\" >\n    [ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers|RUNNING_TOTAL:Fiat_And_ETHOS\" ]\n    < \"->\" >\n    [ \"STOREFRONT_CLONER:Import_DotCom_Catalog_3_Stage_Cutover|CART_DRAWER:Slide_Out_Bag\" ]\n    < \"->\" >\n    [ \"CHECKOUT_SCREEN:Dedicated_Order_Review|SETTLE:ETHOS-ASSET-FLOW_100%_Par|VOUCHER_105%|CARD_FEE:0.00%\" ] ;",
+  "backend_ebnf": "(* Latest Consolidated Back-End EBNF — AO / HyperBEAM Runtime <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_Core =\n    [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|GENESIS:0x00-GENESIS-FOX\" ]\n    < \"=>\" >\n    [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback_When_Lang_Non_EN|STACK_MAX:65536_BYTES\" ]\n    < \"=>\" >\n    [ \"COMPUTE_PARITY:Local_Fiat_To_ETHOS_Anchor|SETTLE_LEDGER:100%_Direct_Merchant_Par|ATTRIBUTION:Section_4.7\" ]\n    < \"=>\" >\n    [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Storefront_Bundle\" ] ;",
   "amendment_history": [
     {
       "version": "1.1.0",
@@ -43,31 +43,42 @@
         "en": "Added mandatory Native + English bilingual descriptions on all non-English storefronts, menus, and property listings for travelers and expats."
       },
       "amended_ebnf_snippet": "[ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers\" ] < \"=>\" > [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback\" ] ;"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-18",
+      "amender_anchor": "0xLOCAL_MERCHANT_03 (Section 4.7 Attribution Split)",
+      "arweave_tx": "PENDING_MAINNET_CUTOVER",
+      "feature_description": {
+        "native": "Enabled Local-Fiat-First pricing (calculating $ETHOS automatically from the merchant's local currency price), persistent running total in local fiat + $ETHOS, dedicated Checkout Screen, and 3-Stage Zero-Overhead .com cutover guide.",
+        "en": "Enabled Local-Fiat-First pricing (calculating $ETHOS automatically from the merchant's local currency price), persistent running total in local fiat + $ETHOS, dedicated Checkout Screen, and 3-Stage Zero-Overhead .com cutover guide."
+      },
+      "amended_ebnf_snippet": "[ \"PRICING:Local_Fiat_First_Or_ETHOS|RUNNING_TOTAL:Fiat_And_ETHOS\" ] < \"->\" > [ \"CHECKOUT_SCREEN:Dedicated_Order_Review\" ] ;"
     }
   ],
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open ETHOS Sovereign Market, add Artisan Sourdough Loaf to my bag, and pay with ETHOS.",
+      "voice_command": "ETHOS, open ETHOS Sovereign Market, add Wildflower Raw Organic Honey to my bag, and go to checkout.",
       "steps": [
-        "Browse products by category or search bar; if a shop is written in a local language, both the local language and English translation appear automatically.",
-        "Click '+ Add to Bag' on any product card to update your running total in both $ETHOS and local fiat currency.",
-        "Open your Bag or click 'Checkout Screen' and tap 'Complete Payment via ETHOS-ASSET-FLOW' (100% direct parity, 0.00% card fee) or 'ETHOS-VOUCHER' (105% grocer bonus)."
+        "Browse products by category or search bar; every price shows the merchant's local fiat price first alongside its automatic $ETHOS equivalent, and non-English listings always include an English translation for travelers and expats.",
+        "Click '+ Add to Bag' on any product card to update the persistent running total bar in both local fiat currency and $ETHOS.",
+        "Click 'Checkout Screen' (or open your Bag) and tap 'Complete Payment via ETHOS-ASSET-FLOW' (100% direct parity, 0.00% card fee) or 'ETHOS-VOUCHER' (105% grocer bonus)."
       ]
     },
     "how_to_create": {
-      "voice_command": "ETHOS, create a new storefront called Coastal Bakery with Sourdough Loaf at 180 ETHOS and Cold Brew Coffee at 150 ETHOS.",
+      "voice_command": "ETHOS, create a new storefront called Sattahip Fresh Market priced in Thai Baht with Organic Honey at 110 Baht.",
       "steps": [
         "Click '⚙️ Clone .com' inside the storefront (or open 'Amend & Upload to Arweave').",
-        "Speak or type your store name, brand color, and product catalog.",
+        "Speak or type your store name, brand color, local currency, and product prices in local fiat (or directly in $ETHOS).",
         "If authoring in a non-English language, include the English translation for travelers/expats, then click 'Apply Storefront Changes' or export your standalone JSON module."
       ]
     },
     "how_to_clone": {
       "voice_command": "ETHOS, clone my existing website myshop.com into a zero-fee Arweave storefront.",
       "steps": [
-        "Open '⚙️ Clone .com' in the storefront header bar.",
-        "Enter your existing .com domain, customize brand colors and products (prices convert at £0.01 = 1 $ETHOS), and export your standalone JSON.",
-        "Follow the 3-Stage Cutover guide inside the panel to cancel your monthly hosting immediately and point your .com via free registrar DNS."
+        "Open '⚙️ Clone .com' in the storefront header bar and enter your existing .com domain, brand colors, and product catalog.",
+        "Export your standalone JSON module and pin it to Arweave (one-time permanent upload with zero monthly hosting).",
+        "Follow the 3-Stage Zero-Overhead Cutover guide inside the panel: cancel your paid web hosting immediately, point your .com via free registrar DNS (CNAME + TXT) while transitioning, and retire the annual .com renewal once customers adopt your permanent Arweave/ETHOS QR code."
       ]
     },
     "how_to_amend": {
@@ -86,10 +97,11 @@
       "native": "ตลาดชุมชนเอธอส (ETHOS Sovereign Market & Goods)"
     },
     "tagline": {
-      "en": "Zero-Fee Permaweb Commerce • Direct Producer-to-Buyer Parity (£0.01 = 1 $ETHOS) • Built for Locals & Travelers",
-      "native": "การค้าปลอดค่าธรรมเนียมบน Permaweb • ราคาตรงจากผู้ผลิตถึงผู้ซื้อ (£0.01 = 1 $ETHOS)"
+      "en": "Zero-Fee Permaweb Commerce • Local Currency Pricing with Automatic $ETHOS Parity • Built for Locals & Travelers",
+      "native": "การค้าปลอดค่าธรรมเนียมบน Permaweb • ตั้งราคาเป็นสกุลเงินท้องถิ่นพร้อมคำนวณ $ETHOS อัตโนมัติ"
     },
     "source_domain": "ethosmarket.com (Arweave Clone)",
+    "local_currency": "THB",
     "merchant_anchor": "0xTEST_SHOP_001",
     "theme": {
       "primary": "#0f766e",
@@ -106,6 +118,9 @@
           "native": "น้ำผึ้งดอกไม้ป่าสกัดเย็นไม่ผ่านการกรองความร้อน จากฟาร์มผึ้งปลอดสารเคมีในท้องถิ่น บรรจุขวดแก้ว"
         },
         "badge": "Best Seller",
+        "price_mode": "fiat",
+        "price_fiat": 110,
+        "price_currency": "THB",
         "price_ethos": 250,
         "stock": 24
       },
@@ -118,33 +133,42 @@
           "native": "ขนมปังหมักยีสต์ธรรมชาติ 36 ชั่วโมง อบสดใหม่ทุกเช้าด้วยแป้งธัญพืชและเกลือทะเล"
         },
         "badge": "Baked Today",
-        "price_ethos": 180,
+        "price_mode": "fiat",
+        "price_fiat": 80,
+        "price_currency": "THB",
+        "price_ethos": 182,
         "stock": 15
       },
       {
         "sku": "SKU-003",
         "category": { "en": "Farm Fresh", "native": "สินค้าสดจากฟาร์ม" },
         "name": { "en": "Pasture-Raised Free-Range Eggs (Box of 6)", "native": "ไข่ไก่อารมณ์ดีเลี้ยงปล่อยอิสระ (แพ็ก 6 ฟอง)" },
-        "description": {
-          "en": "Rich golden-yolk eggs from pasture-roaming hens fed non-GMO grains. Recyclable pulp carton.",
-          "native": "ไข่ไก่สดเปลือกหนาไข่แดงเข้มจากแม่ไก่เลี้ยงปล่อยธรรมชาติ อาหารปลอด GMO"
-        },
-        "badge": "105% Voucher Eligible",
-        "price_ethos": 150,
-        "stock": 30
-      },
-      {
-        "sku": "SKU-004",
-        "category": { "en": "Coffee & Tea", "native": "กาแฟและชา" },
-        "name": { "en": "Single-Estate Shade-Grown Arabica Beans (250g)", "native": "เมล็ดกาแฟอาราบิก้าคั่วกลางจากไร่เดี่ยว (250 กรัม)" },
-        "description": {
-          "en": "Medium roast whole beans with notes of dark chocolate, toasted hazelnut, and citrus peel.",
-          "native": "เมล็ดกาแฟคั่วกลาง หอมกลิ่นดาร์กช็อกโกแลต เฮเซลนัทคั่ว และเปลือกส้ม"
-        },
-        "badge": "Direct Trade",
-        "price_ethos": 320,
-        "stock": 18
-      }
-    ]
-  }
+"description": {
+"en": "Rich golden-yolk eggs from pasture-roaming hens fed non-GMO grains. Recyclable pulp carton.",
+"native": "ไข่ไก่สดเปลือกหนาไข่แดงเข้มจากแม่ไก่เลี้ยงปล่อยธรรมชาติ อาหารปลอด GMO"
+},
+"badge": "105% Voucher Eligible",
+"price_mode": "fiat",
+"price_fiat": 65,
+"price_currency": "THB",
+"price_ethos": 148,
+"stock": 30
+},
+{
+"sku": "SKU-004",
+"category": { "en": "Coffee & Tea", "native": "กาแฟและชา" },
+"name": { "en": "Single-Estate Shade-Grown Arabica Beans (250g)", "native": "เมล็ดกาแฟอาราบิก้าคั่วกลางจากไร่เดี่ยว (250 กรัม)" },
+"description": {
+"en": "Medium roast whole beans with notes of dark chocolate, toasted hazelnut, and citrus peel.",
+"native": "เมล็ดกาแฟคั่วกลาง หอมกลิ่นดาร์กช็อกโกแลต เฮเซลนัทคั่ว และเปลือกส้ม"
+},
+"badge": "Direct Trade",
+"price_mode": "fiat",
+"price_fiat": 140,
+"price_currency": "THB",
+"price_ethos": 318,
+"stock": 18
+}
+]
+}
 }

@@ -19,8 +19,8 @@
     "de": "ETHOS, öffne meinen gebührenfreien Shop oder klone meine .com-Website auf Arweave.",
     "hi": "ETHOS, मेरा शून्य-शुल्क स्टोरफ्रंट खोलें या मेरी .com वेबसाइट को Arweave पर क्लोन करें।"
   },
-  "frontend_ebnf": "(* Latest Consolidated Front-End EBNF — Human Interface Layer (HIL) <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_HIL =\n    [ \"STORE_SHELL:Full_Bleed_Ecommerce|THEME:Custom_Brand_Palette|PRICING:Local_Fiat_First_Or_ETHOS\" ]\n    < \"->\" >\n    [ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers|RUNNING_TOTAL:Fiat_And_ETHOS\" ]\n    < \"->\" >\n    [ \"STOREFRONT_CLONER:Import_DotCom_Catalog_3_Stage_Cutover|CART_DRAWER:Slide_Out_Bag\" ]\n    < \"->\" >\n    [ \"CHECKOUT_SCREEN:Dedicated_Order_Review|SETTLE:ETHOS-ASSET-FLOW_100%_Par|VOUCHER_105%|CARD_FEE:0.00%\" ] ;",
-  "backend_ebnf": "(* Latest Consolidated Back-End EBNF — AO / HyperBEAM Runtime <= 64 KB *)\n(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *)\nETHOS_Sovereign_Storefront_Core =\n    [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|GENESIS:0x00-GENESIS-FOX\" ]\n    < \"=>\" >\n    [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback_When_Lang_Non_EN|STACK_MAX:65536_BYTES\" ]\n    < \"=>\" >\n    [ \"COMPUTE_PARITY:Local_Fiat_To_ETHOS_Anchor|SETTLE_LEDGER:100%_Direct_Merchant_Par|ATTRIBUTION:Section_4.7\" ]\n    < \"=>\" >\n    [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Storefront_Bundle\" ] ;",
+  "frontend_ebnf": "(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *) ETHOS_Sovereign_Storefront_HIL = [ \"STORE_SHELL:Full_Bleed_Ecommerce|THEME:Custom_Brand_Palette|PRICING:Local_Fiat_First_Or_ETHOS\" ] < \"->\" > [ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers|RUNNING_TOTAL:Fiat_And_ETHOS\" ] < \"->\" > [ \"STOREFRONT_CLONER:Import_DotCom_Catalog_3_Stage_Cutover|CART_DRAWER:Slide_Out_Bag\" ] < \"->\" > [ \"CHECKOUT_SCREEN:Dedicated_Order_Review|SETTLE:ETHOS-ASSET-FLOW_100%_Par|VOUCHER_105%|CARD_FEE:0.00%\" ] ;",
+  "backend_ebnf": "(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *) ETHOS_Sovereign_Storefront_Core = [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|GENESIS:0x00-GENESIS-FOX\" ] < \"=>\" > [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback_When_Lang_Non_EN|STACK_MAX:65536_BYTES\" ] < \"=>\" > [ \"COMPUTE_PARITY:Local_Fiat_To_ETHOS_Anchor|SETTLE_LEDGER:100%_Direct_Merchant_Par|ATTRIBUTION:Section_4.7\" ] < \"=>\" > [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Storefront_Bundle\" ] ;",
   "amendment_history": [
     {
       "version": "1.1.0",
@@ -143,10 +143,11 @@
         "sku": "SKU-003",
         "category": { "en": "Farm Fresh", "native": "สินค้าสดจากฟาร์ม" },
         "name": { "en": "Pasture-Raised Free-Range Eggs (Box of 6)", "native": "ไข่ไก่อารมณ์ดีเลี้ยงปล่อยอิสระ (แพ็ก 6 ฟอง)" },
-"description": {
-"en": "Rich golden-yolk eggs from pasture-roaming hens fed non-GMO grains. Recyclable pulp carton.",
-"native": "ไข่ไก่สดเปลือกหนาไข่แดงเข้มจากแม่ไก่เลี้ยงปล่อยธรรมชาติ อาหารปลอด GMO"
-},
+        "description": {
+          "en": "Rich golden-yolk eggs from pasture-roaming hens fed non-GMO grains. Recyclable pulp carton.",
+          "native": "ไข่ไก่สดเปลือกหนาไข่แดงเข้มจากแม่ไก่เลี้ยงปล่อยธรรมชาติ อาหารปลอด GMO"
+        },
+Use code with caution.
 "badge": "105% Voucher Eligible",
 "price_mode": "fiat",
 "price_fiat": 65,

@@ -514,56 +514,26 @@ return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
 }
 function renderHomeCategories() {
 var catCards = CATEGORIES.map(function(cat) {
-var matching = ALL_SCRIPTS.filter(function(s) { return s.category_id === cat.id; });
-return [
-'',
-'' + escapeHtml(cat.id) + ' • Planned 161-Repo Slot (' + escapeHtml(cat.count) + ' Modules)',
-'' + escapeHtml(cat.name) + '',
-'Currently Active in Pilot: ' + matching.length + ' module(s)',
-'Filter Category →',
-''
-].join("");
-}).join("");
-return [
-'',
-'PRE-MAINNET ARCHITECTURE & NDA STATUS: Full 14-category modular pointer registry (161 total modules) with on-demand external module loading and universal global core (ethos_global_core.json). Confidential post-NDA source modules remain gated (nda_released: false) until Mutual NDA clearance and Arweave/AO mainnet cutover at https://ethosebnf.com.',
-'' + escapeHtml(tLabel("hero_title")) + '',
-'' + escapeHtml(tLabel("hero_sub")) + '',
-'Effective Zero-Cost Creator & Member Economy: Onboard via ETHOS Depot (nominal £1.00 converts 100% into 100 $ETHOS / £1.00 spendable value—effectively free entry) and earn lifelong $ETHOS rewards from every action you undertake and complete, every action of the people and businesses you refer, and every script you produce with your voice, text, or scanned input that is uploaded to ETHOS and accessed, used, or amended by anyone or any business.',
-'' + escapeHtml(PERMAWEB_DISCOVERY_LOG) + '',
-'',
-'Browse All Module Pointers (' + ALL_SCRIPTS.length + ')',
-'Construct or Upload New Module',
-'',
-'Repository Category Architecture (All 161 Modules Mapped)' + catCards + ''
-].join("");
-}
-  function renderScriptsList(queryStr) {
-var selectedCat = "";
-if (queryStr && queryStr.indexOf("cat=") !== -1) {
-selectedCat = decodeURIComponent(queryStr.split("cat=")[1].split("&")[0]);
-}
-var filtered = ALL_SCRIPTS.filter(function(s) {
-return !selectedCat || s.category_id === selectedCat;
-});
-var cards = filtered.map(function(s) {
-var locked = s.nda_gated && !REGISTRY_META.nda_released;
-var isPlanned = s.status === "planned" || s._module_missing;
-var pointerBadge = isPlanned ? '🚧 Pointer Registered (In Construction)' : '✅ Module Ready';
-return [
-'',
-'Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')',
-'' + escapeHtml(s.name) + '',
-'' + escapeHtml(s.summary) + '',
-'Status: ' + pointerBadge + '
-Pointer: ' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '',
-'',
-'' + (isPlanned ? 'Inspect Pointer Spec →' : (locked ? 'View Public Spec (NDA Gated)' : 'View Description & EBNF →')) + '',
-isPlanned ? 'Construct Module' : 'Test Live App',
-''
-].join("");
-}).join("");
-return [
+      var filtered = ALL_SCRIPTS.filter(function(s) {
+        return !selectedCat || s.category_id === selectedCat;
+      });
+      var cards = filtered.map(function(s) {
+        var locked = s.nda_gated && !REGISTRY_META.nda_released;
+        var isPlanned = s.status === "planned" || s._module_missing;
+        var pointerBadge = isPlanned ? '🚧 Pointer Registered (In Construction)' : '✅ Module Ready';
+        return [
+          '<div class="script-card">',
+          '<div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' (' + escapeHtml(s.anchor) + ')</div>',
+          '<h3>' + escapeHtml(s.name) + '</h3>',
+          '<p>' + escapeHtml(s.summary) + '</p>',
+          '<p style="font-size:0.86rem;color:var(--muted);"><strong>Status:</strong> ' + pointerBadge + '<br><strong>Pointer:</strong> <code>' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '</code></p>',
+          '<div class="cta-row">',
+          '<a class="btn btn-outline" href="#/script/' + encodeURIComponent(s.id) + '">' + (isPlanned ? 'Inspect Pointer Spec →' : (locked ? 'View Public Spec (NDA Gated)' : 'View Description & EBNF →')) + '</a>',
+          isPlanned ? '<a class="btn btn-accent" href="#/contribute?amend=' + encodeURIComponent(s.id) + '">Construct Module</a>' : '<a class="btn btn-accent" href="#/app/' + encodeURIComponent(s.id) + '">Test Live App</a>',
+          '</div></div>'
+        ].join("");
+      }).join("");
+      return [
 '',
 'ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '',
 'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.',

@@ -534,14 +534,14 @@ var catCards = CATEGORIES.map(function(cat) {
         ].join("");
       }).join("");
       return [
-'',
-'ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '',
-'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.',
-'Show All Active Scripts (' + ALL_SCRIPTS.length + ') + Create or Amend a Script',
-'',
-'' + (cards || 'No scripts loaded in this category yet. Use Amend & Upload to Arweave to add a new script container.') + ''
-].join("");
-}
+        '<div class="card">',
+        '<h1>ETHOS EBNF Script Directory' + (selectedCat ? ' — ' + escapeHtml(selectedCat) : '') + '</h1>',
+        '<p>Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.</p>',
+        '<div class="cta-row"><a class="btn-small" href="#/scripts">Show All Registered Modules (' + ALL_SCRIPTS.length + ')</a> <a class="btn-small" href="#/contribute">+ Create or Amend a Script</a></div>',
+        '<div class="grid">' + (cards || '<p>No scripts loaded in this category yet. Use <strong>Amend &amp; Upload to Arweave</strong> to add a new script container.</p>') + '</div>',
+        '</div>'
+      ].join("");
+    }
 function biText(val, showBilingual) {
 if (!val) return "";
 if (typeof val === "string") return escapeHtml(val);

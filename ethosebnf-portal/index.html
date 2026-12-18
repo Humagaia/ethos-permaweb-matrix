@@ -705,10 +705,11 @@ return [
 }
 var ui = s.ui_schema || {};
 var theme = ui.theme || { primary: "#0f766e", accent: "#1e3a8a", hero_bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)" };
-var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
-var showBi = isNonEnPrimary || Boolean(ui._force_bilingual) || Boolean(TRAVELER_OVERRIDE_LANG);
-ACTIVE_STORE_CURRENCY = showBi ? (ui.local_currency || "THB") : null;
-var fiatInfo = getLocalFiatInfo();
+      var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
+      var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
+      ACTIVE_STORE_CURRENCY = showBi ? (ui.local_currency || "THB") : null;
+      var fiatInfo = getLocalFiatInfo();
+      var safeBrandColor = /^#[0-9A-Fa-f]{6}$/.test(theme.primary || "") ? theme.primary : "#0f766e";
 return [
 '',
 '← Module Code ' + escapeHtml(ui.source_domain || s.id) + '',
@@ -765,7 +766,7 @@ return [
         '<div><label><strong>Source .com Domain (to Clone):</strong></label><input type="text" id="sf-edit-domain" class="form-input" value="' + escapeHtml(ui.source_domain || "myshop.com") + '" /></div>',
         '<div><label><strong>Store Name (English):</strong></label><input type="text" id="sf-edit-name-en" class="form-input" value="' + escapeHtml((ui.store_name && ui.store_name.en) || ui.store_name || s.name) + '" /></div>',
         '<div><label><strong>Store Name (Native Language — optional):</strong></label><input type="text" id="sf-edit-name-nat" class="form-input" value="' + escapeHtml((ui.store_name && ui.store_name.native) || "") + '" /></div>',
-        '<div><label><strong>Brand Header Color:</strong></label><input type="color" id="sf-edit-color" class="form-input" style="height:46px;padding:4px;" value="' + escapeHtml(/^#[0-9A-Fa-f]{6}$/.test(theme.primary || "") ? theme.primary : "#0f766e") + '" /></div>',
+        '<div><label><strong>Brand Header Color:</strong></label><input type="color" id="sf-edit-color" class="form-input" style="height:46px;padding:4px;" value="' + safeBrandColor + '" /></div>',
         '</div>',
         '<h3>Add Product (Price in Local Fiat or $ETHOS • Includes Mandatory English Translation if Non-English)</h3>',
         '<div class="grid">',

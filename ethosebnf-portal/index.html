@@ -635,36 +635,35 @@ return [
 ].join("");
 }).join("") + '';
 }
-return [
-'',
-'',
-'← Script Directory',
-'🚀 Launch Full-Bleed Storefront Screen →',
-'✏️ Amend & Upload Improved Version',
-'',
-'Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Version ' + escapeHtml(s.latest_version || "1.0.0") + ' (' + (isLiveMainnet ? 'Mainnet Live' : 'Pre-Mainnet Consolidated Latest Code') + ')',
-'' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')',
-'Mechanism Description: ' + escapeHtml(s.summary) + '',
-'Genesis Creator Attribution (Section 4.7): ' + escapeHtml(s.creator) + ' • Origin: ' + escapeHtml(s.source_origin || "External Module File") + '',
-'' + escapeHtml(tLabel("spoken_hint")) + '
-' + escapeHtml(activeTrigger) + '',
-'Multilingual Native-Language Triggers (Voice, Text, or Optical Scan)',
-'' + allTriggerRows + '',
-'',
-'',
-'' + (isLiveMainnet ? 'MAINNET LIVE CODE + AMENDMENT LEDGER:' : 'PRE-MAINNET CONSOLIDATED CODE:') + ' ' + (isLiveMainnet ? 'ETHOS is live—all community amendments, feature descriptions, amended code blocks, and uploader attributions are displayed below.' : 'Until ETHOS mainnet cutover is live, only the latest consolidated code (after all amendments) is shown below.') + '',
-'1. User-Facing Front-End EBNF Script (Human Interface Layer — HIL)',
-'Stack Size: ' + lintFront.byteLen + ' / 65,536 bytes • Live UI Target: Open Interactive Storefront (#/app/' + escapeHtml(s.id) + ')',
-locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.frontend_ebnf) + '',
-'2. Core Uncompiled Back-End EBNF Script (AO / HyperBEAM Runtime)',
-'Stack Size: ' + lintBack.byteLen + ' / 65,536 bytes • Silicon Linter Status: ' + (lintBack.valid ? '✅ Passed All 6 Gates' : '⚠️ Review Notes') + '',
-locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.backend_ebnf) + '',
-'',
-amendmentsHtml,
-renderVoiceGuideCard(vg)
-].join("");
-}
-function renderLiveApp(scriptId) {
+     return [
+        '<div class="card">',
+        '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;">',
+        '<a href="#/scripts" class="btn-small">← Script Directory</a>',
+        '<a href="#/app/' + encodeURIComponent(s.id) + '" class="btn btn-accent">🚀 Launch Full-Bleed Storefront Screen →</a>',
+        '<a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn-small">✏️ Amend &amp; Upload Improved Version</a>',
+        '</div>',
+        '<div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Version ' + escapeHtml(s.latest_version || "1.0.0") + ' (' + (isLiveMainnet ? 'Mainnet Live' : 'Pre-Mainnet Consolidated Latest Code') + ')</div>',
+        '<h1>' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')</h1>',
+        '<p><strong>Mechanism Description:</strong> ' + escapeHtml(s.summary) + '</p>',
+        '<p style="font-size:0.9rem;color:var(--muted);"><strong>Genesis Creator Attribution (Section 4.7):</strong> ' + escapeHtml(s.creator) + '</p>',
+        '<div class="highlight-box"><strong>' + escapeHtml(tLabel("spoken_hint")) + '</strong><br><code style="font-size:0.98rem;">' + escapeHtml(activeTrigger) + '</code></div>',
+        '<h3>Multilingual Native-Language Triggers (Voice, Text, or Optical Scan)</h3>',
+        '<ul>' + allTriggerRows + '</ul>',
+        '</div>',
+        '<div class="card">',
+        '<div class="warn-box"><strong>' + (isLiveMainnet ? 'MAINNET LIVE CODE + AMENDMENT LEDGER:' : 'PRE-MAINNET CONSOLIDATED CODE:') + '</strong> ' + (isLiveMainnet ? 'ETHOS is live—all community amendments, feature descriptions, amended code blocks, and uploader attributions are displayed below.' : 'Until ETHOS mainnet cutover is live, only the latest consolidated code (after all amendments) is shown below.') + '</div>',
+        '<h2>1. User-Facing Front-End EBNF Script (Human Interface Layer — HIL)</h2>',
+        '<p>Stack Size: <strong>' + lintFront.byteLen + ' / 65,536 bytes</strong> • Live UI Target: <a href="#/app/' + encodeURIComponent(s.id) + '"><strong>Open Interactive Storefront (#/app/' + escapeHtml(s.id) + ')</strong></a></p>',
+        locked ? '<div class="warn-box">Confidential Post-NDA source gated until <code>nda_released: true</code>.</div>' : '<pre class="ebnf-code">' + escapeHtml(s.frontend_ebnf) + '</pre>',
+        '<h2>2. Core Uncompiled Back-End EBNF Script (AO / HyperBEAM Runtime)</h2>',
+        '<p>Stack Size: <strong>' + lintBack.byteLen + ' / 65,536 bytes</strong> • Silicon Linter Status: <strong>' + (lintBack.valid ? '✅ Passed All 6 Gates' : '⚠️ Review Notes') + '</strong></p>',
+        locked ? '<div class="warn-box">Confidential Post-NDA source gated until <code>nda_released: true</code>.</div>' : '<pre class="ebnf-code">' + escapeHtml(s.backend_ebnf) + '</pre>',
+        '</div>',
+        amendmentsHtml,
+        typeof vgHtml !== "undefined" ? vgHtml : ""
+      ].join("");
+    }
+    function renderLiveApp(scriptId){
 var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
 if (!s) {
 return 'Live App "' + escapeHtml(scriptId) + '" Not FoundReturn to Script Directory';

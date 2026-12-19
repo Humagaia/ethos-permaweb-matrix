@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-IVM-2026",
+  "module_num": 1,
+  "anchor": "0xIVM-CORE",
+  "name": "ETHOS-IVM",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 0 • Root Kernel (Zero External Dependencies)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier0_root",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Deterministic, non-recursive Invariant Virtual Machine serving as the root execution engine for ETHOS. Enforces bounded 64 KB linear AST stacks to block code injection and buffer overflows, eliminates gas wars via FIFO edge queuing, and guarantees multi-substrate holographic reproducibility so no corporate takeover or gateway blockade can extinguish ETHOS.",
+  "native_language_triggers": {
+    "en": "ETHOS, run virtual machine status check and verify 64 KB deterministic container integrity.",
+    "th": "ETHOS ตรวจสอบสถานะเครื่องเสมือนและยืนยันความถูกต้องของคอนเทนเนอร์ 64 KB",
+    "es": "ETHOS, ejecuta la verificación del motor virtual y confirma la integridad del contenedor de 64 KB.",
+    "pt": "ETHOS, execute a verificação da máquina virtual e confirme a integridade do contêiner de 64 KB.",
+    "fr": "ETHOS, exécute la vérification de la machine virtuelle et confirme l'intégrité du conteneur de 64 Ko.",
+    "de": "ETHOS, führe die Statusprüfung der virtuellen Maschine durch und bestätige die 64-KB-Containerintegrität."
+  },
+  "frontend_ebnf": "(* User Voice & Text Input Frame for ETHOS-IVM — HIL <= 64 KB *) ETHOS_IVM_User_Frontend = [ \"HIL_INPUT:Spoken_Audio_OR_Plain_Text|DIALECT:Auto_Detect_Global_Core\" ] < \"->\" > [ \"DISPLAY:Visual_Flowchart_Mirror|AUDIO:ETHOS-VOICE_Confirm\" ] , [ \"USER_CMD:ETHOS_status_check|ETHOS_locate_my_key|ETHOS_verify_anti_extinction_mesh\" ] < \"=>\" > [ \"ACTION:Parse_Deterministic_Token_Vector|FEE:Zero_Gas_Surge|COERCION_BLOCKED:TRUE\" ] ;",
+  "backend_ebnf": "(* Root Grammar, Bounded 64 KB Runtime & Multi-Substrate Anti-Extinction Kernel *) ETHOS_IVM_Core_Backend = GenesisAttributionHeader , SyntaxPrimitiveValidator , BoundedStackMetering , FIFOEdgeIngestionQueue , AntiExtinctionHolographicCommit , AOActorOpcodeCompilerBinding ; GenesisAttributionHeader = [ \"MODULE:ETHOS-IVM|ANCHOR:0xIVM-CORE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"LICENSE:GNU_GPLv3_Commercial_Shell_Exception|VERSION:v1.1.0|TOKEN_VOTING:BANNED\" ] ; SyntaxPrimitiveValidator = [ \"RULE:EcosystemToken=ShellContainer,VectorPort,[CircuitModifier]\" ] < \"->\" > [ \"PRIMITIVES:[Shell]|<->Direct>|<<-Mirror>|<=>Catalyst>|!|^|v\" ] , [ \"CHECK:Non_Recursive_AST|REJECT:Infinite_Loops_Code_Injection_&_Buffer_Overflow\" ] < \"=>\" > [ \"ON_SYNTAX_DRIFT_OR_COERCIVE_TOKEN:Halt_Compilation_And_Zero_RAM\" ] ! ; BoundedStackMetering = [ \"MAX_STACK:65536_BYTES|STEP_LIMIT:Deterministic|UPTIME_FLOOR:99.98%\" ] < \"->\" > [ \"NODE_PAYOUT:0.002_$ETHOS_per_1000_Ops+Arweave_Endowment_Yield\" ] ^ ; FIFOEdgeIngestionQueue = [ \"SURGE_FORMULA:S=max(0,Vf-Ti)|GATEWAY_INVARIANT:GBP_0.01=1_$ETHOS\" ] < \"->\" > [ \"QUEUE:Orderly_FIFO_Edge_Buffer|BALANCE:Parallel_AO_Threads\" ] v ; AntiExtinctionHolographicCommit = [ \"SUBSTRATES:Arweave_v2.9+_ANS104|HyperBEAM|AR.IO|IPFS_Filecoin|Local_Mesh_Cache\" ] < \"=>\" > [ \"STATE:Content_Addressed_SHA256_Holographic_Reproducibility_Immune_To_Single_Chain_Capture\" ] ; AOActorOpcodeCompilerBinding = [ \"PRIMITIVE_SHELL:[Container_ID|State_Map]\" ] < \"->\" > [ \"AO_WASM_MEMORY:Bounded_64KB_Linear_State_Frame\" ] , [ \"PRIMITIVE_PORT:<->|_<<-|_<=>_\" ] < \"->\" > [ \"AO_MESSAGE_OPCODE:->=ao.send(Transfer)|<-=ao.dryrun(ReadOnly)|=>=ao.spawn(Catalyst)\" ] , [ \"PRIMITIVE_MODIFIER:!|^|v\" ] < \"->\" > [ \"RUNTIME_INTERRUPT:!=Halt_And_Zero_RAM|^=Scale_CU_Workers|v=Throttle_Epoch_Rate\" ] ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_injection": "Strict non-recursive context-free AST parsing inside a hard-capped 65,536-byte linear stack prevents buffer overflows, recursive loops, and executable payload injection.",
+    "anti_coercion": "Every AST parse cycle passes through 0xHUMAN-PRIME logit bitmask verification before any state transition or AO message opcode executes.",
+    "anti_manipulation": "FIFO edge queuing (S = max(0, Vf - Ti)) and fixed £0.01 = 1 $ETHOS parity eliminate gas wars, MEV front-running, and corporate fee extraction.",
+    "anti_extinction": "Content-addressed SHA-256 containers execute client-side on user devices and mirror holographically across Arweave, HyperBEAM, AR.IO, IPFS/Filecoin, and offline solar mesh hubs with zero corporate kill-switch."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, run virtual machine status check and verify 64 KB deterministic container integrity.",
+      "steps": [
+        "ETHOS-IVM runs automatically beneath every module on your device or local node—no manual installation or configuration is required.",
+        "Speak or run the status check command to verify that your active container is bounded within 65,536 bytes and free of recursive loops or external tracking scripts."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, compile my spoken workflow into a bounded 64 KB non-recursive EBNF container.",
+      "steps": [
+        "Any spoken or typed instruction is parsed phonetically by ETHOS-IVM into deterministic [...] Shell Containers, <...> Vector Ports, and ! ^ v Circuit Modifiers.",
+        "If a script exceeds 65,536 bytes or contains recursive/coercive tokens, ETHOS-IVM halts compilation immediately (!) before any state is written."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, mirror my verified 64 KB EBNF container across Arweave, AR.IO, and local mesh cache.",
+      "steps": [
+        "Because every ETHOS-IVM container is content-addressed by its SHA-256 hash, identical copies can be pinned simultaneously across Arweave, IPFS, and local village ETHOS-RELAY nodes.",
+        "Even if an external cloud provider or gateway is blocked, any device with the local snapshot continues executing identically."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, inspect pre-mainnet kernel invariants for EBNF-IVM-2026.",
+      "steps": [
+        "During pre-mainnet staging, Tier 0 kernel invariants are audited against the 6-Gate Silicon Linter and Section 4.7 Genesis Attribution.",
+        "Once Phase II mainnet cutover completes, EBNF-IVM-2026 seals permanently on Arweave as the immutable root execution standard."
+      ]
+    }
+  }
+}

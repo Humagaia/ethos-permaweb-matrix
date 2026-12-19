@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-HUMAN-PRIME-002",
+  "module_num": 2,
+  "anchor": "0xHUMAN-PRIME",
+  "name": "ETHOS-HUMAN-PRIME",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 0 • Silicon Safety (Depends Only on ETHOS-IVM)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier0_root",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Root anti-hegemonic silicon enclosure hardcoded into genesis. Enforces a token-level logit bitmask at the hardware enclave edge that restricts AI strictly to non-coercive Socratic reflection and triggers an immediate parse halt (!) against account freezes, travel clamps, behavioral steering, or corporate/state kill-switch overrides.",
+  "native_language_triggers": {
+    "en": "ETHOS, verify human sovereignty shield and confirm zero AI executive or coercion overrides.",
+    "th": "ETHOS ตรวจสอบเกราะป้องกันอธิปไตยของมนุษย์และยืนยันว่าไม่มีการบังคับควบคุมจาก AI",
+    "es": "ETHOS, verifica el escudo de soberanía humana y confirma cero anulaciones coercitivas.",
+    "pt": "ETHOS, verifique o escudo de soberania humana e confirme zero coerção executiva de IA.",
+    "fr": "ETHOS, vérifie le bouclier de souveraineté humaine et confirme zéro contrainte exécutive.",
+    "de": "ETHOS, überprüfe den Schutzschild der menschlichen Souveränität und bestätige null KI-Zwang."
+  },
+  "frontend_ebnf": "(* User Sovereignty Shield & AI Mirror Controls — HIL <= 64 KB *) ETHOS_Human_Prime_User_Frontend = [ \"USER_SHIELD:Human_Sovereignty_Active|AI_ROLE:Socratic_Mirror_Only\" ] < \"<-\" > [ \"STATUS_BADGE:Account_Unfreezable|Travel_Unrestricted|Free_Will_Locked|Kill_Switch_Impossible\" ] , [ \"USER_OVERRIDE:Manual_Human_Approval_Required_For_All_Actions\" ] < \"=>\" > [ \"CONFIRM:Voice_Or_Touch_Human_Intent_Signature\" ] ;",
+  "backend_ebnf": "(* Silicon-Layer Anti-Hegemonic Logit Bitmask, Coercion Trap & Anti-Kill-Switch Enclosure *) ETHOS_Human_Prime_Core_Backend = GenesisAttributionHeader_HP , LogitBitmaskEnclosure , SocraticMirrorRestriction , CoercionAndKillSwitchCircuitBreaker ; GenesisAttributionHeader_HP = [ \"MODULE:ETHOS-HUMAN-PRIME|ANCHOR:0xHUMAN-PRIME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"IMMUTABILITY:Genesis_Root_Locked|EXTERNAL_OVERRIDE_ALLOWED:NONE|KILL_SWITCH:BANNED\" ] ; LogitBitmaskEnclosure = [ \"SCAN_AST:Executive_AI_Authority|Account_Freeze|Travel_Clamp|Behavioral_Steering|Global_Shutdown\" ] < \"<-\" > [ \"EDGE_ENCLAVE:Tier_A_B_Hardware_Root_Of_Trust(Secure_Enclave|StrongBox|TPM2.0|RISC-V)\" ] ; SocraticMirrorRestriction = [ \"PERMITTED_AI_OPS:Data_Reflection|Logistics_Calculation|Socratic_Query\" ] < \"->\" > [ \"OUTPUT:Advisory_Only_Zero_Executive_Execution\" ] ; CoercionAndKillSwitchCircuitBreaker = [ \"DETECT:Coercive_Logic_OR_Predictive_Pacing_OR_External_Kill_Switch_Token\" ] < \"=>\" > [ \"ACTION:Set_Logit_Prob_Negative_Infinity|Catastrophic_Parse_Halt_And_Zero_RAM\" ] ! ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "Sets token generation probability to negative infinity and triggers an immediate (!) silicon-layer parse halt on any attempt to compile AI executive authority, account locking, travel clamps, or behavioral nudging.",
+    "anti_manipulation": "Bans predictive pacing, algorithmic attention capture, and dark-pattern retention hooks across all 161 modules.",
+    "anti_injection": "Inspects uncompiled AST branches inside hardware secure enclaves before execution, rejecting unauthorized administrative override tokens.",
+    "anti_extinction": "Hardcodes OVERRIDE_ALLOWED:NONE and KILL_SWITCH:BANNED into genesis so no corporation, state, or cartel can inject a remote shutdown command into ETHOS."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, verify human sovereignty shield and confirm zero AI executive or coercion overrides.",
+      "steps": [
+        "ETHOS-HUMAN-PRIME operates continuously beneath every module—no manual activation is required.",
+        "Every transaction, contract, or transfer requires your explicit touch or spoken human intent signature; AI can advise and calculate, never command or freeze."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, audit my new script against the 0xHUMAN-PRIME anti-coercion bitmask.",
+      "steps": [
+        "Whenever you author or amend any module, the 6-Gate Silicon Linter automatically checks every production rule against ETHOS-HUMAN-PRIME.",
+        "Any rule containing coercive tokens or administrative wallet locks is rejected before compilation."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, preserve 0xHUMAN-PRIME sovereignty locks inside my cloned storefront.",
+      "steps": [
+        "Cloned storefronts and custom apps inherit the ETHOS-HUMAN-PRIME enclosure automatically.",
+        "No third-party payment processor, host, or external script can freeze merchant funds or restrict customer access."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify immutability of EBNF-HUMAN-PRIME-002 pre-mainnet invariants.",
+      "steps": [
+        "Tier 0 constitutional invariants cannot be weakened by community polls, token votes, or corporate shells.",
+        "At Phase II mainnet cutover, EBNF-HUMAN-PRIME-002 is inscribed permanently into the Arweave genesis block."
+      ]
+    }
+  }
+}

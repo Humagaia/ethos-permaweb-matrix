@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-IDENTITY-010",
+  "module_num": 10,
+  "anchor": "0xIDENTITY",
+  "name": "ETHOS-IDENTITY",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 • Self-Sovereign ID (Depends on ETHOS-IVM & ETHOS-SEARCH)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier1_identity",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Self-sovereign user identity registry and Zero-Knowledge Human Intent Signature controller. Eliminates 24-word seed phrases and centralized OAuth gatekeepers by binding anchors directly to local hardware secure enclaves paired with irreversible SHA-256 hashes (TASK-26), ensuring zero corporate login suspension and permanent 90% creator royalty signing.",
+  "native_language_triggers": {
+    "en": "ETHOS, create my self-sovereign hardware identity anchor with zero passwords or OAuth logins.",
+    "th": "ETHOS สร้างจุดยึดตัวตนอิสระบนชิปความปลอดภัยของอุปกรณ์โดยไม่ต้องใช้รหัสผ่าน",
+    "es": "ETHOS, crea mi ancla de identidad soberana en hardware sin contraseñas ni inicios OAuth.",
+    "pt": "ETHOS, crie minha âncora de identidade soberana em hardware sem senhas ou logins OAuth.",
+    "fr": "ETHOS, crée mon ancre d'identité souveraine matérielle sans mots de passe ni OAuth.",
+    "de": "ETHOS, erstelle meinen souveränen Hardware-Identitätsanker ohne Passwörter oder OAuth-Logins."
+  },
+  "frontend_ebnf": "(* Zero-Seed-Phrase Account Creation & One-Tap/Voice Identity Sign-In — HIL \" > [ \"DEVICE_ACTION:Bind_Hardware_Security_Chip|Shred_Raw_ID_In_0ms\" ] , [ \"RESULT:Personal_Anchor_Created|Zero_Passwords_Or_Corporate_OAuth_Needed|Unfreezable:TRUE\" ] ;",
+  "backend_ebnf": "(* Self-Sovereign Anchor Registry, Bulk Key Entropy, Anti-OAuth Lock & Human Intent Signer *) ETHOS_Identity_Core_Backend = GenesisAttributionHeader_ID , HardwareEnclaveAnchorBinder , BulkChaoticKeyGenerator , ZeroKnowledgeHumanIntentSigner ; GenesisAttributionHeader_ID = [ \"MODULE:ETHOS-IDENTITY|ANCHOR:0xIDENTITY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"PRIVACY:Zero_Raw_PII_On_Chain|SEED_PHRASES:Eliminated|OAUTH_GATEKEEPERS:BANNED\" ] ; HardwareEnclaveAnchorBinder = [ \"ENCLAVE:Tier_A_Secure_Element_Public_Key+Argon2id_OPRF_SHA256_Hash_TASK26\" ] < \"->\" > [ \"PERMAWEB_RECORD:[User_Anchor]_Pinned_To_Arweave_v2.9+_&_Multi_Substrate_Mirrors\" ] ; BulkChaoticKeyGenerator = [ \"BATCH_MODE:Sovereign_Or_Enterprise_Mass_Ingress(Up_To_1,000,000_Keys)\" ] < \"->\" > [ \"ENTROPY:Local_Hardware_Noise+Chaos_Matrix|STREAM:Direct_To_Arweave_Zero_RAM_Bloat\" ] ^ ; ZeroKnowledgeHumanIntentSigner = [ \"INTENT_EVENT:Transaction|Script_Publish|Human-AI_Creative_Work\" ] < \"=>\" > [ \"ATTACH_PROOF:ZK_Human_Intent_Signature_Locking_90%_Creator_Royalty_&_Blocking_Bot_Spoof\" ] ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "Bans centralized corporate OAuth logins and third-party identity providers; identity keys live exclusively inside the user's local hardware secure enclave so no corporation or state can lock a citizen out.",
+    "anti_injection": "Raw identity text is shredded in 0ms in local RAM after Argon2id + OPRF SHA-256 nullifier derivation (TASK-26), preventing PII injection or database leaks.",
+    "anti_manipulation": "ZeroKnowledgeHumanIntentSigner requires verified hardware enclave touch or vocal intent for every transaction and creative signature, blocking automated bot impersonation.",
+    "anti_extinction": "Content-addressed [User_Anchor] records mirror across Arweave and decentralized gateways with zero-knowledge device portability (Section 7.4)."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, create my self-sovereign hardware identity anchor with zero passwords or OAuth logins.",
+      "steps": [
+        "Speak your onboarding phrase or enter basic details on any phone, tablet, or terminal; your device's hardware security chip generates your cryptographic anchor automatically.",
+        "Raw personal text is immediately wiped from memory—leaving zero passwords or 24-word seed phrases to lose."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, sign my new EBNF script with my Zero-Knowledge Human Intent Signature.",
+      "steps": [
+        "Whenever you create or amend a script, ETHOS-IDENTITY attaches your cryptographic enclave signature.",
+        "This proves human authorship and locks permanent Section 4.7 royalties to your anchor."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, bind my cloned storefront to my merchant ETHOS-IDENTITY anchor.",
+      "steps": [
+        "Your merchant anchor links directly to your storefront JSON without exposing your name or bank details on-chain.",
+        "Customers verify your shop's authenticity cryptographically at checkout."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, audit pre-mainnet enclave invariants for EBNF-IDENTITY-010.",
+      "steps": [
+        "Pre-mainnet staging verifies compatibility across Apple Secure Enclave, Android StrongBox, TPM 2.0, and RISC-V hardware roots.",
+        "At Phase II mainnet cutover, EBNF-IDENTITY-010 seals permanently as the global self-sovereign identity standard."
+      ]
+    }
+  }
+}

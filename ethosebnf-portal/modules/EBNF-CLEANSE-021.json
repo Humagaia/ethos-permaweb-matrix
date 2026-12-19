@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-CLEANSE-021",
+  "module_num": 21,
+  "anchor": "0xCLEANSE",
+  "name": "ETHOS-CLEANSE",
+  "category_id": "CAT-N",
+  "dependency_tier": "Tier 1 • Silicon Anti-Fraud Circuit Breaker (Depends on ETHOS-GRAPH, ETHOS-PERTURBATION & ETHOS-VAULT)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier1_security",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Silicon-layer provenance-graph anti-fraud and parasitic asset seizure protocol. Audits causal trails from ETHOS-GRAPH and Tier B HSM attestations to detect spoofed sensors, diverted grants, or off-parity skimming, triggering an immediate (!) fracture freeze and 100% programmatic clawback into the 50/50 Planetary Macro-Reserves while shielding legitimate citizens.",
+  "native_language_triggers": {
+    "en": "ETHOS, verify provenance audit shield and confirm active anti-fraud circuit breakers.",
+    "th": "ETHOS ตรวจสอบเกราะป้องกันการทุจริตและยืนยันการทำงานของระบบตัดวงจรอัตโนมัติ",
+    "es": "ETHOS, verifica el escudo de auditoría de procedencia y confirma los disyuntores antifraude.",
+    "pt": "ETHOS, verifique o escudo de auditoria de proveniência e confirme os disjuntores antifraude.",
+    "fr": "ETHOS, vérifie le bouclier d'audit de provenance et confirme les disjoncteurs anti-fraude.",
+    "de": "ETHOS, überprüfe den Herkunfts-Auditschutzschild und bestätige aktive Anti-Betrugs-Schutzschalter."
+  },
+  "frontend_ebnf": "(* Public Anti-Fraud Audit Log & Instant Citizen/Merchant Violation Reporting — HIL <= 64 KB *) ETHOS_Cleanse_User_Frontend = [ \"TRIGGER:Automated_Graph_Anomaly_OR_Tx-Gated_Parity_Skim_Report(0xTRUST)\" ] < \"->\" > [ \"SILICON_ENFORCEMENT:Instant_Freeze(!)_&_100%_Clawback_To_Macro_Reserves\" ] , [ \"TRANSPARENCY:Immutable_Audit_Trail_Pinned_On_Arweave_Zero_Human_Bribes\" ] < \"<-\" > [ \"PROTECTION:Legitimate_Users_Shielded_By_ETHOS-AUTH_Zero_Freeze_Rule\" ] ;",
+  "backend_ebnf": "(* Provenance-Graph Anomaly Seizure, ! Circuit Breaker, Citizen Immunity Guard & Permanent Blacklist *) ETHOS_Cleanse_Core_Backend = GenesisAttributionHeader_CL , ProvenanceAndTelemetryAuditGate , AntiFalsePositiveCitizenGuard , FractureCircuitBreakerFreeze , ProgrammaticClawbackAndBlacklist ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLEANSE|ANCHOR:0xCLEANSE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"INPUTS:ETHOS-GRAPH_Subtrees+ETHOS-PERTURBATION_Hardware_Attestation|BRIBE_OVERRIDE:NONE\" ] ; ProvenanceAndTelemetryAuditGate = [ \"INSPECT:Earmarked_Grant_Destination_Mask|Tier_B_HSM_Telemetry|Parity_Swap_Log\" ] < \"<-\" > [ \"VERIFY:Cryptographic_Compliance_With_Container_Invariants\" ] ; AntiFalsePositiveCitizenGuard = [ \"CHECK_ORIGIN:Require_Cryptographic_HSM_Break_OR_Verified_0xTRUST_Tx_Proof\" ] < \"=>\" > [ \"IF_POLITICAL_OR_ARBITRARY_FLAG_WITHOUT_PROOF:Reject_And_Protect_Citizen_Wallet\" ] ! ; FractureCircuitBreakerFreeze = [ \"ON_VERIFIED_VIOLATION:Diverted_Grant|Emulated_Sensor|Off_Parity_Skim|Parasitic_Drain\" ] < \"=>\" > [ \"FIRE_BREAKER:Isolate_Node_Sector_&_Freeze_Target_Container_Sub_Millisecond\" ] ! ; ProgrammaticClawbackAndBlacklist = [ \"SEIZED_TOKENS:100%_Of_Diverted_Or_Parasitic_$ETHOS\" ] < \"->\" > [ \"RE-ROUTE:Parent_Macro_Reserve(0xDISENFRANCHISE_OR_0xHUMAGAIA_50_50_Split)\" ] , [ \"BAN_RECORD:Permanent_Blacklist_Of_SHA256_Anchor_&_Enclave_Key_On_Arweave\" ] < \"->\" > [ \"IMMUTABLE_AUDIT_LEDGER\" ] ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "AntiFalsePositiveCitizenGuard bars arbitrary, political, or corporate flag requests—a (!) circuit breaker can fire strictly upon deterministic cryptographic proof of HSM tampering, grant diversion, or verified 0xTRUST parity violation.",
+    "anti_injection": "ProvenanceAndTelemetryAuditGate rejects software sensor emulators and forged grant destination masks before funds can exit an earmarked container.",
+    "anti_manipulation": "ProgrammaticClawbackAndBlacklist seizes 100% of parasitic or skimmed $ETHOS and recycles it directly into the 50/50 Planetary Macro-Reserves with zero human committee discretion.",
+    "anti_extinction": "Acts as a deterministic immune system protecting the 1B $ETHOS supply and liquidity buffers against corporate sybil attacks or grant-farming drain loops."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, verify provenance audit shield and confirm active anti-fraud circuit breakers.",
+      "steps": [
+        "ETHOS-CLEANSE monitors causal provenance graphs and hardware sensor signatures continuously in the background.",
+        "If a merchant short-changes 1:1 cash parity, a customer can submit a transaction-gated report via ETHOS-TRUST to trigger automated enforcement."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, bind my earmarked grant container to 0xCLEANSE destination verification.",
+      "steps": [
+        "Parametric grant containers (such as 0xMEDICINE-CURE or 0xINFRA-ACCESS) lock funds to verified equipment and lab suppliers.",
+        "Any attempt to divert earmarked funds to unauthorized accounts triggers immediate clawback."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, verify 1:1 parity compliance badge on my cloned merchant storefront.",
+      "steps": [
+        "Merchants honoring exact £0.01 parity earn protocol rebates and 105% voucher redemption privileges.",
+        "Off-parity skimming revokes merchant badges automatically via ETHOS-CLEANSE."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, audit pre-mainnet citizen immunity invariants for EBNF-CLEANSE-021.",
+      "steps": [
+        "Pre-mainnet staging verifies that legitimate user wallets remain 100% unfreezable while verified exploits trigger instant clawback.",
+        "At Phase II mainnet cutover, EBNF-CLEANSE-021 seals permanently on Arweave."
+      ]
+    }
+  }
+}

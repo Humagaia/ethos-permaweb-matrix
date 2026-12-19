@@ -1,0 +1,61 @@
+{
+  "id": "SYS-REF-DEDUP-01",
+  "module_num": 18,
+  "anchor": "0xAUTHENTICATE",
+  "name": "ETHOS-AUTH",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 • SHA-256 Deduplicator & Zero-Freeze Reconciler (Depends on ETHOS-IDENTITY)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier1_identity",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "One-way Argon2id + OPRF SHA-256 identity deduplication engine (TASK-26) and zero-freeze account reconciliation loop. Shreds raw identity text in 0ms in local RAM so zero PII ever reaches Arweave, blocks duplicate token minting, and mathematically forbids wallet freezes by reconnecting returning or displaced users straight to their original historical vault.",
+  "native_language_triggers": {
+    "en": "ETHOS, find my account and reconnect my device with zero-freeze protection.",
+    "th": "ETHOS ค้นหาบัญชีของฉันและเชื่อมต่ออุปกรณ์ใหม่โดยไม่มีการอายัดกระเป๋าเงิน",
+    "es": "ETHOS, encuentra mi cuenta y reconecta mi dispositivo con protección anti-congelación.",
+    "pt": "ETHOS, encontre minha conta e reconecte meu dispositivo com proteção contra bloqueio.",
+    "fr": "ETHOS, retrouve mon compte et reconnecte mon appareil sans blocage de portefeuille.",
+    "de": "ETHOS, finde mein Konto und verbinde mein Gerät neu ohne Kontosperrung."
+  },
+  "frontend_ebnf": "(* Instant ID Shredding, Duplicate Prevention & Zero-Freeze Account Recovery — HIL <= 64 KB *) ETHOS_Auth_User_Frontend = [ \"ONBOARD_OR_RECOVER:Enter_ID_Registry_Info_OR_Speak_ETHOS_find_my_account\" ] < \"->\" > [ \"LOCAL_SHRED:Generate_One_Way_Argon2id_OPRF_SHA256_And_Zero_RAM_In_0ms\" ] , [ \"IF_EXISTING_ACCOUNT_FOUND:Reconnect_To_Original_Vault_Immediately\" ] < \"<-\" > [ \"SAFETY_SHIELD:Never_Freeze_Or_Penalize_Returning_Users|Raw_PII_Stored:0_Bytes\" ] ;",
+  "backend_ebnf": "(* Irreversible SHA-256 Deduplicator, 0ms RAM Shredder & Non-Coercive Reconciliation Loop *) ETHOS_Auth_Core_Backend = GenesisAttributionHeader_AU , OneWaySHA256IdentityShredder , GlobalLedgerDeduplicationScan , ZeroFreezeAccountReconciler ; GenesisAttributionHeader_AU = [ \"MODULE:ETHOS-AUTH|ANCHOR:0xAUTHENTICATE|CODE:SYS-REF-DEDUP-01|TASK:TASK-26|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"INDEX_REF:[SYS-REF-DEDUP-01]|RAW_PII_RETENTION:0_Milliseconds|WALLET_FREEZE:BANNED\" ] ; OneWaySHA256IdentityShredder = [ \"RAW_INPUT:National_ID|Passport|School_Registry|Vocal_Biometric\" ] < \"->\" > [ \"KDF_OPRF_HARDEN:Memory_Hard_Argon2id+Enclave_Blinded_OPRF->SHA256_Nullifier\" ] , [ \"PURGE_SOURCE:Overwrite_And_Zero_All_Plaintext_RAM_Buffers_In_0ms\" ] ! ; GlobalLedgerDeduplicationScan = [ \"FINGERPRINT_QUERY:SHA256_Nullifier_Hash\" ] < \"<-\" > [ \"SCAN:ETHOS-SEARCH(EBNF-SEARCH-2932)_Active_Anchor_Registry\" ] ; ZeroFreezeAccountReconciler = [ \"IF_NO_MATCH:Mint_New_Anchor+Pin_100_$ETHOS_Welcome_Allocation\" ] < \"->\" > [ \"ACTIVE_LEDGER\" ] , [ \"IF_MATCH_FOUND:Block_Duplicate_Mint|Route_Any_Bulk_Fee_To_Sovereign_Vault\" ] < \"=>\" > [ \"RECONNECT:Bind_New_Device_Enclave_To_Original_Historical_Vault_Zero_Penalty\" ] ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "ZeroFreezeAccountReconciler strictly forbids locking, freezing, or penalizing an account upon duplicate hash detection—ensuring neither machines nor administrators can weaponize deduplication against citizens.",
+    "anti_injection": "OneWaySHA256IdentityShredder overwrites and zeros all plaintext RAM buffers in 0ms (!), preventing raw personal identifiers from ever being injected onto the permaweb.",
+    "anti_manipulation": "GlobalLedgerDeduplicationScan prevents Sybil duplicate minting and routes duplicate corporate or sovereign bulk ingress fees straight into the Sovereign Vault.",
+    "anti_extinction": "Enables borderless, server-independent vault restoration from any browser or offline village terminal worldwide using only the user's cryptographic fingerprint."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, find my account and reconnect my device with zero-freeze protection.",
+      "steps": [
+        "If you replace a lost phone or sign in from a new terminal, speak 'ETHOS, find my account' or enter your registry identifier.",
+        "Your device computes your one-way SHA-256 fingerprint locally, deletes the raw text in 0 milliseconds, and reconnects you directly to your original vault."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, validate my new module against TASK-26 zero-PII shredding rules.",
+      "steps": [
+        "All new modules pass through Gate 4 (Zero-PII TASK-26) of the 6-Gate Silicon Linter.",
+        "Any module attempting to store raw names, dates of birth, or passport strings is blocked before compilation."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, enable zero-PII customer checkout on my cloned Arweave storefront.",
+      "steps": [
+        "Cloned storefronts authenticate buyers purely via cryptographic anchors—never collecting customer home addresses, credit card numbers, or passwords.",
+        "This eliminates merchant data-breach liability permanently."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, audit pre-mainnet TASK-26 invariants for SYS-REF-DEDUP-01.",
+      "steps": [
+        "Pre-mainnet staging verifies 0ms RAM buffer zeroing and non-coercive reconciliation across all 112 onboarding cohorts.",
+        "At Phase II mainnet cutover, SYS-REF-DEDUP-01 seals permanently as the global privacy and deduplication standard."
+      ]
+    }
+  }
+}

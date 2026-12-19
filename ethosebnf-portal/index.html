@@ -1095,143 +1095,149 @@ if (rChk) rChk.style.display = "none";
 if (bClr) bClr.addEventListener("click", clearAllBags);
 if (bChkClr) bChkClr.addEventListener("click", clearAllBags);
 }
-function renderContributePage(queryStr) {
-var amendId = "";
-if (queryStr && queryStr.indexOf("amend=") !== -1) {
-amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
-}
-var existing = ALL_SCRIPTS.find(function(s) { return s.id === amendId; });
-var defaultId = existing ? (existing.id + "-AMENDED") : "EBNF-CUSTOM-3001";
-var defaultName = existing ? (existing.name + " (Community Amendment)") : "CUSTOM-COMMUNITY-APP";
-var defaultCat = existing ? existing.category_id : "CAT-D";
-var defaultTrigger = existing && existing.native_language_triggers ? (existing.native_language_triggers["en"] || existing.native_language_triggers["en-GB"] || "") : "ETHOS, create my custom community workflow.";
-var defaultFront = existing ? existing.frontend_ebnf : '(* User-Facing Frontend EBNF — HIL ) Custom_User_Frontend = [ "VOICE_OR_TAP_INPUT:Speak_Or_Select_Action" ] < "->" > [ "DISPLAY_RESULT:Instant_Confirmation|Zero_Trackers" ] ;';
-var defaultBack = existing ? existing.backend_ebnf : '( Core Uncompiled Backend EBNF — AO / HyperBEAM *) Custom_Core_Backend = [ "MODULE:CUSTOM-APP|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMENDER:My_Anchor" ] < "->" > [ "SETTLE:ETHOS-ASSET-FLOW|PARITY:GBP_0.01=1_ETHOS" ] ;';
-var catOptions = CATEGORIES.map(function(c) {
-var sel = c.id === defaultCat ? " selected" : "";
-return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.name) + '';
-}).join("");
-return [
-'',
-'Amend Existing Scripts or Upload New Scripts to Arweave',
-'Anyone can improve an existing ETHOS script or create a brand-new script using voice, text, or optical scan input—and earn lifelong $ETHOS rewards (Section 4.7) whenever anyone or any business accesses, uses, or amends your script.',
-'',
-'4-Step Permaweb Amendment & Upload Workflow',
-'',
-'Draft or Amend Below (Voice, Text, or Scan): Load any existing script (via its Amend button) or author a new bounded ≤ 64 KB non-recursive EBNF container. Preserve Charles_Fox_0x00-GENESIS-FOX genesis lineage alongside your own creator anchor.',
-'Validate Through the 6-Gate Silicon Linter: Confirm non-recursive AST syntax, ≤ 65,536-byte stack size, zero raw PII (TASK-26), and 0xHUMAN-PRIME non-coercion rules.',
-'Test Live in Browser Sandbox (Immediate Dynamic Availability): Saving below immediately publishes your script into the live directory and generates an interactive front-end test screen.',
-'Upload ANS-104 Bundle to Arweave (App-Name: ETHOS-EBNF-SCRIPT): Once Arweave/AO mainnet cutover completes, pin your exported JSON/EBNF bundle via deploy_ethos_permaweb.js or any HyperBEAM/AR.IO node—and this portal automatically discovers and lists it live via Arweave GraphQL with zero site redeployment.',
-'',
-'Interactive Script Amendment & Permaweb Publisher',
-'Script ID:',
-'',
-'Module Name:',
-'',
-'Repository Category:',
-'' + catOptions + '',
-'Your Creator / Amender Anchor (Section 4.7):',
-'',
-'Native-Language Input Trigger (What spoken, typed, or scanned command creates this script):',
-'',
-'Plain-English Description:',
-'<input type="text" id="contrib-summary" class="form-input" value="' + escapeHtml(existing ? existing.summary : "Community-authored bounded 64 KB EBNF module.") + '" />',
-'Front-End EBNF Script (Human Interface Layer — HIL):',
-'' + escapeHtml(defaultFront) + '',
-'Back-End EBNF Script (AO / HyperBEAM Runtime):',
-'' + escapeHtml(defaultBack) + '',
-'',
-'✅ Lint, Save & Publish Dynamically to Portal',
-'📦 Export ANS-104 / Arweave JSON Payload',
-'Reset Local Custom Scripts',
-'',
-'',
-'',
-''
-].join("");
-}
-function initContributePage() {
-var bSave = document.getElementById("btn-save-script");
-var bExport = document.getElementById("btn-export-json");
-var bReset = document.getElementById("btn-clear-custom");
-function buildCandidateObject() {
-var id = document.getElementById("contrib-id").value.trim() || "EBNF-CUSTOM-3001";
-var name = document.getElementById("contrib-name").value.trim() || "ETHOS-CUSTOM";
-var cat = document.getElementById("contrib-cat").value || "CAT-D";
-var creator = document.getElementById("contrib-creator").value.trim() || "0x00-GENESIS-FOX";
-var trigger = document.getElementById("contrib-trigger").value.trim();
-var summary = document.getElementById("contrib-summary").value.trim();
-var front = document.getElementById("contrib-front").value;
-var back = document.getElementById("contrib-back").value;
-return {
-module_num: 900 + getLocalCustomScripts().length + 1,
-id: id,
-anchor: "0x" + id.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase(),
-name: name,
-category_id: cat,
-dependency_tier: "Community / Amended Module (64 KB Bounded)",
-nda_gated: false,
-lifecycle_phase: "pre_mainnet",
-creator: creator,
-summary: summary || "User-authored or amended EBNF module compiled via voice, text, or scanned input with Section 4.7 attribution.",
-native_language_triggers: { "en": trigger },
-frontend_ebnf: front,
-backend_ebnf: back,
-ui_schema: {
-app_type: "ecommerce_storefront",
-store_name: { en: name + " — Live Interactive Storefront" },
-merchant_anchor: "0xTEST_CONTRIBUTOR",
-items: [
-{ sku: "SKU-101", category: { en: "Featured" }, name: { en: "Sample Service / Item 1" }, description: { en: "Test item in local currency parity." }, price_mode: "fiat", price_fiat: 100, price_currency: "GBP", price_ethos: 100, stock: 99 }
-]
-}
-};
-}
-if (bSave) {
-bSave.addEventListener("click", function() {
-var cand = buildCandidateObject();
-var res = lintEbnfScript(cand.frontend_ebnf + "\n" + cand.backend_ebnf);
-var st = document.getElementById("contrib-status");
-if (!res.valid && st) {
-st.style.display = "block";
-st.innerHTML = '⚠️ Linter Notes:' + res.issues.map(function(i) { return '' + escapeHtml(i) + ''; }).join("") + '';
-}
-var list = getLocalCustomScripts().filter(function(x) { return x.id !== cand.id; });
-list.push(cand);
-saveLocalCustomScripts(list);
-ALL_SCRIPTS = mergeScriptSources(REGISTRY_META.scripts || [], list, []);
-window.location.hash = "#/script/" + encodeURIComponent(cand.id);
-});
-}
-if (bExport) {
-bExport.addEventListener("click", function() {
-var cand = buildCandidateObject();
-var box = document.getElementById("contrib-export-box");
-var payload = {
-arweave_tags: [
-{ name: "App-Name", value: "ETHOS-EBNF-SCRIPT" },
-{ name: "Script-ID", value: cand.id },
-{ name: "Module-Name", value: cand.name },
-{ name: "Category-ID", value: cand.category_id },
-{ name: "Creator-Anchor", value: cand.creator },
-{ name: "Parity-Lock", value: "GBP_0.01_EQ_1_ETHOS" }
-],
-script_manifest: cand
-};
-box.style.display = "block";
-box.textContent = JSON.stringify(payload, null, 2);
-});
-}
-if (bReset) {
-bReset.addEventListener("click", function() {
-saveLocalCustomScripts([]);
-loadAllRegistries();
-});
-}
-}
-function renderLanguages() {
-var langItems = Object.keys(LANG_LABELS).map(function(code) {
-var activeBadge = code === CURRENT_LANG ? ' (Currently Active)' : '';
+    function renderContributePage(queryStr) {
+      var amendId = "";
+      if (queryStr && queryStr.indexOf("amend=") !== -1) {
+        amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);
+      }
+      var existing = ALL_SCRIPTS.find(function(s) { return s.id === amendId; });
+      var defaultId = existing ? (existing.id + "-AMENDED") : "EBNF-CUSTOM-3001";
+      var defaultName = existing ? (existing.name + " (Community Amendment)") : "CUSTOM-COMMUNITY-APP";
+      var defaultCat = existing ? existing.category_id : "CAT-D";
+      var defaultTrigger = existing && existing.native_language_triggers ? (existing.native_language_triggers["en"] || existing.native_language_triggers["en-GB"] || "") : "ETHOS, create my custom community workflow.";
+      var defaultFront = existing && existing.frontend_ebnf ? existing.frontend_ebnf : '(* User-Facing Frontend EBNF — HIL *) Custom_User_Frontend = [ "VOICE_OR_TAP_INPUT:Speak_Or_Select_Action" ] < "->" > [ "DISPLAY_RESULT:Instant_Confirmation|Zero_Trackers" ] ;';
+      var defaultBack = existing && existing.backend_ebnf ? existing.backend_ebnf : '(* Core Uncompiled Backend EBNF — AO / HyperBEAM *) Custom_Core_Backend = [ "MODULE:CUSTOM-APP|CREATOR:Charles_Fox_0x00-GENESIS-FOX|AMENDER:My_Anchor" ] < "->" > [ "SETTLE:ETHOS-ASSET-FLOW|PARITY:GBP_0.01=1_ETHOS" ] ;';
+
+      var catOptions = CATEGORIES.map(function(c) {
+        var sel = c.id === defaultCat ? " selected" : "";
+        return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.name) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>Amend Existing Scripts or Upload New Scripts to Arweave</h1>',
+        '<p>Anyone can improve an existing ETHOS script or create a brand-new script using voice, text, or optical scan input—and earn lifelong <strong>$ETHOS</strong> rewards (Section 4.7) whenever anyone or any business accesses, uses, or amends your script.</p>',
+        '<div class="highlight-box">',
+        '<h3>4-Step Permaweb Amendment &amp; Upload Workflow</h3>',
+        '<ol>',
+        '<li><strong>Draft or Amend Below (Voice, Text, or Scan):</strong> Load any existing script (via its <em>Amend</em> button) or author a new bounded &le; 64 KB non-recursive EBNF container. Preserve <code>Charles_Fox_0x00-GENESIS-FOX</code> genesis lineage alongside your own creator anchor.</li>',
+        '<li><strong>Validate Through the 6-Gate Silicon Linter:</strong> Confirm non-recursive AST syntax, &le; 65,536-byte stack size, zero raw PII (<code>TASK-26</code>), and <code>0xHUMAN-PRIME</code> non-coercion rules.</li>',
+        '<li><strong>Test Live in Browser Sandbox (Immediate Dynamic Availability):</strong> Saving below immediately publishes your script into the live directory and generates an interactive front-end test screen.</li>',
+        '<li><strong>Upload ANS-104 Bundle to Arweave (<code>App-Name: ETHOS-EBNF-SCRIPT</code>):</strong> Once Arweave/AO mainnet cutover completes, pin your exported JSON/EBNF bundle via <code>deploy_ethos_permaweb.js</code> or any HyperBEAM/AR.IO node—and this portal automatically discovers and lists it live via Arweave GraphQL with zero site redeployment.</li>',
+        '</ol></div>',
+        '<h2>Interactive Script Amendment &amp; Permaweb Publisher</h2>',
+        '<label for="contrib-id"><strong>Script ID:</strong></label>',
+        '<input type="text" id="contrib-id" class="form-input" value="' + escapeHtml(defaultId) + '" />',
+        '<label for="contrib-name"><strong>Module Name:</strong></label>',
+        '<input type="text" id="contrib-name" class="form-input" value="' + escapeHtml(defaultName) + '" />',
+        '<label for="contrib-cat"><strong>Repository Category:</strong></label>',
+        '<select id="contrib-cat" class="form-select">' + catOptions + '</select>',
+        '<label for="contrib-creator"><strong>Your Creator / Amender Anchor (Section 4.7):</strong></label>',
+        '<input type="text" id="contrib-creator" class="form-input" value="Community_Contributor (Genesis Lineage: Charles_Fox_0x00-GENESIS-FOX)" />',
+        '<label for="contrib-trigger"><strong>Native-Language Input Trigger (What spoken, typed, or scanned command creates this script):</strong></label>',
+        '<input type="text" id="contrib-trigger" class="form-input" value="' + escapeHtml(defaultTrigger) + '" />',
+        '<label for="contrib-summary"><strong>Plain-English Description:</strong></label>',
+        '<input type="text" id="contrib-summary" class="form-input" value="' + escapeHtml(existing ? existing.summary : "Community-authored bounded 64 KB EBNF module.") + '" />',
+        '<label for="contrib-front"><strong>Front-End EBNF Script (Human Interface Layer — HIL):</strong></label>',
+        '<textarea id="contrib-front" class="ebnf-textarea">' + escapeHtml(defaultFront) + '</textarea>',
+        '<label for="contrib-back"><strong>Back-End EBNF Script (AO / HyperBEAM Runtime):</strong></label>',
+        '<textarea id="contrib-back" class="ebnf-textarea">' + escapeHtml(defaultBack) + '</textarea>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-save-script">✅ Lint, Save &amp; Publish Dynamically to Portal</button>',
+        '<button type="button" class="btn btn-outline" id="btn-export-json">📦 Export ANS-104 / Arweave JSON Payload</button>',
+        '<button type="button" class="btn-small" id="btn-clear-custom">Reset Local Custom Scripts</button>',
+        '</div>',
+        '<div id="contrib-status" class="highlight-box" style="display:none;"></div>',
+        '<pre id="contrib-export-box" class="ebnf-code" style="display:none;"></pre>',
+        '</div>'
+      ].join("");
+    }
+
+    function initContributePage() {
+      var bSave = document.getElementById("btn-save-script");
+      var bExport = document.getElementById("btn-export-json");
+      var bReset = document.getElementById("btn-clear-custom");
+
+      function buildCandidateObject() {
+        var id = document.getElementById("contrib-id").value.trim() || "EBNF-CUSTOM-3001";
+        var name = document.getElementById("contrib-name").value.trim() || "ETHOS-CUSTOM";
+        var cat = document.getElementById("contrib-cat").value || "CAT-D";
+        var creator = document.getElementById("contrib-creator").value.trim() || "0x00-GENESIS-FOX";
+        var trigger = document.getElementById("contrib-trigger").value.trim();
+        var summary = document.getElementById("contrib-summary").value.trim();
+        var front = document.getElementById("contrib-front").value;
+        var back = document.getElementById("contrib-back").value;
+        return {
+          module_num: 900 + getLocalCustomScripts().length + 1,
+          id: id,
+          anchor: "0x" + id.replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase(),
+          name: name,
+          category_id: cat,
+          dependency_tier: "Community / Amended Module (64 KB Bounded)",
+          nda_gated: false,
+          lifecycle_phase: "pre_mainnet",
+          creator: creator,
+          summary: summary || "User-authored or amended EBNF module compiled via voice, text, or scanned input with Section 4.7 attribution.",
+          native_language_triggers: { "en": trigger },
+          frontend_ebnf: front,
+          backend_ebnf: back,
+          ui_schema: {
+            app_type: "ecommerce_storefront",
+            store_name: { en: name + " — Live Interactive Storefront" },
+            merchant_anchor: "0xTEST_CONTRIBUTOR",
+            items: [
+              { sku: "SKU-101", category: { en: "Featured" }, name: { en: "Sample Service / Item 1" }, description: { en: "Test item in local currency parity." }, price_mode: "fiat", price_fiat: 100, price_currency: "GBP", price_ethos: 100, stock: 99 }
+            ]
+          }
+        };
+      }
+
+      if (bSave) {
+        bSave.addEventListener("click", function() {
+          var cand = buildCandidateObject();
+          var res = lintEbnfScript(cand.frontend_ebnf + "\n" + cand.backend_ebnf);
+          var st = document.getElementById("contrib-status");
+          if (!res.valid && st) {
+            st.style.display = "block";
+            st.innerHTML = '<strong>⚠️ Linter Notes:</strong><ul>' + res.issues.map(function(i) { return '<li>' + escapeHtml(i) + '</li>'; }).join("") + '</ul>';
+          }
+          var list = getLocalCustomScripts().filter(function(x) { return x.id !== cand.id; });
+          list.push(cand);
+          saveLocalCustomScripts(list);
+          ALL_SCRIPTS = mergeScriptSources(REGISTRY_META.scripts || [], list, []);
+          window.location.hash = "#/script/" + encodeURIComponent(cand.id);
+        });
+      }
+      if (bExport) {
+        bExport.addEventListener("click", function() {
+          var cand = buildCandidateObject();
+          var box = document.getElementById("contrib-export-box");
+          var payload = {
+            arweave_tags: [
+              { name: "App-Name", value: "ETHOS-EBNF-SCRIPT" },
+              { name: "Script-ID", value: cand.id },
+              { name: "Module-Name", value: cand.name },
+              { name: "Category-ID", value: cand.category_id },
+              { name: "Creator-Anchor", value: cand.creator },
+              { name: "Parity-Lock", value: "GBP_0.01_EQ_1_ETHOS" }
+            ],
+            script_manifest: cand
+          };
+          box.style.display = "block";
+          box.textContent = JSON.stringify(payload, null, 2);
+        });
+      }
+      if (bReset) {
+        bReset.addEventListener("click", function() {
+          saveLocalCustomScripts([]);
+          loadAllRegistries();
+        });
+      }
+    }
+
+    function renderLanguages() {
+      var langItems = Object.keys(LANG_LABELS).map(function(code) {
+        var activeBadge = code === CURRENT_LANG ? ' <strong>(Currently Active)</strong>' : '';
 return '' + escapeHtml(LANG_LABELS[code].name) + ' (' + escapeHtml(code) + ')' + activeBadge + ' Switch to This Language';
 }).join("");
 return [

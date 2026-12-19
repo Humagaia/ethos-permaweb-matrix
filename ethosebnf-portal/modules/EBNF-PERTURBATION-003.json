@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-PERTURBATION-003",
+  "module_num": 3,
+  "anchor": "0xPERTURBATION-GUARD",
+  "name": "ETHOS-PERTURBATION",
+  "category_id": "CAT-N",
+  "dependency_tier": "Tier 0 • Integrity Oracle (Depends Only on ETHOS-IVM & ETHOS-HUMAN-PRIME)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier0_root",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Continuous 1000ms hardware-accelerated integrity validation oracle monitoring uncompiled EBNF trees, validator firmware hashes, and multi-substrate SHA-256 fingerprints. Blocks supply-chain injections, rogue backdoors, and gateway tampering via immediate (!) node quarantine and penalty capture to the 50/50 Planetary Macro-Reserves.",
+  "native_language_triggers": {
+    "en": "ETHOS, verify code integrity and confirm 100% genesis hash match across active nodes.",
+    "th": "ETHOS ตรวจสอบความถูกต้องของโค้ดและยืนยันว่าแฮชตรงกับต้นฉบับ 100%",
+    "es": "ETHOS, verifica la integridad del código y confirma coincidencia del 100% con el hash génesis.",
+    "pt": "ETHOS, verifique a integridade do código e confirme 100% de correspondência com o hash gênese.",
+    "fr": "ETHOS, vérifie l'intégrité du code et confirme la correspondance à 100 % avec le hachage de genèse.",
+    "de": "ETHOS, überprüfe die Code-Integrität und bestätige 100 % Übereinstimmung mit dem Genesis-Hash."
+  },
+  "frontend_ebnf": "(* Public Integrity Verification & Node Health Indicator — HIL <= 64 KB *) ETHOS_Perturbation_User_Frontend = [ \"USER_QUERY:ETHOS_verify_code_integrity\" ] < \"<-\" > [ \"DISPLAY:Genesis_Hash_Match_100%|Node_Health_>=99.98%|Zero_Backdoors|Multi_Substrate_Verified\" ] ;",
+  "backend_ebnf": "(* Continuous Pre-Launch & Runtime Integrity Oracle, Anti-Injection & Multi-Substrate Guard *) ETHOS_Perturbation_Core_Backend = GenesisAttributionHeader_PG , ContinuousASTHashMonitor , FirmwareAndGatewayAttestationGate , SabotageQuarantineAndPenalty ; GenesisAttributionHeader_PG = [ \"MODULE:ETHOS-PERTURBATION|ANCHOR:0xPERTURBATION-GUARD|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"CADENCE:1000ms_Continuous_Validation|BASELINE:Genesis_SHA256_Root|OVERRIDE:NONE\" ] ; ContinuousASTHashMonitor = [ \"INSPECT:Uncompiled_EBNF_Trees|Production_Paths|Invariant_Constants|Global_Core_JSON\" ] < \"<-\" > [ \"COMPARE:Pristine_Genesis_Source_Fingerprint_Across_All_Mirrors\" ] ; FirmwareAndGatewayAttestationGate = [ \"VALIDATOR_NODE:Tier_B_HSM_TPM2.0_Signed_Firmware|GATEWAY:AR.IO_HyperBEAM_Local_Mesh\" ] < \"->\" > [ \"ADMIT_TO_MESH:Only_On_Exact_SHA256_Hash_Match\" ] ; SabotageQuarantineAndPenalty = [ \"ON_DRIFT:Single_Char_Deviation_OR_Unauthorized_Injection_OR_Gateway_Spoof\" ] < \"=>\" > [ \"ISOLATE:Set_Prob_Negative_Infinity_Quarantine_Node_And_Wipe_Cache\" ] ! , [ \"PENALTY_CAPTURE:Rogue_Stake_And_Compromised_Balances\" ] < \"->\" > [ \"DEST:Founder_Vault_50_50_Macro_Reserves\" ] ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_injection": "Continuous 1000ms AST fingerprint scanning detects even a single-character deviation or supply-chain backdoor injection and wipes the offending execution cache immediately (!).",
+    "anti_coercion": "Operates purely on deterministic SHA-256 cryptographic hash comparison—zero corporate committees or state administrators can whitelist altered code.",
+    "anti_manipulation": "Quarantines rogue validator nodes and captures compromised stakes directly into the 50/50 Planetary Macro-Reserves.",
+    "anti_extinction": "Cross-verifies gateway and local mesh snapshots against the immutable genesis SHA-256 fingerprint so corporate-acquired gateways cannot silently serve tampered code."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, verify code integrity and confirm 100% genesis hash match across active nodes.",
+      "steps": [
+        "ETHOS-PERTURBATION runs automatically every 1000ms in the background—no user setup is required.",
+        "Speak or run the integrity check to confirm your local node or gateway matches the pristine genesis SHA-256 fingerprint 100%."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, register my new module fingerprint with the 0xPERTURBATION-GUARD integrity oracle.",
+      "steps": [
+        "Every newly published module receives an immutable SHA-256 content hash pinned to Arweave.",
+        "Any unauthorized modification to that module's hash is rejected automatically across all nodes."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, attest my local village caching server against genesis SHA-256 hashes.",
+      "steps": [
+        "Local ETHOS-RELAY hubs verify every cached module against its pristine SHA-256 hash before serving offline users.",
+        "Even during internet blackouts, users are guaranteed authentic, untampered code."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, audit pre-mainnet AST fingerprints for EBNF-PERTURBATION-003.",
+      "steps": [
+        "During pre-mainnet staging, all 12 Track B kernel modules are hashed into the genesis baseline.",
+        "Once Phase II mainnet cutover completes, EBNF-PERTURBATION-003 enforces that baseline permanently."
+      ]
+    }
+  }
+}

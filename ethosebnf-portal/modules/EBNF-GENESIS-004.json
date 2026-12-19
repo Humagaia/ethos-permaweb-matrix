@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-GENESIS-004",
+  "module_num": 4,
+  "anchor": "0x00-GENESIS-FOX",
+  "name": "ETHOS-GENESIS",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 0 • Root Ledger Anchor (Zero External Dependencies)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier0_root",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Immutable root cryptographic anchor inscribed into the Arweave Genesis Block for Founder Charles Fox. Permanently stamps Section 4.7 creator attribution across all 161 modules, routes orphan sign-up yields 50/50 into Disenfranchisement and Humagaia Macro-Reserves, and permanently self-terminates all Founder veto keys at Phase II mainnet launch to eliminate any single point of coercion or capture.",
+  "native_language_triggers": {
+    "en": "ETHOS, verify genesis root anchor 0x00-GENESIS-FOX and confirm self-terminating veto lock.",
+    "th": "ETHOS ตรวจสอบจุดยึดรากฐาน 0x00-GENESIS-FOX และยืนยันการยกเลิกกุญแจวีโต้ถาวร",
+    "es": "ETHOS, verifica el ancla raíz génesis 0x00-GENESIS-FOX y confirma la eliminación del veto.",
+    "pt": "ETHOS, verifique a âncora raiz gênese 0x00-GENESIS-FOX e confirme a autodestruição do veto.",
+    "fr": "ETHOS, vérifie l'ancre racine de genèse 0x00-GENESIS-FOX et confirme la suppression du veto.",
+    "de": "ETHOS, überprüfe den Genesis-Wurzelanker 0x00-GENESIS-FOX und bestätige die Veto-Selbstlöschung."
+  },
+  "frontend_ebnf": "(* Orphan Sign-Up Fallback & Public Genesis Attribution Verification — HIL <= 64 KB *) ETHOS_Genesis_User_Frontend = [ \"NEW_USER_SIGNUP:No_Invite_Link_Provided\" ] < \"->\" > [ \"AUTO_ASSIGN:Default_Sponsor_0x00-GENESIS-FOX|USER_GETS:100_$ETHOS\" ] , [ \"NOTIFY_USER:Your_Activity_Directly_Funds_Disenfranchisement_&_Humagaia|GOVERNANCE:Zero_Human_Veto\" ] ;",
+  "backend_ebnf": "(* Self-Referential Root Anchor, 161-Module Creator Stamp, Orphan Intercept & Veto Self-Termination *) ETHOS_Genesis_Core_Backend = GenesisRootSelfBinding , Global161CreatorStamp , OrphanRefereeRoutingOverride , FounderVetoSelfTermination ; GenesisRootSelfBinding = [ \"ANCHOR:0x00-GENESIS-FOX|FOUNDER:Charles_Fox|FEE:0.00_Genesis_Root|SUBSTRATES:Arweave_Multi_Mirror\" ] < \"->\" > [ \"VECTOR:[0x00-GENESIS-FOX]-><Genesis_Root_Port>->[0x00-GENESIS-FOX]\" ] , [ \"HARDWARE_BIND:Enclave_Public_Key+SHA256_Recovery_Hash_TASK26\" ] < \"<-\" > [ \"RECOVERY:Zero_Knowledge_Device_Portability_Section_7.4\" ] ; Global161CreatorStamp = [ \"SCOPE:All_161_Foundational_ETHOS-[NAME]_Modules\" ] < \"->\" > [ \"METADATA_LOCK:Creator=Charles_Fox_0x00-GENESIS-FOX|Section_4.7|ERASURE:IMPOSSIBLE\" ] , [ \"CREATOR_YIELD_ROUTE:Founder_Extra_Vault_Liquid_Section_5.2\" ] < \"->\" > [ \"OVERFLOW_CEILING:50_50_Split_Disenfranchisement_&_Humagaia\" ] ; OrphanRefereeRoutingOverride = [ \"DETECT:New_Registration_With_Empty_Referrer_Field\" ] < \"=>\" > [ \"INSERT_REFERRER:0x00-GENESIS-FOX|Section_7.5\" ] , [ \"ORPHAN_DOWNSTREAM_YIELDS\" ] < \"->\" > [ \"CONCILIUM_ROUTING:50%_ETHOS-DISENFRANCHISE|50%_ETHOS-HUMAGAIA\" ] ; FounderVetoSelfTermination = [ \"TRIGGER:Phase_II_Genesis_Compilation_Complete\" ] < \"=>\" > [ \"ACTION:Delete_Founder_Veto_Key_Forever|Handover_100%_To_Concilium_Math\" ] ! ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "FounderVetoSelfTermination permanently deletes all Founder veto and administrative override keys at Phase II mainnet compilation, removing any human choke point that corporations or states could coerce or extort.",
+    "anti_manipulation": "OrphanRefereeRoutingOverride deterministically routes un-referred onboarding yields 50/50 into ETHOS-DISENFRANCHISE and ETHOS-HUMAGAIA with zero human committee discretion.",
+    "anti_injection": "Self-referential genesis root vector binds all 161 foundational modules to immutable Section 4.7 creator metadata that cannot be stripped by corporate forks or wrapper shells.",
+    "anti_extinction": "Inscribed permanently into the Arweave Genesis Block and mirrored across multi-substrate nodes with zero-knowledge device recovery (Section 7.4)."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, verify genesis root anchor 0x00-GENESIS-FOX and confirm self-terminating veto lock.",
+      "steps": [
+        "If a new user joins ETHOS without a personal invite link, ETHOS-GENESIS automatically assigns 0x00-GENESIS-FOX as the root sponsor and pins 100 $ETHOS into their wallet.",
+        "100% of downstream orphan referral yields flow automatically into the 50/50 Disenfranchisement and Humagaia Planetary Macro-Reserves."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, bind my new community module to genesis lineage 0x00-GENESIS-FOX.",
+      "steps": [
+        "Every new or amended module preserves genesis lineage alongside your own Section 4.7 creator anchor.",
+        "This guarantees perpetual attribution and blocks proprietary enclosures."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, verify Section 4.7 genesis metadata inside my cloned storefront.",
+      "steps": [
+        "Exported storefronts retain immutable Section 4.7 attribution metadata automatically.",
+        "No hosting provider or commercial wrapper can strip creator lineage from the module."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify Phase II veto self-termination trigger on EBNF-GENESIS-004.",
+      "steps": [
+        "Pre-mainnet staging prepares the genesis block for Phase II compilation.",
+        "The moment Phase II completes, all Founder veto keys self-delete (!), handing 100% governance to deterministic Concilium math."
+      ]
+    }
+  }
+}

@@ -735,35 +735,6 @@ return [
 ].join("");
 }).join("") + '';
 }
-function renderVoiceGuideCard(guide) {
-if (!guide || (!guide.how_to_use && !guide.how_to_create)) return "";
-var sections = [
-{ key: "how_to_use", title: "1. How to Use This Module" },
-{ key: "how_to_create", title: "2. How to Create a New Tailored Version" },
-{ key: "how_to_clone", title: "3. How to Clone an Existing .com Site to Arweave" },
-{ key: "how_to_amend", title: "4. How to Amend & Earn Section 4.7 Royalties" }
-];
-var blocks = sections.map(function(sec) {
-var item = guide[sec.key];
-if (!item) return "";
-var stepsHtml = (item.steps || []).map(function(st) { return '' + escapeHtml(st) + ''; }).join("");
-return [
-'',
-'' + escapeHtml(sec.title) + '',
-'🎙 Voice Command:
-"' + escapeHtml(item.voice_command || "") + '"',
-'' + stepsHtml + '',
-''
-].join("");
-}).join("");
-return [
-'',
-'🎙 Voice & Step-by-Step Guide: Use, Create, Clone & Amend',
-'Speak these commands aloud via ETHOS-VOICE or follow the steps below—no coding required. When authoring in any language other than English, both the native description and English translation are included automatically for travelers and expats.',
-'' + blocks + '',
-''
-].join("");
-}
 return [
 '',
 '',

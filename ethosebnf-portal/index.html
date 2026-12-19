@@ -927,19 +927,18 @@ if (!cart.length) {
 listEl.innerHTML = 'Your shopping bag is empty.';
 return;
 }
-listEl.innerHTML = cart.map(function(c, idx) {
-var pBag = getItemPrices(c.item);
-return [
-'',
-'' + biText(c.item.name, showBi) + '
-' + escapeHtml(pBag.primaryText) + ' (' + pBag.ethos + ' $ETHOS) × ' + c.qty + '',
-'',
-'- ',
-'+',
-''
-].join("");
-}).join("");
-listEl.querySelectorAll("[data-bag-dec]").forEach(function(b) {
+       listEl.innerHTML = cart.map(function(c, idx) {
+          var pBag = getItemPrices(c.item);
+          return [
+            '<div style="border-bottom:1px solid var(--border);padding:0.65rem 0;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">',
+            '<div><strong>' + biText(c.item.name, showBi) + '</strong><br><span style="font-size:0.85rem;color:var(--muted);">' + escapeHtml(pBag.primaryText) + ' (' + pBag.ethos + ' $ETHOS) × ' + c.qty + '</span></div>',
+            '<div>',
+            '<button type="button" class="btn-small" data-bag-dec="' + idx + '">-</button> ',
+            '<button type="button" class="btn-small" data-bag-inc="' + idx + '">+</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+        listEl.querySelectorAll("[data-bag-dec]").forEach(function(b) {
 b.addEventListener("click", function() {
 var i = Number(b.getAttribute("data-bag-dec"));
 cart[i].qty -= 1;

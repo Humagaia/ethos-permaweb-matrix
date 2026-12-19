@@ -1,0 +1,61 @@
+{
+  "id": "EBNF-WALLET-011",
+  "module_num": 11,
+  "anchor": "0xWALLET",
+  "name": "ETHOS-WALLET",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 • Non-Custodial Asset Vault (Depends on ETHOS-IDENTITY)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "kernel_seal": "track_b_tier1_vault",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Non-custodial, voice-recoverable multi-partition asset container bound to ETHOS-IDENTITY. Isolates spendable balances, youth escrows, scheduled vesting, and creator yields inside bounded 64 KB EBNF containers while enforcing a hardcoded anti-freeze sovereignty lock against AI, corporate, or state confiscation.",
+  "native_language_triggers": {
+    "en": "ETHOS, what is my balance and verify my anti-freeze wallet shield.",
+    "th": "ETHOS ยอดเงินคงเหลือของฉันคือเท่าไร และตรวจสอบเกราะป้องกันการอายัดกระเป๋าเงิน",
+    "es": "ETHOS, cuál es mi saldo y verifica mi escudo anti-congelación de billetera.",
+    "pt": "ETHOS, qual é o meu saldo e verifique meu escudo anti-bloqueio da carteira.",
+    "fr": "ETHOS, quel est mon solde et vérifie mon bouclier anti-blocage de portefeuille.",
+    "de": "ETHOS, wie hoch ist mein Kontostand und überprüfe meinen Anti-Sperr-Schutzschild."
+  },
+  "frontend_ebnf": "(* Voice-First Balance Display & Protected Savings Lockboxes — HIL <= 64 KB *) ETHOS_Wallet_User_Frontend = [ \"VOICE_CMD:ETHOS_what_is_my_balance|TAP:Open_My_Money\" ] < \"<-\" > [ \"VERIFY:Enclave_Touch_OR_Voice_Match|PULL_DEBITS:FORBIDDEN\" ] , [ \"SCREEN_&_AUDIO:Speak_Exact_$ETHOS_&_Local_Fiat_Value(£0.01_Parity)\" ] , [ \"LOCKBOX_VIEW:Spendable_Balance|Youth_Escrow|Ongoing_Thank-You_Yields|Unfreezable:TRUE\" ] ;",
+  "backend_ebnf": "(* Non-Custodial Multi-Partition Vault, Anti-Freeze Lock & Cross-Device Reconciler *) ETHOS_Wallet_Core_Backend = GenesisAttributionHeader_WL , VaultSubContainerPartitioner , AntiFreezeSovereigntyLock , CrossDeviceRecoveryReconciler ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WALLET|ANCHOR:0xWALLET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"CUSTODY:100%_Non-Custodial_User_Owned|PARITY:GBP_0.01=1_$ETHOS|FREEZE_CAPABILITY:NONE\" ] ; VaultSubContainerPartitioner = [ \"CONTAINER_1:Spendable_Utility_Balance\" , \"CONTAINER_2:Youth_Parental_Split_Escrow(Unlocks_At_Majority_ZK-AVP)\" , \"CONTAINER_3:Scheduled_Vesting_Taper_Vault(Section_5.1)\" , \"CONTAINER_4:Unconstrained_Creator_&_Referral_Royalty_Stream(Section_5.2)\" ] < \"->\" > [ \"ISOLATION:[Strict_64KB_EBNF_Container_Boundaries]\" ] ; AntiFreezeSovereigntyLock = [ \"INSPECT:External_Freeze_Seizure_OR_Pull_Debit_Request\" ] < \"=>\" > [ \"IF_EXTERNAL_OR_AI_ORIGIN:Reject_Halt_And_Zero_Request_Buffer\" ] ! ; CrossDeviceRecoveryReconciler = [ \"TRIGGER:Device_Lost_OR_Hardware_Replacement\" ] < \"<-\" > [ \"FACTOR_1:New_Device_Hardware_Enclave_Liveness_Attestation\" ] , [ \"FACTOR_2:Argon2id_OPRF_ID_Hash_Match_OR_2_Of_3_Guardian_Enclave_Sigs\" ] < \"=>\" > [ \"REBIND:Transfer_Anchor_Control_To_New_Enclave_And_Revoke_Lost_Chip\" ] ! ;",
+  "sovereignty_and_anti_capture_invariants": {
+    "anti_coercion": "AntiFreezeSovereigntyLock triggers an immediate (!) circuit-breaker halt on any external administrative freeze, seizure, or AI lock request—guaranteeing 100% user custody.",
+    "anti_injection": "Strict [Shell] container isolation separates spendable funds, youth escrows, vesting schedules, and creator royalties so no external module can overflow across vault boundaries.",
+    "anti_manipulation": "Enforces outbound user-push-only transfers; third-party pull debits and hidden auto-renewals are mathematically blocked.",
+    "anti_extinction": "CrossDeviceRecoveryReconciler restores full wallet control onto replacement hardware via zero-knowledge enclave rebinding (Section 7.4) with zero reliance on centralized banks."
+  },
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, what is my balance and verify my anti-freeze wallet shield.",
+      "steps": [
+        "Speak 'ETHOS, what is my balance?' or tap your wallet screen to hear and view your exact $ETHOS balance alongside its local fiat value.",
+        "Your funds remain 100% non-custodial inside your hardware enclave—no bank, corporation, or AI can freeze or debit your balance."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, open a protected youth escrow sub-container for my child's script yields.",
+      "steps": [
+        "ETHOS-WALLET automatically partitions under-16 student royalties into Container 2 (Youth Parental Split Escrow).",
+        "At statutory majority verified by ZK-AVP, 100% of the escrowed balance unlocks directly to the young adult."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, link my cloned merchant storefront checkout directly to my ETHOS-WALLET.",
+      "steps": [
+        "Customer payments flow straight into Container 1 (Spendable Utility Balance) at exact £0.01 parity with 0.00% card fees.",
+        "Creator and referral yields stream simultaneously into Container 4."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, audit pre-mainnet anti-freeze invariants for EBNF-WALLET-011.",
+      "steps": [
+        "Pre-mainnet staging verifies sub-container isolation and zero-knowledge cross-device recovery.",
+        "At Phase II mainnet cutover, EBNF-WALLET-011 seals permanently as the non-custodial wallet standard."
+      ]
+    }
+  }
+}

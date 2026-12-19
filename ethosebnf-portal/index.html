@@ -1238,62 +1238,68 @@ if (bChkClr) bChkClr.addEventListener("click", clearAllBags);
     function renderLanguages() {
       var langItems = Object.keys(LANG_LABELS).map(function(code) {
         var activeBadge = code === CURRENT_LANG ? ' <strong>(Currently Active)</strong>' : '';
-return '' + escapeHtml(LANG_LABELS[code].name) + ' (' + escapeHtml(code) + ')' + activeBadge + ' Switch to This Language';
-}).join("");
-return [
-'',
-'Local Language & Dialect Configuration (ETHOS-INTERPRET & ETHOS-VOICE)',
-'ETHOS is built so anyone on Earth can generate, inspect, and run EBNF scripts using their own native spoken language, typed text, or scanned handwritten notes—without needing to know English or computer programming.',
-'How Multilingual EBNF Works: Underlying EBNF syntax primitives ([...] <...> ! ^ v) remain 100% deterministic across every country, while the Human Interface Layer (ETHOS-VOICE & ETHOS-INTERPRET) translates labels, spoken prompts, and natural-language script triggers into your chosen local language locally on your device with zero cloud surveillance.',
-'Select Your Preferred Portal & Voice Language',
-'' + langItems + '',
-'Browse Module Directory in Selected Language →',
-''
-].join("");
-}
-function renderAboutPage() {
-return [
-'',
-'About ETHOS EBNF & The Permaweb Matrix',
-'ETHOS replaces fragile, subscription-locked cloud software with bounded ≤ 64 KB non-recursive EBNF containers stored permanently on Arweave and executed deterministically on AO / HyperBEAM.',
-'',
-'Zero-Cost Sovereign Commerce: £0.01 = 1 $ETHOS fixed parity with 0.00% card or platform fees.',
-'Traveler & Expat Clarity: Every non-English storefront, restaurant menu, and property description automatically includes an English translation alongside the native language, with instant voice override (e.g. "Portuguese please").',
-'Section 4.7 Creator Attribution: Genesis lineage (Charles_Fox_0x00-GENESIS-FOX) and community amenders earn perpetual micro-yield whenever their scripts are used or amended.',
-''
-].join("");
-}
-function renderLegalPage() {
-return [
-'',
-'Legal, Licensing & Regulatory Compliance',
-'',
-'Open-Source EBNF Specification: Primitive syntax standard v1.0.0 with immutable Section 4.7 attribution lineage.',
-'NDA & Pre-Mainnet Governance: Post-NDA modules remain gated (nda_released: false) until Mutual NDA clearance and mainnet cutover at https://ethosebnf.com.',
-'Global Regulatory & Youth Compliance (ETHOS-GATE & ZK-AVP): Enforces jurisdiction-specific age thresholds via Zero-Knowledge Age Verification Proofs (ZK-AVP).',
-''
-].join("");
-}
-function renderPrivacyPage() {
-return [
-'',
-'Privacy, Zero-PII Guarantee & Non-Coercive AI Safety',
-'',
-'Zero-PII Architecture (TASK-26): No personal names, national IDs, passports, dates of birth, or tracking cookies are ever stored on-chain or transmitted to external servers.',
-'On-Device Locale & Currency Detection: Device language and currency parity resolve 100% locally in browser RAM.',
-'0xHUMAN-PRIME Non-Coercion Invariant: AI remains strictly advisory; coercive wallet freezes or executive overrides are barred at the silicon linter level.',
-''
-].join("");
-}
-function renderContactPage() {
-return [
-'',
-'Contact & Permaweb Cutover Channels',
-'Production Cutover Portal: ethosebnf.com & ethosdepot.com',
-'Companion Member Portal: ETHOS Depot Portal ↗',
-''
-].join("");
-}
+        return '<li><strong>' + escapeHtml(LANG_LABELS[code].name) + '</strong> (<code>' + escapeHtml(code) + '</code>)' + activeBadge + ' <button type="button" class="btn-small" data-set-lang="' + escapeHtml(code) + '">Switch to This Language</button></li>';
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>Local Language &amp; Dialect Configuration (ETHOS-INTERPRET &amp; ETHOS-VOICE)</h1>',
+        '<p>ETHOS is built so anyone on Earth can generate, inspect, and run EBNF scripts using their own native spoken language, typed text, or scanned handwritten notes—without needing to know English or computer programming.</p>',
+        '<div class="highlight-box"><strong>How Multilingual EBNF Works:</strong> Underlying EBNF syntax primitives (<code>[...] &lt;...&gt; ! ^ v</code>) remain 100% deterministic across every country, while the Human Interface Layer (<code>ETHOS-VOICE</code> &amp; <code>ETHOS-INTERPRET</code>) translates labels, spoken prompts, and natural-language script triggers into your chosen local language locally on your device with zero cloud surveillance.</div>',
+        '<h2>Select Your Preferred Portal &amp; Voice Language</h2>',
+        '<ul>' + langItems + '</ul>',
+        '<div class="cta-row"><a href="#/scripts" class="btn">Browse Module Directory in Selected Language →</a></div>',
+        '</div>'
+      ].join("");
+    }
+
+    function renderAboutPage() {
+      return [
+        '<div class="card">',
+        '<h1>About ETHOS EBNF &amp; The Permaweb Matrix</h1>',
+        '<p>ETHOS replaces fragile, subscription-locked cloud software with bounded <strong>&le; 64 KB non-recursive EBNF containers</strong> stored permanently on Arweave and executed deterministically on AO / HyperBEAM.</p>',
+        '<ul>',
+        '<li><strong>Zero-Cost Sovereign Commerce:</strong> £0.01 = 1 $ETHOS fixed parity with 0.00% card or platform fees.</li>',
+        '<li><strong>Traveler &amp; Expat Clarity:</strong> Every non-English storefront, restaurant menu, and property description automatically includes an English translation alongside the native language, with instant voice override (e.g. <em>"Portuguese please"</em>).</li>',
+        '<li><strong>Section 4.7 Creator Attribution:</strong> Genesis lineage (<code>Charles_Fox_0x00-GENESIS-FOX</code>) and community amenders earn perpetual micro-yield whenever their scripts are used or amended.</li>',
+        '</ul></div>'
+      ].join("");
+    }
+
+    function renderLegalPage() {
+      return [
+        '<div class="card">',
+        '<h1>Legal, Licensing &amp; Regulatory Compliance</h1>',
+        '<ul>',
+        '<li><strong>Open-Source EBNF Specification:</strong> Primitive syntax standard v1.0.0 with immutable Section 4.7 attribution lineage.</li>',
+        '<li><strong>NDA &amp; Pre-Mainnet Governance:</strong> Post-NDA modules remain gated (<code>nda_released: false</code>) until Mutual NDA clearance and mainnet cutover at <strong>https://ethosebnf.com</strong>.</li>',
+        '<li><strong>Global Regulatory &amp; Youth Compliance (<code>ETHOS-GATE</code> &amp; <code>ZK-AVP</code>):</strong> Enforces jurisdiction-specific age thresholds via Zero-Knowledge Age Verification Proofs (<code>ZK-AVP</code>).</li>',
+        '</ul></div>'
+      ].join("");
+    }
+
+    function renderPrivacyPage() {
+      return [
+        '<div class="card">',
+        '<h1>Privacy, Zero-PII Guarantee &amp; Non-Coercive AI Safety</h1>',
+        '<ul>',
+        '<li><strong>Zero-PII Architecture (<code>TASK-26</code>):</strong> No personal names, national IDs, passports, dates of birth, or tracking cookies are ever stored on-chain or transmitted to external servers.</li>',
+        '<li><strong>On-Device Locale &amp; Currency Detection:</strong> Device language and currency parity resolve 100% locally in browser RAM.</li>',
+        '<li><strong><code>0xHUMAN-PRIME</code> Non-Coercion Invariant:</strong> AI remains strictly advisory; coercive wallet freezes or executive overrides are barred at the silicon linter level.</li>',
+        '</ul></div>'
+      ].join("");
+    }
+
+    function renderContactPage() {
+      return [
+        '<div class="card">',
+        '<h1>Contact &amp; Permaweb Cutover Channels</h1>',
+        '<p><strong>Production Cutover Portal:</strong> <a href="https://ethosebnf.com" target="_blank" rel="noopener">ethosebnf.com</a> &amp; <a href="https://ethosdepot.com" target="_blank" rel="noopener">ethosdepot.com</a></p>',
+        '<p><strong>Companion Member Portal:</strong> <a href="../web-portal/">ETHOS Depot Portal ↗</a></p>',
+        '</div>'
+      ].join("");
+    }
+
 function renderRoute() {
 var rawHash = window.location.hash.replace(/^#/, "") || "/";
 var qIdx = rawHash.indexOf("?");

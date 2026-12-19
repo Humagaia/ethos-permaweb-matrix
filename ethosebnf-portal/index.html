@@ -513,8 +513,38 @@ issues.push("Gate 5 (Section 4.7 Attribution): Missing creator attribution signa
 }
 return { valid: issues.length === 0, byteLen: byteLen, issues: issues };
 }
-function renderHomeCategories() {
-var catCards = CATEGORIES.map(function(cat) {
+    function renderHomeCategories() {
+      var catCards = CATEGORIES.map(function(cat) {
+        var liveCount = ALL_SCRIPTS.filter(function(s) { return s.category_id === cat.id; }).length;
+        return [
+          '<div class="cat-card">',
+          '<div class="badge-num">' + escapeHtml(cat.id) + ' • ' + liveCount + ' Modules</div>',
+          '<h3>' + escapeHtml(cat.name) + '</h3>',
+          '<p><a class="btn btn-outline" href="#/scripts?cat=' + encodeURIComponent(cat.id) + '">Inspect Category Modules →</a></p>',
+          '</div>'
+        ].join("");
+      }).join("");
+
+      return [
+        '<div class="card">',
+        '<h1>' + escapeHtml(tLabel("hero_title")) + '</h1>',
+        '<p>' + escapeHtml(tLabel("hero_sub")) + '</p>',
+        '<div class="cta-row">',
+        '<a href="#/scripts" class="btn">Browse All ' + ALL_SCRIPTS.length + ' EBNF Modules →</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn btn-accent">🚀 Launch Sovereign Storefront Demo</a>',
+        '<a href="#/contribute" class="btn btn-outline">Amend or Upload New Script</a>',
+        '</div></div>',
+        '<div class="card"><h2>14 Functional Repository Categories</h2>',
+        '<div class="grid">' + catCards + '</div>',
+        '</div>'
+      ].join("");
+    }
+
+    function renderScriptsList(queryStr) {
+      var selectedCat = "";
+      if (queryStr && queryStr.indexOf("cat=") !== -1) {
+        selectedCat = decodeURIComponent(queryStr.split("cat=")[1].split("&")[0]);
+      }
       var filtered = ALL_SCRIPTS.filter(function(s) {
         return !selectedCat || s.category_id === selectedCat;
       });
@@ -543,6 +573,106 @@ var catCards = CATEGORIES.map(function(cat) {
         '</div>'
       ].join("");
     }
+
+    function renderScriptDetail(scriptId) {
+      var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
+      if (!s) {
+        return '<div class="card"><h1>Script "' + escapeHtml(scriptId) + '" Not Found</h1><p><a class="btn" href="#/scripts">Return to Script Directory</a></p></div>';
+      }
+      if (s._module_missing || (s.status === "planned" && !s.frontend_ebnf)) {
+        return [
+          '<div class="card">',
+          '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;"><a href="#/scripts" class="btn-small">← Script Directory</a></div>',
+          '<div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Pointer Registered (Pending Construction)</div>',
+          '<h1>' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')</h1>',
+          '<p><strong>Mechanism Summary:</strong> ' + escapeHtml(s.summary) + '</p>',
+          '<div class="warn-box"><strong>MODULE IN CONSTRUCTION (EXTERNAL FILE POINTER):</strong><br>This module is registered in the master index and points to external file <code>' + escapeHtml(s.module_file || ("./modules/" + s.id + ".json")) + '</code>, which has not yet been uploaded to <code>/modules/</code>.</div>',
+          '<div class="cta-row"><a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn btn-accent">✏️ Construct &amp; Export Module JSON Now →</a></div>',
+          '</div>'
+        ].join("");
+      }
+
+      var locked = s.nda_gated && !REGISTRY_META.nda_released;
+      var triggers = s.native_language_triggers || {};
+      var activeTrigger = getModuleTrigger(triggers);
+      var allTriggerRows = Object.keys(triggers).map(function(langCode) {
+        var label = (LANG_LABELS[langCode] && LANG_LABELS[langCode].name) || langCode;
+        return '<li><strong>' + escapeHtml(label) + ':</strong> <code>' + escapeHtml(triggers[langCode]) + '</code></li>';
+      }).join("");
+
+      var lintFront = lintEbnfScript(s.frontend_ebnf || "");
+      var lintBack = lintEbnfScript(s.backend_ebnf || "");
+      var isLiveMainnet = s.lifecycle_phase === "mainnet_live";
+      var amendments = Array.isArray(s.amendment_history) ? s.amendment_history : [];
+      var vg = s.voice_guide || {};
+
+      var amendmentsHtml = "";
+      if (isLiveMainnet && amendments.length) {
+        amendmentsHtml = '<div class="card"><h2>3. Post-Launch Amendment Ledger &amp; Section 4.7 Attribution</h2>' +
+          amendments.map(function(am) {
+            var descObj = am.feature_description || {};
+            var descText = (descObj.native && descObj.native !== descObj.en)
+              ? escapeHtml(descObj.native) + '<span class="sf-bilingual-sub"><strong>English Translation:</strong> ' + escapeHtml(descObj.en || "") + '</span>'
+              : escapeHtml(descObj.en || descObj.native || "");
+            return [
+              '<div class="highlight-box">',
+              '<div class="badge-num">Amendment v' + escapeHtml(am.version) + ' • ' + escapeHtml(am.date || "") + ' • TX: ' + escapeHtml(am.arweave_tx || "") + '</div>',
+              '<p style="margin-top:0.4rem;"><strong>Added / Amended Feature:</strong> ' + descText + '</p>',
+              '<p style="font-size:0.88rem;color:var(--muted);"><strong>Uploaded By (Attribution):</strong> <code>' + escapeHtml(am.amender_anchor) + '</code></p>',
+              '<pre class="ebnf-code">' + escapeHtml(am.amended_ebnf_snippet || "") + '</pre>',
+              '</div>'
+            ].join("");
+          }).join("") + '</div>';
+      }
+
+      var vgSections = [
+        { key: "how_to_use", title: "1. How to Use This Module" },
+        { key: "how_to_create", title: "2. How to Create a New Tailored Version" },
+        { key: "how_to_clone", title: "3. How to Clone an Existing .com Site to Arweave" },
+        { key: "how_to_amend", title: "4. How to Amend & Earn Section 4.7 Royalties" }
+      ];
+      var vgBlocks = vgSections.map(function(sec) {
+        var item = vg[sec.key];
+        if (!item) return "";
+        var stepsHtml = (item.steps || []).map(function(st) { return '<li>' + escapeHtml(st) + '</li>'; }).join("");
+        return [
+          '<div class="script-card">',
+          '<h3>' + escapeHtml(sec.title) + '</h3>',
+          '<div class="highlight-box"><strong>🎙 Voice Command:</strong><br><code>"' + escapeHtml(item.voice_command || "") + '"</code></div>',
+          '<ol style="margin-bottom:0;">' + stepsHtml + '</ol>',
+          '</div>'
+        ].join("");
+      }).join("");
+      var vgHtml = vgBlocks ? '<div class="card"><h2>🎙 Voice &amp; Step-by-Step Guide: Use, Create, Clone &amp; Amend</h2><div class="grid">' + vgBlocks + '</div></div>' : '';
+
+      return [
+        '<div class="card">',
+        '<div class="cta-row" style="margin-top:0;margin-bottom:0.9rem;">',
+        '<a href="#/scripts" class="btn-small">← Script Directory</a>',
+        '<a href="#/app/' + encodeURIComponent(s.id) + '" class="btn btn-accent">🚀 Launch Full-Bleed Storefront Screen →</a>',
+        '<a href="#/contribute?amend=' + encodeURIComponent(s.id) + '" class="btn-small">✏️ Amend &amp; Upload Improved Version</a>',
+        '</div>',
+        '<div class="badge-num">Module #' + escapeHtml(s.module_num) + ' • ' + escapeHtml(s.id) + ' • Version ' + escapeHtml(s.latest_version || "1.0.0") + ' (' + (isLiveMainnet ? 'Mainnet Live' : 'Pre-Mainnet Consolidated Latest Code') + ')</div>',
+        '<h1>' + escapeHtml(s.name) + ' (' + escapeHtml(s.id) + ')</h1>',
+        '<p><strong>Mechanism Description:</strong> ' + escapeHtml(s.summary) + '</p>',
+        '<p style="font-size:0.9rem;color:var(--muted);"><strong>Genesis Creator Attribution (Section 4.7):</strong> ' + escapeHtml(s.creator) + '</p>',
+        '<div class="highlight-box"><strong>' + escapeHtml(tLabel("spoken_hint")) + '</strong><br><code style="font-size:0.98rem;">' + escapeHtml(activeTrigger) + '</code></div>',
+        '<h3>Multilingual Native-Language Triggers (Voice, Text, or Optical Scan)</h3>',
+        '' + allTriggerRows + '',
+'',
+'',
+'' + (isLiveMainnet ? 'MAINNET LIVE CODE + AMENDMENT LEDGER:' : 'PRE-MAINNET CONSOLIDATED CODE:') + ' ' + (isLiveMainnet ? 'ETHOS is live—all community amendments, feature descriptions, amended code blocks, and uploader attributions are displayed below.' : 'Until ETHOS mainnet cutover is live, only the latest consolidated code (after all amendments) is shown below.') + '',
+'1. User-Facing Front-End EBNF Script (Human Interface Layer — HIL)',
+'Stack Size: ' + lintFront.byteLen + ' / 65,536 bytes • Live UI Target: Open Interactive Storefront (#/app/' + escapeHtml(s.id) + ')',
+locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.frontend_ebnf) + '',
+'2. Core Uncompiled Back-End EBNF Script (AO / HyperBEAM Runtime)',
+'Stack Size: ' + lintBack.byteLen + ' / 65,536 bytes • Silicon Linter Status: ' + (lintBack.valid ? '✅ Passed All 6 Gates' : '⚠️ Review Notes') + '',
+locked ? 'Confidential Post-NDA source gated until nda_released: true.' : '' + escapeHtml(s.backend_ebnf) + '',
+'',
+amendmentsHtml,
+vgHtml
+].join("");
+}
 function biText(val, showBilingual) {
 if (!val) return "";
 if (typeof val === "string") return escapeHtml(val);

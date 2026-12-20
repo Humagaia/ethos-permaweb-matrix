@@ -608,13 +608,16 @@ return [
 ''
 ].join("");
 }
-var locked = s.nda_gated && !REGISTRY_META.nda_released;
-var triggers = s.native_language_triggers || {};
-var activeTrigger = getModuleTrigger(triggers);
-var allTriggerRows = Object.keys(triggers).map(function(langCode) {
-return '' + escapeHtml(langCode) + ': ' + escapeHtml(triggers[langCode]) + '';
-}).join("");
-var lintFront = lintEbnfScript(s.frontend_ebnf || "");
+      var locked = s.nda_gated && !REGISTRY_META.nda_released;
+      var triggers = s.native_language_triggers || {};
+      var activeTrigger = getModuleTrigger(triggers);
+      var allTriggerRows = Object.keys(triggers).map(function(langCode) {
+        var label = (LANG_LABELS[langCode] && LANG_LABELS[langCode].name) || langCode;
+        var isRtl = typeof isRtlLanguage === "function" && isRtlLanguage(langCode);
+        var dirAttr = isRtl ? ' dir="rtl"' : '';
+        return '<li style="margin-bottom:0.45rem;"' + dirAttr + '><strong>' + escapeHtml(label) + ' (' + escapeHtml(langCode) + '):</strong><br><code>' + escapeHtml(triggers[langCode]) + '</code></li>';
+      }).join("");
+      var lintFront = lintEbnfScript(s.frontend_ebnf || "");
 var lintBack = lintEbnfScript(s.backend_ebnf || "");
 var isLiveMainnet = s.lifecycle_phase === "mainnet_live";
 var amendments = Array.isArray(s.amendment_history) ? s.amendment_history : [];

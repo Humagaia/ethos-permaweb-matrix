@@ -1,0 +1,63 @@
+{
+  "id": "EBNF-VOUCHER-036",
+  "module_num": 36,
+  "anchor": "0xVOUCHER",
+  "name": "ETHOS-VOUCHER",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 2 • Programmable Loyalty Tokens & 105% Subsistence Vouchers (Depends on ETHOS-ASSET-FLOW & ETHOS-ERASER)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Programmable digital gift card, merchant loyalty stamp, and Day-One community subsistence credit protocol. Converts verified FIFO Retroactive Enfranchisement Claims into spendable food, rent, and utility credits today—and pays participating grocers, landlords, and utilities an automatic 105% redemption payout (100% principal + 5% liquidity bonus) upon Macro-Reserve replenishment.",
+  "native_language_triggers": {
+    "en": "ETHOS, issue a digital shop voucher or redeem a 105% community subsistence credit.",
+    "th": "ETHOS ออกบัตรกำนัลดิจิทัลของร้านค้า หรือแลกรับสิทธิ์คูปองยังชีพชุมชน 105%",
+    "es": "ETHOS, emite un vale digital de tienda o canjea un crédito de subsistencia del 105%.",
+    "pt": "ETHOS, emita um vale digital de loja ou resgate um crédito de subsistência de 105%.",
+    "fr": "ETHOS, émets un bon numérique de boutique ou encaisse un crédit de subsistance de 105 %.",
+    "de": "ETHOS, stelle einen digitalen Ladengutschein aus oder löse ein 105-%-Existenzguthaben ein."
+  },
+  "frontend_ebnf": "(* Neighborhood Loyalty Cards & 105% Grocer/Landlord Subsistence Vouchers — HIL <= 64 KB *) ETHOS_Voucher_User_Frontend = [ \"VOUCHER_USE:Scan_Loyalty_Stamp_Gift_Card_Or_Verified_Work_Claim\" ] < \"->\" > [ \"SPEND_AT_PARTICIPATING_SHOP:Buy_Food_Rent_Or_Utilities_Today\" ] , [ \"MERCHANT_BONUS:Participating_Grocer_Or_Landlord_Receives_105%_Auto_Payout\" ] < \"=>\" > [ \"PARITY_GUARANTEE:100%_Principal+5%_Community_Liquidity_Bonus\" ] ;",
+  "backend_ebnf": "(* Programmable Loyalty Token & 105% Subsistence Claim Redemption Engine *) ETHOS_Voucher_Core_Backend = GenesisAttributionHeader_VC , ProgrammableMerchantVoucherIssuer , RetroactiveClaimVoucherConverter , OneHundredFivePercentParityRedeemer ; GenesisAttributionHeader_VC = [ \"MODULE:ETHOS-VOUCHER|ANCHOR:0xVOUCHER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSISTENCE_BONUS:105%_Parity(100%_Reserve+5%_Ecosystem_Incentives)|FEES:0.00%\" ] ; ProgrammableMerchantVoucherIssuer = [ \"MERCHANT_CONFIG:Gift_Card_Or_Loyalty_Stamp_Rules(EBNF-STORE-2929_&_EBNF-MENU-104)\" ] < \"->\" > [ \"MINT_VOUCHER:Content_Addressed_Bearer_Or_Anchor_Bound_Token\" ] ; RetroactiveClaimVoucherConverter = [ \"VERIFIED_CLAIM:FIFO_Enfranchisement_Or_Restoration_Credit(Section_4)\" ] < \"->\" > [ \"ENABLE_TRANSFER:Accept_At_Participating_Grocer_Property_Or_Utility_Node\" ] ; OneHundredFivePercentParityRedeemer = [ \"TRIGGER:Replenishing_Inflow_Hits_ETHOS-DISENFRANCHISE_Or_HUMAGAIA\" ] < \"=>\" > [ \"PAY_100_PERCENT_PRINCIPAL:From_Macro_Reserve_Pool\" ] -> [ \"Redeeming_Merchant_Anchor\" ] , [ \"PAY_5_PERCENT_BONUS:From_20%_Ecosystem_Incentives_Pool\" ] -> [ \"Redeeming_Merchant_Anchor\" ] ^ ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, issue a digital shop voucher or redeem a 105% community subsistence credit.",
+      "steps": [
+        "Present your digital gift card, loyalty stamp, or verified FIFO work claim at any participating shop, restaurant, grocer, or landlord.",
+        "The merchant receives 100% of the face value plus an automatic 5% liquidity bonus (105% total) at exact £0.01 parity."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, create a zero-fee digital gift card or loyalty punch card for my shop.",
+      "steps": [
+        "Set your voucher amount in local currency (such as ฿ THB or £ GBP) and issue content-addressed vouchers with zero third-party gift-card fees.",
+        "Customers redeem them directly inside EBNF-STORE-2929 or EBNF-MENU-104."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, accept 105% community subsistence vouchers at my cloned grocery storefront.",
+      "steps": [
+        "Enabling 105% voucher acceptance attracts neighborhood shoppers while earning your shop a guaranteed 5% protocol bonus on redemption.",
+        "Off-parity skimming is blocked automatically by ETHOS-TRUST and ETHOS-CLEANSE."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% principal + 5% bonus pool routing on EBNF-VOUCHER-036.",
+      "steps": [
+        "100% principal settles from the parent Macro-Reserve pool while the 5% bonus draws deterministically from the 20% Ecosystem Incentives Pool.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "voucher_hub",
+    "default_currency": "THB",
+    "sample_vouchers": [
+      { "code": "VCH-SUB-105-001", "type": "Subsistence Work Claim (105% Merchant Bonus)", "ethos": 500, "issuer": "ETHOS-DISENFRANCHISE FIFO Queue", "status": "Active • 105% Redeemable" },
+      { "code": "VCH-SHOP-SAT-002", "type": "Sattahip Market Gift Voucher", "ethos": 250, "issuer": "Sattahip Sovereign Market (EBNF-STORE-2929)", "status": "Active • 100% Par" },
+      { "code": "VCH-LOYAL-MNU-003", "type": "Coastal Kitchen 10-Meal Loyalty Credit", "ethos": 200, "issuer": "Sattahip Coastal Kitchen (EBNF-MENU-104)", "status": "Active • 100% Par" }
+    ]
+  }
+}

@@ -1123,6 +1123,7 @@ if (rChk) rChk.style.display = "none";
       var extTabs = ui.external_vertical_tabs || [];
       var baseLang = (CURRENT_LANG || "en-GB").split("-")[0].toLowerCase();
       var baseGroupLabel = (LANG_LABELS[baseLang] && LANG_LABELS[baseLang].name) || baseLang.toUpperCase();
+      if (baseGroupLabel.indexOf("(") !== -1 && baseLang === "en") baseGroupLabel = "English";
 
       var inlineBtns = inlineTabs.map(function(t, idx) {
         return '<button type="button" class="sf-pill' + (idx === 0 ? ' active' : '') + '" data-srch-tab="' + escapeHtml(t.id) + '">' + escapeHtml(t.label) + '</button>';

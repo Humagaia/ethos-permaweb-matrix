@@ -688,6 +688,9 @@ return [
       if (ui.app_type === "name_registry") {
         return renderNameRegistryApp(s);
       }
+      if (ui.app_type === "parity_gateway") {
+        return renderParityGatewayApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -830,6 +833,10 @@ return [
       }
       if (ui.app_type === "name_registry") {
         initNameRegistryApp(s);
+        return;
+      }
+      if (ui.app_type === "parity_gateway") {
+        initParityGatewayApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1493,6 +1500,138 @@ rec.start();
       }
 
       renderHandles("");
+    }
+
+    function renderParityGatewayApp(s) {
+      var currencies = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) || {
+        THB: { symbol: "฿", code: "THB", name: "Thai Baht", per_ethos: 0.44 },
+        GBP: { symbol: "£", code: "GBP", name: "British Pound", per_ethos: 0.01 },
+        USD: { symbol: "$", code: "USD", name: "US Dollar", per_ethos: 0.0127 },
+        EUR: { symbol: "€", code: "EUR", name: "Euro", per_ethos: 0.0118 }
+      };
+      var curOptions = Object.keys(currencies).map(function(code) {
+        var c = currencies[code];
+        var sel = code === "THB" ? " selected" : "";
+        return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(c.symbol + ' ' + code + ' — ' + (c.name || code)) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<span class="badge-num" style="margin:0;">💱 ETHOS-ERASER • Fixed £1.00 = 100 $ETHOS Parity • 0.00% Spread</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 60%,#047857 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">💱 £1.00 = 100 $ETHOS Parity Gateway &amp; Spoken 1:1 Cash-Out</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Convert local currency into spendable <strong>$ETHOS</strong> at exact <strong>£0.01 = 1 $ETHOS</strong> fixed parity (0.00% exchange spread), or execute a spoken <strong>ETHOS-VOICE 1:1 cash-out</strong> at any Merchant-Anchor exchange shop.</p>',
+        '</div></div>',
+        '<div class="sf-main">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">',
+        '<div class="card">',
+        '<h2>1. Fiat ↔ $ETHOS Exact Parity Converter</h2>',
+        '<label for="er-currency"><strong>Local Currency:</strong></label>',
+        '<select id="er-currency" class="form-select">' + curOptions + '</select>',
+        '<label for="er-direction"><strong>Conversion Direction:</strong></label>',
+        '<select id="er-direction" class="form-select"><option value="fiat_to_ethos" selected>Local Fiat Cash → $ETHOS Utility Tokens</option><option value="ethos_to_fiat">$ETHOS Tokens → Local Fiat Cash (1:1 Shop Cash-Out)</option></select>',
+        '<label for="er-amount"><strong>Amount (supports . or , decimals):</strong></label>',
+        '<input type="text" inputmode="decimal" id="er-amount" class="form-input" value="440" />',
+        '<div id="er-calc-result" class="highlight-box"></div>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-er-speak">🔊 Speak 1:1 Cash-Out Aloud (ETHOS-VOICE)</button>',
+        '<button type="button" class="btn btn-outline" id="btn-er-settle">✅ Simulate 1:1 Parity Settlement</button>',
+        '</div>',
+        '<pre id="er-receipt-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div>',
+        '<div class="card">',
+        '<h2>2. Zero-Fee Onboarding &amp; Shopkeeper Parity Rules</h2>',
+        '<div class="highlight-box">',
+        '<p style="margin-top:0;"><strong>Effectively Free Entry (£1.00 = 100 $ETHOS):</strong><br>100% of your nominal £1.00 equivalent (e.g. ฿44.00 THB) is converted into <strong>100 $ETHOS</strong> spendable value inside your own wallet—zero platform fee is retained.</p>',
+        '<p><strong>Merchant-Anchor 1:1 Cash-Out Protection:</strong><br>Before any cash swap completes, <strong>ETHOS-VOICE</strong> speaks the exact cash due aloud so neither customer nor shopkeeper can be short-changed. Participating shopkeepers earn an automatic protocol rebate from the <strong>20% Ecosystem Incentives Pool</strong>.</p>',
+        '<p style="margin-bottom:0;"><strong>Priority Treasury Routing:</strong><br>Sovereign and corporate bulk tranches reimburse Arweave treasury underwriting first at exact £0.01 parity before capitalizing local merchant clearing pools.</p>',
+        '</div></div>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initParityGatewayApp(s) {
+      var curEl = document.getElementById("er-currency");
+      var dirEl = document.getElementById("er-direction");
+      var amtEl = document.getElementById("er-amount");
+      var resEl = document.getElementById("er-calc-result");
+
+      function computeParity() {
+        var code = (curEl && curEl.value) || "THB";
+        var dir = (dirEl && dirEl.value) || "fiat_to_ethos";
+        var rawAmt = parseLocaleNumber(amtEl ? amtEl.value : "440");
+        var cObj = getCurrencyByCode(code) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+        var ethosUnits = 0;
+        var fiatAmount = 0;
+
+        if (dir === "fiat_to_ethos") {
+          fiatAmount = rawAmt;
+          ethosUnits = Math.round(rawAmt / cObj.per_ethos);
+        } else {
+          ethosUnits = Math.round(rawAmt);
+          fiatAmount = ethosUnits * cObj.per_ethos;
+        }
+        var gbpBase = (ethosUnits * 0.01).toFixed(2);
+        var fiatFormatted = formatCurrencyAmount(fiatAmount, code);
+        var spokenLine = "ETHOS Parity Verification: " + ethosUnits + " ETHOS equals " + fiatFormatted + " at exact 1 to 1 parity, with zero exchange spread.";
+
+        if (resEl) {
+          resEl.innerHTML = [
+            '<div style="font-size:1.15rem;font-weight:700;color:var(--primary);">' + escapeHtml(fiatFormatted) + ' = ' + ethosUnits + ' $ETHOS</div>',
+            '<div style="font-size:0.88rem;color:var(--muted);margin-top:0.25rem;">UK Base Parity Reference: <strong>£' + gbpBase + ' GBP</strong> (£0.01 = 1 $ETHOS) • Exchange Spread: <strong>0.00%</strong></div>',
+            '<div style="font-size:0.85rem;margin-top:0.4rem;">🎙 <em>"' + escapeHtml(spokenLine) + '"</em></div>'
+          ].join("");
+        }
+        return { code: code, dir: dir, ethosUnits: ethosUnits, fiatFormatted: fiatFormatted, gbpBase: gbpBase, spokenLine: spokenLine };
+      }
+
+      if (curEl) curEl.addEventListener("change", computeParity);
+      if (dirEl) dirEl.addEventListener("change", computeParity);
+      if (amtEl) amtEl.addEventListener("input", computeParity);
+
+      var btnSpeak = document.getElementById("btn-er-speak");
+      if (btnSpeak) {
+        btnSpeak.addEventListener("click", function() {
+          var info = computeParity();
+          if (!("speechSynthesis" in window)) {
+            alert(info.spokenLine);
+            return;
+          }
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(info.spokenLine);
+          u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        });
+      }
+
+      var btnSettle = document.getElementById("btn-er-settle");
+      if (btnSettle) {
+        btnSettle.addEventListener("click", function() {
+          var info = computeParity();
+          var out = document.getElementById("er-receipt-out");
+          if (!out) return;
+          var rebate = Math.max(1, Math.round(info.ethosUnits * 0.01));
+          out.style.display = "block";
+          out.textContent = [
+            "✅ ETHOS-ERASER 1:1 PARITY SETTLEMENT RECEIPT",
+            "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+            "Mode: " + (info.dir === "fiat_to_ethos" ? "Fiat Onboarding Ingress (100% Pinned to User Vault)" : "1:1 Spoken Merchant Cash-Out Swap"),
+            "Parity Exchange: " + info.fiatFormatted + " <-> " + info.ethosUnits + " $ETHOS (£" + info.gbpBase + " GBP Base)",
+            "Exchange Spread / Card Fee: £0.00 (0.00%)",
+            "Merchant-Anchor Protocol Rebate (20% Incentives Pool): +" + rebate + " $ETHOS",
+            "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+          ].join("\\n");
+        });
+      }
+
+      computeParity();
     }
 
     function renderContributePage(queryStr) {

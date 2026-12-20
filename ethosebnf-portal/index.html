@@ -685,6 +685,9 @@ return [
       if (ui.app_type === "universal_search") {
         return renderUniversalSearchApp(s);
       }
+      if (ui.app_type === "name_registry") {
+        return renderNameRegistryApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -817,6 +820,10 @@ return [
       var ui = s.ui_schema;
       if (ui.app_type === "universal_search") {
         initUniversalSearchApp(s);
+        return;
+      }
+      if (ui.app_type === "name_registry") {
+        initNameRegistryApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1314,9 +1321,127 @@ runUniversalSearch();
 rec.start();
 });
 }
-runUniversalSearch();
-}
-          
+      runUniversalSearch();
+    }
+
+    function renderNameRegistryApp(s) {
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-SEARCH-2932" class="btn-small">🔍 Open ETHOS-SEARCH</a>',
+        '<span class="badge-num" style="margin:0;">🏷 ETHOS-NAME • Permanent .ethos Handle Registry • £0.00 Renewal Forever</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 65%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🏷 Claim or Look Up a Permanent .ethos Handle</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Replace long hexadecimal IDs and annual registrar rent with a human-readable <strong>.ethos</strong> handle verified against <strong>ETHOS-SEARCH</strong>—zero renewal fees, zero squatting auctions, and instant voice resolution.</p>',
+        '<div class="cta-row">',
+        '<input type="text" id="nm-search-input" class="search-box" style="max-width:440px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Type a .ethos handle (e.g. sattahip.market.ethos)..." />',
+        '<button type="button" class="btn btn-accent" id="btn-nm-check">🔍 Check Availability / Lookup</button>',
+        '</div></div></div>',
+        '<div class="sf-main">',
+        '<div id="nm-status-box"></div>',
+        '<div class="card">',
+        '<h2>Claim a New Permanent .ethos Handle (Sandbox Binding)</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">',
+        '<div><label for="nm-claim-handle"><strong>Desired Handle:</strong></label><input type="text" id="nm-claim-handle" class="form-input" placeholder="e.g. myshop.ethos" /></div>',
+        '<div><label for="nm-claim-anchor"><strong>Owner Enclave Anchor:</strong></label><input type="text" id="nm-claim-anchor" class="form-input" value="0xUSER_ENCLAVE_ANCHOR" /></div>',
+        '<div><label for="nm-claim-module"><strong>Target Module / Storefront ID:</strong></label><input type="text" id="nm-claim-module" class="form-input" value="EBNF-STORE-2929" /></div>',
+        '</div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-nm-claim">✅ Bind Permanent .ethos Handle (£0.00/yr Forever)</button></div>',
+        '</div>',
+        '<div class="card"><h2>Verified .ethos Handle Directory</h2><div id="nm-list-box"></div></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initNameRegistryApp(s) {
+      var ui = s.ui_schema || {};
+      var baseHandles = (ui.default_handles || []).slice();
+      var extraHandles = [];
+      try {
+        extraHandles = JSON.parse(localStorage.getItem("ethos_custom_handles") || "[]");
+      } catch (e) { extraHandles = []; }
+      var allHandles = baseHandles.concat(extraHandles);
+
+      function normHandle(raw) {
+        var h = String(raw || "").trim().toLowerCase().replace(/[^a-z0-9.\-]/g, "");
+        if (!h) return "";
+        if (h.slice(-6) !== ".ethos") h += ".ethos";
+        return h;
+      }
+
+      function renderHandles(filterTerm) {
+        var listBox = document.getElementById("nm-list-box");
+        if (!listBox) return;
+        var f = String(filterTerm || "").toLowerCase().trim();
+        var shown = allHandles.filter(function(item) {
+          if (!f) return true;
+          return JSON.stringify(item).toLowerCase().indexOf(f) !== -1;
+        });
+        listBox.innerHTML = !shown.length
+          ? '<div class="highlight-box">No existing record matched <strong>' + escapeHtml(f) + '</strong> — this handle is <strong>AVAILABLE</strong> to claim above!</div>'
+          : '<table class="pos-table"><thead><tr><th>.ethos Handle</th><th>Bound Anchor</th><th>Target Module</th><th>Status &amp; Action</th></tr></thead><tbody>' +
+            shown.map(function(it) {
+              var modExists = ALL_SCRIPTS.find(function(x) { return x.id === it.target_module; });
+              var openHref = (modExists && modExists.status === "active" && modExists.ui_schema)
+                ? "#/app/" + encodeURIComponent(it.target_module)
+                : "#/script/" + encodeURIComponent(it.target_module);
+              return '<tr><td><strong>' + escapeHtml(it.handle) + '</strong></td><td><code>' + escapeHtml(it.anchor) + '</code></td><td><code>' + escapeHtml(it.target_module) + '</code></td><td>' + escapeHtml(it.status) + ' • <a href="' + openHref + '"><strong>Open →</strong></a></td></tr>';
+            }).join("") + '</tbody></table>';
+      }
+
+      var checkInput = document.getElementById("nm-search-input");
+      var checkBtn = document.getElementById("btn-nm-check");
+      var claimBtn = document.getElementById("btn-nm-claim");
+      var statusBox = document.getElementById("nm-status-box");
+
+      if (checkInput) {
+        checkInput.addEventListener("input", function() { renderHandles(checkInput.value); });
+      }
+      if (checkBtn) {
+        checkBtn.addEventListener("click", function() {
+          var h = normHandle(checkInput ? checkInput.value : "");
+          if (!h) { renderHandles(""); return; }
+          var found = allHandles.find(function(x) { return x.handle.toLowerCase() === h; });
+          if (statusBox) {
+            statusBox.innerHTML = found
+              ? '<div class="warn-box"><strong>⚠️ Collision Guard (ETHOS-SEARCH):</strong> <code>' + escapeHtml(h) + '</code> is already bound to <code>' + escapeHtml(found.anchor) + '</code>. Choose a unique suffix.</div>'
+              : '<div class="highlight-box"><strong>✅ Available:</strong> <code>' + escapeHtml(h) + '</code> passed ETHOS-SEARCH uniqueness check and is ready to claim with £0.00 annual renewal rent.</div>';
+          }
+          var claimIn = document.getElementById("nm-claim-handle");
+          if (claimIn && !found) claimIn.value = h;
+          renderHandles(h);
+        });
+      }
+
+      if (claimBtn) {
+        claimBtn.addEventListener("click", function() {
+          var h = normHandle(document.getElementById("nm-claim-handle").value);
+          var anc = document.getElementById("nm-claim-anchor").value.trim() || "0xUSER_ENCLAVE_ANCHOR";
+          var mod = document.getElementById("nm-claim-module").value.trim() || "EBNF-STORE-2929";
+          if (!h) { alert("Please enter a .ethos handle to claim."); return; }
+          var exists = allHandles.find(function(x) { return x.handle.toLowerCase() === h; });
+          if (exists) {
+            alert("Collision Blocked: " + h + " is already registered to " + exists.anchor + ".");
+            return;
+          }
+          var entry = { handle: h, anchor: anc, target_module: mod, status: "Permanent Enclave Bound (£0/yr)" };
+          extraHandles.push(entry);
+          allHandles.push(entry);
+          try { localStorage.setItem("ethos_custom_handles", JSON.stringify(extraHandles)); } catch (e) {}
+          if (statusBox) {
+            statusBox.innerHTML = '<div class="highlight-box"><strong>🎉 Permanent Handle Bound:</strong> <code>' + escapeHtml(h) + '</code> is now pinned to <code>' + escapeHtml(anc) + '</code> → <code>' + escapeHtml(mod) + '</code> with zero annual renewal fees.</div>';
+          }
+          renderHandles("");
+        });
+      }
+
+      renderHandles("");
+    }
+
     function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

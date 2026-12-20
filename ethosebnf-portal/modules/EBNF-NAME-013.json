@@ -1,0 +1,63 @@
+{
+  "id": "EBNF-NAME-013",
+  "module_num": 13,
+  "anchor": "0xNAME",
+  "name": "ETHOS-NAME",
+  "category_id": "CAT-M",
+  "dependency_tier": "Tier 1 • Permanent .ethos Handle Registry (Depends on ETHOS-IDENTITY & ETHOS-SEARCH)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Human-readable decentralized naming and cryptographic anchor resolver across the ETHOS permaweb canopy. Maps intuitive handles (such as sattahip.market.ethos or marias.bakery.ethos) deterministically to ETHOS-IDENTITY anchors with zero annual renewal rent, zero squatting auctions, collision-free ETHOS-SEARCH index verification, and spoken voice resolution via ETHOS-VOICE.",
+  "native_language_triggers": {
+    "en": "ETHOS, claim my permanent .ethos handle or look up a verified recipient name.",
+    "th": "ETHOS จองชื่อ .ethos ถาวรของฉัน หรือค้นหาชื่อผู้รับที่ได้รับการยืนยัน",
+    "es": "ETHOS, reclama mi nombre permanente .ethos o busca un destinatario verificado.",
+    "pt": "ETHOS, registre meu nome permanente .ethos ou pesquise um destinatário verificado.",
+    "fr": "ETHOS, réserve mon nom permanent .ethos ou recherche un destinataire vérifié.",
+    "de": "ETHOS, sichere meinen dauerhaften .ethos-Namen oder suche einen verifizierten Empfänger."
+  },
+  "frontend_ebnf": "(* Human-Readable Name Claiming & Voice/Text Recipient Lookup — HIL <= 64 KB *) ETHOS_Name_User_Frontend = [ \"USER_ACTION:Claim_Handle(e.g._Sattahip_Market.ethos)_OR_Speak_Recipient_Name\" ] < \"->\" > [ \"RESOLVE_ANCHOR:Match_To_Cryptographic_Public_Key|RENEWAL_FEE:0.00_Forever|SQUATTING:BANNED\" ] , [ \"DISPLAY_&_AUDIO:Confirm_Verified_Recipient_Name_Prior_To_Transfer\" ] < \"<-\" > [ \"ANTI_SPOOF:Visual_&_Spoken_Checksum_Badge\" ] ;",
+  "backend_ebnf": "(* Content-Addressed Handle Registry, Collision Guard & Voice Phonetic Resolver *) ETHOS_Name_Core_Backend = GenesisAttributionHeader_NM , UniqueHandleCollisionGuard , ImmutableAnchorBindingRecord , VoicePhoneticAliasResolver ; GenesisAttributionHeader_NM = [ \"MODULE:ETHOS-NAME|ANCHOR:0xNAME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:Arweave_v2.9+_ANS104|RENEWAL_FEE:0.00_Permanent_Registration|AUCTIONS:BANNED\" ] ; UniqueHandleCollisionGuard = [ \"REQUEST:Proposed_Handle.ethos\" ] < \"<-\" > [ \"QUERY_INDEX:ETHOS-SEARCH(EBNF-SEARCH-2932)_Global_Name_Tags\" ] , [ \"ON_DUPLICATE_OR_IMPERSONATION:Reject_Collision_And_Suggest_Available_Suffix\" ] < \"=>\" > [ \"ENFORCE:One_To_One_Handle_To_Anchor_Mapping\" ] ! ; ImmutableAnchorBindingRecord = [ \"VERIFIED_HANDLE:Handle.ethos+ETHOS-IDENTITY_Public_Key\" ] < \"->\" > [ \"PIN_BLOCK:Permanent_Arweave_Name_Record|UPDATE:Enclave_Signed_Only\" ] ; VoicePhoneticAliasResolver = [ \"SPOKEN_INPUT:Send_To_Sattahip_Market\" ] < \"<-\" > [ \"PARSE:EBNF-IVM-2026_Phonetic_Match_Against_Local_&_Global_Contacts\" ] , [ \"OUTPUT:Resolved_Anchor_Vector_For_ETHOS-ASSET-FLOW\" ] < \"->\" > [ \"CONFIRM_AUDIO:ETHOS-VOICE_Readback\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, claim my permanent .ethos handle or look up a verified recipient name.",
+      "steps": [
+        "Enter or speak your desired .ethos handle (for example, sattahip.market.ethos) to check global availability through ETHOS-SEARCH.",
+        "Sign once with your hardware enclave; your handle binds permanently to your anchor on Arweave with zero annual renewal fees."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, bind my new module or community group to a human-readable .ethos name.",
+      "steps": [
+        "Any merchant storefront, cooperative, or module can claim a permanent .ethos alias.",
+        "Speak the handle aloud inside ETHOS-ASSET-FLOW or ETHOS-SEARCH to resolve it instantaneously."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, assign a permanent .ethos handle to my cloned .com storefront.",
+      "steps": [
+        "Replace annual .com registrar renewal bills with a permanent .ethos handle pinned on Arweave.",
+        "ETHOS-DNS resolves your .ethos handle directly to your cloned storefront JSON."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, update the target storefront pointer for my enclave-owned .ethos handle.",
+      "steps": [
+        "Only the originating hardware enclave signature can update where a .ethos handle points.",
+        "No external registrar or corporation can seize or expire your handle."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "name_registry",
+    "default_handles": [
+      { "handle": "genesis.ethos", "anchor": "0x00-GENESIS-FOX", "target_module": "EBNF-PORTAL-WEB-2026", "status": "Genesis Root Reserved" },
+      { "handle": "sattahip.market.ethos", "anchor": "0xTEST_SHOP_001", "target_module": "EBNF-STORE-2929", "status": "Verified Merchant" },
+      { "handle": "search.ethos", "anchor": "0xSEARCH", "target_module": "EBNF-SEARCH-2932", "status": "System Indexer" },
+      { "handle": "concilium.ethos", "anchor": "0xCONCILIUM", "target_module": "EBNF-CONCILIUM-160", "status": "Autonomous Core" }
+    ]
+  }
+}

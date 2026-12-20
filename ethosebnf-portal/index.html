@@ -694,6 +694,7 @@ return [
       ACTIVE_STORE_CURRENCY = showBi ? (ui.local_currency || "THB") : null;
       var fiatInfo = getLocalFiatInfo();
       var safeBrandColor = /^#[0-9A-Fa-f]{6}$/.test(theme.primary || "") ? theme.primary : "#0f766e";
+      if (!ui.store_name && ui.venue_name) ui.store_name = ui.venue_name;
 return [
 '',
 '← Module Code ' + escapeHtml(ui.source_domain || s.id) + '',
@@ -763,6 +764,11 @@ return [
         '<select id="sf-add-price-mode" class="form-select" style="max-width:165px;"><option value="fiat" selected>Local Fiat Price</option><option value="ethos">$ETHOS Price</option></select>',
         '<select id="sf-add-currency" class="form-select" style="max-width:110px;"><option value="THB">฿ THB</option><option value="GBP">£ GBP</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="BRL">R$ BRL</option><option value="AUD">A$ AUD</option><option value="INR">₹ INR</option></select>',
         '<input type="text" inputmode="decimal" id="sf-add-price" class="form-input" placeholder="Price (e.g. 110 or 2,95)" value="110" />',
+        '</div>',
+        '<input type="text" id="sf-add-photo-url" class="form-input" placeholder="Dish Photo URL (leave blank for Generic 0xCOMMONS Photo)" />',
+        '<div style="display:flex;gap:0.45rem;">',
+        '<select id="sf-add-photo-license" class="form-select" style="max-width:230px;"><option value="0xCOMMONS" selected>🌐 0xCOMMONS (Earn on Global Reuse + Orders)</option><option value="PROPRIETARY">🔒 Proprietary (Venue Exclusive + Own Orders)</option></select>',
+        '<input type="text" id="sf-add-photo-anchor" class="form-input" placeholder="Photo Creator Anchor (e.g. 0xVENUE_CREATOR)" />',
         '</div>',
         '</div>',
         '<div class="cta-row">',
@@ -875,16 +881,33 @@ return [
         grid.innerHTML = filtered.map(function(it) {
           var realIdx = items.indexOf(it);
           var pInfo = getItemPrices(it);
+          var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="640" height="260" viewBox="0 0 640 260"><rect width="640" height="260" fill="' + primaryColor + '"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">🍽 ' + (typeof it.name === "object" ? (it.name.en || it.sku) : it.sku) + '</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="14">0xCOMMONS Dish Placeholder • Replace With Venue Photo Anytime</text></svg>');
+          var licTag = (it.photo_license === "PROPRIETARY") ? "🔒 PROPRIETARY" : "🌐 0xCOMMONS";
+          var srcTag = (it.photo_source === "restaurant_custom") ? "Venue Photo" : "Generic Commons";
+          var photoBlock = it.photo_url
+            ? '<div style="position:relative;height:165px;overflow:hidden;background:#1e293b;"><img src="' + escapeHtml(it.photo_url) + '" alt="' + escapeHtml(it.sku) + '" onerror="this.onerror=null;this.src=\'' + fallbackSvg + '\';" style="width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;top:6px;left:6px;background:rgba(15,23,42,0.85);color:#fde68a;font-size:0.7rem;font-weight:700;padding:0.18rem 0.5rem;border-radius:6px;">' + licTag + '</span><span style="position:absolute;bottom:6px;right:6px;background:rgba(15,23,42,0.85);color:#f8fafc;font-size:0.72rem;padding:0.2rem 0.55rem;border-radius:6px;">📷 ' + srcTag + ' • +' + (it.photo_royalty_ethos || 1) + ' $ETHOS → ' + escapeHtml(it.photo_creator_anchor || "0xCOMMONS") + '</span></div>'
+            : '';
+          var dietDict = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.global_dietary_and_amenity_tags) || {};
+          var activeLang = TRAVELER_OVERRIDE_LANG || "en";
+          var tagPills = Array.isArray(it.tags) && it.tags.length
+            ? '<div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin:0.4rem 0;">' + it.tags.map(function(tg) {
+                var tObj = dietDict[tg] || {};
+                var tLabel = tObj[activeLang] || tObj.en || tg;
+                return '<span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:0.74rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:999px;">' + escapeHtml(tLabel) + '</span>';
+              }).join("") + '</div>'
+            : '';
           return [
             '<div class="sf-prod-card">',
             '<div class="sf-prod-banner" style="background:' + escapeHtml(primaryColor) + ';">',
             '<span>' + escapeHtml(it.sku) + '</span>',
             '<span style="background:rgba(255,255,255,0.2);padding:0.2rem 0.6rem;border-radius:999px;font-size:0.78rem;">' + escapeHtml(it.badge || getCatEn(it)) + '</span>',
             '</div>',
+            photoBlock,
             '<div class="sf-prod-body">',
             '<div>',
             '<div style="font-size:0.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;">' + biText(it.category, showBi) + '</div>',
             '<h3 style="margin:0.25rem 0 0.45rem;">' + biText(it.name, showBi) + '</h3>',
+            tagPills,
             '<p style="font-size:0.9rem;color:var(--muted);">' + biText(it.description, showBi) + '</p>',
             '</div>',
             '<div>',
@@ -983,15 +1006,29 @@ if (rOut) { rOut.style.display = "block"; rOut.textContent = emptyMsg; }
 if (rChk) { rChk.style.display = "block"; rChk.textContent = emptyMsg; }
 return;
 }
-var totalEthos = cart.reduce(function(acc, c) { return acc + (getItemPrices(c.item).ethos * c.qty); }, 0);
-var credited = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
-var receiptTxt = [
-"✅ SOVEREIGN STOREFRONT RECEIPT (" + (isVoucher ? "ETHOS-VOUCHER 105%" : "ETHOS-ASSET-FLOW 100%") + ")",
-"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
-"Customer Paid: " + totalEthos + " $ETHOS (" + formatFiatFromEthos(totalEthos) + ")",
-"Merchant Settled: " + credited + " $ETHOS (" + formatFiatFromEthos(credited) + ") | Card Fee: £0.00",
-"Creator Attribution (Section 4.7): " + (s.creator || "0x00-GENESIS-FOX")
-].join("\n");
+        var totalEthos = cart.reduce(function(acc, c) { return acc + (getItemPrices(c.item).ethos * c.qty); }, 0);
+        var credited = isVoucher ? Math.round(totalEthos * 1.05) : totalEthos;
+        var photoRoyaltyLines = [];
+        cart.forEach(function(c) {
+          if (c.item.photo_creator_anchor) {
+            var rAmt = (Number(c.item.photo_royalty_ethos) || 1) * c.qty;
+            var licMode = c.item.photo_license || "0xCOMMONS";
+            var reuseNote = licMode === "0xCOMMONS" ? "Open Commons (Global Reuse + Order Yield)" : "Proprietary (Venue Order Yield)";
+            photoRoyaltyLines.push("  • " + c.item.sku + " [" + licMode + " • " + reuseNote + "]: +" + rAmt + " $ETHOS -> " + c.item.photo_creator_anchor);
+          }
+        });
+        var receiptLines = [
+          "✅ SOVEREIGN RECEIPT (" + (isVoucher ? "ETHOS-VOUCHER 105%" : "ETHOS-ASSET-FLOW 100%") + ")",
+          "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+          "Customer Paid: " + totalEthos + " $ETHOS (" + formatFiatFromEthos(totalEthos) + ")",
+          "Venue / Merchant Settled: " + credited + " $ETHOS (" + formatFiatFromEthos(credited) + ") | Card Fee: £0.00",
+          "Script Creator Attribution (Section 4.7): " + (s.creator || "0x00-GENESIS-FOX")
+        ];
+        if (photoRoyaltyLines.length) {
+          receiptLines.push("Dish Photo Micro-Royalties (20% Incentives Pool — Zero Venue Deduction):");
+          receiptLines = receiptLines.concat(photoRoyaltyLines);
+        }
+        var receiptTxt = receiptLines.join("\\n");
 if (rOut) { rOut.style.display = "block"; rOut.textContent = receiptTxt; }
 if (rChk) { rChk.style.display = "block"; rChk.textContent = receiptTxt; }
 cart = [];
@@ -1058,29 +1095,38 @@ var addEn = document.getElementById("sf-add-en").value.trim();
 var addNat = document.getElementById("sf-add-nat").value.trim();
 var descEn = document.getElementById("sf-add-desc-en").value.trim();
 var descNat = document.getElementById("sf-add-desc-nat").value.trim();
-var addMode = document.getElementById("sf-add-price-mode").value || "fiat";
-var addCur = document.getElementById("sf-add-currency").value || "THB";
-var addPrice = parseLocaleNumber(document.getElementById("sf-add-price").value) || 100;
-if (addEn) {
-if (addNat && !descEn) {
-alert("Bilingual Rule: Because a native-language item was entered, an English description is required for travelers and expats.");
-return;
-}
-var curObj = getCurrencyByCode(addCur) || getLocalFiatInfo();
-var computedEthos = addMode === "fiat" ? Math.round(addPrice / curObj.per_ethos) : Math.round(addPrice);
-if (addMode === "fiat") ACTIVE_STORE_CURRENCY = addCur;
-items.push({
-sku: "SKU-00" + (items.length + 1),
-category: { en: addCat },
-name: addNat ? { en: addEn, native: addNat } : { en: addEn },
-description: { en: descEn || addEn, native: descNat || descEn || addEn },
-badge: "Custom Item",
-price_mode: addMode,
-price_fiat: addMode === "fiat" ? addPrice : null,
-price_currency: addCur,
-price_ethos: computedEthos,
-stock: 50
-});
+          var addMode = document.getElementById("sf-add-price-mode").value || "fiat";
+          var addCur = document.getElementById("sf-add-currency").value || "THB";
+          var addPrice = parseLocaleNumber(document.getElementById("sf-add-price").value) || 100;
+          var addPhotoUrl = (document.getElementById("sf-add-photo-url") || {}).value || "";
+          var addPhotoLic = (document.getElementById("sf-add-photo-license") || {}).value || "0xCOMMONS";
+          var addPhotoAnchor = (document.getElementById("sf-add-photo-anchor") || {}).value || "";
+          var hasCustomPhoto = Boolean(addPhotoUrl.trim());
+          if (addEn) {
+            if (addNat && !descEn) {
+              alert("Bilingual Rule: Because a native-language item was entered, an English description is required for travelers and expats.");
+              return;
+            }
+            var curObj = getCurrencyByCode(addCur) || getLocalFiatInfo();
+            var computedEthos = addMode === "fiat" ? Math.round(addPrice / curObj.per_ethos) : Math.round(addPrice);
+            if (addMode === "fiat") ACTIVE_STORE_CURRENCY = addCur;
+            items.push({
+              sku: "SKU-00" + (items.length + 1),
+              category: { en: addCat },
+              name: addNat ? { en: addEn, native: addNat } : { en: addEn },
+              description: { en: descEn || addEn, native: descNat || descEn || addEn },
+              photo_url: hasCustomPhoto ? addPhotoUrl.trim() : "https://unsplash.com",
+              photo_source: hasCustomPhoto ? "restaurant_custom" : "generic_commons",
+              photo_license: hasCustomPhoto ? addPhotoLic : "0xCOMMONS",
+              photo_creator_anchor: addPhotoAnchor.trim() || (hasCustomPhoto ? (ui.merchant_anchor || "0xVENUE_CREATOR") : "0xCOMMONS_DISH_PHOTO_POOL"),
+              photo_royalty_ethos: 1,
+              badge: hasCustomPhoto ? (addPhotoLic === "PROPRIETARY" ? "Venue Exclusive" : "0xCOMMONS Shared") : "Custom Item",
+              price_mode: addMode,
+              price_fiat: addMode === "fiat" ? addPrice : null,
+              price_currency: addCur,
+              price_ethos: computedEthos,
+              stock: 50
+            });
 }
 var main = document.getElementById("app-content");
 if (main) { main.innerHTML = renderLiveApp(scriptId); initLiveApp(scriptId); }

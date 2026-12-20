@@ -694,6 +694,9 @@ return [
       if (ui.app_type === "voucher_hub") {
         return renderVoucherHubApp(s);
       }
+      if (ui.app_type === "food_delivery") {
+        return renderFoodDeliveryApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -844,6 +847,10 @@ return [
       }
       if (ui.app_type === "voucher_hub") {
         initVoucherHubApp(s);
+        return;
+      }
+      if (ui.app_type === "food_delivery") {
+        initFoodDeliveryApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1762,6 +1769,109 @@ rec.start();
       }
 
       renderVouchers();
+    }
+
+    function renderFoodDeliveryApp(s) {
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-MENU-104" class="btn-small">🍜 Full Bilingual Table Menu</a>',
+        '<span class="badge-num" style="margin:0;">🛵 ETHOS-DINE • 0.00% App Commission • 100% Kitchen + 100% Rider</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#9a3412 60%,#c2410c 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🛵 Zero-Commission Local Food Delivery &amp; Takeaway</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Order directly from neighborhood kitchens and street stalls at exact menu prices—<strong>100% of the meal price</strong> goes to the kitchen and <strong>100% of the delivery fee</strong> goes directly to the local courier.</p>',
+        '</div></div>',
+        '<div class="sf-main">',
+        '<div id="dn-kitchen-list" class="grid"></div>',
+        '<div class="card" style="margin-top:1.25rem;">',
+        '<h2>Quick Direct Delivery / Takeaway Escrow Simulator</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">',
+        '<div><label for="dn-kitchen-sel"><strong>Select Kitchen:</strong></label><select id="dn-kitchen-sel" class="form-select"></select></div>',
+        '<div><label for="dn-mode-sel"><strong>Fulfillment Mode:</strong></label><select id="dn-mode-sel" class="form-select"><option value="delivery" selected>🛵 Direct Local Courier Delivery (100% Fee to Rider)</option><option value="pickup">🥡 Takeaway Pickup (฿0.00 Delivery Fee)</option></select></div>',
+        '<div><label for="dn-meal-thb"><strong>Meal Subtotal (฿ THB):</strong></label><input type="text" inputmode="decimal" id="dn-meal-thb" class="form-input" value="220" /></div>',
+        '</div>',
+        '<div id="dn-split-preview" class="highlight-box"></div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-dn-dispatch">🔒 Lock Dual-Split Escrow &amp; Dispatch Order</button></div>',
+        '<pre id="dn-receipt-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initFoodDeliveryApp(s) {
+      var ui = s.ui_schema || {};
+      var kitchens = ui.kitchens || [];
+      var listBox = document.getElementById("dn-kitchen-list");
+      var selEl = document.getElementById("dn-kitchen-sel");
+      var modeEl = document.getElementById("dn-mode-sel");
+      var mealEl = document.getElementById("dn-meal-thb");
+      var prevEl = document.getElementById("dn-split-preview");
+
+      if (listBox) {
+        listBox.innerHTML = kitchens.map(function(k) {
+          return [
+            '<div class="script-card">',
+            '<div class="badge-num">⏱ ' + k.prep_mins + ' mins • ' + escapeHtml(k.trust_score) + '</div>',
+            '<h3>' + biText(k.name, true) + '</h3>',
+            '<p style="font-size:0.9rem;color:var(--muted);">📍 ' + escapeHtml(k.zone) + '<br>🛵 Local Rider Fee: <strong>฿' + k.courier_fee_thb + ' THB</strong> (' + Math.round(k.courier_fee_thb / 0.44) + ' $ETHOS) • App Cut: <strong>0.00%</strong></p>',
+            '<div class="cta-row"><a href="#/app/' + encodeURIComponent(k.menu_module) + '" class="btn btn-accent">Open Live Bilingual Menu →</a></div>',
+            '</div>'
+          ].join("");
+        }).join("");
+      }
+
+      if (selEl) {
+        selEl.innerHTML = kitchens.map(function(k, idx) {
+          var label = (typeof k.name === "object" ? (k.name.en + " (" + k.name.native + ")") : k.name);
+          return '<option value="' + idx + '">' + escapeHtml(label) + '</option>';
+        }).join("");
+      }
+
+      function updateSplitPreview() {
+        var k = kitchens[Number((selEl && selEl.value) || 0)] || { courier_fee_thb: 25, name: { en: "Kitchen" } };
+        var isDelivery = !modeEl || modeEl.value === "delivery";
+        var mealThb = parseLocaleNumber(mealEl ? mealEl.value : "220") || 220;
+        var riderThb = isDelivery ? Number(k.courier_fee_thb || 25) : 0;
+        var mealEthos = Math.round(mealThb / 0.44);
+        var riderEthos = Math.round(riderThb / 0.44);
+        var totEthos = mealEthos + riderEthos;
+        if (prevEl) {
+          prevEl.innerHTML = [
+            '<div><strong>Atomic Dual-Split Escrow Breakdown (0.00% App Commission):</strong></div>',
+            '<div style="margin-top:0.35rem;">• <strong>100% Kitchen Partition:</strong> ฿' + mealThb.toFixed(2) + ' THB (' + mealEthos + ' $ETHOS) → Kitchen Anchor<br>',
+            '• <strong>100% Local Rider Partition:</strong> ฿' + riderThb.toFixed(2) + ' THB (' + riderEthos + ' $ETHOS) → Tier 26 Courier Anchor<br>',
+            '• <strong>Total Customer Escrow Lock:</strong> <strong>' + totEthos + ' $ETHOS</strong> (฿' + (mealThb + riderThb).toFixed(2) + ' THB)</div>'
+          ].join("");
+        }
+        return { k: k, isDelivery: isDelivery, mealThb: mealThb, riderThb: riderThb, mealEthos: mealEthos, riderEthos: riderEthos, totEthos: totEthos };
+      }
+
+      if (selEl) selEl.addEventListener("change", updateSplitPreview);
+      if (modeEl) modeEl.addEventListener("change", updateSplitPreview);
+      if (mealEl) mealEl.addEventListener("input", updateSplitPreview);
+
+      var btnDisp = document.getElementById("btn-dn-dispatch");
+      if (btnDisp) {
+        btnDisp.addEventListener("click", function() {
+          var info = updateSplitPreview();
+          var out = document.getElementById("dn-receipt-out");
+          if (!out) return;
+          out.style.display = "block";
+          out.textContent = [
+            "✅ ETHOS-DINE DUAL-SPLIT ESCROW & DISPATCH RECEIPT",
+            "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+            "Kitchen (100% Meal Payout): ฿" + info.mealThb.toFixed(2) + " THB (" + info.mealEthos + " $ETHOS)",
+            "Local Courier (100% Fee Payout): ฿" + info.riderThb.toFixed(2) + " THB (" + info.riderEthos + " $ETHOS)",
+            "Delivery App Commission Extracted: ฿0.00 (0.00%)",
+            "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+          ].join("\\n");
+        });
+      }
+
+      updateSplitPreview();
     }
 
     function renderContributePage(queryStr) {

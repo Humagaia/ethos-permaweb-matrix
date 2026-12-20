@@ -685,7 +685,7 @@ return [
       if (ui.app_type === "universal_search") {
         return renderUniversalSearchApp(s);
       }
-      var theme = ui.theme || {};};
+      var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
       ACTIVE_STORE_CURRENCY = showBi ? (ui.local_currency || "THB") : null;

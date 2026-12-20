@@ -700,6 +700,9 @@ return [
       if (ui.app_type === "inventory_ledger") {
         return renderInventoryLedgerApp(s);
       }
+      if (ui.app_type === "double_entry_ledger") {
+        return renderDoubleEntryLedgerApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -858,6 +861,10 @@ return [
       }
       if (ui.app_type === "inventory_ledger") {
         initInventoryLedgerApp(s);
+        return;
+      }
+      if (ui.app_type === "double_entry_ledger") {
+        initDoubleEntryLedgerApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1977,6 +1984,106 @@ rec.start();
 
       if (crisisToggle) crisisToggle.addEventListener("change", renderTable);
       renderTable();
+    }
+
+    function renderDoubleEntryLedgerApp(s) {
+      var ui = s.ui_schema || {};
+      var defVat = ui.default_vat_percent || 7;
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<a href="#/app/EBNF-INVENTORY-098" class="btn-small">📦 Inventory</a>',
+        '<span class="badge-num" style="margin:0;">📒 ETHOS-LEDGER • Automated Double-Entry Books • £0.00 Accounting SaaS Rent</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">📒 Automated Double-Entry Bookkeeping &amp; Parity Invoicing</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Reconcile store sales, supplier escrows, and one-tap parity invoices in real time with optional <strong>Stage 1–2 Tax Escrow Partitioning</strong> (<code>ETHOS-TAX-ESCROW</code>)—zero QuickBooks or Xero subscriptions.</p>',
+        '</div></div>',
+        '<div class="sf-main">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">',
+        '<div class="card">',
+        '<h2>1. Post Journal Entry or Issue Parity Invoice</h2>',
+        '<label for="lg-type"><strong>Entry Type:</strong></label>',
+        '<select id="lg-type" class="form-select"><option value="CREDIT" selected>CREDIT (+) Inbound Sale / Paid Parity Invoice</option><option value="DEBIT">DEBIT (-) Supplier Escrow / Operating Expense</option></select>',
+        '<label for="lg-account"><strong>Account / Description:</strong></label>',
+        '<input type="text" id="lg-account" class="form-input" placeholder="e.g. Catering Invoice #204 — Sattahip Pier" />',
+        '<label for="lg-thb"><strong>Amount (฿ THB — Local Currency):</strong></label>',
+        '<input type="text" inputmode="decimal" id="lg-thb" class="form-input" value="440" />',
+        '<label style="display:block;margin:0.5rem 0;font-weight:700;cursor:pointer;"><input type="checkbox" id="lg-tax-toggle" checked /> 🔒 Enable Optional Stage 1–2 Tax Escrow Partition (<input type="number" id="lg-vat-rate" value="' + defVat + '" min="0" max="30" style="width:54px;padding:2px 4px;" />% VAT)</label>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-lg-post">+ Post Balanced Journal Entry</button></div>',
+        '</div>',
+        '<div class="card">',
+        '<h2>2. Live Balance Sheet &amp; Stage 1–2 Tax Escrow Summary</h2>',
+        '<div id="lg-summary-box" class="highlight-box"></div>',
+        '</div></div>',
+        '<div class="card" style="margin-top:1.25rem;"><h2>Double-Entry Journal Ledger</h2><div id="lg-table-box"></div></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initDoubleEntryLedgerApp(s) {
+      var ui = s.ui_schema || {};
+      var entries = (ui.initial_entries || []).map(function(x) { return Object.assign({}, x); });
+      var taxToggle = document.getElementById("lg-tax-toggle");
+      var vatInput = document.getElementById("lg-vat-rate");
+
+      function renderLedger() {
+        var sumBox = document.getElementById("lg-summary-box");
+        var tblBox = document.getElementById("lg-table-box");
+        var taxOn = Boolean(taxToggle && taxToggle.checked);
+        var vatPct = Math.max(0, Number((vatInput && vatInput.value) || 7));
+
+        var totalCredit = entries.reduce(function(acc, e) { return acc + (e.type === "CREDIT" ? e.ethos : 0); }, 0);
+        var totalDebit = entries.reduce(function(acc, e) { return acc + (e.type === "DEBIT" ? e.ethos : 0); }, 0);
+        var taxEscrow = taxOn ? Math.round(totalCredit * (vatPct / (100 + vatPct))) : 0;
+        var netMerchant = totalCredit - totalDebit - taxEscrow;
+
+        if (sumBox) {
+          sumBox.innerHTML = [
+            '<div><strong>Gross Inbound Credits:</strong> ' + totalCredit + ' $ETHOS (' + formatFiatFromEthos(totalCredit) + ')</div>',
+            '<div><strong>Total Outbound Debits:</strong> ' + totalDebit + ' $ETHOS (' + formatFiatFromEthos(totalDebit) + ')</div>',
+            '<div><strong>Stage 1–2 Tax Escrow Reserve (' + (taxOn ? vatPct + '% Partitioned' : 'Off') + '):</strong> ' + taxEscrow + ' $ETHOS (' + formatFiatFromEthos(taxEscrow) + ')</div>',
+            '<div style="margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid var(--border);font-size:1.05rem;"><strong>Net Unencumbered Merchant Balance:</strong> <span style="color:var(--primary);">' + netMerchant + ' $ETHOS (' + formatFiatFromEthos(netMerchant) + ')</span></div>'
+          ].join("");
+        }
+
+        if (tblBox) {
+          tblBox.innerHTML = '<table class="pos-table"><thead><tr><th>Ref</th><th>Account &amp; Note</th><th>Type</th><th>Amount ($ETHOS)</th><th>Local Fiat</th></tr></thead><tbody>' +
+            entries.map(function(e) {
+              var badge = e.type === "CREDIT"
+                ? '<span style="color:#166534;font-weight:700;">CREDIT (+)</span>'
+                : '<span style="color:#991b1b;font-weight:700;">DEBIT (-)</span>';
+              return '<tr><td><code>' + escapeHtml(e.ref) + '</code></td><td><strong>' + escapeHtml(e.account) + '</strong><br><span style="font-size:0.82rem;color:var(--muted);">' + escapeHtml(e.note || "") + '</span></td><td>' + badge + '</td><td><strong>' + e.ethos + ' $ETHOS</strong></td><td>' + formatFiatFromEthos(e.ethos) + '</td></tr>';
+            }).join("") + '</tbody></table>';
+        }
+      }
+
+      var postBtn = document.getElementById("btn-lg-post");
+      if (postBtn) {
+        postBtn.addEventListener("click", function() {
+          var t = document.getElementById("lg-type").value || "CREDIT";
+          var acc = document.getElementById("lg-account").value.trim() || "Parity POS / Invoice Entry";
+          var thb = parseLocaleNumber(document.getElementById("lg-thb").value) || 440;
+          var ethosVal = Math.max(1, Math.round(thb / 0.44));
+          entries.unshift({
+            ref: "JRN-" + (1000 + entries.length + 1),
+            account: acc,
+            type: t,
+            ethos: ethosVal,
+            note: "Posted " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY) + " • 0.00% Card/SaaS Fee"
+          });
+          document.getElementById("lg-account").value = "";
+          renderLedger();
+        });
+      }
+
+      if (taxToggle) taxToggle.addEventListener("change", renderLedger);
+      if (vatInput) vatInput.addEventListener("input", renderLedger);
+      renderLedger();
     }
 
     function renderContributePage(queryStr) {

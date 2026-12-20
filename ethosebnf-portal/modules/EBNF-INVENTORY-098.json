@@ -1,0 +1,65 @@
+{
+  "id": "EBNF-INVENTORY-098",
+  "module_num": 98,
+  "anchor": "0xINVENTORY",
+  "name": "ETHOS-INVENTORY",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Atomic SKU Stock Ledger & Micro-Warehouse Mesh (Depends on ETHOS-STORE, ETHOS-SHEET & ETHOS-SCAN)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Real-time SKU stock ledger, low-stock reorder catalyst, and neighborhood micro-warehouse resource matcher. Updates stock levels atomically on every ETHOS-STORE or ETHOS-MENU checkout and barcode/QR scan, eliminates recurring ERP SaaS subscriptions, and enables local communities to pool and share micro-warehouse reserves during supply-chain disruptions.",
+  "native_language_triggers": {
+    "th": "ETHOS ตรวจสอบสต็อกสินค้า แจ้งเตือนสินค้าใกล้หมด และเชื่อมต่อคลังสินค้าชุมชนใกล้บ้าน",
+    "en": "ETHOS, check live SKU stock levels, trigger low-stock reorders, and scan neighborhood micro-warehouses.",
+    "pt": "ETHOS, verifique o estoque ao vivo, acione reposições e consulte micro-armazéns do bairro.",
+    "es": "ETHOS, revisa el inventario en vivo, activa reposiciones y consulta microalmacenes locales.",
+    "fr": "ETHOS, vérifie les stocks en direct, déclenche les réapprovisionnements et consulte les micro-entrepôts.",
+    "de": "ETHOS, prüfe den Live-Lagerbestand, löse Nachbestellungen aus und durchsuche lokale Mikro-Lager."
+  },
+  "frontend_ebnf": "(* Real-Time Stock Scanner, Low-Stock Alerts & Micro-Warehouse Resource Grid — HIL <= 64 KB *) ETHOS_Inventory_User_Frontend = [ \"SCAN_OR_SYNC:Scan_Incoming_Box_QR(0xSCAN)_Or_Auto_Sync_With_0xSTORE_Sales\" ] < \"->\" > [ \"LIVE_LEDGER:Exact_Stock_Counts_Pinned_To_Arweave|ERP_LICENSES:0.00\" ] , [ \"LOW_STOCK_TRIPWIRE:Auto_Alert_Or_Trigger_Reorder_From_ETHOS-COOP_Supplier\" ] < \"=>\" > [ \"CRISIS_GRID:Enables_Neighborhood_Micro-Warehouse_Sharing_During_Outages\" ] ;",
+  "backend_ebnf": "(* Atomic SKU Stock Ledger, Reorder Catalyst & Micro-Warehouse Mesh Indexer *) ETHOS_Inventory_Core_Backend = GenesisAttributionHeader_IV , AtomicSKUDeltaLedger , LowStockReorderCatalyst , MicroWarehouseMeshResourceMatcher ; GenesisAttributionHeader_IV = [ \"MODULE:ETHOS-INVENTORY|ANCHOR:0xINVENTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE+ETHOS-SHEET+ETHOS-SCAN|OFFLINE_READY:0xRELAY_Cache|ERP_FEE:0.00%\" ] ; AtomicSKUDeltaLedger = [ \"STOCK_EVENT:POS_Sale(-Qty)|Supplier_Delivery_Scan(+Qty)|Batch_Transfer\" ] < \"->\" > [ \"UPDATE_STATE:Deterministic_ETHOS-MATH_Count_Committed_Via_ETHOS-BUNDLE\" ] ; LowStockReorderCatalyst = [ \"WHEN:SKU_Quantity<=Merchant_Defined_Minimum_Threshold\" ] < \"=>\" > [ \"EMIT_ALERT:Notify_Merchant_&_Prepare_Draft_Order_For_ETHOS-BAZAAR_0xCOOP\" ] ; MicroWarehouseMeshResourceMatcher = [ \"EMERGENCY_MODE:Regional_Supply_Chain_Disruption_Active(Section_9.2)\" ] < \"<-\" > [ \"PUBLISH_SURPLUS:Expose_Opt_In_Neighborhood_Reserve_Index_For_Local_Trade\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, check live SKU stock levels, trigger low-stock reorders, and scan neighborhood micro-warehouses.",
+      "steps": [
+        "Every sale in EBNF-STORE-2929 or EBNF-MENU-104 automatically decrements your live SKU stock count with zero manual data entry.",
+        "Tap +Restock or -Sale to adjust stock manually, or toggle Neighborhood Micro-Warehouse Sharing during regional supply disruptions."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, import my shop inventory CSV from ETHOS-SHEET into ETHOS-INVENTORY.",
+      "steps": [
+        "Import existing spreadsheet rows directly into bounded 64 KB inventory containers with zero per-seat ERP subscriptions.",
+        "Set custom minimum reorder thresholds for every SKU."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, sync my cloned storefront catalog with live ETHOS-INVENTORY stock counts.",
+      "steps": [
+        "Cloned storefronts automatically display accurate stock counts and prevent overselling.",
+        "Works offline over local ETHOS-RELAY village Wi-Fi caches."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, configure cooperative bulk reorder triggers on EBNF-INVENTORY-098.",
+      "steps": [
+        "Low-stock alerts can link directly to ETHOS-COOP bulk buying pools for wholesale farmer and producer pricing.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "inventory_ledger",
+    "local_currency": "THB",
+    "warehouse_zone": "Sattahip / Phlu Ta Luang Community Micro-Warehouse Mesh",
+    "skus": [
+      { "sku": "SKU-001", "name": { "native": "น้ำผึ้งป่าออร์แกนิก", "en": "Wildflower Raw Organic Honey" }, "qty": 24, "min_threshold": 10, "unit_cost_thb": 85, "supplier": "Chon Buri Apiary Co-op", "micro_warehouse_shared": true },
+      { "sku": "SKU-002", "name": { "native": "ขนมปังซาวโดวจ์โฮลวีต", "en": "Stone-Milled Country Sourdough Loaf" }, "qty": 6, "min_threshold": 8, "unit_cost_thb": 55, "supplier": "Sattahip Artisan Mill", "micro_warehouse_shared": true },
+      { "sku": "MNU-001", "name": { "native": "กุ้งสดท่าเรือสัตหีบ (กก.)", "en": "Fresh Harbor Prawns (kg)" }, "qty": 14, "min_threshold": 12, "unit_cost_thb": 180, "supplier": "Sattahip Pier Fishery Co-op", "micro_warehouse_shared": false },
+      { "sku": "SKU-004", "name": { "native": "เมล็ดกาแฟอาราบิก้าคั่วกลาง", "en": "Single-Estate Arabica Beans (500g)" }, "qty": 4, "min_threshold": 10, "unit_cost_thb": 105, "supplier": "Chiang Mai Highland Growers", "micro_warehouse_shared": true }
+    ]
+  }
+}

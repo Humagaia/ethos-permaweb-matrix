@@ -697,6 +697,9 @@ return [
       if (ui.app_type === "food_delivery") {
         return renderFoodDeliveryApp(s);
       }
+      if (ui.app_type === "inventory_ledger") {
+        return renderInventoryLedgerApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -851,6 +854,10 @@ return [
       }
       if (ui.app_type === "food_delivery") {
         initFoodDeliveryApp(s);
+        return;
+      }
+      if (ui.app_type === "inventory_ledger") {
+        initInventoryLedgerApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1872,6 +1879,104 @@ rec.start();
       }
 
       updateSplitPreview();
+    }
+
+    function renderInventoryLedgerApp(s) {
+      var ui = s.ui_schema || {};
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<a href="#/app/EBNF-MENU-104" class="btn-small">🍜 Table Menu</a>',
+        '<span class="badge-num" style="margin:0;">📦 ETHOS-INVENTORY • Atomic SKU Ledger &amp; Micro-Warehouse Mesh • £0.00 ERP Rent</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">📦 Atomic SKU Stock Ledger &amp; Neighborhood Micro-Warehouses</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Track live stock counts, fire automated low-stock reorder alerts to <strong>ETHOS-COOP</strong> suppliers, and coordinate neighborhood micro-warehouse reserves during supply-chain disruptions—zero ERP SaaS fees.</p>',
+        '</div></div>',
+        '<div class="sf-main">',
+        '<div class="card">',
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">',
+        '<h2 style="margin:0;">Live Stock Table (' + escapeHtml(ui.warehouse_zone || "Local Micro-Warehouse") + ')</h2>',
+        '<label style="font-weight:700;cursor:pointer;"><input type="checkbox" id="inv-crisis-toggle" /> 🚨 Simulate Supply-Chain Disruption (Show Micro-Warehouse Surplus Mesh)</label>',
+        '</div>',
+        '<div id="inv-table-box"></div>',
+        '<pre id="inv-reorder-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initInventoryLedgerApp(s) {
+      var ui = s.ui_schema || {};
+      var skus = (ui.skus || []).map(function(x) { return Object.assign({}, x); });
+      var crisisToggle = document.getElementById("inv-crisis-toggle");
+
+      function renderTable() {
+        var box = document.getElementById("inv-table-box");
+        if (!box) return;
+        var crisisMode = Boolean(crisisToggle && crisisToggle.checked);
+        var shown = crisisMode ? skus.filter(function(x) { return x.micro_warehouse_shared; }) : skus;
+
+        box.innerHTML = '<table class="pos-table"><thead><tr><th>SKU</th><th>Item (Bilingual)</th><th>Live Stock</th><th>Min Threshold</th><th>Status</th><th>Quick Delta &amp; Reorder</th></tr></thead><tbody>' +
+          shown.map(function(it) {
+            var realIdx = skus.indexOf(it);
+            var isLow = it.qty <= it.min_threshold;
+            var statusBadge = isLow
+              ? '<span style="background:#fee2e2;color:#991b1b;padding:0.2rem 0.55rem;border-radius:999px;font-size:0.78rem;font-weight:700;">⚠️ LOW STOCK (Reorder Tripwire)</span>'
+              : '<span style="background:#dcfce7;color:#166534;padding:0.2rem 0.55rem;border-radius:999px;font-size:0.78rem;font-weight:700;">✅ Healthy</span>';
+            return [
+              '<tr>',
+              '<td><code>' + escapeHtml(it.sku) + '</code></td>',
+              '<td><strong>' + biText(it.name, true) + '</strong><br><span style="font-size:0.82rem;color:var(--muted);">Supplier: ' + escapeHtml(it.supplier) + (it.micro_warehouse_shared ? ' • 🌐 Micro-Warehouse Shared' : '') + '</span></td>',
+              '<td><strong style="font-size:1.05rem;">' + it.qty + '</strong></td>',
+              '<td>' + it.min_threshold + '</td>',
+              '<td>' + statusBadge + '</td>',
+              '<td><button type="button" class="btn-small" data-inv-dec="' + realIdx + '">-1 Sale</button> <button type="button" class="btn-small" data-inv-inc="' + realIdx + '">+10 Scan</button> <button type="button" class="btn-small" style="background:var(--primary);color:#fff;" data-inv-reord="' + realIdx + '">📦 Draft Co-op Reorder</button></td>',
+              '</tr>'
+            ].join("");
+          }).join("") + '</tbody></table>';
+
+        box.querySelectorAll("[data-inv-dec]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            var idx = Number(b.getAttribute("data-inv-dec"));
+            skus[idx].qty = Math.max(0, skus[idx].qty - 1);
+            renderTable();
+          });
+        });
+        box.querySelectorAll("[data-inv-inc]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            var idx = Number(b.getAttribute("data-inv-inc"));
+            skus[idx].qty += 10;
+            renderTable();
+          });
+        });
+        box.querySelectorAll("[data-inv-reord]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            var it = skus[Number(b.getAttribute("data-inv-reord"))];
+            var out = document.getElementById("inv-reorder-out");
+            if (!out || !it) return;
+            var orderQty = Math.max(20, it.min_threshold * 2);
+            var totalThb = orderQty * it.unit_cost_thb;
+            var totalEthos = Math.round(totalThb / 0.44);
+            out.style.display = "block";
+            out.textContent = [
+              "📦 ETHOS-INVENTORY -> ETHOS-COOP AUTOMATED REORDER DRAFT",
+              "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+              "SKU: " + it.sku + " (" + (it.name.en || it.sku) + ")",
+              "Supplier: " + it.supplier,
+              "Reorder Quantity: " + orderQty + " units @ ฿" + it.unit_cost_thb + " THB/unit",
+              "Total Wholesale Escrow: ฿" + totalThb.toFixed(2) + " THB (" + totalEthos + " $ETHOS) • Fee: £0.00",
+              "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+            ].join("\\n");
+          });
+        });
+      }
+
+      if (crisisToggle) crisisToggle.addEventListener("change", renderTable);
+      renderTable();
     }
 
     function renderContributePage(queryStr) {

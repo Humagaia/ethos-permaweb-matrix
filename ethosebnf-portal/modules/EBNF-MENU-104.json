@@ -1,0 +1,139 @@
+{
+  "id": "EBNF-MENU-104",
+  "module_num": 104,
+  "anchor": "0xMENU",
+  "name": "ETHOS-MENU",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 • Bilingual QR/Voice Table Menu, 0xCOMMONS/Proprietary Photo Royalties & Bill Splitter",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Live QR and voice restaurant, café, and street-food menu with real-time dialect translation, generic 0xCOMMONS dish photos until custom venue photos are uploaded, dual 0xCOMMONS (global reuse + order yield) or PROPRIETARY (venue-exclusive + order yield) photo licensing with automatic Section 4.7 $ETHOS micro-royalties, allergen filtering, and multi-diner bill splitting.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดเมนูร้านอาหาร แสดงรูปภาพอาหาร แปลเป็นภาษาของฉัน และหารบิลตามจำนวนคน",
+    "en": "ETHOS, open the table menu in my language, filter allergens, and split the bill.",
+    "pt": "ETHOS, abra o menu da mesa no meu idioma, filtre alérgenos e divida a conta.",
+    "es": "ETHOS, abre el menú de la mesa en mi idioma, filtra alérgenos y divide la cuenta.",
+    "fr": "ETHOS, ouvre le menu de table dans ma langue, filtre les allergènes et partage l'addition.",
+    "de": "ETHOS, öffne die Tischkarte in meiner Sprache, filtere Allergene und teile die Rechnung."
+  },
+  "frontend_ebnf": "(* Multi-Lingual QR & Voice Table Menu, 0xCOMMONS/Proprietary Dish Photos & Bill Splitter — HIL <= 64 KB *) ETHOS_Menu_User_Frontend = [ \"SCAN_TABLE_QR:Open_Menu_In_User_Language(ETHOS-TRANSLATE)+Render_Dish_Photo\" ] < \"<-\" > [ \"ALLERGEN_&_VOICE:Filter_Allergens_Or_Speak_Order_Aloud(ETHOS-VOICE)\" ] , [ \"PHOTO_UPLOAD_CHOICE:Mark_As_0xCOMMONS(Earn_On_Global_Reuse+Orders)_OR_PROPRIETARY(Venue_Exclusive+Orders)\" ] < \"->\" > [ \"INSTANT_SETTLE:Pay_Solo_Or_Split_Bill_At_£0.01_Parity|100%_Meal_To_Kitchen+Photo_Royalty(Section_4.7)\" ] ;",
+  "backend_ebnf": "(* Multi-Lingual Live Menu Renderer, 0xCOMMONS/Proprietary Photo Royalty Router & Bill Splitter *) ETHOS_Menu_Core_Backend = GenesisAttributionHeader_MN , MultiLingualMenuTranslator , DishPhotoCommonsAndCreatorRouter , DeterministicBillSplitter , TableCheckoutAndInventorySync ; GenesisAttributionHeader_MN = [ \"MODULE:ETHOS-MENU|ANCHOR:0xMENU|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-DINE+ETHOS-TRANSLATE+ETHOS-MEDIA+ETHOS-ASSET-FLOW|SWIPE_FEE:0.00%\" ] ; MultiLingualMenuTranslator = [ \"MENU_BLOCK:ETHOS-STORE_Catalog+Ingredient_Allergen_Tags(ethos_global_core.json)\" ] < \"->\" > [ \"LOCALIZE:ETHOS-TRANSLATE_Instant_Render_In_Diner_Preferred_Language\" ] ; DishPhotoCommonsAndCreatorRouter = [ \"PHOTO_SOURCE:Generic_0xCOMMONS_Fallback_OR_Restaurant_Upload(License:0xCOMMONS|PROPRIETARY)\" ] < \"->\" > [ \"IF_0xCOMMONS:Allow_Global_Menu_Reuse_&_Pay_Creator_On_All_Global_Orders\" ] , [ \"IF_PROPRIETARY:Lock_To_Uploading_Venue_&_Pay_Creator_On_Venue_Orders(Section_4.7)\" ] ; DeterministicBillSplitter = [ \"TABLE_ORDER_ITEMS+Participating_Diner_Anchors[]\" ] < \"<-\" > [ \"COMPUTE_SHARES:ETHOS-MATH_Exact_Itemized_Or_Equal_Parity_Split\" ] ; TableCheckoutAndInventorySync = [ \"ON_ALL_SHARES_PAID:ETHOS-ASSET-FLOW_Direct_Port_To_Restaurant_Anchor\" ] < \"=>\" > [ \"UPDATE_STOCK:Decrement_ETHOS-INVENTORY_&_Emit_Receipt_With_Photo_Creator_Credits\" ] -> [ \"Restaurant_&_Photo_Creator_Anchors\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the table menu in my language, filter allergens, and split the bill.",
+      "steps": [
+        "Scan the table QR code; every dish renders with an open-commons or venue-uploaded photo, bilingual description, and allergen tags.",
+        "Filter by dietary tags, add dishes to the table tab, split evenly across diners, and settle at £0.01 parity."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, create my restaurant QR menu using generic 0xCOMMONS dish photos until I upload my own.",
+      "steps": [
+        "Start immediately with built-in 0xCOMMONS dish photography—no camera required on Day 1.",
+        "Every time a customer orders a dish, a Section 4.7 $ETHOS micro-royalty streams automatically to the photo creator from the Ecosystem Incentives Pool with zero deduction from your kitchen."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, upload our own dish photo and mark it 0xCOMMONS or PROPRIETARY.",
+      "steps": [
+        "Choose 0xCOMMONS to share your photo globally so you earn $ETHOS both when other restaurants reuse it and when orders are generated from it.",
+        "Choose PROPRIETARY to keep your photo exclusive to your restaurant while earning $ETHOS whenever customers order from your menu."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify Section 4.7 dual attribution for script and dish photo creators.",
+      "steps": [
+        "Receipts credit both the module creator (Charles_Fox_0x00-GENESIS-FOX) and every ordered dish's photo_creator_anchor.",
+        "All micro-royalties settle automatically at £0.01 parity."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "table_menu",
+    "local_currency": "THB",
+    "venue_name": {
+      "native": "ครัวชายทะเลสัตหีบ",
+      "en": "Sattahip Coastal Kitchen & Café",
+      "pt": "Cozinha Costeira de Sattahip",
+      "es": "Cocina Costera de Sattahip"
+    },
+    "source_domain": "sattahipkitchen.ethos",
+    "theme": {
+      "primary": "#b45309",
+      "hero_bg": "linear-gradient(135deg, #1c1917 0%, #b45309 100%)"
+    },
+    "items": [
+      {
+        "sku": "MNU-001",
+        "category": { "native": "อาหารจานหลัก", "en": "Main Dishes", "pt": "Pratos Principais" },
+        "name": { "native": "ผัดไทยกุ้งสด", "en": "Fresh River Prawn Pad Thai", "pt": "Pad Thai de Camarão Fresco" },
+        "description": { "native": "เส้นจันท์ผัดซอสมะขามสูตรโบราณ กุ้งสดจากท่าเรือสัตหีบ ถั่วลิสงคั่วใหม่", "en": "Stir-fried rice noodles in tamarind sauce with fresh Sattahip harbor prawns and roasted peanuts.", "pt": "Macarrão de arroz salteado ao molho de tamarindo com camarões frescos e amendoim torrado." },
+        "photo_url": "https://unsplash.com",
+        "photo_source": "generic_commons",
+        "photo_license": "0xCOMMONS",
+        "photo_creator_anchor": "0xCOMMONS_CHEF_PHOTO_01",
+        "photo_royalty_ethos": 2,
+        "tags": ["shellfish", "peanuts", "gluten_free"],
+        "badge": "Chef Signature",
+        "price_mode": "fiat",
+        "price_fiat": 120,
+        "price_currency": "THB",
+        "stock": 40
+      },
+      {
+        "sku": "MNU-002",
+        "category": { "native": "อาหารจานหลัก", "en": "Main Dishes", "pt": "Pratos Principais" },
+        "name": { "native": "แกงเขียวหวานเต้าหู้และผักรวม", "en": "Green Curry with Tofu & Garden Vegetables", "pt": "Curry Verde com Tofu e Legumes" },
+        "description": { "native": "พริกแกงเขียวหวานโขลกสด กะทิคั้นสด เต้าหู้ขาว และโหระพาออร์แกนิก (มังสวิรัติ 100%)", "en": "Freshly pounded green curry paste simmered in coconut milk with organic tofu and Thai sweet basil.", "pt": "Pasta de curry verde fresca cozida no leite de coco com tofu orgânico e manjericão tailandês." },
+        "photo_url": "https://unsplash.com",
+        "photo_source": "generic_commons",
+        "photo_license": "0xCOMMONS",
+        "photo_creator_anchor": "0xCOMMONS_HERBAL_LENS_02",
+        "photo_royalty_ethos": 2,
+        "tags": ["vegan", "gluten_free", "spicy"],
+        "badge": "100% Vegan",
+        "price_mode": "fiat",
+        "price_fiat": 100,
+        "price_currency": "THB",
+        "stock": 35
+      },
+      {
+        "sku": "MNU-003",
+        "category": { "native": "อาหารจานเดียว", "en": "Street Classics", "pt": "Clássicos de Rua" },
+        "name": { "native": "ข้าวผัดไก่ฮาลาล", "en": "Halal Chicken & Jasmine Rice Stir-Fry", "pt": "Arroz Jasmim Salteado com Frango Halal" },
+        "description": { "native": "ข้าวหอมมะลิผัดไก่ฮาลาลรับรอง ไข่ดาวกรอบ และแตงกวาสด", "en": "Fragrant Thai jasmine rice wok-fried with certified Halal chicken, crispy fried egg, and cucumber.", "pt": "Arroz jasmim tailandês salteado com frango Halal certificado, ovo frito e pepino fresco." },
+        "photo_url": "https://unsplash.com",
+        "photo_source": "generic_commons",
+        "photo_license": "0xCOMMONS",
+        "photo_creator_anchor": "0xCOMMONS_STREET_FOOD_03",
+        "photo_royalty_ethos": 1,
+        "tags": ["halal"],
+        "badge": "Halal Certified",
+        "price_mode": "fiat",
+        "price_fiat": 85,
+        "price_currency": "THB",
+        "stock": 50
+      },
+      {
+        "sku": "MNU-004",
+        "category": { "native": "เครื่องดื่มและของหวาน", "en": "Drinks & Desserts", "pt": "Bebidas e Sobremesas" },
+        "name": { "native": "ข้าวเหนียวมะม่วงน้ำดอกไม้", "en": "Nam Dok Mai Mango Sticky Rice", "pt": "Arroz Doce com Manga Nam Dok Mai" },
+        "description": { "native": "มะม่วงน้ำดอกไม้สุกหวานฉ่ำ เสิร์ฟพร้อมข้าวเหนียวมูนกะทิสดและงาคั่ว", "en": "Sweet ripe Chon Buri Nam Dok Mai mango served over warm coconut sticky rice with toasted sesame.", "pt": "Manga doce madura servida sobre arroz glutinoso quente com leite de coco e gergelim torrado." },
+        "photo_url": "https://unsplash.com",
+        "photo_source": "generic_commons",
+        "photo_license": "0xCOMMONS",
+        "photo_creator_anchor": "0xCOMMONS_TROPICAL_ART_04",
+        "photo_royalty_ethos": 1,
+        "tags": ["vegan", "gluten_free"],
+        "badge": "Local Favorite",
+        "price_mode": "fiat",
+        "price_fiat": 90,
+        "price_currency": "THB",
+        "stock": 30
+}
+]
+}
+}

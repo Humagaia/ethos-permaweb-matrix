@@ -691,6 +691,9 @@ return [
       if (ui.app_type === "parity_gateway") {
         return renderParityGatewayApp(s);
       }
+      if (ui.app_type === "voucher_hub") {
+        return renderVoucherHubApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -837,6 +840,10 @@ return [
       }
       if (ui.app_type === "parity_gateway") {
         initParityGatewayApp(s);
+        return;
+      }
+      if (ui.app_type === "voucher_hub") {
+        initVoucherHubApp(s);
         return;
       }
       var items = ui.items || [];
@@ -1632,6 +1639,129 @@ rec.start();
       }
 
       computeParity();
+    }
+
+    function renderVoucherHubApp(s) {
+      var currencies = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) || {
+        THB: { symbol: "฿", code: "THB", name: "Thai Baht", per_ethos: 0.44 },
+        GBP: { symbol: "£", code: "GBP", name: "British Pound", per_ethos: 0.01 },
+        USD: { symbol: "$", code: "USD", name: "US Dollar", per_ethos: 0.0127 },
+        EUR: { symbol: "€", code: "EUR", name: "Euro", per_ethos: 0.0118 }
+      };
+      var curOptions = Object.keys(currencies).map(function(code) {
+        var c = currencies[code];
+        var sel = code === "THB" ? " selected" : "";
+        return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(c.symbol + ' ' + code) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<a href="#/app/EBNF-MENU-104" class="btn-small">🍜 Table Menu</a>',
+        '<span class="badge-num" style="margin:0;">🎟 ETHOS-VOUCHER • Loyalty Cards &amp; 105% Subsistence Redemption</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#7c2d12 55%,#b45309 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🎟 Digital Shop Vouchers &amp; 105% Subsistence Credits</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Issue zero-fee shop gift cards and loyalty stamps, or redeem FIFO subsistence work claims at participating grocers, landlords, and utilities for an automatic <strong>105% payout</strong> (100% principal + 5% liquidity bonus).</p>',
+        '</div></div>',
+        '<div class="sf-main">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">',
+        '<div class="card">',
+        '<h2>1. Issue New Digital Voucher / Loyalty Credit</h2>',
+        '<label for="vc-type"><strong>Voucher Type:</strong></label>',
+        '<select id="vc-type" class="form-select"><option value="Subsistence Work Claim (105% Merchant Bonus)" selected>Subsistence Work Claim (105% Merchant Bonus)</option><option value="Shop Gift Card (100% Par)">Shop Gift Card (100% Par)</option><option value="10-Visit Loyalty Stamp Card (100% Par)">10-Visit Loyalty Stamp Card (100% Par)</option></select>',
+        '<label for="vc-issuer"><strong>Issuing Shop or Reserve Name:</strong></label>',
+        '<input type="text" id="vc-issuer" class="form-input" value="Sattahip Coastal Kitchen & Market" />',
+        '<div style="display:flex;gap:0.45rem;">',
+        '<select id="vc-currency" class="form-select" style="max-width:120px;">' + curOptions + '</select>',
+        '<input type="text" inputmode="decimal" id="vc-amount" class="form-input" value="220" placeholder="Local Fiat Value" />',
+        '</div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-vc-issue">+ Mint Content-Addressed Voucher</button></div>',
+        '</div>',
+        '<div class="card">',
+        '<h2>2. Active Vouchers &amp; 105% Merchant Redemption</h2>',
+        '<div id="vc-list-box"></div>',
+        '<pre id="vc-receipt-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initVoucherHubApp(s) {
+      var ui = s.ui_schema || {};
+      var baseList = (ui.sample_vouchers || []).slice();
+      var extraList = [];
+      try {
+        extraList = JSON.parse(localStorage.getItem("ethos_custom_vouchers") || "[]");
+      } catch (e) { extraList = []; }
+      var allVouchers = baseList.concat(extraList);
+
+      function renderVouchers() {
+        var box = document.getElementById("vc-list-box");
+        if (!box) return;
+        box.innerHTML = allVouchers.map(function(v, idx) {
+          var is105 = String(v.type || "").indexOf("105%") !== -1;
+          var payoutEthos = is105 ? Math.round(v.ethos * 1.05) : v.ethos;
+          return [
+            '<div class="highlight-box" style="margin-bottom:0.65rem;">',
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">',
+            '<div><strong>' + escapeHtml(v.code) + '</strong> • ' + escapeHtml(v.type) + '<br><span style="font-size:0.85rem;color:var(--muted);">Issuer: ' + escapeHtml(v.issuer) + ' • Face Value: <strong>' + v.ethos + ' $ETHOS</strong> (' + formatFiatFromEthos(v.ethos) + ')</span></div>',
+            '<button type="button" class="btn btn-accent" data-vc-redeem="' + idx + '">Redeem (' + payoutEthos + ' $ETHOS)</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+
+        box.querySelectorAll("[data-vc-redeem]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var v = allVouchers[Number(btn.getAttribute("data-vc-redeem"))];
+            if (!v) return;
+            var is105 = String(v.type || "").indexOf("105%") !== -1;
+            var bonus = is105 ? Math.round(v.ethos * 0.05) : 0;
+            var totalOut = v.ethos + bonus;
+            var out = document.getElementById("vc-receipt-out");
+            if (!out) return;
+            out.style.display = "block";
+            out.textContent = [
+              "✅ ETHOS-VOUCHER MERCHANT REDEMPTION RECEIPT",
+              "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+              "Voucher Code: " + v.code + " (" + v.type + ")",
+              "Principal Settled (100%): " + v.ethos + " $ETHOS (" + formatFiatFromEthos(v.ethos) + ")",
+              "Liquidity Bonus (20% Incentives Pool): +" + bonus + " $ETHOS (" + formatFiatFromEthos(bonus) + ")",
+              "Total Credited to Merchant Wallet: " + totalOut + " $ETHOS (" + formatFiatFromEthos(totalOut) + ") | Fee: £0.00",
+              "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+            ].join("\\n");
+          });
+        });
+      }
+
+      var issueBtn = document.getElementById("btn-vc-issue");
+      if (issueBtn) {
+        issueBtn.addEventListener("click", function() {
+          var vType = document.getElementById("vc-type").value;
+          var vIssuer = document.getElementById("vc-issuer").value.trim() || "Local Merchant";
+          var vCur = document.getElementById("vc-currency").value || "THB";
+          var vAmt = parseLocaleNumber(document.getElementById("vc-amount").value) || 220;
+          var cObj = getCurrencyByCode(vCur) || getLocalFiatInfo();
+          var ethosVal = Math.max(1, Math.round(vAmt / cObj.per_ethos));
+          var newVoucher = {
+            code: "VCH-" + (100 + allVouchers.length + 1),
+            type: vType,
+            ethos: ethosVal,
+            issuer: vIssuer,
+            status: "Active"
+          };
+          extraList.push(newVoucher);
+          allVouchers.push(newVoucher);
+          try { localStorage.setItem("ethos_custom_vouchers", JSON.stringify(extraList)); } catch (e) {}
+          renderVouchers();
+        });
+      }
+
+      renderVouchers();
     }
 
     function renderContributePage(queryStr) {

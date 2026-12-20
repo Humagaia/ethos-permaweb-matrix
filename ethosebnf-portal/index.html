@@ -1210,6 +1210,12 @@ if (rChk) rChk.style.display = "none";
         var resBox = document.getElementById("srch-results-box");
         if (!resBox) return;
 
+        if (!qLow && activeTab === "all") {
+          if (bridgeBox) bridgeBox.innerHTML = "";
+          resBox.innerHTML = '<div class="card"><p style="color:var(--muted);margin:0;">Enter a search query above (e.g. <strong>honey</strong>, <strong>wallet</strong>, or <strong>ETHOS, locate my key</strong>) or tap any vertical tab to explore.</p></div>';
+          return;
+        }
+
         var matchedExt = null;
         if (qLow) {
           for (var i = 0; i < extTabs.length; i++) {

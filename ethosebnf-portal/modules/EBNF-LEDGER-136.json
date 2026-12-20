@@ -1,0 +1,64 @@
+{
+  "id": "EBNF-LEDGER-136",
+  "module_num": 136,
+  "anchor": "0xLEDGER",
+  "name": "ETHOS-LEDGER",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Automated Double-Entry Bookkeeping, Parity Invoicing & Stage 1–2 Tax Escrow (Depends on ETHOS-SHEET, ETHOS-ASSET-FLOW & ETHOS-SCAN)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Automated double-entry bookkeeping, one-tap parity invoicing, optical paper receipt reconciliation (ETHOS-SCAN), and optional Stage 1–2 statutory VAT/sales-tax escrow partitioning (ETHOS-TAX-ESCROW) replacing monthly QuickBooks/Xero/Sage SaaS subscriptions.",
+  "native_language_triggers": {
+    "th": "ETHOS บันทึกบัญชีคู่จากยอดขายร้านค้า ออกใบแจ้งหนี้ตามอัตราคงที่ และแยกเงินสำรองภาษีอัตโนมัติ",
+    "en": "ETHOS, sync store receipts into double-entry books, send a parity invoice, or toggle Stage 1–2 tax escrow.",
+    "pt": "ETHOS, sincronize recibos na contabilidade de partidas dobradas, emita fatura ou ative a custódia fiscal.",
+    "es": "ETHOS, sincroniza recibos en la contabilidad de doble entrada, envía factura o activa el depósito fiscal.",
+    "fr": "ETHOS, synchronise les reçus en comptabilité en partie double, envoie une facture ou active le séquestre fiscal.",
+    "de": "ETHOS, synchronisiere Belege in der doppelten Buchführung, sende eine Rechnung oder aktiviere das Steuer-Escrow."
+  },
+  "frontend_ebnf": "(* Automated Double-Entry Bookkeeping, One-Tap Invoicing & Stage 1-2 Tax Escrow — HIL <= 64 KB *) ETHOS_Ledger_User_Frontend = [ \"AUTO_SYNC:Every_0xSTORE_0xMENU_&_0xASSET-FLOW_Receipt_Logs_Automatically\" ] < \"<-\" > [ \"PAPER_RECEIPTS:Snap_Legacy_Paper_Bills_Via_ETHOS-SCAN_Into_Ledger\" ] , [ \"TAX_ESCROW_TOGGLE:Optional_Stage_1_2_VAT_Sales_Tax_Partition_Container\" ] < \"->\" > [ \"ZERO_SAAS_RENT:Permanent_Audit-Ready_Books_With_Zero_Monthly_Fees\" ] ;",
+  "backend_ebnf": "(* Real-Time Double-Entry Journal Engine, Parity Invoicer & Optional Stage 1-2 Tax Escrow *) ETHOS_Ledger_Core_Backend = GenesisAttributionHeader_LG , AutomatedDoubleEntryJournal , OpticalReceiptIngestionBridge , OneTapParityInvoiceSettler , OptionalStageOneTaxEscrowContainer ; GenesisAttributionHeader_LG = [ \"MODULE:ETHOS-LEDGER|ANCHOR:0xLEDGER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SHEET+ETHOS-ASSET-FLOW+ETHOS-SCAN|SAAS_RENT:0.00\" ] ; AutomatedDoubleEntryJournal = [ \"TX_STREAM:ETHOS-ASSET-FLOW_Inbound_Outbound+ETHOS-STORE_POS_Receipts\" ] < \"->\" > [ \"POST_ENTRIES:Balanced_Debit_Credit_Rows_In_ETHOS-SHEET(ETHOS-MATH)\" ] ; OpticalReceiptIngestionBridge = [ \"SCANNED_RECEIPT:ETHOS-SCAN_Optical_Extraction_Hash\" ] < \"<-\" > [ \"ATTACH_VOUCHER:Bind_Immutable_Arweave_Receipt_To_Journal_Entry\" ] ; OneTapParityInvoiceSettler = [ \"INVOICE_REQUEST:Client_Anchor+Line_Items+Parity_Total_$ETHOS\" ] < \"=>\" > [ \"SEND_&_RECONCILE:Dispatch_ETHOS-LINK_Pay_Prompt_&_Auto_Mark_Paid\" ] ; OptionalStageOneTaxEscrowContainer = [ \"JURISDICTION_MODE:Stage_1_2_Transition(Pre_National_Pension_Eraser_Statute)\" ] < \"<-\" > [ \"MERCHANT_TOGGLE:Auto_Partition_Statutory_VAT_Or_Sales_Tax_Fraction\" ] , [ \"HOLD_CONTAINER:[ETHOS-TAX-ESCROW_Separate_From_Merchant_Net_Revenue]\" ] < \"->\" > [ \"REMIT_OR_RELEASE:Settle_To_Revenue_Authority_OR_Return_On_Tax_Rescission\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, sync store receipts into double-entry books, send a parity invoice, or toggle Stage 1–2 tax escrow.",
+      "steps": [
+        "Every completed sale in EBNF-STORE-2929, EBNF-MENU-104, or EBNF-ERASER-2930 posts automatically into balanced debit/credit journal rows.",
+        "Toggle Optional Stage 1–2 Tax Escrow to automatically isolate statutory VAT (e.g., 7% Thailand VAT or 20% UK VAT) into a separate escrow container until remitted or released upon National Pension Eraser statute enactment."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, issue a one-tap parity invoice with an embedded ETHOS-LINK payment prompt.",
+      "steps": [
+        "Enter client anchor, description, and amount in local fiat (such as ฿ THB) or $ETHOS to generate an instant payable invoice.",
+        "When paid, ETHOS-LEDGER reconciles both debit and credit accounts automatically."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace our monthly QuickBooks or Xero subscription with ETHOS-LEDGER.",
+      "steps": [
+        "Import historical CSV balances from ETHOS-SHEET with zero per-seat SaaS rent.",
+        "All journal entries pin immutably to Arweave under your merchant enclave key."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify ETHOS-MATH exact fixed-point debit/credit conservation on EBNF-LEDGER-136.",
+      "steps": [
+        "Every journal batch enforces exact zero-drift balance between total debits and total credits.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "double_entry_ledger",
+    "local_currency": "THB",
+    "default_vat_percent": 7,
+    "initial_entries": [
+      { "ref": "JRN-1001", "account": "POS Sales — Sattahip Sovereign Market (EBNF-STORE-2929)", "type": "CREDIT", "ethos": 432, "note": "Honey + Sourdough Checkout (0.00% Card Fee)" },
+      { "ref": "JRN-1002", "account": "Table Service — Coastal Kitchen (EBNF-MENU-104)", "type": "CREDIT", "ethos": 500, "note": "Pad Thai + Green Curry Settled" },
+      { "ref": "JRN-1003", "account": "Wholesale Co-op Restock — Chon Buri Apiary (EBNF-INVENTORY-098)", "type": "DEBIT", "ethos": 386, "note": "20 Units Raw Honey Escrow" }
+    ]
+  }
+}

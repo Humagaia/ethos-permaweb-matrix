@@ -1,0 +1,59 @@
+{
+  "id": "EBNF-ERASER-2930",
+  "module_num": 27,
+  "anchor": "0xERASER",
+  "name": "ETHOS-ERASER",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 2 • Flat £1.00 = 100 $ETHOS Parity Gateway & 1:1 Merchant Cash-Out Bridge",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Unified flat-rate fiat-to-utility gateway (£1.00 = 100 $ETHOS) and non-custodial 1:1 spoken merchant cash-out bridge. Converts 100% of nominal entry into spendable $ETHOS inside the user's own wallet with 0.00% exchange spread, routes Priority-1 sovereign/corporate inflows to reimburse Arweave treasury underwriting, and enforces spoken ETHOS-VOICE 1:1 cash-out parity at Merchant-Anchor Exchange Nodes.",
+  "native_language_triggers": {
+    "en": "ETHOS, convert local currency at £0.01 parity or execute a 1:1 spoken shop cash-out.",
+    "th": "ETHOS แปลงสกุลเงินท้องถิ่นตามอัตราคงที่ £0.01 หรือแลกเงินสด 1:1 ที่ร้านค้าพร้อมเสียงยืนยัน",
+    "es": "ETHOS, convierte moneda local a la paridad de £0.01 o realiza un retiro 1:1 en tienda con voz.",
+    "pt": "ETHOS, converta moeda local na paridade de £0.01 ou faça um saque 1:1 na loja com voz.",
+    "fr": "ETHOS, convertis la devise locale à parité £0.01 ou effectue un retrait 1:1 en boutique.",
+    "de": "ETHOS, wandle lokale Währung zum £0.01-Kurs um oder führe eine 1:1-Barauszahlung im Laden durch."
+  },
+  "frontend_ebnf": "(* Flat £1.00 = 100 $ETHOS Onboarding & Spoken 1:1 Merchant Cash-Out Bridge — HIL <= 64 KB *) ETHOS_Eraser_User_Frontend = [ \"INGRESS_PAYMENT:Pay_Flat_£1.00_Equivalent_Via_Browser_Payment_Frame|SPREAD:0.00%\" ] < \"->\" > [ \"INSTANT_PIN:100_$ETHOS_Pinned_To_Anchor+ETHOS-VOICE_Welcome_Proclamation\" ] , [ \"CASH_OUT_AT_SHOP:Speak_Or_Tap_Amount->ETHOS-VOICE_Reads_Exact_Cash_Aloud\" ] < \"=>\" > [ \"GUARANTEE:Exact_1_To_1_Cash_Parity+Shopkeeper_Protocol_Rebate(20%_Incentives_Pool)\" ] ;",
+  "backend_ebnf": "(* Parity Gateway, Treasury Reimbursement Router & 1:1 Swap Enforcer *) ETHOS_Eraser_Core_Backend = GenesisAttributionHeader_ER , FlatParityIngressMapper , ArweaveTreasuryReimbursementRouter , MerchantParityEnforcementAndRebate ; GenesisAttributionHeader_ER = [ \"MODULE:ETHOS-ERASER|ANCHOR:0xERASER|CODE:EBNF-ERASER-2930|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"INVARIANT_RATE:£1.00=100_$ETHOS(£0.01_Per_Unit)|SPREAD_SLIPPAGE:0.00%\" ] ; FlatParityIngressMapper = [ \"FIAT_OR_STABLECOIN_IN:£1.00_Individual_OR_Bulk_Institutional_Tranche\" ] < \"->\" > [ \"MINT_ALLOCATION:Release_100_$ETHOS_Per_Verified_Unique_Anchor(TASK-26)\" ] ; ArweaveTreasuryReimbursementRouter = [ \"INCOMING_SOVEREIGN_&_ENTERPRISE_FIAT\" ] < \"=>\" > [ \"PRIORITY_1:Reimburse_Arweave_Treasury_Underwriting_At_£0.01_Parity\" ] -> [ \"Arweave_Treasury_Reserve\" ] , [ \"PRIORITY_2_SURPLUS:Capitalize_Local_Merchant_Parity_Clearing_Pools\" ] < \"->\" > [ \"ETHOS-SWAP_Liquidity_Pools\" ] ; MerchantParityEnforcementAndRebate = [ \"MERCHANT_CASH_OUT_TX:Verify_ETHOS-VOICE_Readout_&_Dual_Party_Confirm\" ] < \"=>\" > [ \"PAY_SHOPKEEPER_REBATE:Micro_Yield_From_20%_Ecosystem_Incentives_Pool\" ] -> [ \"Merchant_Anchor\" ] , [ \"ON_OFF_PARITY_SKIM_REPORT(0xTRUST):Trigger_ETHOS-CLEANSE_Revocation\" ] ! ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, convert local currency at £0.01 parity or execute a 1:1 spoken shop cash-out.",
+      "steps": [
+        "Select your local currency (such as ฿ THB, £ GBP, $ USD, or € EUR) to calculate exact £0.01 = 1 $ETHOS parity with 0.00% exchange spread.",
+        "When cashing out at a participating Merchant-Anchor shop, ETHOS-VOICE speaks the exact local cash amount aloud before signing so both customer and shopkeeper verify 1:1 parity."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, register my shop as a 1:1 Merchant-Anchor Cash-Out Node.",
+      "steps": [
+        "Any verified ETHOS-STORE or ETHOS-MENU shop can enable 1:1 cash-out swaps.",
+        "Every completed 1:1 cash-out pays the shopkeeper an automatic protocol rebate from the 20% Ecosystem Incentives Pool."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, link ETHOS-ERASER parity checkout into my cloned storefront.",
+      "steps": [
+        "Cloned storefronts inherit exact £0.01 parity calculation from ethos_global_core.json automatically.",
+        "Off-parity skimming is blocked by ETHOS-TRUST and ETHOS-CLEANSE."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify Priority-1 Arweave treasury reimbursement routing on EBNF-ERASER-2930.",
+      "steps": [
+        "Priority-1 sovereign and corporate onboarding inflows reimburse Arweave treasury underwriting at exact parity.",
+        "Priority-2 surpluses capitalize local merchant clearing pools."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "parity_gateway",
+    "default_currency": "THB",
+    "default_amount": 440
+  }
+}

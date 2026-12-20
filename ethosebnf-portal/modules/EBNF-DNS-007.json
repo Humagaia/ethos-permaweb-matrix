@@ -1,0 +1,54 @@
+{
+  "id": "EBNF-DNS-007",
+  "module_num": 7,
+  "anchor": "0xDNS",
+  "name": "ETHOS-DNS",
+  "category_id": "CAT-M",
+  "dependency_tier": "Tier 1 • Decentralized .ethos Namespace Resolver & Multi-Gateway Failover (Depends on ETHOS-BUNDLE & ETHOS-NAME)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Censorship-resistant permaweb gateway resolver and native .ethos namespace router (resolving genesis.ethos, search.ethos, sattahip.market.ethos, and merchant/citizen .ethos handles). Operates without centralized ICANN choke points or corporate registrar locks, failing over automatically across HyperBEAM, AR.IO gateways, LEO mesh transceivers, and local offline village caching servers.",
+  "native_language_triggers": {
+    "en": "ETHOS, resolve .ethos address and verify censorship-resistant multi-gateway failover.",
+    "th": "ETHOS แปลงชื่อที่อยู่ .ethos และตรวจสอบระบบสลับเกตเวย์อัตโนมัติที่ป้องกันการปิดกั้น",
+    "es": "ETHOS, resuelve la dirección .ethos y verifica la conmutación por error resistente a la censura.",
+    "pt": "ETHOS, resolva o endereço .ethos e verifique o failover resistente à censura.",
+    "fr": "ETHOS, résous l'adresse .ethos et vérifie le basculement résistant à la censure.",
+    "de": "ETHOS, löse die .ethos-Adresse auf und prüfe das zensurresistente Multi-Gateway-Failover."
+  },
+  "frontend_ebnf": "(* Instant Human-Readable Name & Voice Address Resolution — HIL <= 64 KB *) ETHOS_DNS_User_Frontend = [ \"USER_INPUT:Typed_URL_OR_Spoken_Name(e.g._genesis.ethos_or_Sattahip_Market.ethos)\" ] < \"->\" > [ \"OPEN_INTERFACE:Instant_Permaweb_Load|Zero_Censorship_Auto_Failover|Offline_Mesh_Ready:TRUE\" ] ;",
+  "backend_ebnf": "(* Decentralized .ethos Namespace Resolver, Anti-Censorship Failover & Offline Cache Router *) ETHOS_DNS_Core_Backend = GenesisAttributionHeader_DN , NativeEthosNamespaceLookup , MultiGatewayAndMeshFailover , OfflineCacheResolver ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DNS|ANCHOR:0xDNS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"NAMESPACE:.ethos_Root_Registry|BRIDGE:Web2_HTTP_&_ArNS_Compatible|ICANN_LOCK:NONE\" ] ; NativeEthosNamespaceLookup = [ \"REQUEST:Human_Readable_Handle.ethos_OR_Web2_CNAME_Bridge\" ] < \"<-\" > [ \"RESOLVE:Immutable_Arweave_TX_ID+Active_AO_Process_ID(Via_ETHOS-NAME_&_ETHOS-SEARCH)\" ] ; MultiGatewayAndMeshFailover = [ \"CHECK:Primary_HyperBEAM_Gateway_Reachable\" ] < \"=>\" > [ \"IF_BLOCKED_OR_CENSORED:Reroute_To_AR.IO_Mesh_OR_LEO_Geostationary_Transceiver\" ] ^ ; OfflineCacheResolver = [ \"IF_OFFLINE:Query_Local_Solar_Hub_Caching_Server(0xRELAY)\" ] < \"->\" > [ \"SERVE:Local_Verified_Permaweb_Snapshot_With_SHA256_Match\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, resolve .ethos address and verify censorship-resistant multi-gateway failover.",
+      "steps": [
+        "Type or speak any .ethos address (such as genesis.ethos or sattahip.market.ethos) into ETHOS-SEARCH or your browser.",
+        "ETHOS-DNS resolves the content-addressed Arweave transaction ID automatically—failing over across HyperBEAM, AR.IO, and local village caches if any ISP blocks a gateway."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, point my .ethos handle to my newly deployed EBNF module TX.",
+      "steps": [
+        "Once your module or storefront is pinned to Arweave, bind your .ethos handle via ETHOS-NAME.",
+        "ETHOS-DNS propagates the content-addressed pointer globally with zero registrar fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, bridge my legacy .com domain to Arweave via free CNAME and TXT records.",
+      "steps": [
+        "In your existing registrar's free DNS panel, set CNAME @ -> arweave.net and TXT _arweave -> [Your-TX-ID].",
+        "Customers visiting your old .com load your Arweave clone with zero server hosting bills until you retire the .com completely."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, update the resolved Arweave TX pointer for my enclave-owned .ethos address.",
+      "steps": [
+        "Only your originating hardware enclave signature can update the target TX ID of your .ethos handle.",
+        "All historical versions remain permanently accessible on Arweave."
+      ]
+    }
+  }
+}

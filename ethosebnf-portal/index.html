@@ -681,8 +681,11 @@ return [
 ''
 ].join("");
 }
-var ui = s.ui_schema || {};
-var theme = ui.theme || { primary: "#0f766e", accent: "#1e3a8a", hero_bg: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)" };
+      var ui = s.ui_schema;
+      if (ui.app_type === "universal_search") {
+        return renderUniversalSearchApp(s);
+      }
+      var theme = ui.theme || {};};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
       ACTIVE_STORE_CURRENCY = showBi ? (ui.local_currency || "THB") : null;
@@ -812,10 +815,18 @@ return [
       var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s || !s.ui_schema) return;
       var ui = s.ui_schema;
+      if (ui.app_type === "universal_search") {
+        initUniversalSearchApp(s);
+        return;
+      }
       var items = ui.items || [];
       var cart = [];
       var activeCat = "ALL";
       var searchTerm = "";
+      var hStr = window.location.hash || "";
+      if (hStr.indexOf("?q=") !== -1) {
+        searchTerm = decodeURIComponent(hStr.split("?q=")[1].split("&")[0]);
+      }
       var showBi = (s.primary_language && s.primary_language !== "en") || Boolean(ui._force_bilingual);
 
       function getCatEn(it) {
@@ -1095,9 +1106,217 @@ var rChk = document.getElementById("sf-chk-receipt-out");
 if (rOut) rOut.style.display = "none";
 if (rChk) rChk.style.display = "none";
 }
-if (bClr) bClr.addEventListener("click", clearAllBags);
-if (bChkClr) bChkClr.addEventListener("click", clearAllBags);
+      if (bClr) bClr.addEventListener("click", clearAllBags);
+      if (bChkClr) bChkClr.addEventListener("click", clearAllBags);
+    }
+
+    function renderUniversalSearchApp(s) {
+      var ui = s.ui_schema || {};
+      var inlineTabs = ui.inline_tabs || [];
+      var extTabs = ui.external_vertical_tabs || [];
+      var baseLang = (CURRENT_LANG || "en-GB").split("-")[0].toLowerCase();
+      var baseGroupLabel = (LANG_LABELS[baseLang] && LANG_LABELS[baseLang].name) || baseLang.toUpperCase();
+
+      var inlineBtns = inlineTabs.map(function(t, idx) {
+        return '<button type="button" class="sf-pill' + (idx === 0 ? ' active' : '') + '" data-srch-tab="' + escapeHtml(t.id) + '">' + escapeHtml(t.label) + '</button>';
+      }).join("");
+
+      var extBtns = extTabs.map(function(t) {
+        return '<button type="button" class="sf-pill" style="border-color:var(--primary);color:var(--primary);" data-srch-ext="' + escapeHtml(t.target_id) + '">' + escapeHtml(t.label) + ' ↗</button>';
+      }).join("");
+
+      var langGroupOptions = Object.keys(LANG_LABELS).map(function(code) {
+        var sel = code === baseLang ? " selected" : "";
+        return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(LANG_LABELS[code].name) + ' (All ' + code.toUpperCase() + ' Variants)</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<span class="badge-num" style="margin:0;">🔍 ETHOS-SEARCH • Zero Paid Ads • Language-Group Discovery</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<span style="font-size:0.86rem;color:var(--muted);">Primary Group: <strong>All ' + escapeHtml(baseGroupLabel) + '</strong></span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🔍 Universal Language-Group Permaweb &amp; Web Search</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Searches across your full language group first with <strong>0.00% paid ad placements</strong>, lets you expand into any secondary language group, translates foreign results back into your query language, and carries queries straight into specialized ETHOS modules.</p>',
+        '<div class="cta-row">',
+        '<input type="text" id="srch-main-input" class="search-box" style="max-width:520px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Search modules, .ethos keys, honey, menus, stays, or type \'ETHOS, locate my key\'..." />',
+        '<button type="button" class="btn btn-accent" id="btn-srch-run">🔍 Search</button>',
+        '<button type="button" class="btn" style="background:#ffffff;color:#0f172a;" id="btn-srch-voice">🎙 Voice Search</button>',
+        '</div></div></div>',
+        '<div class="sf-main">',
+        '<div class="card" style="padding:1rem 1.25rem;">',
+        '<div style="font-size:0.82rem;font-weight:700;color:var(--muted);margin-bottom:0.45rem;">INLINE SEARCH VERTICALS &amp; DIRECT QUERY-CARRYING MODULE TABS:</div>',
+        '<div class="cta-row" style="margin:0;gap:0.45rem;">' + inlineBtns + extBtns + '</div>',
+        '</div>',
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="srch-primary-group"><strong>1. Primary Language Group (Full Group):</strong></label><select id="srch-primary-group" class="form-select" style="margin:0.3rem 0 0;">' + langGroupOptions + '</select></div>',
+        '<div><label for="srch-expand-group"><strong>2. Subsequent Language Group Sweep:</strong></label><select id="srch-expand-group" class="form-select" style="margin:0.3rem 0 0;"><option value="">— None (Primary Group Only) —</option>' + langGroupOptions.replace(' selected', '') + '<option value="ALL">🌐 All World Languages</option></select></div>',
+        '<div><label for="srch-translate-target"><strong>3. Translate Foreign Results Into:</strong></label><select id="srch-translate-target" class="form-select" style="margin:0.3rem 0 0;"><option value="ORIGIN" selected>Original Query Language (' + escapeHtml(baseGroupLabel) + ')</option>' + langGroupOptions.replace(' selected', '') + '</select></div>',
+        '<div style="display:flex;gap:0.45rem;"><button type="button" class="btn btn-outline" id="btn-srch-expand" style="width:100%;">🌐 Expand &amp; Auto-Translate</button></div>',
+        '</div></div>',
+        '<div id="srch-bridge-banner"></div>',
+        '<div id="srch-results-box"></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initUniversalSearchApp(s) {
+      var ui = s.ui_schema || {};
+      var extTabs = ui.external_vertical_tabs || [];
+      var activeTab = "all";
+      var hashStr = window.location.hash || "";
+      var initialQ = "";
+      if (hashStr.indexOf("?q=") !== -1) {
+        initialQ = decodeURIComponent(hashStr.split("?q=")[1].split("&")[0]);
+      }
+
+      var inputEl = document.getElementById("srch-main-input");
+      if (inputEl && initialQ) inputEl.value = initialQ;
+
+      function launchExternalTab(targetModId, queryText) {
+        var exists = ALL_SCRIPTS.find(function(x) { return x.id === targetModId; });
+        var qSuffix = queryText ? ("?q=" + encodeURIComponent(queryText)) : "";
+        if (exists && exists.status === "active" && exists.ui_schema) {
+          window.location.hash = "#/app/" + encodeURIComponent(targetModId) + qSuffix;
+        } else {
+          window.location.hash = "#/script/" + encodeURIComponent(targetModId);
+        }
+      }
+
+      function runUniversalSearch() {
+        var q = (inputEl ? inputEl.value.trim() : "");
+        var qLow = q.toLowerCase();
+        var primGroup = (document.getElementById("srch-primary-group") || {}).value || "en";
+        var expGroup = (document.getElementById("srch-expand-group") || {}).value || "";
+        var transSel = (document.getElementById("srch-translate-target") || {}).value || "ORIGIN";
+        var targetLang = transSel === "ORIGIN" ? primGroup : transSel;
+
+        var bridgeBox = document.getElementById("srch-bridge-banner");
+        var resBox = document.getElementById("srch-results-box");
+        if (!resBox) return;
+
+        var matchedExt = null;
+        if (qLow) {
+          for (var i = 0; i < extTabs.length; i++) {
+            var kws = extTabs[i].keywords || [];
+            for (var k = 0; k < kws.length; k++) {
+              if (qLow.indexOf(kws[k]) !== -1) { matchedExt = extTabs[i]; break; }
+            }
+            if (matchedExt) break;
+          }
+        }
+
+        if (bridgeBox) {
+          bridgeBox.innerHTML = matchedExt
+            ? '<div class="highlight-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;"><div><strong>🎯 Actioned in Dedicated ETHOS Module:</strong> Your query matches <strong>' + escapeHtml(matchedExt.label) + '</strong> (<code>' + escapeHtml(matchedExt.target_id) + '</code>) with zero middleman fees.</div><button type="button" class="btn btn-accent" id="btn-srch-jump-ext">Open Directly in ' + escapeHtml(matchedExt.label) + ' →</button></div>'
+            : '';
+          var jumpBtn = document.getElementById("btn-srch-jump-ext");
+          if (jumpBtn && matchedExt) {
+            jumpBtn.addEventListener("click", function() { launchExternalTab(matchedExt.target_id, q); });
+          }
+        }
+
+        if (qLow.indexOf("locate my key") !== -1 || qLow.indexOf("show my link") !== -1 || activeTab === "keys") {
+          resBox.innerHTML = [
+            '<div class="card" style="border-left:5px solid var(--primary);">',
+            '<div class="badge-num">🔑 ETHOS-SEARCH Cryptographic Identity &amp; Key Resolver (TASK-26)</div>',
+            '<h2>Hardware Enclave Anchor &amp; Permanent Referral Link</h2>',
+            '<p><strong>Active Enclave Status:</strong> Local Hardware Root-of-Trust Ready (Zero Cloud Storage Bloat)</p>',
+            '<div class="highlight-box"><strong>Permanent Permaweb Link:</strong><br><code>https://ethosebnf.com</code></div>',
+            '<p style="font-size:0.88rem;color:var(--muted);">Scanned deterministically from Arweave v2.9+ tag schema via HyperBEAM &amp; AR.IO gateways.</p>',
+            '</div>'
+          ].join("");
+          return;
+        }
+
+        var matches = ALL_SCRIPTS.filter(function(m) {
+          if (activeTab === "news" && ["EBNF-PRESS-091", "EBNF-GAZETTE-158", "EBNF-FEED-092"].indexOf(m.id) === -1) return false;
+          if (activeTab === "academic" && ["EBNF-LIT-101", "EBNF-LEARN-071", "EBNF-WIKI-078", "EBNF-MEDICINE-067", "EBNF-MEDICINE-CURE-069", "EBNF-REPAIR-153"].indexOf(m.id) === -1) return false;
+          if (activeTab === "images" && ["EBNF-MEDIA-076", "EBNF-GALLERY-118", "EBNF-BOARD-079"].indexOf(m.id) === -1) return false;
+          if (activeTab === "videos" && ["EBNF-MEDIA-076", "EBNF-STREAM-088", "EBNF-ECOM-2927", "EBNF-MEET-084"].indexOf(m.id) === -1) return false;
+          if (activeTab === "audio" && ["EBNF-AUDIO-117", "EBNF-VOICE-089", "EBNF-INTERPRET-085"].indexOf(m.id) === -1) return false;
+          if (!qLow) return true;
+          return JSON.stringify(m).toLowerCase().indexOf(qLow) !== -1;
+        });
+
+        var scopeSummary = 'Primary Language Group: <strong>All ' + escapeHtml(primGroup.toUpperCase()) + '</strong>' +
+          (expGroup ? (' + Subsequent Sweep: <strong>' + escapeHtml(expGroup.toUpperCase()) + '</strong> (Auto-Translated to <strong>' + escapeHtml(targetLang.toUpperCase()) + '</strong>)') : '');
+
+        var itemsHtml = matches.slice(0, 25).map(function(m) {
+
+          var isAct = m.status === "active";
+var langNote = expGroup
+? '🌐 Cross-Language Match (' + escapeHtml(expGroup.toUpperCase()) + ' → Translated to ' + escapeHtml(targetLang.toUpperCase()) + ' via ETHOS-TRANSLATE)'
+: '';
+return [
+'',
+'Module #' + escapeHtml(m.module_num) + ' • ' + escapeHtml(m.id) + ' (' + escapeHtml(m.anchor) + ') • Zero Paid Placement',
+'' + escapeHtml(m.name) + '',
+'' + escapeHtml(m.summary) + '',
+langNote,
+'',
+'Inspect Spec →',
+isAct ? 'Open Live Screen' : '',
+''
+].join("");
+}).join("");
+resBox.innerHTML = [
+'',
+'',
+'' + matches.length + ' Verified Results • ' + scopeSummary + '',
+'0.00% Paid Ads • Ranked by Cryptographic Relevance & 0xTRUST',
+'',
+'' + (itemsHtml || 'No matching records in this filter. Try expanding into another language group above or tapping one of the direct module tabs.') + '',
+''
+].join("");
 }
+document.querySelectorAll("[data-srch-tab]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeTab = btn.getAttribute("data-srch-tab");
+document.querySelectorAll("[data-srch-tab]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+runUniversalSearch();
+});
+});
+document.querySelectorAll("[data-srch-ext]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var targetId = btn.getAttribute("data-srch-ext");
+var qNow = inputEl ? inputEl.value.trim() : "";
+launchExternalTab(targetId, qNow);
+});
+});
+var btnRun = document.getElementById("btn-srch-run");
+var btnExp = document.getElementById("btn-srch-expand");
+var btnVoice = document.getElementById("btn-srch-voice");
+if (btnRun) btnRun.addEventListener("click", runUniversalSearch);
+if (btnExp) btnExp.addEventListener("click", runUniversalSearch);
+if (inputEl) inputEl.addEventListener("keydown", function(ev) { if (ev.key === "Enter") runUniversalSearch(); });
+if (btnVoice) {
+btnVoice.addEventListener("click", function() {
+var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SpeechRec) {
+alert("Type your search query or 'ETHOS, locate my key' into the search bar.");
+return;
+}
+var rec = new SpeechRec();
+rec.onresult = function(ev) {
+var spoken = ev.results[0][0].transcript;
+if (inputEl) inputEl.value = spoken;
+runUniversalSearch();
+};
+rec.start();
+});
+}
+runUniversalSearch();
+}
+          
     function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

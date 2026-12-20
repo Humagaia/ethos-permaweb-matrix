@@ -1,0 +1,78 @@
+{
+  "id": "EBNF-DINE-103",
+  "module_num": 103,
+  "anchor": "0xDINE",
+  "name": "ETHOS-DINE",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 • Zero-Commission Local Food Delivery & Takeaway (Depends on ETHOS-STORE, ETHOS-MENU, ETHOS-MAP & ETHOS-TRANSIT)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission local restaurant delivery, takeaway ordering, and neighborhood kitchen dispatch engine eliminating 25%–35% aggregator commissions. Routes 100% of exact menu prices directly to the kitchen and 100% of transparent delivery fees directly to local Tier 26 couriers via atomic dual-split escrow.",
+  "native_language_triggers": {
+    "th": "ETHOS สั่งอาหารเดลิเวอรี่หรือรับกลับบ้านโดยตรงจากครัวใกล้บ้าน ไม่มีค่าคอมมิชชั่นแอป",
+    "en": "ETHOS, order takeaway or local delivery directly from nearby kitchens with zero app commission.",
+    "pt": "ETHOS, peça comida para entrega ou retirada diretamente de cozinhas locais com taxa zero.",
+    "es": "ETHOS, pide comida a domicilio o para llevar directamente de cocinas locales sin comisiones.",
+    "fr": "ETHOS, commande à emporter ou en livraison directe auprès des cuisines locales sans commission.",
+    "de": "ETHOS, bestelle Essen zum Mitnehmen oder zur Lieferung direkt bei lokalen Küchen ohne App-Gebühren."
+  },
+  "frontend_ebnf": "(* Zero-Commission Local Food Delivery & Takeaway Direct From Neighborhood Kitchens — HIL <= 64 KB *) ETHOS_Dine_User_Frontend = [ \"DISCOVER_LOCAL:Browse_Nearby_Kitchens_&_Street_Stalls_On_ETHOS-MAP\" ] < \"<-\" > [ \"DIRECT_ORDER:Order_Takeaway_Or_Delivery_At_Exact_Menu_Price(Zero_Markup)\" ] , [ \"FAIR_SPLIT:100%_Meal_Price_To_Kitchen|100%_Delivery_Fee_To_Local_Courier\" ] < \"=>\" > [ \"VOICE_ORDER:Speak_Order_In_Your_Language_Via_ETHOS-INTERPRET\" ] ;",
+  "backend_ebnf": "(* Direct Kitchen Order Router, Atomic Dual-Split Escrow & Courier Matcher *) ETHOS_Dine_Core_Backend = GenesisAttributionHeader_DN2 , GeospatialKitchenDiscoveryFeed , DualSplitEscrowOrderLock , PeerCourierDispatchCatalyst ; GenesisAttributionHeader_DN2 = [ \"MODULE:ETHOS-DINE|ANCHOR:0xDINE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE+ETHOS-MENU+ETHOS-MAP+ETHOS-TRANSIT|APP_COMMISSION:0.00%\" ] ; GeospatialKitchenDiscoveryFeed = [ \"USER_COORDS:Local_Neighborhood_Radius(ETHOS-MAP_Device_Only_GPS)\" ] < \"<-\" > [ \"QUERY:Open_ETHOS-STORE_Food_Vendors_Ranked_By_Proximity_&_0xTRUST\" ] ; DualSplitEscrowOrderLock = [ \"ORDER_TOTAL:Meal_Amount+Transparent_Courier_Fee\" ] < \"->\" > [ \"LOCK_ESCROW:ETHOS-ESCROW_Partitioned_For_Kitchen_&_Courier_Anchors\" ] ; PeerCourierDispatchCatalyst = [ \"WHEN:Kitchen_Confirms_Prep_Ready\" ] < \"=>\" > [ \"DISPATCH:Broadcast_Pickup_To_Nearby_Tier26_ETHOS-TRANSIT_Couriers\" ] , [ \"ON_DROP_OFF_SCAN:Release_100%_Meal_To_Kitchen_&_100%_Fee_To_Courier\" ] -> [ \"Kitchen_&_Courier_Anchors\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, order takeaway or local delivery directly from nearby kitchens with zero app commission.",
+      "steps": [
+        "Choose takeaway pickup (฿0 delivery fee) or direct neighborhood courier delivery at exact menu prices.",
+        "100% of your meal payment goes straight to the kitchen and 100% of the delivery fee goes straight to the local rider—zero middleman markups."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, enable direct takeaway and local rider dispatch on my restaurant menu.",
+      "steps": [
+        "Any ETHOS-MENU restaurant or street-food stall automatically connects to ETHOS-DINE.",
+        "Orders lock safely in ETHOS-ESCROW until pickup and drop-off QR scan."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, migrate our restaurant off high-commission delivery apps onto ETHOS-DINE.",
+      "steps": [
+        "Replace 30% delivery-app commissions with direct QR and link ordering.",
+        "Customers order in their own language and pay at exact £0.01 parity."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% kitchen and courier dual-split escrow rules on EBNF-DINE-103.",
+      "steps": [
+        "DualSplitEscrowOrderLock guarantees zero platform skimming on both meal and courier partitions.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "food_delivery",
+    "local_currency": "THB",
+    "kitchens": [
+      {
+        "id": "KIT-SAT-01",
+        "name": { "native": "ครัวชายทะเลสัตหีบ", "en": "Sattahip Coastal Kitchen", "pt": "Cozinha Costeira de Sattahip" },
+        "zone": "Sattahip Beach / Phlu Ta Luang (1.4 km)",
+        "menu_module": "EBNF-MENU-104",
+        "courier_fee_thb": 25,
+        "prep_mins": 15,
+        "trust_score": "100% Verified (142 Real Tx)"
+      },
+      {
+        "id": "KIT-PLU-02",
+        "name": { "native": "ส้มตำป้าศรี พลูตาหลวง", "en": "Auntie Sri's Papaya Salad & Grill", "pt": "Salada de Papaia e Grelhados da Tia Sri" },
+        "zone": "Phlu Ta Luang Market (0.8 km)",
+        "menu_module": "EBNF-MENU-104",
+        "courier_fee_thb": 20,
+        "prep_mins": 10,
+        "trust_score": "100% Verified (98 Real Tx)"
+      }
+    ]
+  }
+}

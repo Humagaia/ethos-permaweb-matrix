@@ -727,6 +727,9 @@ return [
       if (ui.app_type === "coop_group_buy") {
         return renderCoopGroupBuyApp(s);
       }
+      if (ui.app_type === "p2p_bazaar") {
+        return renderP2PBazaarApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -921,6 +924,10 @@ return [
       }
       if (ui.app_type === "coop_group_buy") {
         initCoopGroupBuyApp(s);
+        return;
+      }
+      if (ui.app_type === "p2p_bazaar") {
+        initP2PBazaarApp(s);
         return;
       }
       var items = ui.items || [];
@@ -3490,6 +3497,331 @@ renderMap();
 
       renderPools();
     }
+
+    function renderP2PBazaarApp(s) {
+      var ui = s.ui_schema || {};
+      var cats = ui.categories || [];
+      var catOptions = cats.map(function(c) {
+        return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell" id="bzr-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<span class="badge-num" style="margin:0;">🏷 ETHOS-BAZAAR • Side Live Stream + Category Scanner + Volumetric Postage</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-bzr-toggle-post">+ Post For Sale / Wanted</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 50%,#5b21b6 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🏷 Peer-to-Peer Bazaar, Live Side Stream &amp; Volumetric Postage</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Scan new uncategorized posts in the <strong>Live Side Stream</strong> or browse by <strong>Category Dropdown</strong>—with distinct colors and sound cadences for <span style="background:#10b981;color:#0f172a;padding:1px 6px;border-radius:4px;font-weight:700;">FOR SALE</span> vs. <span style="background:#f59e0b;color:#0f172a;padding:1px 6px;border-radius:4px;font-weight:700;">WANTED (ISO)</span>.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-bzr-wheelchair">♿ Step-Free Handover Only</button>',
+        '<button type="button" class="sf-pill" id="btn-bzr-blind">👁️ Blind: High-Contrast + Audio Cadence</button>',
+        '<button type="button" class="sf-pill" id="btn-bzr-deaf">👂 Deaf: Visual Color &amp; Pulse Alert</button>',
+        '<button type="button" class="sf-pill" id="btn-bzr-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="bzr-visual-banner" style="display:none;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+
+        '<div id="bzr-post-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">',
+        '<h2>➕ Publish New Posting (Relays to Side Live Stream &amp; Category Index)</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">',
+        '<div><label><strong>Listing Type:</strong></label><select id="bzr-new-type" class="form-select"><option value="FOR_SALE" selected>🟢 FOR SALE (Emerald + 2-Note Chime)</option><option value="WANTED_ISO">🟣 WANTED / ISO (Violet-Amber + 3-Pulse Cadence)</option><option value="TOOL_BORROW">🔵 TOOL BORROW (100% Refundable Deposit)</option></select></div>',
+        '<div><label><strong>Category:</strong></label><select id="bzr-new-cat" class="form-select">' + catOptions + '</select></div>',
+        '<div><label><strong>Title (English — Required):</strong></label><input type="text" id="bzr-new-title-en" class="form-input" placeholder="e.g. Folding Aluminum Wheelchair Ramp" /></div>',
+        '<div><label><strong>Title (Native Language):</strong></label><input type="text" id="bzr-new-title-nat" class="form-input" placeholder="e.g. ทางลาดรถเข็นอลูมิเนียมพับได้" /></div>',
+        '<div><label><strong>Short Stream Summary:</strong></label><input type="text" id="bzr-new-short" class="form-input" placeholder="Short summary shown in side live stream..." /></div>',
+        '<div><label><strong>Price / Offer (฿ THB):</strong></label><input type="text" inputmode="decimal" id="bzr-new-price" class="form-input" value="660" /></div>',
+        '<div style="display:flex;gap:0.35rem;"><div><label><strong>Weight (kg):</strong></label><input type="number" id="bzr-new-kg" class="form-input" value="4.0" step="0.1" /></div><div><label><strong>L (cm):</strong></label><input type="number" id="bzr-new-l" class="form-input" value="60" /></div><div><label><strong>W (cm):</strong></label><input type="number" id="bzr-new-w" class="form-input" value="40" /></div><div><label><strong>H (cm):</strong></label><input type="number" id="bzr-new-h" class="form-input" value="15" /></div></div>',
+        '<div><label><strong>Thumbnail URL (optional):</strong></label><input type="text" id="bzr-new-thumb" class="form-input" placeholder="Leave blank for generic thumbnail" /></div>',
+        '</div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-bzr-publish">📡 Relay to Side Stream &amp; Category Index</button></div>',
+        '</div>',
+
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="bzr-cat-filter"><strong>1. Category Scanner Dropdown:</strong></label><select id="bzr-cat-filter" class="form-select" style="margin:0.3rem 0 0;"><option value="ALL" selected>All Categories (Structured Scan)</option>' + catOptions + '</select></div>',
+        '<div><label for="bzr-type-filter"><strong>2. Listing Type Filter:</strong></label><select id="bzr-type-filter" class="form-select" style="margin:0.3rem 0 0;"><option value="ALL" selected>All Types (For Sale + Wanted)</option><option value="FOR_SALE">🟢 For Sale Only</option><option value="WANTED_ISO">🟣 Wanted (ISO) Only</option><option value="TOOL_BORROW">🔵 Tool Borrow Only</option></select></div>',
+        '<div><label for="bzr-ship-scope"><strong>3. Postage Scope:</strong></label><select id="bzr-ship-scope" class="form-select" style="margin:0.3rem 0 0;"><option value="local" selected>Local (Sattahip &amp; Chon Buri)</option><option value="regional">Regional (Thailand Domestic)</option><option value="international">International (Tracked Air/Parcel)</option></select></div>',
+        '<div><label for="bzr-ship-method"><strong>4. Fulfillment Method:</strong></label><select id="bzr-ship-method" class="form-select" style="margin:0.3rem 0 0;"><option value="pickup" selected>🤝 Pickup (฿0.00 — Local/Regional)</option><option value="delivery">🚚 Paid Tracked Delivery</option></select></div>',
+        '</div></div>',
+
+        '<div style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr);gap:1.15rem;margin-top:1rem;align-items:start;">',
+        '<div>',
+        '<h2 style="margin-top:0;">📂 Categorized Listings &amp; Volumetric Postage</h2>',
+        '<div id="bzr-main-grid" class="grid" style="margin-top:0.5rem;"></div>',
+        '<pre id="bzr-receipt-out" class="ebnf-code" style="display:none;margin-top:1rem;"></pre>',
+        '</div>',
+        '<aside class="card" style="padding:0.9rem;background:#f8fafc;border:2px solid var(--border);position:sticky;top:1rem;">',
+        '<div class="badge-num" style="margin-bottom:0.4rem;">📡 Live Uncategorized Side Stream</div>',
+        '<p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.65rem;">Every new post relays here chronologically. Tap any item to jump to its categorized card.</p>',
+        '<div id="bzr-side-stream" style="display:flex;flex-direction:column;gap:0.65rem;"></div>',
+        '</aside>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initP2PBazaarApp(s) {
+      var ui = s.ui_schema || {};
+      var rates = ui.postage_rates_thb || {
+        local: { base_thb: 25, per_kg_thb: 10, pickup_allowed: true },
+        regional: { base_thb: 45, per_kg_thb: 18, pickup_allowed: true },
+        international: { base_thb: 380, per_kg_thb: 140, pickup_allowed: false }
+      };
+      var listings = (ui.listings || []).map(function(x) { return Object.assign({}, x); });
+      var highlightedId = null;
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function playSensoryCadence(isWanted, speechText) {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            var ctx = new AudioCtx();
+            var freqs = isWanted ? [520, 390, 520] :;
+            freqs.forEach(function(f, i) {
+              var osc = ctx.createOscillator();
+              var gain = ctx.createGain();
+              osc.type = isWanted ? "triangle" : "sine";
+              osc.frequency.value = f;
+              gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.16);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.13);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(ctx.currentTime + i * 0.16);
+              osc.stop(ctx.currentTime + i * 0.16 + 0.14);
+            });
+          }
+        } catch (e) {}
+
+        if ("speechSynthesis" in window && speechText) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(speechText);
+          u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+          u.rate = isWanted ? 0.9 : 1.0;
+          u.pitch = isWanted ? 0.92 : 1.08;
+          window.speechSynthesis.speak(u);
+        }
+      }
+
+      function showSensoryBanner(isWanted, msg) {
+        var b = document.getElementById("bzr-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.style.background = isWanted ? "#ede9fe" : "#dcfce7";b.style.color = isWanted ? "#4c1d95" : "#064e3b";
+b.style.border = isWanted ? "3px solid #6d28d9" : "3px solid #059669";
+b.textContent = (isWanted ? "🟣👂 WANTED (3-PULSE CADENCE): " : "🟢👂 FOR SALE (2-NOTE CHIME): ") + msg;
+} else {
+b.style.display = "none";
+}
+}
+function computePostageThb(item, scope, method) {
+var r = rates[scope] || rates.local;
+if (method === "pickup" && r.pickup_allowed) return { postageThb: 0, chargeableKg: 0, forcedDelivery: false };
+var forced = (method === "pickup" && !r.pickup_allowed);
+var actualKg = Number(item.weight_kg || 1);
+var d = Array.isArray(item.dims_cm) && item.dims_cm.length === 3 ? item.dims_cm :;
+var volKg = (Number(d[0]) * Number(d[1]) * Number(d[2])) / 5000;
+var chargeableKg = Math.max(actualKg, volKg);
+var postageThb = Math.round(Number(r.base_thb || 25) + chargeableKg * Number(r.per_kg_thb || 10));
+return { postageThb: postageThb, chargeableKg: chargeableKg.toFixed(2), forcedDelivery: forced };
+}
+function renderAll() {
+var rootEl = document.getElementById("bzr-a11y-root");
+if (rootEl) {
+rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+}
+var catVal = (document.getElementById("bzr-cat-filter") || {}).value || "ALL";
+var typeVal = (document.getElementById("bzr-type-filter") || {}).value || "ALL";
+var scopeVal = (document.getElementById("bzr-ship-scope") || {}).value || "local";
+var methodEl = document.getElementById("bzr-ship-method");
+if (scopeVal === "international" && methodEl) methodEl.value = "delivery";
+var methodVal = (methodEl && methodEl.value) || "pickup";
+var sideBox = document.getElementById("bzr-side-stream");
+if (sideBox) {
+sideBox.innerHTML = listings.map(function(it) {
+var isWanted = it.deal_type === "WANTED_ISO";
+var pillStyle = isWanted
+? "background:#ede9fe;color:#5b21b6;border-left:5px solid #7c3aed;"
+: "background:#ecfdf5;color:#065f46;border-left:5px solid #059669;";
+var fallbackThumb = "data:image/svg+xml;utf8," + encodeURIComponent('' + (isWanted ? 'WANTED' : 'SALE') + '');
+return [
+'',
+'<img src="' + escapeHtml(it.thumb_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src='' + fallbackThumb + '';" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;" />',
+'',
+'' + (isWanted ? '🟣 WANTED (ISO)' : '🟢 FOR SALE') + ' • ฿' + Number(it.price_thb || 0).toLocaleString() + '',
+'' + escapeHtml(it.short_desc || (it.title && it.title.en) || it.id) + '',
+''
+].join("");
+}).join("");
+sideBox.querySelectorAll("[data-bzr-jump]").forEach(function(el) {
+el.addEventListener("click", function() {
+var targetId = el.getAttribute("data-bzr-jump");
+var targetItem = listings.find(function(x) { return x.id === targetId; });
+if (!targetItem) return;
+highlightedId = targetId;
+var catEl = document.getElementById("bzr-cat-filter");
+var typEl = document.getElementById("bzr-type-filter");
+if (catEl) catEl.value = targetItem.category || "ALL";
+if (typEl) typEl.value = "ALL";
+var isW = targetItem.deal_type === "WANTED_ISO";
+var msg = (isW ? "Wanted Request: " : "For Sale Item: ") + (targetItem.title.en || targetItem.id) + ", " + targetItem.price_thb + " Thai Baht.";
+showSensoryBanner(isW, msg);
+playSensoryCadence(isW, msg);
+renderAll();
+});
+});
+}
+var mainBox = document.getElementById("bzr-main-grid");
+if (!mainBox) return;
+var shown = listings.filter(function(it) {
+if (catVal !== "ALL" && it.category !== catVal) return false;
+if (typeVal !== "ALL" && it.deal_type !== typeVal) return false;
+if (state.wheelchair && !it.step_free_handover) return false;
+return true;
+});
+mainBox.innerHTML = !shown.length
+? 'No listings in this category or filter yet.'
+: shown.map(function(it) {
+var realIdx = listings.indexOf(it);
+var isWanted = it.deal_type === "WANTED_ISO";
+var pCalc = computePostageThb(it, scopeVal, methodVal);
+var itemEthos = Math.round(Number(it.price_thb || 0) / 0.44);
+var postEthos = Math.round(pCalc.postageThb / 0.44);
+var totThb = Number(it.price_thb || 0) + pCalc.postageThb;
+var totEthos = itemEthos + postEthos;
+var dArr = Array.isArray(it.dims_cm) && it.dims_cm.length === 3 ? it.dims_cm :;
+var cardAccent = isWanted
+? 'border:2px solid #7c3aed;background:#faf5ff;'
+: 'border:2px solid #059669;background:#f0fdf4;';
+if (highlightedId === it.id) cardAccent += 'box-shadow:0 0 0 4px #f59e0b;';
+return [
+'',
+'' + (isWanted ? '🟣 WANTED (ISO) • 3-Pulse Cadence' : '🟢 FOR SALE / SHARE • 2-Note Chime') + ' • ' + escapeHtml(it.category || "General") + '',
+'' + biText(it.title, true) + '',
+'📍 ' + escapeHtml(it.zone) + ' • 📦 ' + it.weight_kg + ' kg (' + dArr.join("×") + ' cm) • ' + (it.step_free_handover ? '♿ Step-Free' : '') + '',
+state.easy && it.easy_read ? '' + escapeHtml(it.easy_read) + '' : '' + biText(it.description, true) + '',
+'',
+'Item ' + (isWanted ? 'Target Offer' : 'Price') + ': ฿' + Number(it.price_thb).toLocaleString() + ' THB (' + itemEthos.toLocaleString() + ' $ETHOS)',
+'Postage (' + escapeHtml(scopeVal.toUpperCase()) + ' • ' + (pCalc.postageThb === 0 ? 'Pickup' : 'Paid Delivery @ ' + pCalc.chargeableKg + ' kg vol.') + '): ฿' + pCalc.postageThb + ' THB (' + postEthos + ' $ETHOS)',
+'Total Escrow Settlement: ฿' + totThb.toLocaleString() + ' THB (' + totEthos.toLocaleString() + ' $ETHOS)',
+'',
+'',
+'🔊 Cadence + Read',
+'' + (isWanted ? '🤝 Fulfill Wanted Request' : '🔒 Lock Escrow & Pay') + '',
+''
+].join("");
+}).join("");
+mainBox.querySelectorAll("[data-bzr-speak]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var it = listings[Number(btn.getAttribute("data-bzr-speak"))];
+if (!it) return;
+var isW = it.deal_type === "WANTED_ISO";
+var pCalc = computePostageThb(it, scopeVal, methodVal);
+var msg = (isW ? "Wanted Request: " : "For Sale Item: ") + (it.title.en || it.id) + ". Item price " + it.price_thb + " Thai Baht. Postage " + pCalc.postageThb + " Thai Baht.";
+showSensoryBanner(isW, msg);
+playSensoryCadence(isW, msg);
+});
+});
+mainBox.querySelectorAll("[data-bzr-action]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var it = listings[Number(btn.getAttribute("data-bzr-action"))];
+var out = document.getElementById("bzr-receipt-out");
+if (!out || !it) return;
+var isW = it.deal_type === "WANTED_ISO";
+var pCalc = computePostageThb(it, scopeVal, methodVal);
+var itemEthos = Math.round(Number(it.price_thb || 0) / 0.44);
+var postEthos = Math.round(pCalc.postageThb / 0.44);
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-BAZAAR ESCROW & POSTAGE SETTLEMENT RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Listing: " + (it.title.en || it.id) + " [" + (isW ? "WANTED (ISO)" : "FOR SALE") + "]",
+"Fulfillment: " + scopeVal.toUpperCase() + " — " + (pCalc.postageThb === 0 ? "Pickup (฿0.00)" : "Paid Tracked Delivery (" + pCalc.chargeableKg + " kg chargeable)"),
+"100% Seller/Provider Payout: ฿" + Number(it.price_thb).toLocaleString() + " THB (" + itemEthos.toLocaleString() + " $ETHOS)",
+"100% Courier Postage Payout: ฿" + pCalc.postageThb + " THB (" + postEthos + " $ETHOS)",
+"Total Escrow Locked: " + (itemEthos + postEthos).toLocaleString() + " $ETHOS | Platform Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+playSensoryCadence(isW, "Escrow locked for " + (it.title.en || it.id));
+});
+});
+}
+var togglePost = document.getElementById("btn-bzr-toggle-post");
+var postPanel = document.getElementById("bzr-post-panel");
+if (togglePost && postPanel) {
+togglePost.addEventListener("click", function() {
+postPanel.style.display = postPanel.style.display === "none" ? "block" : "none";
+});
+}
+var pubBtn = document.getElementById("btn-bzr-publish");
+if (pubBtn) {
+pubBtn.addEventListener("click", function() {
+var tType = document.getElementById("bzr-new-type").value || "FOR_SALE";
+var tCat = document.getElementById("bzr-new-cat").value || "Home & Garden";
+var tEn = document.getElementById("bzr-new-title-en").value.trim() || "Community P2P Listing";
+var tNat = document.getElementById("bzr-new-title-nat").value.trim();
+var tShort = document.getElementById("bzr-new-short").value.trim() || tEn;
+var pThb = parseLocaleNumber(document.getElementById("bzr-new-price").value) || 660;
+var wKg = Number(document.getElementById("bzr-new-kg").value || 2);
+var dims = [
+Number(document.getElementById("bzr-new-l").value || 30),
+Number(document.getElementById("bzr-new-w").value || 20),
+Number(document.getElementById("bzr-new-h").value || 15)
+];
+var newEntry = {
+id: "BZR-LIVE-" + (100 + listings.length + 1),
+deal_type: tType,
+category: tCat,
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+short_desc: tShort,
+description: { en: tShort },
+thumb_url: document.getElementById("bzr-new-thumb").value.trim(),
+zone: "Sattahip / Phlu Ta Luang (Verified Hub)",
+price_thb: pThb,
+weight_kg: wKg,
+dims_cm: dims,
+scopes_supported: ["local", "regional", "international"],
+step_free_handover: true,
+easy_read: "🧠 " + (tType === "WANTED_ISO" ? "WANTED: " : "FOR SALE: ") + tEn + " (" + wKg + " kg). ฿" + pThb + " THB."
+};
+listings.unshift(newEntry);
+highlightedId = newEntry.id;
+if (postPanel) postPanel.style.display = "none";
+var isW = tType === "WANTED_ISO";
+showSensoryBanner(isW, "New posting relayed to Live Side Stream & Category [" + tCat + "]: " + tEn);
+playSensoryCadence(isW, "New " + (isW ? "Wanted request" : "For Sale listing") + " posted: " + tEn);
+renderAll();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderAll();
+});
+}
+bindToggle("btn-bzr-wheelchair", "wheelchair");
+bindToggle("btn-bzr-blind", "blind");
+bindToggle("btn-bzr-deaf", "deaf");
+bindToggle("btn-bzr-easy", "easy");
+["bzr-cat-filter", "bzr-type-filter", "bzr-ship-scope", "bzr-ship-method"].forEach(function(elId) {
+var el = document.getElementById(elId);
+if (el) el.addEventListener("change", renderAll);
+});
+renderAll();
+}
 function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

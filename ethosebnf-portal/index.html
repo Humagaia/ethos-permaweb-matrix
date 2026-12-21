@@ -718,6 +718,9 @@ return [
       if (ui.app_type === "ebnf_literacy_academy") {
         return renderEbnfLiteracyApp(s);
       }
+      if (ui.app_type === "video_commerce") {
+        return renderVideoCommerceApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -900,6 +903,10 @@ return [
       }
       if (ui.app_type === "ebnf_literacy_academy") {
         initEbnfLiteracyApp(s);
+        return;
+      }
+      if (ui.app_type === "video_commerce") {
+        initVideoCommerceApp(s);
         return;
       }
       var items = ui.items || [];
@@ -3058,6 +3065,130 @@ renderMap();
       }
 
       renderLessons();
+    }
+
+    function renderVideoCommerceApp(s) {
+      return [
+        '<div class="sf-shell" id="ecm-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<span class="badge-num" style="margin:0;">🎬 ETHOS-ECOM • &lt;15s Video Commerce • 0.00% Algo Ad Boosts</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#701a75 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🎬 Short-Form (&lt;15s) Video Commerce &amp; One-Tap Parity Buy</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Watch authentic local artisan &amp; kitchen clips ranked chronologically—<strong>0.00% paid ad boosts</strong>, <strong>100% merchant payout</strong>, automatic <strong>Section 4.7 video creator royalties</strong>, and full sensory accessibility.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill active" id="btn-ecm-captions">👂 Deaf: Synchronized Captions (ON)</button>',
+        '<button type="button" class="sf-pill" id="btn-ecm-blind">👁️ Blind: High-Contrast + Audio Descriptions</button>',
+        '<button type="button" class="sf-pill" id="btn-ecm-easy">🧠 Easy-Read Simple Mode</button>',
+        '<button type="button" class="sf-pill" id="btn-ecm-wheelchair">♿ Step-Free Pickup Only</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="ecm-grid-box" class="grid"></div>',
+        '<pre id="ecm-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initVideoCommerceApp(s) {
+      var ui = s.ui_schema || {};
+      var clips = ui.clips || [];
+      var state = { captions: true, blind: false, easy: false, wheelchair: false };
+
+      function speakClip(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function renderClips() {
+        var rootEl = document.getElementById("ecm-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var box = document.getElementById("ecm-grid-box");
+        if (!box) return;
+        var shown = clips.filter(function(c) {
+          if (state.wheelchair && !c.step_free_pickup) return false;
+          return true;
+        });
+
+        box.innerHTML = shown.map(function(c, idx) {
+          var realIdx = clips.indexOf(c);
+          var ethosVal = Math.round(Number(c.price_thb || 100) / 0.44);
+          var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="640" height="260" viewBox="0 0 640 260"><rect width="640" height="260" fill="#701a75"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">🎬 ' + c.duration_sec + 's Clip • ' + c.sku + '</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#f5d0fe" font-family="sans-serif" font-size="14">0.00% Algo Ads • 100% Merchant Parity</text></svg>');
+          var mediaBox = '<div style="position:relative;height:185px;overflow:hidden;border-radius:8px;margin-bottom:0.75rem;background:#1e1b4b;"><img src="' + escapeHtml(c.poster_url || "") + '" alt="' + escapeHtml(c.id) + '" onerror="this.onerror=null;this.src=\'' + fallbackSvg + '\';" style="width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(15,23,42,0.88);color:#ffffff;font-size:0.75rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:6px;">▶ ' + c.duration_sec + 's Clip • ' + escapeHtml(c.license || "0xCOMMONS") + '</span>' + (c.step_free_pickup ? '<span style="position:absolute;top:8px;right:8px;background:rgba(6,95,70,0.92);color:#ecfdf5;font-size:0.74rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:6px;">♿ Step-Free Pickup</span>' : '') + '</div>';
+
+          return [
+            '<div class="script-card">',
+            mediaBox,
+            '<div class="badge-num">' + escapeHtml(c.merchant) + ' • Creator: ' + escapeHtml(c.video_creator_anchor) + '</div>',
+            '<h3>' + biText(c.title, true) + '</h3>',
+            state.captions && c.caption_text ? '<div class="highlight-box" style="background:#fef08a;color:#0f172a;border:2px solid #0f172a;font-weight:700;padding:0.5rem 0.65rem;margin:0.4rem 0;">' + escapeHtml(c.caption_text) + '</div>' : '',
+            state.easy && c.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>' : '',
+            '<div class="highlight-box" style="margin:0.5rem 0;"><strong>Instant Buy Parity:</strong> ฿' + Number(c.price_thb).toFixed(2) + ' THB (<strong>' + ethosVal + ' $ETHOS</strong>) • Card/Platform Fee: <strong>£0.00</strong></div>',
+            '<div class="cta-row">',
+            '<button type="button" class="btn btn-outline" data-ecm-speak="' + realIdx + '">🔊 Audio Description</button>',
+            '<button type="button" class="btn btn-accent" data-ecm-buy="' + realIdx + '">⚡ One-Tap Instant Buy</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+
+        box.querySelectorAll("[data-ecm-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var c = clips[Number(btn.getAttribute("data-ecm-speak"))];
+            if (!c) return;
+            var tEn = (typeof c.title === "object" ? c.title.en : c.title) || c.id;
+            speakClip(tEn + ". " + (c.caption_text || "") + " Price: " + c.price_thb + " Thai Baht, or " + Math.round(c.price_thb / 0.44) + " ETHOS.");
+          });
+        });
+
+        box.querySelectorAll("[data-ecm-buy]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var c = clips[Number(btn.getAttribute("data-ecm-buy"))];
+            var out = document.getElementById("ecm-receipt-out");
+            if (!out || !c) return;
+            var ethosVal = Math.round(Number(c.price_thb || 100) / 0.44);
+            out.style.display = "block";
+            out.textContent = [
+              "✅ ETHOS-ECOM ONE-TAP VIDEO COMMERCE RECEIPT",
+              "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+              "Clip & SKU: " + c.id + " / " + c.sku + " (" + (c.title.en || c.id) + ")",
+              "Merchant Settled (100% Parity): " + ethosVal + " $ETHOS (฿" + Number(c.price_thb).toFixed(2) + " THB) | Platform Cut: £0.00 (0.00%)",
+              "Video Creator Micro-Royalty (Section 4.7 • 20% Pool): +2 $ETHOS -> " + c.video_creator_anchor + " [" + c.license + "]",
+              "Script Attribution: " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+            ].join("\n");
+            if (state.blind) speakClip("Purchase complete! " + ethosVal + " ETHOS settled directly to the merchant with zero platform fee.");
+          });
+        });
+      }
+
+      function bindToggle(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          state[key] = !state[key];
+          b.classList.toggle("active", state[key]);
+          renderClips();
+        });
+      }
+
+      bindToggle("btn-ecm-captions", "captions");
+      bindToggle("btn-ecm-blind", "blind");
+      bindToggle("btn-ecm-easy", "easy");
+      bindToggle("btn-ecm-wheelchair", "wheelchair");
+
+      renderClips();
     }
 function renderContributePage(queryStr) {
       var amendId = "";

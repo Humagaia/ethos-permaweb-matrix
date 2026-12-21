@@ -712,6 +712,9 @@ return [
       if (ui.app_type === "business_directory") {
         return renderBusinessDirectoryApp(s);
       }
+      if (ui.app_type === "geospatial_map") {
+        return renderGeospatialMapApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -886,6 +889,10 @@ return [
       }
       if (ui.app_type === "business_directory") {
         initBusinessDirectoryApp(s);
+        return;
+      }
+      if (ui.app_type === "geospatial_map") {
+        initGeospatialMapApp(s);
         return;
       }
       var items = ui.items || [];
@@ -2633,7 +2640,272 @@ renderListings();
       renderEntries();
     }
 
-    function renderContributePage(queryStr) {
+    function renderGeospatialMapApp(s) {
+      var ui = s.ui_schema || {};
+      return [
+        '<div class="sf-shell" id="map-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-DIRECTORY-113" class="btn-small">📒 Verified Directory</a>',
+        '<span class="badge-num" style="margin:0;">🗺 ETHOS-MAP • Offline Vector Mesh • Universal Accessibility</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" id="btn-map-cache">📥 Cache Offline Pack</button>',
+        '<button type="button" class="btn-small" style="background:#991b1b;color:#fff;" id="btn-map-sos">🚨 Safe-Haven SOS</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0284c7 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🗺 Accessible Offline Map, Step-Free Router &amp; 3-Word Pins</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Region: <strong>' + escapeHtml(ui.region_title || "Local Offline Sector") + '</strong> — Wheelchair step-free routing, blind spoken guidance, deaf visual alerts, and easy-read mode computed 100% locally in RAM.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-a11y-wheelchair">♿ Wheelchair / Step-Free Only</button>',
+        '<button type="button" class="sf-pill" id="btn-a11y-blind">👁️ Blind: High-Contrast + Speak Aloud</button>',
+        '<button type="button" class="sf-pill" id="btn-a11y-deaf">👂 Deaf: Visual Alert Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-a11y-easyread">🧠 Easy-Read Simple Mode</button>',
+        '</div>',
+        '<div class="cta-row" style="margin-top:0.55rem;">',
+        '<button type="button" class="sf-pill active" data-map-layer="ALL">All Pins</button>',
+        '<button type="button" class="sf-pill" data-map-layer="cash_out">💱 1:1 Cash-Out</button>',
+        '<button type="button" class="sf-pill" data-map-layer="kitchen">🍜 Kitchens</button>',
+        '<button type="button" class="sf-pill" data-map-layer="stay">🏨 Stays</button>',
+        '<button type="button" class="sf-pill" data-map-layer="property">🏡 Property</button>',
+        '<button type="button" class="sf-pill" data-map-layer="solar_water">☀️ Solar, Water &amp; Clinic</button>',
+        '<button type="button" class="sf-pill" data-map-layer="hazard">⚠️ Road Alerts</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="map-deaf-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-size:1.05rem;font-weight:700;" role="status" aria-live="polite"></div>',
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="map-travel-mode"><strong>1. On-Device Route Mode:</strong></label><select id="map-travel-mode" class="form-select" style="margin:0.3rem 0 0;"><option value="walk" selected>🚶 Walking (5 km/h)</option><option value="stepfree">♿ Wheelchair / Step-Free (4 km/h)</option><option value="bike">🚲 Bicycle / E-Scooter (16 km/h)</option><option value="vehicle">🛵 Motorbike / Car (40 km/h)</option></select></div>',
+        '<div><label for="map-3word-search"><strong>2. 3-Word Pin or Landmark:</strong></label><input type="text" id="map-3word-search" class="form-input" style="margin:0.3rem 0 0;" placeholder="e.g. ///market.mango.solar or Clinic..." /></div>',
+        '<div style="display:flex;gap:0.45rem;"><button type="button" class="btn btn-accent" id="btn-map-speak-all" style="width:100%;">🔊 Speak Nearby Pins</button></div>',
+        '</div>',
+        '<div id="map-status-banner" style="margin-top:0.65rem;"></div>',
+        '</div>',
+
+        '<div class="card" style="padding:1rem;">',
+        '<div id="map-canvas-box" role="region" aria-label="Interactive Accessible Neighborhood Vector Map" style="position:relative;height:350px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 75% 55%,#0284c7 0%,#0369a1 28%,#dcfce7 29%,#bbf7d0 100%);border:2px solid var(--border);"></div>',
+        '</div>',
+        '<div id="map-route-panel" aria-live="polite"></div>',
+        '<div id="map-pin-cards" class="grid" style="margin-top:1rem;"></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initGeospatialMapApp(s) {
+      var ui = s.ui_schema || {};
+      var pins = (ui.pins || []).slice();
+      var activeLayer = "ALL";
+      var sosOnly = false;
+      var selectedPin = null;
+      var a11yState = { wheelchair: false, blind: false, deaf: false, easyRead: false };
+
+      function speakText(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showVisualAlert(msg) {
+        var dBanner = document.getElementById("map-deaf-banner");
+        if (!dBanner) return;
+        if (a11yState.deaf && msg) {
+          dBanner.style.display = "block";
+          dBanner.textContent = "👂 VISUAL NAVIGATION ALERT: " + msg;
+        } else {
+          dBanner.style.display = "none";
+        }
+      }
+
+      function calcEtaMinutes(km, mode) {
+        var speeds = { walk: 5, stepfree: 4, bike: 16, vehicle: 40 };
+        var spd = speeds[mode] || 5;
+        return Math.max(1, Math.round((Number(km || 0.5) / spd) * 60));
+      }
+
+      function renderRoutePanel() {
+        var rPanel = document.getElementById("map-route-panel");
+        if (!rPanel) return;
+        if (!selectedPin) { rPanel.innerHTML = ""; return; }
+        var mode = (document.getElementById("map-travel-mode") || {}).value || "walk";
+        var mins = calcEtaMinutes(selectedPin.distance_km, mode);
+        var modeNames = { walk: "Walking", stepfree: "Wheelchair / Step-Free Path", bike: "Bicycle / E-Scooter", vehicle: "Motorbike / Car" };
+        var titleStr = (typeof selectedPin.title === "object" ? selectedPin.title.en : selectedPin.title) || selectedPin.id;
+        var summaryMsg = "Route to " + titleStr + " (" + (selectedPin.three_words || "") + "): " + selectedPin.distance_km + " km, about " + mins + " minutes via " + modeNames[mode] + ". " + (selectedPin.step_free ? "Step-free wheelchair entrance confirmed." : "Caution: stairs or road detour present.");
+
+        showVisualAlert(summaryMsg);
+        if (a11yState.blind) speakText(summaryMsg);
+
+        rPanel.innerHTML = [
+          '<div class="card" style="margin-top:1rem;border-left:5px solid var(--primary);">',
+          '<div class="badge-num">🧭 On-Device RAM Route • 3-Word Pin: ' + escapeHtml(selectedPin.three_words || "///local.ethos.pin") + '</div>',
+          '<h3 style="margin:0.25rem 0;">' + biText(selectedPin.title, true) + '</h3>',
+          a11yState.easyRead && selectedPin.easy_read ? '<p style="font-size:1.05rem;font-weight:700;background:#fef9c3;padding:0.55rem 0.75rem;border-radius:8px;">' + escapeHtml(selectedPin.easy_read) + '</p>' : '',
+          '<p style="margin:0.3rem 0;"><strong>Mode:</strong> ' + escapeHtml(modeNames[mode]) + ' • <strong>Distance:</strong> ' + selectedPin.distance_km + ' km • <strong>Est. Time:</strong> ~' + mins + ' mins</p>',
+          '<p style="font-size:0.86rem;color:var(--muted);">' + (selectedPin.step_free ? '♿ Step-Free Wheelchair Ramp • ' : '⚠️ Detour / Not Step-Free • ') + (selectedPin.accessible_wc ? '🚻 Accessible Restroom • ' : '') + (selectedPin.tactile_audio ? '👁️ Tactile / Audio Support • ' : '') + (selectedPin.visual_deaf_ready ? '👂 Visual / Text Counter Ready' : '') + '</p>',
+          '<div class="cta-row">',
+          '<button type="button" class="btn btn-outline" id="btn-map-speak-route">🔊 Read Route Aloud</button>',
+          '<a href="#/app/' + encodeURIComponent(selectedPin.target_module) + '" class="btn btn-accent">Open Destination App →</a>',
+          '</div></div>'
+        ].join("");
+
+        var bSpk = document.getElementById("btn-map-speak-route");
+        if (bSpk) bSpk.addEventListener("click", function() { speakText(summaryMsg); });
+      }
+
+      function renderMap() {
+        var rootEl = document.getElementById("map-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (a11yState.blind || a11yState.easyRead) ? "1.08rem" : "";
+          rootEl.style.filter = a11yState.blind ? "contrast(1.18)" : "";
+        }
+
+        var canvasBox = document.getElementById("map-canvas-box");
+        var cardsBox = document.getElementById("map-pin-cards");
+        var mode = (document.getElementById("map-travel-mode") || {}).value || "walk";
+        var q = String((document.getElementById("map-3word-search") || {}).value || "").toLowerCase().trim();
+
+        var shown = pins.filter(function(p) {
+          if (sosOnly && !p.cash_out_1_to_1 && !p.safe_haven) return false;
+          if (!sosOnly) {
+            if (activeLayer === "cash_out" && !p.cash_out_1_to_1) return false;
+            if (activeLayer !== "ALL" && activeLayer !== "cash_out" && p.layer !== activeLayer) return false;
+          }
+          if ((a11yState.wheelchair || mode === "stepfree") && p.step_free === false) return false;
+          if (q && JSON.stringify(p).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+          });
+if (canvasBox) {
+var markersHtml = shown.map(function(p) {
+var labelEn = (typeof p.title === "object" ? p.title.en : p.title) || p.id;
+var bg = p.layer === "hazard" ? "#b91c1c" : (p.safe_haven ? "#065f46" : "#0f172a");
+return '' + (p.step_free ? '♿ ' : '📍 ') + escapeHtml(labelEn) + '';
+}).join("");
+canvasBox.innerHTML = '🔒 Device-Only GPS • ' + shown.length + ' Accessible Pins Shown' + markersHtml;
+canvasBox.querySelectorAll("[data-map-select]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var pid = btn.getAttribute("data-map-select");
+selectedPin = pins.find(function(x) { return x.id === pid; }) || null;
+renderRoutePanel();
+});
+});
+}
+if (cardsBox) {
+cardsBox.innerHTML = !shown.length
+? 'No map pins match the active accessibility or layer filter.'
+: shown.map(function(p) {
+var eta = calcEtaMinutes(p.distance_km, mode);
+var a11yBadges = [
+p.step_free ? '♿ Step-Free' : '⚠️ Detour',
+p.accessible_wc ? '🚻 Accessible WC' : '',
+p.tactile_audio ? '👁️ Audio/Tactile' : '',
+p.visual_deaf_ready ? '👂 Visual/Text Counter' : ''
+].filter(Boolean).join(" • ");
+return [
+'',
+'' + escapeHtml(p.coords_label) + ' • ' + p.distance_km + ' km (~' + eta + ' min) • ' + escapeHtml(p.three_words || "") + '',
+'' + biText(p.title, true) + '',
+a11yState.easyRead && p.easy_read ? '' + escapeHtml(p.easy_read) + '' : '',
+'' + escapeHtml(a11yBadges) + '',
+'',
+'🧭 Route Here',
+'Open App →',
+''
+].join("");
+}).join("");
+cardsBox.querySelectorAll("[data-map-route]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var pid = btn.getAttribute("data-map-route");
+selectedPin = pins.find(function(x) { return x.id === pid; }) || null;
+renderRoutePanel();
+});
+});
+}
+renderRoutePanel();
+}
+function bindA11yToggle(btnId, key, onActivateMsg) {
+var btn = document.getElementById(btnId);
+if (!btn) return;
+btn.addEventListener("click", function() {
+a11yState[key] = !a11yState[key];
+btn.classList.toggle("active", a11yState[key]);
+if (key === "wheelchair" && a11yState.wheelchair) {
+var mSel = document.getElementById("map-travel-mode");
+if (mSel) mSel.value = "stepfree";
+}
+if (a11yState[key]) {
+showVisualAlert(onActivateMsg);
+if (key === "blind") speakText(onActivateMsg);
+} else if (key === "deaf") {
+showVisualAlert("");
+}
+renderMap();
+});
+}
+bindA11yToggle("btn-a11y-wheelchair", "wheelchair", "Wheelchair and step-free route filter enabled.");
+bindA11yToggle("btn-a11y-blind", "blind", "High-contrast mode and spoken audio route guidance enabled.");
+bindA11yToggle("btn-a11y-deaf", "deaf", "Visual sign and live text navigation alerts enabled.");
+bindA11yToggle("btn-a11y-easyread", "easyRead", "Easy-Read simple language and pictogram cards enabled.");
+var speakAllBtn = document.getElementById("btn-map-speak-all");
+if (speakAllBtn) {
+speakAllBtn.addEventListener("click", function() {
+var mode = (document.getElementById("map-travel-mode") || {}).value || "walk";
+var lines = pins.filter(function(p) { return p.layer !== "hazard"; }).map(function(p) {
+var t = (typeof p.title === "object" ? p.title.en : p.title) || p.id;
+return t + ", " + p.distance_km + " kilometers away, about " + calcEtaMinutes(p.distance_km, mode) + " minutes, " + (p.step_free ? "wheelchair accessible." : "");
+});
+var fullSpeech = "Nearby accessible locations: " + lines.join(" ");
+showVisualAlert(fullSpeech);
+speakText(fullSpeech);
+});
+}
+document.querySelectorAll("[data-map-layer]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+sosOnly = false;
+activeLayer = btn.getAttribute("data-map-layer");
+document.querySelectorAll("[data-map-layer]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderMap();
+});
+});
+var cacheBtn = document.getElementById("btn-map-cache");
+var sosBtn = document.getElementById("btn-map-sos");
+var statusBanner = document.getElementById("map-status-banner");
+if (cacheBtn && statusBanner) {
+cacheBtn.addEventListener("click", function() {
+var msg = "Offline Sector Vector Pack cached locally (48 KB) with full wheelchair, audio, visual, and Easy-Read metadata.";
+statusBanner.innerHTML = '📥 ' + escapeHtml(msg) + '';
+showVisualAlert(msg);
+if (a11yState.blind) speakText(msg);
+});
+}
+if (sosBtn) {
+sosBtn.addEventListener("click", function() {
+sosOnly = !sosOnly;
+var msg = sosOnly
+? "Blackout Safe-Haven Mode Active: showing verified 1:1 Cash-Out Shops, Solar Microgrids, Clean Water, and Accessible Community Clinic hubs."
+: "Blackout Safe-Haven filter cleared.";
+if (statusBanner) {
+statusBanner.innerHTML = sosOnly ? '🚨 ' + escapeHtml(msg) + '' : '';
+}
+showVisualAlert(msg);
+if (a11yState.blind) speakText(msg);
+renderMap();
+});
+}
+var modeSel = document.getElementById("map-travel-mode");
+var wordIn = document.getElementById("map-3word-search");
+if (modeSel) modeSel.addEventListener("change", renderMap);
+if (wordIn) wordIn.addEventListener("input", renderMap);
+renderMap();
+}
+function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {
         amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);

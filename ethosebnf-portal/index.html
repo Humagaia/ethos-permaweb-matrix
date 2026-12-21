@@ -709,6 +709,9 @@ return [
       if (ui.app_type === "stay_hospitality") {
         return renderStayHospitalityApp(s);
       }
+      if (ui.app_type === "business_directory") {
+        return renderBusinessDirectoryApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -879,6 +882,10 @@ return [
       }
       if (ui.app_type === "stay_hospitality") {
         initStayHospitalityApp(s);
+        return;
+      }
+      if (ui.app_type === "business_directory") {
+        initBusinessDirectoryApp(s);
         return;
       }
       var items = ui.items || [];
@@ -2556,6 +2563,74 @@ renderListings();
       });
 
       renderStays();
+    }
+
+    function renderBusinessDirectoryApp(s) {
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-SEARCH-2932" class="btn-small">🔍 ETHOS-SEARCH</a>',
+        '<a href="#/app/EBNF-ERASER-2930" class="btn-small">💱 1:1 Parity Swap</a>',
+        '<span class="badge-num" style="margin:0;">📒 ETHOS-DIRECTORY • 0.00% Paid Ads • Ranked by 0xTRUST Real Trade Proof</span>',
+        '</div></div>',
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 60%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">📒 Ad-Free Local &amp; Global Business + 1:1 Cash-Out Directory</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Discover verified shops, kitchens, clinics, stays, and <strong>1:1 Merchant-Anchor Cash-Out Points</strong> ranked strictly by cryptographic <strong>ETHOS-TRUST</strong> trade proofs—zero paid ad rankings.</p>',
+        '<div class="cta-row" style="margin-top:0.75rem;">',
+        '<input type="text" id="dir-search-q" class="search-box" style="max-width:400px;margin:0;color:#0f172a;background:#ffffff;" placeholder="Search town, trade, or .ethos handle..." />',
+        '<label style="color:#ffffff;font-weight:700;cursor:pointer;"><input type="checkbox" id="dir-only-cashout" /> 💱 Show 1:1 Cash-Out Shops Only</label>',
+        '</div></div></div>',
+        '<div class="sf-main">',
+        '<div id="dir-grid-box" class="grid"></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initBusinessDirectoryApp(s) {
+      var ui = s.ui_schema || {};
+      var entries = (ui.entries || []).slice().sort(function(a, b) {
+        return Number(b.verified_tx || 0) - Number(a.verified_tx || 0);
+      });
+
+      function renderEntries() {
+        var box = document.getElementById("dir-grid-box");
+        if (!box) return;
+        var q = String((document.getElementById("dir-search-q") || {}).value || "").toLowerCase().trim();
+        var onlyCash = Boolean((document.getElementById("dir-only-cashout") || {}).checked);
+        var shown = entries.filter(function(it) {
+          if (onlyCash && !it.cash_out_1_to_1) return false;
+          if (q && JSON.stringify(it).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No matching directory entries found.</p></div>'
+          : shown.map(function(it) {
+              var modExists = ALL_SCRIPTS.find(function(x) { return x.id === it.target_module; });
+              var launchHref = (modExists && modExists.status === "active" && modExists.ui_schema)
+                ? "#/app/" + encodeURIComponent(it.target_module)
+                : "#/script/" + encodeURIComponent(it.target_module);
+              return [
+                '<div class="script-card">',
+                '<div class="badge-num">' + escapeHtml(it.category) + ' • ✅ ' + it.verified_tx + ' Verified Tx (' + escapeHtml(it.parity_score) + ')</div>',
+                '<h3>' + biText(it.name, true) + '</h3>',
+                '<p style="font-size:0.86rem;color:var(--primary);margin:0.2rem 0;"><strong>.ethos Handle:</strong> <code>' + escapeHtml(it.handle) + '</code></p>',
+                '<p style="font-size:0.88rem;color:var(--muted);">📍 ' + escapeHtml(it.zone) + '</p>',
+                it.cash_out_1_to_1 ? '<div class="highlight-box" style="padding:0.55rem 0.75rem;margin:0.5rem 0;">💱 <strong>Verified 1:1 Merchant-Anchor Cash-Out Node</strong> (Spoken ETHOS-VOICE Parity)</div>' : '',
+                '<div class="cta-row"><a href="' + launchHref + '" class="btn btn-accent">Open Venue App →</a></div>',
+                '</div>'
+              ].join("");
+            }).join("");
+      }
+
+      var qIn = document.getElementById("dir-search-q");
+      var cChk = document.getElementById("dir-only-cashout");
+      if (qIn) qIn.addEventListener("input", renderEntries);
+      if (cChk) cChk.addEventListener("change", renderEntries);
+      renderEntries();
     }
 
     function renderContributePage(queryStr) {

@@ -3628,8 +3628,10 @@ b.style.display = "none";
         if (method === "pickup" && r.pickup_allowed) return { postageThb: 0, chargeableKg: 0, forcedDelivery: false };
         var forced = (method === "pickup" && !r.pickup_allowed);
         var actualKg = Number(item.weight_kg || 1);
-        var d = Array.isArray(item.dims_cm) && item.dims_cm.length === 3 ? item.dims_cm : new Array(30, 20, 15);
-        var volKg = (Number(d[0]) * Number(d[1]) * Number(d[2])) / 5000;
+        var dL = Number(item.length_cm || (Array.isArray(item.dims_cm) ? item.dims_cm[0] : 30) || 30);
+        var dW = Number(item.width_cm || (Array.isArray(item.dims_cm) ? item.dims_cm[1] : 20) || 20);
+        var dH = Number(item.height_cm || (Array.isArray(item.dims_cm) ? item.dims_cm[2] : 15) || 15);
+        var volKg = (dL * dW * dH) / 5000;
         var chargeableKg = Math.max(actualKg, volKg);
         var postageThb = Math.round(Number(r.base_thb || 25) + chargeableKg * Number(r.per_kg_thb || 10));
         return { postageThb: postageThb, chargeableKg: chargeableKg.toFixed(2), forcedDelivery: forced };
@@ -3702,7 +3704,11 @@ var itemEthos = Math.round(Number(it.price_thb || 0) / 0.44);
 var postEthos = Math.round(pCalc.postageThb / 0.44);
 var totThb = Number(it.price_thb || 0) + pCalc.postageThb;
 var totEthos = itemEthos + postEthos;
-var dArr = Array.isArray(it.dims_cm) && it.dims_cm.length === 3 ? it.dims_cm : new Array(30, 20, 15);
+              var dArr = new Array(
+                Number(it.length_cm || (Array.isArray(it.dims_cm) ? it.dims_cm[0] : 30) || 30),
+                Number(it.width_cm || (Array.isArray(it.dims_cm) ? it.dims_cm[1] : 20) || 20),
+                Number(it.height_cm || (Array.isArray(it.dims_cm) ? it.dims_cm[2] : 15) || 15)
+              );
 var cardAccent = isWanted
 ? 'border:2px solid #7c3aed;background:#faf5ff;'
 : 'border:2px solid #059669;background:#f0fdf4;';

@@ -1,0 +1,96 @@
+{
+  "id": "EBNF-COOP-102",
+  "module_num": 102,
+  "anchor": "0xCOOP",
+  "name": "ETHOS-COOP",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Neighborhood Group-Buying & Farm-to-Table Cooperative Pools (Depends on ETHOS-ESCROW, ETHOS-INVENTORY & ETHOS-ASSET-FLOW)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Neighborhood group-buying pool and direct farm-to-table cooperative bulk ordering protocol eliminating wholesale distributor markups. Pools household and shop orders inside non-custodial ETHOS-ESCROW until the producer minimum threshold clears, auto-refunds if unfulfilled, and includes step-free pickup hub tags, spoken pool updates, visual milestone alerts, and Easy-Read mode.",
+  "native_language_triggers": {
+    "th": "ETHOS เข้าร่วมกลุ่มสั่งซื้อสินค้าราคาส่งจากเกษตรกรและสหกรณ์ชุมชนใกล้บ้าน",
+    "en": "ETHOS, join a neighborhood group-buying pool or farm-to-table cooperative bulk order at wholesale parity.",
+    "pt": "ETHOS, participe de um grupo de compras coletivas ou pedido direto de cooperativa agrícola a preço de atacado.",
+    "es": "ETHOS, únete a un grupo de compra comunitaria o pedido directo de cooperativa agrícola a precio mayorista.",
+    "fr": "ETHOS, rejoins un groupement d'achat de quartier ou une commande directe auprès d'une coopérative.",
+    "de": "ETHOS, tritt einer Einkaufsgemeinschaft oder direkten Erzeugergenossenschafts-Bestellung bei."
+  },
+  "frontend_ebnf": "(* Neighborhood Group-Buying & Direct Farm-to-Table Cooperative Pools — HIL <= 64 KB *) ETHOS_Coop_User_Frontend = [ \"JOIN_POOL:Select_Neighborhood_Produce_Rice_Honey_Or_Solar_Bulk_Pool\" ] < \"<-\" > [ \"LOCK_PLEDGE:Lock_Share_In_Non-Custodial_ETHOS-ESCROW_At_Wholesale_Parity\" ] , [ \"ACCESSIBILITY:Step_Free_Pickup_Hub(♿)|Speak_Pool_Progress(👁️)|Visual_Threshold_Alert(👂)|Easy_Read(🧠)\" ] < \"=>\" > [ \"AUTO_CLEAR_OR_REFUND:100%_Direct_To_Producer_When_Goal_Met_Or_Instant_Refund\" ] ;",
+  "backend_ebnf": "(* Non-Custodial Group-Buying Escrow, Threshold Catalyst & Auto-Refund Engine *) ETHOS_Coop_Core_Backend = GenesisAttributionHeader_CO , WholesaleProducerPoolManifest , NonCustodialGroupEscrowAggregator , ThresholdSettlementOrAutoRefund ; GenesisAttributionHeader_CO = [ \"MODULE:ETHOS-COOP|ANCHOR:0xCOOP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-INVENTORY+ETHOS-ASSET-FLOW|MIDDLEMAN_CUT:0.00%\" ] ; WholesaleProducerPoolManifest = [ \"PRODUCER_OFFER:Farmer_Or_Coop_Anchor+Wholesale_Unit_Price+Min_Target_Units+Deadline\" ] < \"->\" > [ \"PUBLISH:Open_To_Households_&_ETHOS-INVENTORY_Low_Stock_Reorders\" ] ; NonCustodialGroupEscrowAggregator = [ \"MEMBER_PLEDGE:Buyer_Anchor+Units_Committed\" ] < \"<-\" > [ \"LOCK_SHARES:Hold_In_ETHOS-ESCROW_Until_Total_Committed>=Min_Target_Units\" ] ; ThresholdSettlementOrAutoRefund = [ \"EVALUATE:ETHOS-MATH_Total_Committed>=Min_Target_Units\" ] < \"=>\" > [ \"IF_MET:Release_100%_To_Producer_&_Schedule_Hub_Drop\" ] -> [ \"Producer_Anchor\" ] , [ \"IF_UNMET_AT_DEADLINE:Auto_Return_100%_To_Every_Member_Wallet\" ] -> [ \"Member_Wallets\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, join a neighborhood group-buying pool or farm-to-table cooperative bulk order at wholesale parity.",
+      "steps": [
+        "Browse open neighborhood pools (organic jasmine rice, Chon Buri wildflower honey, harbor seafood, or solar batteries) with wholesale unit pricing.",
+        "Pledge your units into non-custodial ETHOS-ESCROW; once the community target hits 100%, 100% of funds release directly to the producer—or auto-refund in full if the target isn't reached."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, launch a direct farm-to-table or cooperative bulk pool for our village.",
+      "steps": [
+        "Farmers, fishers, or neighborhood coordinators set the wholesale unit price, minimum target quantity, and step-free pickup hub.",
+        "Connects directly to ETHOS-INVENTORY low-stock reorders for local shops."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace high-markup wholesale distributors with direct ETHOS-COOP pools.",
+      "steps": [
+        "Eliminate 30%–50% distributor and supermarket supply-chain markups.",
+        "Every participant pays the exact same wholesale parity price."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% escrow auto-refund guarantees on EBNF-COOP-102.",
+      "steps": [
+        "ThresholdSettlementOrAutoRefund guarantees zero loss if a group order fails to meet its minimum batch size.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "coop_group_buy",
+    "local_currency": "THB",
+    "pools": [
+      {
+        "id": "COP-SAT-001",
+        "title": { "native": "กลุ่มซื้อข้าวหอมมะลิอินทรีย์ 100% ตรงจากชาวนาสุรินทร์ (ถุง 5 กก.)", "en": "Surin Organic Hom Mali Jasmine Rice Direct Farmer Pool (5 kg Bag)" },
+        "producer": "Surin Organic Rice Growers Co-op",
+        "pickup_hub": "Phlu Ta Luang Community Solar Hub (Sattahip)",
+        "wholesale_thb": 145,
+        "retail_ref_thb": 210,
+        "target_units": 50,
+        "pledged_units": 42,
+        "step_free_hub": true,
+        "easy_read": "🧠 Easy-Read: 5 kg organic rice bag for ฿145 (saves ฿65 vs supermarket). 42 of 50 bags pledged. Ramp access at pickup hub."
+      },
+      {
+        "id": "COP-SAT-002",
+        "title": { "native": "กลุ่มสั่งน้ำผึ้งป่าแท้และเกสรผึ้ง ตรงจากสวนชลบุรี (ขวด 1 กก.)", "en": "Chon Buri Raw Wildflower Honey 1 kg Bulk Apiary Pool" },
+        "producer": "Chon Buri Highlands Apiary Co-op",
+        "pickup_hub": "ETHOS Sovereign Market (Phlu Ta Luang)",
+        "wholesale_thb": 195,
+        "retail_ref_thb": 290,
+        "target_units": 30,
+        "pledged_units": 27,
+        "step_free_hub": true,
+        "easy_read": "🧠 Easy-Read: 1 kg pure honey jar for ฿195 (saves ฿95). 27 of 30 jars pledged. Flat wheelchair pickup."
+      },
+      {
+        "id": "COP-SAT-003",
+        "title": { "native": "กลุ่มซื้อชุดแบตเตอรี่โซลาร์ LiFePO4 12V ชุมชนสัตหีบ", "en": "Community Solar LiFePO4 12V 100Ah Battery Direct Factory Pool" },
+        "producer": "ASEAN Open-Grid Solar Cooperative",
+        "pickup_hub": "Sattahip Coastal Co-op Depot",
+        "wholesale_thb": 4400,
+        "retail_ref_thb": 6200,
+        "target_units": 15,
+        "pledged_units": 11,
+        "step_free_hub": true,
+        "easy_read": "🧠 Easy-Read: Solar backup battery for ฿4,400 (saves ฿1,800). 11 of 15 units pledged. Step-free loading bay."
+      }
+    ]
+  }
+}

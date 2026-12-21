@@ -1,0 +1,163 @@
+{
+  "id": "EBNF-MAP-127",
+  "module_num": 127,
+  "anchor": "0xMAP",
+  "name": "ETHOS-MAP",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 6 • Offline Vector Map, Universal Accessibility Router & 3-Word Pin Resolver",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.3.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Offline-capable open-commons geospatial vector map with universal disability accessibility: wheelchair/step-free routing, blind/low-vision spoken audio guidance and high-contrast mode, deaf/hard-of-hearing visual sign & alert banners, and easy-read cognitive pictogram mode—computed 100% in device RAM with zero GPS tracking.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดแผนที่ออฟไลน์ เส้นทางรถเข็นผู้พิการ เสียงนำทางสำหรับผู้พิการทางสายตา และโหมดอ่านง่ายโดยไม่ติดตามพิกัด",
+    "en": "ETHOS, open offline accessible map with wheelchair step-free routes, spoken blind guidance, visual deaf alerts, and easy-read mode.",
+    "pt": "ETHOS, abra o mapa acessível offline com rotas para cadeirantes, guia de voz, alertas visuais e modo leitura fácil.",
+    "es": "ETHOS, abre el mapa accesible sin conexión con rutas en silla de ruedas, guía por voz, alertas visuales y lectura fácil.",
+    "fr": "ETHOS, ouvre la carte accessible hors ligne avec itinéraires fauteuil roulant, guidage vocal, alertes visuelles et lecture facile.",
+    "de": "ETHOS, öffne die barrierefreie Offline-Karte mit Rollstuhlrouten, Sprachführung, visuellen Hinweisen und Leichter Sprache."
+  },
+  "frontend_ebnf": "(* Offline Vector Map & Universal Accessibility Layer: Wheelchair, Blind, Deaf & Easy-Read — HIL <= 64 KB *) ETHOS_Map_User_Frontend = [ \"DEVICE_ONLY_GPS:Compute_Routes_100%_In_Browser_RAM|SERVER_LOG:0_Bytes\" ] < \"<-\" > [ \"ACCESSIBILITY_MODES:Step_Free_Wheelchair(♿)|Spoken_Voice_&_High_Contrast(👁️)|Visual_Deaf_Alerts(👂)|Easy_Read_Pictograms(🧠)\" ] , [ \"LAYERS_&_3WORD:1:1_Cash_Out|Markets|Kitchens|Stays|Property|Solar_Water_Clinic|Hazards+3Word_Pin\" ] ;",
+  "backend_ebnf": "(* Content-Addressed Vector Tile Cache, Accessibility Attribute Filter & Zero-Surveillance Guard *) ETHOS_Map_Core_Backend = GenesisAttributionHeader_MP , ContentAddressedVectorTileCache , DeviceOnlyProximityAndRouteGuard , UniversalAccessibilityOverlay ; GenesisAttributionHeader_MP = [ \"MODULE:ETHOS-MAP|ANCHOR:0xMAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-DIRECTORY+ETHOS-RELAY+ETHOS-PSYCHE+ETHOS-VOICE|GPS_CLOUD_UPLOAD:BANNED\" ] ; ContentAddressedVectorTileCache = [ \"MAP_TILES:Open_Commons_Vector_Regions_Pinned_On_Arweave_&_ETHOS-RELAY\" ] < \"->\" > [ \"SERVE_OFFLINE:Zero_Cellular_Data_Required\" ] ; DeviceOnlyProximityAndRouteGuard = [ \"HARDWARE_GPS_OR_MANUAL_ORIGIN+Travel_Mode(Walk|StepFree_Wheelchair|Bike|Vehicle)\" ] < \"=>\" > [ \"LOCK_ON_DEVICE:Compute_Haversine_&_ETA_In_RAM_And_Block_Outbound_Telemetry\" ] ! ; UniversalAccessibilityOverlay = [ \"VENUE_ACCESS_TAGS:Wheelchair_Ramp|Accessible_WC|Tactile_Paving|Audio_Beacon|Visual_Text_Counter|Easy_Read_Summary\" ] < \"<-\" > [ \"RENDER_ADAPTIVE:ETHOS-PSYCHE_Edge_Mask_With_Zero_Medical_PII_Disclosure\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open offline accessible map with wheelchair step-free routes, spoken blind guidance, visual deaf alerts, and easy-read mode.",
+      "steps": [
+        "Select your accessibility preference at the top of the map: Wheelchair / Step-Free Only, Spoken Audio & High-Contrast (Blind / Low-Vision), Visual Alert Banner (Deaf / Hard-of-Hearing), or Easy-Read Simple Pictograms.",
+        "Zero disability or medical data is ever stored on-chain or sent to servers—all adaptations run locally in your browser."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, tag my shop or clinic with wheelchair ramp, accessible restroom, and visual counter support.",
+      "steps": [
+        "Venues declare physical and communication accessibility features directly in their directory pin.",
+        "Travelers and local residents filter immediately for verified step-free entrances and accessible restrooms."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, cache accessible offline vector map tiles onto our community ETHOS-RELAY hub.",
+      "steps": [
+        "Offline sector packs preserve full accessibility tags, tactile paving notes, and spoken route readouts without mobile data.",
+        "Zero proprietary mapping or accessibility plugin fees."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-PII accessibility mask invariants on EBNF-MAP-127.",
+      "steps": [
+        "Accessibility toggles execute strictly via ETHOS-PSYCHE edge masks without logging user disability profiles.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "geospatial_map",
+    "region_title": "Sattahip District, Bang Saray & Phlu Ta Luang Corridor (Chon Buri, Thailand)",
+    "pins": [
+      {
+        "id": "PIN-01",
+        "layer": "cash_out",
+        "title": { "native": "ตลาดชุมชนเอธอส พลูตาหลวง (จุดแลกเงินสด 1:1)", "en": "ETHOS Sovereign Market & 1:1 Cash-Out Node" },
+        "easy_read": "🏪 Food Shop & 💱 Swap Cash 1:1 — Flat entrance, wide aisles, voice & text counter.",
+        "coords_label": "Phlu Ta Luang Junction",
+        "three_words": "///market.mango.solar",
+        "distance_km": 0.6,
+        "step_free": true,
+        "accessible_wc": true,
+        "tactile_audio": true,
+        "visual_deaf_ready": true,
+        "x_pct": 30,
+        "y_pct": 42,
+        "cash_out_1_to_1": true,
+        "target_module": "EBNF-STORE-2929"
+      },
+      {
+        "id": "PIN-02",
+        "layer": "kitchen",
+        "title": { "native": "ครัวชายทะเลสัตหีบ (เมนู 2 ภาษา + แลกเงินสด 1:1)", "en": "Sattahip Coastal Kitchen & Café (1:1 Cash-Out)" },
+        "easy_read": "🍜 Restaurant & 💱 Swap Cash 1:1 — Ramp entrance, picture menu, table QR order.",
+        "coords_label": "Sattahip Beach Road",
+        "three_words": "///harbor.prawn.breeze",
+        "distance_km": 1.8,
+        "step_free": true,
+        "accessible_wc": true,
+        "tactile_audio": true,
+        "visual_deaf_ready": true,
+        "x_pct": 54,
+        "y_pct": 66,
+        "cash_out_1_to_1": true,
+        "target_module": "EBNF-MENU-104"
+      },
+      {
+        "id": "PIN-03",
+        "layer": "stay",
+        "title": { "native": "โรงแรมบูติกบางเสร่ ซีวิว", "en": "Bang Saray Seaview Boutique Hotel" },
+        "easy_read": "🏨 Hotel Rooms — Elevator & ground-floor step-free rooms, visual door alert.",
+        "coords_label": "Bang Saray Promenade",
+        "three_words": "///cove.palm.horizon",
+        "distance_km": 4.2,
+        "step_free": true,
+        "accessible_wc": true,
+        "tactile_audio": true,
+        "visual_deaf_ready": true,
+        "x_pct": 74,
+        "y_pct": 26,
+        "cash_out_1_to_1": false,
+        "target_module": "EBNF-STAY-123"
+      },
+      {
+        "id": "PIN-04",
+        "layer": "property",
+        "title": { "native": "บ้านเดี่ยวและอาคารพาณิชย์ให้เช่า พลูตาหลวง", "en": "Phlu Ta Luang Verified Homes & Shopfronts" },
+        "easy_read": "🏡 Single-Floor Homes & Shops — No stairs, wide doorways, 105% rent voucher OK.",
+        "coords_label": "Phlu Ta Luang South",
+        "three_words": "///garden.deed.orchard",
+        "distance_km": 1.1,
+        "step_free": true,
+        "accessible_wc": true,
+        "tactile_audio": false,
+        "visual_deaf_ready": true,
+        "x_pct": 22,
+        "y_pct": 68,
+        "cash_out_1_to_1": false,
+        "target_module": "EBNF-PROPERTY-121"
+      },
+      {
+        "id": "PIN-05",
+        "layer": "solar_water",
+        "title": { "native": "ศูนย์โซลาร์ไมโครกริด น้ำดื่มสะอาด และคลินิกชุมชน", "en": "Community Solar Microgrid, Clean Water & Clinic Hub" },
+        "easy_read": "☀️ Solar Power, 💧 Clean Water & 🏥 Free Clinic — Full wheelchair ramp & nurse support.",
+        "coords_label": "Phlu Ta Luang Central Hub",
+        "three_words": "///solar.water.clinic",
+        "distance_km": 0.9,
+        "step_free": true,
+        "accessible_wc": true,
+        "tactile_audio": true,
+        "visual_deaf_ready": true,
+        "x_pct": 44,
+        "y_pct": 32,
+        "cash_out_1_to_1": false,
+        "safe_haven": true,
+        "target_module": "EBNF-INVENTORY-098"
+      },
+      {
+        "id": "PIN-06",
+        "layer": "hazard",
+        "title": { "native": "แจ้งเตือน: น้ำท่วมขังชั่วคราวซอยชายหาด (ใช้เส้นทางเลี่ยง)", "en": "Alert: Temporary Monsoon Waterlogging on Beach Soi (Detour Active)" },
+        "easy_read": "⚠️ Water on Road — Not safe for wheelchairs or bikes. Use High Bridge detour.",
+        "coords_label": "South Coastal Access Road",
+        "three_words": "///detour.high.bridge",
+        "distance_km": 2.3,
+        "step_free": false,
+        "accessible_wc": false,
+        "tactile_audio": true,
+        "visual_deaf_ready": true,
+        "x_pct": 64,
+        "y_pct": 78,
+        "cash_out_1_to_1": false,
+        "target_module": "EBNF-MAP-127"
+      }
+    ]
+  }
+}

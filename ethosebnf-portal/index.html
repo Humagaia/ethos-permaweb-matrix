@@ -724,6 +724,9 @@ return [
       if (ui.app_type === "price_comparator") {
         return renderPriceComparatorApp(s);
       }
+      if (ui.app_type === "coop_group_buy") {
+        return renderCoopGroupBuyApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -914,6 +917,10 @@ return [
       }
       if (ui.app_type === "price_comparator") {
         initPriceComparatorApp(s);
+        return;
+      }
+      if (ui.app_type === "coop_group_buy") {
+        initCoopGroupBuyApp(s);
         return;
       }
       var items = ui.items || [];
@@ -3333,6 +3340,155 @@ renderMap();
       if (sSel) sSel.addEventListener("change", renderOffers);
 
       renderOffers();
+    }
+
+    function renderCoopGroupBuyApp(s) {
+      return [
+        '<div class="sf-shell" id="cop-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-INVENTORY-098" class="btn-small">📦 Shop Inventory</a>',
+        '<span class="badge-num" style="margin:0;">🤝 ETHOS-COOP • Wholesale Farm-to-Table Pools • 0.00% Middleman Cut</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#14532d 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🤝 Neighborhood Group-Buying &amp; Farm-to-Table Cooperative Pools</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Pool household and shop orders directly with farmers, fishers, and solar co-ops at wholesale parity—locked safely in <strong>ETHOS-ESCROW</strong> with automatic 100% refund if a pool threshold is not met.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-cop-wheelchair">♿ Step-Free Pickup Hubs Only</button>',
+        '<button type="button" class="sf-pill" id="btn-cop-blind">👁️ Blind: High-Contrast + Speak Progress</button>',
+        '<button type="button" class="sf-pill" id="btn-cop-deaf">👂 Deaf: Visual Milestone Alert</button>',
+        '<button type="button" class="sf-pill" id="btn-cop-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="cop-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+        '<div id="cop-pools-box" class="grid"></div>',
+        '<pre id="cop-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initCoopGroupBuyApp(s) {
+      var ui = s.ui_schema || {};
+      var pools = (ui.pools || []).map(function(p) { return Object.assign({}, p); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakPool(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("cop-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 CO-OP ESCROW MILESTONE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderPools() {
+        var rootEl = document.getElementById("cop-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var box = document.getElementById("cop-pools-box");
+        if (!box) return;
+        var shown = pools.filter(function(p) {
+          if (state.wheelchair && !p.step_free_hub) return false;
+          return true;
+        });
+
+        box.innerHTML = shown.map(function(p) {
+          var realIdx = pools.indexOf(p);
+          var pct = Math.min(100, Math.round((Number(p.pledged_units || 0) / Math.max(1, Number(p.target_units || 1))) * 100));
+          var ethosUnit = Math.round(Number(p.wholesale_thb || 0) / 0.44);
+          var saveThb = Math.max(0, Number(p.retail_ref_thb || 0) - Number(p.wholesale_thb || 0));
+          var cleared = Number(p.pledged_units || 0) >= Number(p.target_units || 1);
+
+          return [
+            '<div class="script-card"' + (cleared ? ' style="border:2px solid var(--primary);"' : '') + '>',
+            '<div class="badge-num">' + (cleared ? '🎉 GOAL REACHED (100%) • ' : '⏳ ' + pct + '% Pledged • ') + escapeHtml(p.producer) + '</div>',
+            '<h3>' + biText(p.title, true) + '</h3>',
+            '<p style="font-size:0.86rem;color:var(--muted);margin:0.2rem 0;">📍 <strong>Pickup Hub:</strong> ' + escapeHtml(p.pickup_hub) + ' • ' + (p.step_free_hub ? '♿ Step-Free Ramp Access' : '⚠️ Steps at Hub') + '</p>',
+            state.easy && p.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(p.easy_read) + '</p>' : '',
+            '<div style="background:#e2e8f0;height:10px;border-radius:999px;overflow:hidden;margin:0.55rem 0;"><div style="background:var(--primary);width:' + pct + '%;height:100%;"></div></div>',
+            '<div style="font-size:0.84rem;font-weight:700;margin-bottom:0.45rem;">Progress: ' + p.pledged_units + ' / ' + p.target_units + ' units locked in ETHOS-ESCROW</div>',
+            '<div class="highlight-box" style="margin:0.45rem 0;"><strong>Wholesale Pool Price:</strong> ฿' + Number(p.wholesale_thb).toFixed(2) + ' THB (' + ethosUnit + ' $ETHOS) • <strong>Saves ฿' + saveThb.toFixed(0) + '</strong> vs Supermarket</div>',
+            '<div class="cta-row">',
+            '<button type="button" class="btn btn-outline" data-cop-speak="' + realIdx + '">🔊 Speak Pool</button>',
+            '<button type="button" class="btn btn-accent" data-cop-pledge="' + realIdx + '">+ Pledge 1 Unit Escrow</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+
+        box.querySelectorAll("[data-cop-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = pools[Number(btn.getAttribute("data-cop-speak"))];
+            if (!p) return;
+            var tEn = (typeof p.title === "object" ? p.title.en : p.title) || p.id;
+            speakPool(tEn + ". Wholesale price " + p.wholesale_thb + " Thai Baht. " + p.pledged_units + " of " + p.target_units + " units pledged at " + p.pickup_hub + ".");
+          });
+        });
+
+        box.querySelectorAll("[data-cop-pledge]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var idx = Number(btn.getAttribute("data-cop-pledge"));
+            var p = pools[idx];
+            if (!p) return;
+            p.pledged_units += 1;
+            var cleared = p.pledged_units >= p.target_units;
+            var ethosUnit = Math.round(Number(p.wholesale_thb || 0) / 0.44);
+            var msg = cleared
+              ? "Pool Target 100% Cleared for " + (p.title.en || p.id) + "! Releasing 100% wholesale escrow to " + p.producer + "."
+              : "1 unit (" + ethosUnit + " $ETHOS) locked in non-custodial ETHOS-ESCROW (" + p.pledged_units + "/" + p.target_units + ").";
+            showBanner(msg);
+            if (state.blind) speakPool(msg);
+            var out = document.getElementById("cop-receipt-out");
+            if (out) {
+              out.style.display = "block";
+              out.textContent = [
+                "✅ ETHOS-COOP NON-CUSTODIAL GROUP ESCROW RECEIPT",
+                "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+                "Pool: " + (p.title.en || p.id) + " (" + p.producer + ")",
+                "Member Escrow Locked: " + ethosUnit + " $ETHOS (฿" + Number(p.wholesale_thb).toFixed(2) + " THB)",
+                "Pool Status: " + p.pledged_units + " / " + p.target_units + (cleared ? " — THRESHOLD MET (100% Released to Producer)" : " — Active (Auto-Refunds 100% if Unmet)"),
+                "Middleman / Distributor Cut: £0.00 (0.00%)",
+                "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+              ].join("\n");
+            }
+            renderPools();
+          });
+        });
+      }
+
+      function bindToggle(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          state[key] = !state[key];
+          b.classList.toggle("active", state[key]);
+          renderPools();
+        });
+      }
+
+      bindToggle("btn-cop-wheelchair", "wheelchair");
+      bindToggle("btn-cop-blind", "blind");
+      bindToggle("btn-cop-deaf", "deaf");
+      bindToggle("btn-cop-easy", "easy");
+
+      renderPools();
     }
 function renderContributePage(queryStr) {
       var amendId = "";

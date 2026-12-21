@@ -715,6 +715,9 @@ return [
       if (ui.app_type === "geospatial_map") {
         return renderGeospatialMapApp(s);
       }
+      if (ui.app_type === "ebnf_literacy_academy") {
+        return renderEbnfLiteracyApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -893,6 +896,10 @@ return [
       }
       if (ui.app_type === "geospatial_map") {
         initGeospatialMapApp(s);
+        return;
+      }
+      if (ui.app_type === "ebnf_literacy_academy") {
+        initEbnfLiteracyApp(s);
         return;
       }
       var items = ui.items || [];
@@ -2899,12 +2906,159 @@ if (a11yState.blind) speakText(msg);
 renderMap();
 });
 }
-var modeSel = document.getElementById("map-travel-mode");
-var wordIn = document.getElementById("map-3word-search");
-if (modeSel) modeSel.addEventListener("change", renderMap);
-if (wordIn) wordIn.addEventListener("input", renderMap);
-renderMap();
-}
+      var modeSel = document.getElementById("map-travel-mode");
+      var wordIn = document.getElementById("map-3word-search");
+      if (modeSel) modeSel.addEventListener("change", renderMap);
+      if (wordIn) wordIn.addEventListener("input", renderMap);
+
+      renderMap();
+    }
+
+    function renderEbnfLiteracyApp(s) {
+      return [
+        '<div class="sf-shell" id="lit-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/contribute" class="btn-small">✏️ Open 6-Gate Sandbox</a>',
+        '<span class="badge-num" style="margin:0;">🎓 ETHOS-LIT • Accessible EBNF Academy &amp; ECTSC Builder Certification</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🎓 Accessible EBNF Script Literacy &amp; .com Cloner Academy</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Learn to read, clone, and certify bounded <strong>64 KB EBNF scripts</strong>—designed for every learner with <strong>Easy-Read Pictograms</strong>, <strong>Spoken Blind Audio</strong>, <strong>Deaf Visual Captions</strong>, and <strong>Step-Free Local Hubs</strong>.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-lit-easy">🧠 Easy-Read Simple Mode</button>',
+        '<button type="button" class="sf-pill" id="btn-lit-blind">👁️ Blind: High-Contrast + Speak Lessons</button>',
+        '<button type="button" class="sf-pill" id="btn-lit-deaf">👂 Deaf: Visual Diagram Captions</button>',
+        '<button type="button" class="sf-pill" id="btn-lit-hubs">♿ Step-Free Local Learning Hubs</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="lit-hubs-panel" style="display:none;margin-bottom:1rem;"></div>',
+        '<div id="lit-lessons-box" class="grid"></div>',
+
+        '<div class="card" style="margin-top:1.25rem;border:2px solid var(--primary);">',
+        '<h2>🏆 Interactive 6-Gate Silicon Linter &amp; ECTSC Builder Certification Exam</h2>',
+        '<p>Test or edit the sample EBNF script below against all 6 deterministic safety gates to mint your verifiable Builder Certificate (Section 12.1.4 <code>Mirror_Shadow_Mentorship</code>):</p>',
+        '<textarea id="lit-exam-code" class="form-textarea" rows="4">My_Sattahip_Shop = [ "Creator:Charles_Fox_0x00-GENESIS-FOX|Shop:Coastal_Bakery|Lang:TH+EN|Fee:0.00%" ] < "->" > [ "Wallet:100%_Parity_Unfreezable" ] ;</textarea>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-lit-certify">✅ Run 6-Gate Linter &amp; Mint Builder Certificate</button>',
+        '<button type="button" class="btn btn-outline" id="btn-lit-speak-exam">🔊 Read Exam Instructions Aloud</button>',
+        '</div>',
+        '<pre id="lit-cert-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div></div></div>'
+      ].join("");
+    }
+
+    function initEbnfLiteracyApp(s) {
+      var ui = s.ui_schema || {};
+      var lessons = ui.lessons || [];
+      var hubs = ui.accessible_hubs || [];
+      var modeState = { easy: false, blind: false, deaf: false, showHubs: false };
+
+      function speakLesson(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function renderLessons() {
+        var rootEl = document.getElementById("lit-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (modeState.blind || modeState.easy) ? "1.08rem" : "";
+          rootEl.style.filter = modeState.blind ? "contrast(1.18)" : "";
+        }
+
+        var hubsBox = document.getElementById("lit-hubs-panel");
+        if (hubsBox) {
+          hubsBox.style.display = modeState.showHubs ? "block" : "none";
+          hubsBox.innerHTML = '<div class="card"><h3>♿ Step-Free &amp; Sensory-Accessible Community Learning Hubs</h3>' +
+            hubs.map(function(h) {
+              return '<div class="highlight-box" style="margin-bottom:0.5rem;"><strong>' + escapeHtml(h.name) + '</strong><br><span style="font-size:0.86rem;">♿ Step-Free Entrance • 🚻 Accessible WC • 👁️ Blind Audio Screen-Reader • 👂 Deaf Visual Caption Screen</span></div>';
+            }).join("") + '</div>';
+        }
+
+        var box = document.getElementById("lit-lessons-box");
+        if (!box) return;
+        box.innerHTML = lessons.map(function(ls, idx) {
+          var bodyText = modeState.easy ? (ls.easy_read_text || ls.standard_text) : ls.standard_text;
+          return [
+            '<div class="script-card">',
+            '<div class="badge-num">Step ' + ls.step_num + ' of ' + lessons.length + ' • Interactive EBNF Literacy</div>',
+            '<h3>' + biText(ls.title, true) + '</h3>',
+            '<p style="font-size:0.95rem;' + (modeState.easy ? 'background:#fef9c3;padding:0.55rem 0.7rem;border-radius:8px;font-weight:700;' : '') + '">' + escapeHtml(bodyText) + '</p>',
+            modeState.deaf && ls.visual_caption ? '<div class="highlight-box" style="border:2px solid #0f172a;background:#fef08a;color:#0f172a;font-weight:700;">' + escapeHtml(ls.visual_caption) + '</div>' : '',
+            '<pre class="ebnf-code" style="font-size:0.82rem;margin:0.5rem 0;">' + escapeHtml(ls.sample_ebnf || "") + '</pre>',
+            '<div class="cta-row"><button type="button" class="btn btn-outline" data-lit-speak="' + idx + '">🔊 Speak Lesson Aloud</button></div>',
+            '</div>'
+          ].join("");
+        }).join("");
+
+        box.querySelectorAll("[data-lit-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var ls = lessons[Number(btn.getAttribute("data-lit-speak"))];
+            if (!ls) return;
+            var titleEn = (typeof ls.title === "object" ? ls.title.en : ls.title) || "";
+            var textToRead = titleEn + ". " + (modeState.easy ? (ls.easy_read_text || ls.standard_text) : ls.standard_text);
+            speakLesson(textToRead);
+          });
+        });
+      }
+
+      function bindModeBtn(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          modeState[key] = !modeState[key];
+          b.classList.toggle("active", modeState[key]);
+          renderLessons();
+        });
+      }
+
+      bindModeBtn("btn-lit-easy", "easy");
+      bindModeBtn("btn-lit-blind", "blind");
+      bindModeBtn("btn-lit-deaf", "deaf");
+      bindModeBtn("btn-lit-hubs", "showHubs");
+
+      var speakExamBtn = document.getElementById("btn-lit-speak-exam");
+      if (speakExamBtn) {
+        speakExamBtn.addEventListener("click", function() {
+          speakLesson("6-Gate Silicon Linter Exam: Enter or review your EBNF script, ensure it includes 0x00-GENESIS-FOX attribution, has zero wallet freeze or personal ID fields, and press Run 6-Gate Linter to mint your Builder Certificate.");
+        });
+      }
+
+      var certBtn = document.getElementById("btn-lit-certify");
+      if (certBtn) {
+        certBtn.addEventListener("click", function() {
+          var codeVal = (document.getElementById("lit-exam-code") || {}).value || "";
+          var lintRes = lintEbnfScript(codeVal);
+          var out = document.getElementById("lit-cert-out");
+          if (!out) return;
+          out.style.display = "block";
+          if (!lintRes.passed) {
+            out.textContent = "❌ 6-GATE LINTER CHECK FAILED:\n" + lintRes.errors.join("\n");
+            if (modeState.blind) speakLesson("6-Gate Linter check failed. " + lintRes.errors.join(". "));
+            return;
+          }
+          var certSummary = [
+            "🏆 ETHOS-CERT ACCREDITED BUILDER CERTIFICATE MINTED (EBNF-LIT-101)",
+            "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+            "6-Gate Silicon Linter: PASSED (" + lintRes.bytes + " / 65,536 bytes)",
+            "Mentorship Governance (Section 12.1.4): Non-Extractive Mirror_Shadow_Mentorship Active",
+            "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+          ].join("\n");
+          out.textContent = certSummary;
+          if (modeState.blind) speakLesson("Congratulations! All 6 Silicon Linter gates passed. Your Accredited Builder Certificate has been minted.");
+        });
+      }
+
+      renderLessons();
+    }
 function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

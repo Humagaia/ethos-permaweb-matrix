@@ -1,0 +1,90 @@
+{
+  "id": "EBNF-LIT-101",
+  "module_num": 70,
+  "anchor": "0xLIT",
+  "name": "ETHOS-LIT",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 4 • Accessible EBNF Script Literacy, .com Cloner Training & Builder Certification (Depends on ETHOS-IVM, ETHOS-LEARN & ETHOS-CERT)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Interactive EBNF Script Literacy, Web2 .com Cloner Training, and Accredited Builder Certification portal (Section 12.1.4 ECTSC). Teaches everyday citizens, merchants, and students to author bounded 64 KB EBNF scripts in plain native language or Easy-Read pictograms, with full wheelchair-accessible local hubs, spoken blind audio lessons, and visual deaf sign/caption tracks.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดหลักสูตรการเขียนสคริปต์ EBNF แบบเข้าถึงได้ทุกคน รองรับเสียงบรรยาย คำบรรยายภาพ และโหมดอ่านง่าย",
+    "en": "ETHOS, open the accessible EBNF Script Literacy course with Easy-Read lessons, spoken audio, visual captions, and builder certification.",
+    "pt": "ETHOS, abra o curso acessível de Alfabetização em Scripts EBNF com leitura fácil, áudio, legendas visuais e certificação.",
+    "es": "ETHOS, abre el curso accesible de Alfabetización en Scripts EBNF con lectura fácil, audio, subtítulos visuales y certificación.",
+    "fr": "ETHOS, ouvre le cours accessible d'alphabétisation aux scripts EBNF avec lecture facile, audio, sous-titres visuels et certification.",
+    "de": "ETHOS, öffne den barrierefreien EBNF-Skript-Kurs mit Leichter Sprache, Sprachausgabe, visuellen Untertiteln und Zertifizierung."
+  },
+  "frontend_ebnf": "(* Accessible EBNF Literacy, .com Cloner Workshop & ECTSC Builder Certification — HIL <= 64 KB *) ETHOS_Lit_User_Frontend = [ \"LEARNING_ACCESS_MODE:Standard|Easy_Read_Pictograms(🧠)|Spoken_Blind_Audio(👁️)|Visual_Deaf_Captions(👂)|Step_Free_Hubs(♿)\" ] < \"<-\" > [ \"INTERACTIVE_LESSONS:1_Read_Shells_And_Ports|2_Clone_Web2_Store_To_Arweave|3_6Gate_Linter_&_Section_4.7_Royalties\" ] , [ \"CERTIFY_BUILDER:Pass_6Gate_Deterministic_Check->Mint_Soulbound_ETHOS-CERT_Credential\" ] ;",
+  "backend_ebnf": "(* Deterministic EBNF Sandboxed Curriculum, 6-Gate Linter & Non-Extractive ECTSC Mentorship *) ETHOS_Lit_Core_Backend = GenesisAttributionHeader_LT , AdaptiveAccessibilityCurriculum , SixGateLinterCertificationExam , NonExtractiveMentorshipRouter ; GenesisAttributionHeader_LT = [ \"MODULE:ETHOS-LIT|ANCHOR:0xLIT|CODE:EBNF-LIT-101|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-LEARN+ETHOS-CERT+ETHOS-PSYCHE|TUITION_LOCK:NONE\" ] ; AdaptiveAccessibilityCurriculum = [ \"LEARNER_PREF:Easy_Read|Audio_Narrated|Visual_Captioned|Step_Free_Local_Hub\" ] < \"->\" > [ \"DELIVER_MODULE:Localized_Bilingual_Lessons_With_Zero_Medical_PII_Storage\" ] ; SixGateLinterCertificationExam = [ \"SUBMISSION:Learner_Authored_64KB_EBNF_Container\" ] < \"<-\" > [ \"VERIFY_6_GATES:Syntax|64KB_Cap|Zero_Coercion|Zero_PII_TASK26|Bilingual_EN|Section_4.7_Attribution\" ] , [ \"ON_PASS:Emit_Verifiable_ETHOS-CERT_Builder_Credential\" ] -> [ \"Learner_Anchor\" ] ; NonExtractiveMentorshipRouter = [ \"TUTOR_TAG:Mirror_Shadow_Mentorship(Section_12.1.4)\" ] < \"=>\" > [ \"PROTECT_ORIGIN:Preserve_Student_Origin_Lineage_&_Pay_Tutor_From_20%_Incentives_Pool\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the accessible EBNF Script Literacy course with Easy-Read lessons, spoken audio, visual captions, and builder certification.",
+      "steps": [
+        "Choose your preferred learning track at the top: Easy-Read Simple Pictograms, Spoken Audio Lessons (Blind / Low-Vision), Visual Captioned Guide (Deaf / Hard-of-Hearing), or Step-Free Local Workshop Hubs.",
+        "Complete the 3 short interactive lessons and test a sample EBNF container against the 6-Gate Silicon Linter to earn your verifiable Builder Certificate."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, author a new community lesson or Easy-Read study guide inside ETHOS-LIT.",
+      "steps": [
+        "Accredited tutors and community builders can publish new bilingual lessons and Easy-Read study cards.",
+        "Section 12.1.4 Mirror_Shadow_Mentorship rewards tutors from the 20% Ecosystem Incentives Pool without ever overwriting a student's origin referral lineage."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, practice cloning a Web2 .com shop into a zero-fee Arweave container.",
+      "steps": [
+        "Lesson 2 walks step-by-step through converting a high-fee .com shop into a permanent EBNF-STORE-2929 JSON file.",
+        "Students can clone and customize any existing module safely in the browser sandbox."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 6-Gate Silicon Linter pass criteria on EBNF-LIT-101.",
+      "steps": [
+        "Every certified script must pass all 6 deterministic gates: Syntax, <= 64 KB stack, 0xHUMAN-PRIME anti-coercion, TASK-26 zero-PII, English traveler fallback, and Section 4.7 attribution.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "ebnf_literacy_academy",
+    "lessons": [
+      {
+        "id": "LES-01",
+        "step_num": 1,
+        "title": { "native": "บทที่ 1: รู้จักกล่องข้อมูล [...] พอร์ต <...> และสวิตช์ความปลอดภัย ! ^ v", "en": "Lesson 1: Reading Shells [...], Ports <...>, and Safety Modifiers ! ^ v" },
+        "standard_text": "Every ETHOS script is built from three visual blocks: [Shell Containers] hold bounded 64 KB state, <Vector Ports> move value or data between containers, and Circuit Modifiers (! Halt, ^ Scale Up, v Throttle Down) protect citizens automatically.",
+        "easy_read_text": "🧠 Easy-Read: [Box] holds your shop or money safely. <Arrow> sends money or messages. (!) stops bad rules immediately. No coding degree needed!",
+        "visual_caption": "👂 Visual Diagram Cue: [Sender Box] ---> <Direct Arrow> ---> [Shop Box] | [!] Red Shield Blocks Any Freeze",
+        "sample_ebnf": "Shop_Payment = [ \"Buyer_Wallet\" ] < \"->\" > [ \"Shop_Wallet|Fee:0.00%\" ] ;"
+      },
+      {
+        "id": "LES-02",
+        "step_num": 2,
+        "title": { "native": "บทที่ 2: การโคลนร้านค้า .com สู่ Arweave ไร้ค่าธรรมเนียมรายเดือน", "en": "Lesson 2: Cloning Any Web2 .com Shop Into a Zero-Fee Arweave Storefront" },
+        "standard_text": "Using the Clone .com tool inside EBNF-STORE-2929 or EBNF-MENU-104, any merchant can enter local currency prices (such as ฿ THB) paired with an English description, export a self-contained JSON file, and pin it permanently onto Arweave—eliminating Shopify, Wix, and 3% card fees forever.",
+        "easy_read_text": "🧠 Easy-Read: Type your shop name, item prices in local money, and English words. Click Export. Now your shop lives forever with zero monthly rent!",
+        "visual_caption": "👂 Visual Diagram Cue: Old .com Shop (Monthly Rent + 3% Card Tax) ===> [Clone .com Tool] ===> Permanent Arweave Shop (£0 Rent + 0% Card Fee)",
+        "sample_ebnf": "Local_Shop_Clone = [ \"Shop:Sattahip_Bakery|Currency:THB+EN\" ] < \"->\" > [ \"Settlement:100%_Parity_Zero_Card_Fee\" ] ;"
+      },
+      {
+        "id": "LES-03",
+        "step_num": 3,
+        "title": { "native": "บทที่ 3: กฎความปลอดภัย 6 ด่าน (6-Gate Linter) และค่าลิขสิทธิ์ผู้สร้าง Section 4.7", "en": "Lesson 3: Passing the 6-Gate Silicon Linter & Earning Section 4.7 Creator Royalties" },
+        "standard_text": "Before any script goes live, the 6-Gate Linter checks: (1) Valid EBNF syntax, (2) Size <= 64 KB, (3) Zero coercion/freeze tokens, (4) Zero raw PII (TASK-26), (5) English traveler description included, and (6) Section 4.7 creator attribution preserved so you earn ongoing micro-royalties whenever your script is used.",
+        "easy_read_text": "🧠 Easy-Read: 6 safety checks protect everyone: no huge files, no freezing money, no private ID leaks, English included for travelers, and your name stays attached so you get paid!",
+        "visual_caption": "👂 Visual Diagram Cue: Your Script ---> [Gate 1: Syntax] -> [Gate 2: 64KB] -> [Gate 3: No Freeze] -> [Gate 4: No PII] -> [Gate 5: English] -> [Gate 6: Creator Royalty] ---> CERTIFIED!",
+        "sample_ebnf": "Certified_Script = [ \"Creator:Your_Anchor_0x00-GENESIS-FOX|PII:NONE|FREEZE:BANNED\" ] < \"=>\" > [ \"Royalty_Stream:20%_Ecosystem_Incentives_Pool\" ] ;"
+      }
+    ],
+    "accessible_hubs": [
+      { "name": "Phlu Ta Luang Community Learning & Solar Hub (Sattahip)", "step_free": true, "accessible_wc": true, "blind_audio": true, "deaf_caption_screen": true },
+      { "name": "Sattahip Coastal Co-op & Digital Literacy Room", "step_free": true, "accessible_wc": true, "blind_audio": true, "deaf_caption_screen": true }
+    ]
+  }
+}

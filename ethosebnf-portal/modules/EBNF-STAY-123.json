@@ -1,0 +1,99 @@
+{
+  "id": "EBNF-STAY-123",
+  "module_num": 123,
+  "anchor": "0xSTAY",
+  "name": "ETHOS-STAY",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 • Zero-Fee Homestays, Boutique Hotels & Host Generator (Depends on ETHOS-BOOK, ETHOS-ESCROW & ETHOS-TRUST)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Direct peer-to-peer homestays, boutique hotels, villas, and rooms worldwide with £0.01 parity pricing, 0.00% OTA commissions, date-range availability, translated amenity tags, built-in host site generator, and escrow check-in release paying 100% directly to hosts.",
+  "native_language_triggers": {
+    "th": "ETHOS ค้นหาโฮมสเตย์หรือโรงแรมบูติกที่ว่าง จองตรงกับเจ้าของที่พัก ไม่มีค่าคอมมิชชั่น OTA",
+    "en": "ETHOS, search verified homestays and boutique hotels by check-in dates and guests with zero OTA fees.",
+    "pt": "ETHOS, pesquise pousadas e hotéis boutique verificados por datas e hóspedes com taxa zero.",
+    "es": "ETHOS, busca alojamientos y hoteles boutique verificados por fechas y huéspedes sin comisiones OTA.",
+    "fr": "ETHOS, recherche des hébergements et hôtels-boutiques vérifiés par dates et voyageurs sans commission.",
+    "de": "ETHOS, suche verifizierte Unterkünfte und Boutique-Hotels nach Reisedaten und Gästen ohne OTA-Gebühren."
+  },
+  "frontend_ebnf": "(* Zero-Commission Homestays, Boutique Hotels & Host Site Generator — HIL <= 64 KB *) ETHOS_Stay_User_Frontend = [ \"SEARCH_STAYS:CheckIn_CheckOut_Dates+Guests+Stay_Type(Homestay|Hotel|Villa|Eco)+Amenities\" ] < \"<-\" > [ \"VIEW_BILINGUAL:Local_Fiat_First+Traveler_Currency+0xTRUST_Verified_Guest_Reviews\" ] , [ \"HOST_GENERATOR:Create_Bilingual_Stay_Listing_With_0xCOMMONS_Or_Proprietary_Photos|OTA_FEE:0.00%\" ] < \"=>\" > [ \"BOOK_ESCROW:Lock_At_£0.01_Parity->Release_100%_To_Host_On_CheckIn_QR_Scan\" ] ;",
+  "backend_ebnf": "(* Global Accommodation Index, Date-Collision Lock & Check-In Escrow Releaser *) ETHOS_Stay_Core_Backend = GenesisAttributionHeader_ST , GlobalStayAvailabilityMatrix , HostStayGeneratorEngine , GuestStayEscrowCheckInGate ; GenesisAttributionHeader_ST = [ \"MODULE:ETHOS-STAY|ANCHOR:0xSTAY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-BOOK+ETHOS-ESCROW+ETHOS-TRUST+ETHOS-MAP|OTA_COMMISSION:0.00%\" ] ; GlobalStayAvailabilityMatrix = [ \"QUERY:Destination_Zone+CheckIn_CheckOut_Dates+Guest_Count+Amenity_Tags\" ] < \"<-\" > [ \"FILTER:Collision_Free_Calendar_Slots_Ranked_By_0xTRUST_Real_Stays\" ] ; HostStayGeneratorEngine = [ \"HOST_INPUT:Stay_Type+Nightly_Local_Fiat+Amenities+Photos(0xCOMMONS|PROPRIETARY)\" ] < \"->\" > [ \"COMPILE_CONTAINER:Generate_Bilingual_Arweave_Stay_Listing_With_Section_4.7_Lock\" ] ; GuestStayEscrowCheckInGate = [ \"RESERVATION:Lock_Total_Nights_In_ETHOS-ESCROW_At_£0.01_Parity\" ] < \"=>\" > [ \"ON_ARRIVAL_QR_SCAN(0xSCAN):Release_100%_To_Host_&_Unlock_0xTRUST_Review_Right\" ] -> [ \"Host_Wallet_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, search verified homestays and boutique hotels by check-in dates and guests with zero OTA fees.",
+      "steps": [
+        "Select check-in/check-out dates, number of guests, stay category, and amenities (Wi-Fi, Solar Power, Pool, Breakfast, Free Cancellation).",
+        "Lock your stay in non-custodial ETHOS-ESCROW at exact £0.01 parity; 100% of the rate releases to the host upon arrival QR check-in."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, list my homestay or boutique hotel room directly on ETHOS-STAY with zero commission.",
+      "steps": [
+        "Click '+ List Stay / Generate Host Site', enter your nightly local currency rate, amenities, and English description.",
+        "Eliminate 15%–25% Booking.com / Airbnb commissions permanently."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, migrate our hotel or guesthouse booking page onto Arweave.",
+      "steps": [
+        "Export your standalone stay listing JSON and link your permanent .ethos handle.",
+        "Travelers worldwide view prices in both your local currency and their own home currency automatically."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, update seasonal nightly rates or blocked calendar dates on my ETHOS-STAY listing.",
+      "steps": [
+        "Only the host's hardware enclave key can update rates or availability windows.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "stay_hospitality",
+    "local_currency": "THB",
+    "stays": [
+      {
+        "id": "STY-SAT-001",
+        "stay_type": "Boutique Homestay",
+        "max_guests": 4,
+        "zone": "Sattahip Bay / Phlu Ta Luang (600m to Beach)",
+        "title": { "native": "บ้านสวนริมอ่าวสัตหีบ โฮมสเตย์", "en": "Sattahip Bay Garden Homestay (2-Room Suite)", "pt": "Pousada Jardim Baía de Sattahip (Suíte 2 Quartos)" },
+        "description": { "native": "โฮมสเตย์บรรยากาศอบอุ่นท่ามกลางสวนมะพร้าว อาหารเช้าพื้นบ้านสดใหม่ ไฟฟ้าโซลาร์เซลล์และ Wi-Fi ความเร็วสูง", "en": "Peaceful coconut-garden homestay with fresh local breakfast, solar backup power, and high-speed fiber Wi-Fi.", "pt": "Pousada tranquila em jardim de coqueiros com café da manhã local fresco, energia solar e Wi-Fi rápido." },
+        "photo_url": "https://unsplash.com",
+        "amenities": ["wifi", "solar_power", "breakfast", "ac", "free_cancellation"],
+        "nightly_thb": 1100,
+        "price_currency": "THB",
+        "trust_score": "100% Verified (84 Real Stays)"
+      },
+      {
+        "id": "STY-SAT-002",
+        "stay_type": "Boutique Hotel",
+        "max_guests": 2,
+        "zone": "Bang Saray Coastal Promenade (150m to Sea)",
+        "title": { "native": "โรงแรมบูติกบางเสร่ ซีวิว", "en": "Bang Saray Seaview Boutique Hotel (King Balcony)", "pt": "Hotel Boutique Bang Saray Vista Mar (Varanda King)" },
+        "description": { "native": "ห้องพักวิวทะเลพร้อมระเบียงส่วนตัว สระว่ายน้ำระบบเกลือ จองตรงกับโรงแรมราคาสุทธิไม่มีค่าธรรมเนียม OTA", "en": "Ocean-breeze king room with private balcony and saltwater pool—direct hotel parity rate with zero OTA markups.", "pt": "Quarto king com brisa do mar, varanda privativa e piscina de água salgada—tarifa direta sem taxas OTA." },
+        "photo_url": "https://unsplash.com",
+        "amenities": ["wifi", "pool", "ac", "breakfast", "free_cancellation"],
+        "nightly_thb": 1760,
+        "price_currency": "THB",
+        "trust_score": "100% Verified (215 Real Stays)"
+      },
+      {
+        "id": "STY-SAT-003",
+        "stay_type": "Eco-Orchard Villa",
+        "max_guests": 6,
+        "zone": "Khao Chi Chan Valley, Sattahip",
+        "title": { "native": "วิลล่าสวนผลไม้เขาชีจรรย์ (พักได้ 6 ท่าน)", "en": "Khao Chi Chan Organic Orchard Villa (Up to 6 Guests)", "pt": "Vila Pomar Orgânico Khao Chi Chan (Até 6 Hóspedes)" },
+        "description": { "native": "วิลล่าส่วนตัวกลางสวนผลไม้ออร์แกนิก ครัวครบครัน เหมาะสำหรับครอบครัวหรือกลุ่มเพื่อนทำงานทางไกล", "en": "Private solar-powered villa set inside an organic fruit orchard with full kitchen—ideal for families and remote teams.", "pt": "Vila privativa movida a energia solar em pomar orgânico com cozinha completa—ideal para famílias." },
+        "photo_url": "https://unsplash.com",
+        "amenities": ["wifi", "solar_power", "kitchen", "ac", "free_cancellation"],
+        "nightly_thb": 2640,
+        "price_currency": "THB",
+        "trust_score": "100% Verified (53 Real Stays)"
+      }
+    ]
+  }
+}

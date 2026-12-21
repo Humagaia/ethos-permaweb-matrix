@@ -1,0 +1,136 @@
+{
+  "id": "EBNF-PROPERTY-121",
+  "module_num": 121,
+  "anchor": "0xPROPERTY",
+  "name": "ETHOS-PROPERTY",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 • Comprehensive P2P Real Estate & Commercial Generator (Depends on ETHOS-HABITAT, ETHOS-ESCROW & ETHOS-SIGN)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Comprehensive peer-to-peer residential, commercial, and land portal and listing generator combining global property features (beds/baths/area filters, photo galleries, floorplans, transit proximity, and instant parity calculators) with ETHOS-HABITAT deed verification, zero estate-agent fees, ETHOS-ESCROW deposits, and 105% ETHOS-VOUCHER rent acceptance.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดพอร์ทัลอสังหาริมทรัพย์ P2P ค้นหาหรือลงประกาศบ้าน ร้านค้า และที่ดินโดยตรงจากเจ้าของ ไม่มีค่านายหน้า",
+    "en": "ETHOS, open the peer-to-peer property portal and generator to search or list homes, shops, and land with zero agent fees.",
+    "pt": "ETHOS, abra o portal e gerador imobiliário P2P para buscar ou anunciar casas, lojas e terrenos sem corretagem.",
+    "es": "ETHOS, abre el portal y generador inmobiliario P2P para buscar o publicar casas, locales y terrenos sin comisiones.",
+    "fr": "ETHOS, ouvre le portail et générateur immobilier P2P pour rechercher ou publier des biens sans frais d'agence.",
+    "de": "ETHOS, öffne das P2P-Immobilienportal und den Generator für Häuser, Läden und Grundstücke ohne Maklergebühren."
+  },
+  "frontend_ebnf": "(* Comprehensive P2P Property Portal & Owner Listing Generator — HIL <= 64 KB *) ETHOS_Property_User_Frontend = [ \"SEARCH_FILTER:Mode(Rent|Buy|Commercial|Land)+Beds+Area_m2+Furnishing+Solar_Ready+105%_Voucher\" ] < \"<-\" > [ \"VIEW_GALLERY_&_FLOORPLAN:Verified_0xVERACITY_Photos+Coarse_0xMAP_Zone+Parity_Calculator\" ] , [ \"OWNER_GENERATOR:Create_Bilingual_Listing_From_ETHOS-HABITAT_Deed|AGENT_FEES:0.00%\" ] < \"=>\" > [ \"CO_SIGN_&_ESCROW:ETHOS-SIGN_Contract+ETHOS-ESCROW_Bond+105%_Voucher_Rent\" ] ;",
+  "backend_ebnf": "(* Title-Verified P2P Real Estate Generator, Floorplan Vault & Escrow Settler *) ETHOS_Property_Core_Backend = GenesisAttributionHeader_PR2 , HabitatTitleVerificationGate , BilingualPropertyGeneratorEngine , SignedLeaseAndEscrowDepositLocker , AtomicDeedAndRentSettler ; GenesisAttributionHeader_PR2 = [ \"MODULE:ETHOS-PROPERTY|ANCHOR:0xPROPERTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-HABITAT+ETHOS-ESCROW+ETHOS-SIGN+ETHOS-MAP|BROKER_FEES:0.00%\" ] ; HabitatTitleVerificationGate = [ \"LISTING_REQUEST:Parcel_ID+Seller_Or_Landlord_Anchor\" ] < \"<-\" > [ \"VERIFY_OWNERSHIP:Confirm_Active_Unencumbered_Title_In_ETHOS-HABITAT\" ] ! ; BilingualPropertyGeneratorEngine = [ \"OWNER_INPUT:Property_Type+Specs(Beds,Baths,Area_m2)+Photos+Floorplan+Local_Fiat_Price\" ] < \"->\" > [ \"COMPILE_CONTAINER:Generate_Bilingual_Arweave_Property_Block_With_Section_4.7_Lock\" ] ; SignedLeaseAndEscrowDepositLocker = [ \"EXECUTED_AGREEMENT:ETHOS-SIGN_Multi_Party_Lease_Or_Sale_Contract\" ] < \"->\" > [ \"LOCK_FUNDS:ETHOS-ESCROW_Container_For_Purchase_Principal_Or_Bond\" ] ; AtomicDeedAndRentSettler = [ \"ON_SALE_COMPLETION:Release_100%_To_Seller_&_Update_ETHOS-HABITAT_Owner\" ] < \"=>\" > [ \"ON_MONTHLY_RENT:Accept_ETHOS-ASSET-FLOW_Or_105%_ETHOS-VOUCHER_Credit\" ] -> [ \"Landlord_Wallet_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the peer-to-peer property portal and generator to search or list homes, shops, and land with zero agent fees.",
+      "steps": [
+        "Filter listings by transaction type (Rent, Buy, Commercial Shop, Land), minimum bedrooms, furnishing, solar readiness, or 105% rent voucher acceptance.",
+        "Inspect verified ETHOS-HABITAT deeds, photo galleries, floorplan schematics, and transit proximity before co-signing a lease or purchase escrow."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, generate a bilingual peer-to-peer property listing from my ETHOS-HABITAT deed.",
+      "steps": [
+        "Click '+ List Property / Generate P2P Site' inside the portal, enter your deed hash, specs (beds, baths, m²), local currency price, and English description.",
+        "Export the standalone property JSON directly to Arweave with zero listing or agent commissions."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, clone my existing real-estate listing onto Arweave and retire agency portal fees.",
+      "steps": [
+        "Import your existing property specs and photos into the P2P Property Generator to eliminate 1-month letting fees and 3%–5% sales commissions.",
+        "Share your permanent ETHOS-LINK or QR code directly with tenants and buyers."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, update rent, availability, or floorplan attachments on my ETHOS-PROPERTY listing.",
+      "steps": [
+        "Only the verified ETHOS-HABITAT owner enclave can modify listing terms or availability status.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "property_portal",
+    "local_currency": "THB",
+    "listings": [
+      {
+        "id": "PRP-SAT-001",
+        "mode": "RENT",
+        "property_type": "Detached House",
+        "beds": 2,
+        "baths": 2,
+        "area_sqm": 115,
+        "furnishing": "Fully Furnished",
+        "solar_ready": true,
+        "zone": "Phlu Ta Luang, Sattahip (0.9 km to Market & Rail)",
+        "title": { "native": "บ้านเดี่ยวสวนร่มรื่น พลูตาหลวง สัตหีบ (2 ห้องนอน)", "en": "Garden Detached Home — Phlu Ta Luang, Sattahip (2 Bed / 2 Bath)", "pt": "Casa com Jardim — Phlu Ta Luang, Sattahip (2 Quartos)" },
+        "description": { "native": "บ้านเดี่ยวพร้อมสวนส่วนตัว ใกล้ตลาดพลูตาหลวง ไฟฟ้าโซลาร์เซลล์และน้ำประปาพร้อม เอกสารสิทธิ์ ETHOS-HABITAT ตรวจสอบแล้ว", "en": "Quiet detached home with private garden near Phlu Ta Luang Market, solar-ready power, verified ETHOS-HABITAT deed.", "pt": "Casa tranquila com jardim privativo perto do Mercado Phlu Ta Luang, escritura ETHOS-HABITAT verificada." },
+        "photo_url": "https://unsplash.com",
+        "floorplan_note": "Single-Story Open Plan • 2 Bedrooms • 2 En-Suite Baths • Covered Terrace & Carport (115 m²)",
+        "habitat_deed": "0xHABITAT_TH_CHON_8841",
+        "monthly_or_price_thb": 8800,
+        "deposit_thb": 8800,
+        "accepts_105_voucher": true
+      },
+      {
+        "id": "PRP-SAT-002",
+        "mode": "COMMERCIAL_LEASE",
+        "property_type": "Commercial Shopfront",
+        "beds": 0,
+        "baths": 1,
+        "area_sqm": 85,
+        "furnishing": "Commercial Fit-Out",
+        "solar_ready": true,
+        "zone": "Sattahip Coastal Road (300m to Pier & Beach)",
+        "title": { "native": "อาคารพาณิชย์ทำเลค้าขาย ใกล้ชายหาดสัตหีบ", "en": "Ground-Floor Commercial Shopfront — Near Sattahip Beach (85 m²)", "pt": "Loja Comercial Térrea — Perto da Praia de Sattahip" },
+        "description": { "native": "พื้นที่หน้าร้านเหมาะสำหรับคาเฟ่หรือร้านค้าชุมชน ติดตั้งระบบ EBNF-STORE-2929 และโซลาร์เซลล์พร้อมเปิดกิจการทันที", "en": "Street-level commercial unit ideal for café or neighborhood market, pre-wired for EBNF-STORE-2929 POS and solar mesh.", "pt": "Loja térrea ideal para café ou mercado comunitário, pronta para EBNF-STORE-2929 e malha solar." },
+        "photo_url": "https://unsplash.com",
+        "floorplan_note": "Wide Street Frontage (6m) • Main Retail/Café Floor (60 m²) • Prep Kitchen & Storage (25 m²)",
+        "habitat_deed": "0xHABITAT_TH_CHON_9104",
+        "monthly_or_price_thb": 13200,
+        "deposit_thb": 13200,
+        "accepts_105_voucher": true
+      },
+      {
+        "id": "PRP-SAT-003",
+        "mode": "SALE",
+        "property_type": "Coastal Cottage & Orchard",
+        "beds": 3,
+        "baths": 2,
+        "area_sqm": 160,
+        "furnishing": "Part Furnished",
+        "solar_ready": true,
+        "zone": "Bang Saray, Sattahip (1.5 km to Beach)",
+        "title": { "native": "ที่ดินพร้อมบ้านพักอาศัย บางเสร่ สัตหีบ (โฉนดตรวจสอบแล้ว)", "en": "Freehold Coastal Cottage & Orchard — Bang Saray, Sattahip (3 Bed)", "pt": "Casa Costeira e Pomar — Bang Saray, Sattahip (3 Quartos)" },
+        "description": { "native": "ขายตรงจากเจ้าของไม่ผ่านนายหน้า โอนกรรมสิทธิ์ผ่านสัญญาอัจฉริยะ ETHOS-SIGN และ ETHOS-ESCROW ปลอดภัย 100%", "en": "Direct owner sale with zero agent commission; atomic deed transfer via ETHOS-SIGN and ETHOS-ESCROW.", "pt": "Venda direta pelo proprietário sem comissão de corretor; transferência atômica via ETHOS-SIGN e ETHOS-ESCROW." },
+        "photo_url": "https://unsplash.com",
+        "floorplan_note": "Two-Story Villa + 400 m² Tropical Fruit Garden • 3 Beds • 2 Baths • Rooftop Solar Array",
+        "habitat_deed": "0xHABITAT_TH_CHON_7720",
+        "monthly_or_price_thb": 1760000,
+        "deposit_thb": 88000,
+        "accepts_105_voucher": false
+      },
+      {
+        "id": "PRP-SAT-004",
+        "mode": "LAND",
+        "property_type": "Agricultural & Solar Land Plot",
+        "beds": 0,
+        "baths": 0,
+        "area_sqm": 1600,
+        "furnishing": "Unimproved Land",
+        "solar_ready": true,
+        "zone": "Khao Chi Chan / Sattahip Corridor",
+        "title": { "native": "ที่ดินเปล่า 1 ไร่ เหมาะทำเกษตรอินทรีย์และโซลาร์ฟาร์มชุมชน", "en": "1-Rai (1,600 m²) Organic Farm & Community Solar Plot — Sattahip", "pt": "Terreno de 1.600 m² para Agricultura Orgânica e Solar — Sattahip" },
+        "description": { "native": "ที่ดินโฉนดครุฑแดงพร้อมแหล่งน้ำธรรมชาติ เหมาะสำหรับ ETHOS-GRID และเกษตรกรรมยั่งยืน ขายตรงไม่ผ่านนายหน้า", "en": "Clean freehold title with natural water access, ideal for ETHOS-GRID microgrid or permaculture—direct owner sale.", "pt": "Escritura limpa com acesso a água natural, ideal para microrrede ETHOS-GRID ou permacultura." },
+"photo_url": "unsplash.com",
+"floorplan_note": "40m x 40m Square Parcel • Road Frontage • Adjacent to Community Water & Solar Mesh",
+"habitat_deed": "0xHABITAT_TH_CHON_6509",
+"monthly_or_price_thb": 950000,
+"deposit_thb": 47500,
+"accepts_105_voucher": false
+}
+]
+}
+}

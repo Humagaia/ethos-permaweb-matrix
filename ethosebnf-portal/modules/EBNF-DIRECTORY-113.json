@@ -1,0 +1,103 @@
+{
+  "id": "EBNF-DIRECTORY-113",
+  "module_num": 113,
+  "anchor": "0xDIRECTORY",
+  "name": "ETHOS-DIRECTORY",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Ad-Free Verified Business & Cash-Out Directory (Depends on ETHOS-TRUST, ETHOS-MAP & ETHOS-SEARCH)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Ad-free local and global business, clinic, tradesperson, and 1:1 Merchant-Anchor cash-out directory ranked strictly by real ETHOS-TRUST transaction proofs and proximity—eliminating Google Business / Yelp paid ad rankings, SEO extortion, and unverified astroturf reviews.",
+  "native_language_triggers": {
+    "th": "ETHOS ค้นหาร้านค้า ร้านอาหาร คลินิก ช่างฝีมือ และจุดแลกเงินสด 1:1 ใกล้ฉัน โดยไม่มีโฆษณา",
+    "en": "ETHOS, search verified local shops, clinics, tradespeople, and 1:1 cash-out points ranked by real trade proof.",
+    "pt": "ETHOS, pesquise lojas, clínicas, prestadores de serviço e pontos de saque 1:1 verificados sem anúncios.",
+    "es": "ETHOS, busca tiendas, clínicas, profesionales y puntos de retiro 1:1 verificados sin anuncios.",
+    "fr": "ETHOS, recherche des boutiques, cliniques, artisans et points de retrait 1:1 vérifiés sans publicité.",
+    "de": "ETHOS, suche verifizierte Läden, Kliniken, Handwerker und 1:1-Auszahlungspunkte ohne Werbung."
+  },
+  "frontend_ebnf": "(* Ad-Free Verified Business, Clinic & 1:1 Cash-Out Directory — HIL <= 64 KB *) ETHOS_Directory_User_Frontend = [ \"SEARCH_LOCAL:Filter_By_Trade(Market|Kitchen|Clinic|Repair|Stay|1:1_Cash_Out)+Zone\" ] < \"<-\" > [ \"RANK_PROOF:Sorted_By_ETHOS-TRUST_Verified_Transactions_&_Proximity|PAID_ADS:0.00%\" ] , [ \"DIRECT_LAUNCH:Open_Venue_Storefront_Menu_Or_Booking_Screen_In_One_Tap\" ] ;",
+  "backend_ebnf": "(* Transaction-Proof Business Indexer & Zero-Ad Ranking Engine *) ETHOS_Directory_Core_Backend = GenesisAttributionHeader_DR , VerifiedTradeEntityIndexer , TransactionGatedTrustRanker , MerchantCashOutNodeFilter ; GenesisAttributionHeader_DR = [ \"MODULE:ETHOS-DIRECTORY|ANCHOR:0xDIRECTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-TRUST+ETHOS-MAP+ETHOS-SEARCH|PAID_PLACEMENTS:BANNED\" ] ; VerifiedTradeEntityIndexer = [ \"ENTITY_RECORD:ETHOS-NAME_Handle+Category+Coarse_0xMAP_Zone+Target_Module\" ] < \"->\" > [ \"INDEX_TAGS:Bilingual_Keywords_Committed_Via_ETHOS-BUNDLE\" ] ; TransactionGatedTrustRanker = [ \"QUERY:Category+Neighborhood_Radius\" ] < \"<-\" > [ \"SORT:Verified_0xTRUST_Completed_Tx_Count_&_1:1_Parity_Compliance\" ] ! ; MerchantCashOutNodeFilter = [ \"FILTER_FLAG:1:1_Cash_Out_Active(ETHOS-ERASER)\" ] < \"=>\" > [ \"HIGHLIGHT:Verified_Cash_Swap_Shops_With_Zero_Off_Parity_Violations\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, search verified local shops, clinics, tradespeople, and 1:1 cash-out points ranked by real trade proof.",
+      "steps": [
+        "Filter by category (Markets & Grocers, Kitchens & Cafés, 1:1 Cash-Out Shops, Stays & Property, Clinics & Repair) or type a neighborhood name.",
+        "Every listing is ranked strictly by verified completed transactions (0xTRUST) and proximity—never by paid ads."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, list my shop, clinic, or trade service in ETHOS-DIRECTORY for free.",
+      "steps": [
+        "Claim your permanent .ethos handle via ETHOS-NAME and publish your ETHOS-STORE or ETHOS-MENU module.",
+        "Your business appears automatically in ETHOS-DIRECTORY with zero listing fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace paid directory ads with real 0xTRUST transaction reputation.",
+      "steps": [
+        "Only customers with a settled cryptographic receipt can leave a review or trust rating.",
+        "This eliminates fake competitor reviews and paid directory extortion."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 1:1 cash-out node badge status on my ETHOS-DIRECTORY listing.",
+      "steps": [
+        "Shops honoring exact £0.01 parity swaps display the Verified 1:1 Cash-Out Node badge.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "business_directory",
+    "entries": [
+      {
+        "id": "DIR-SAT-001",
+        "category": "Market & 1:1 Cash-Out",
+        "handle": "sattahip.market.ethos",
+        "name": { "native": "ตลาดชุมชนเอธอส สัตหีบ", "en": "ETHOS Sovereign Market & Goods" },
+        "zone": "Phlu Ta Luang, Sattahip, Chon Buri",
+        "cash_out_1_to_1": true,
+        "verified_tx": 318,
+        "parity_score": "100.0% Par",
+        "target_module": "EBNF-STORE-2929"
+      },
+      {
+        "id": "DIR-SAT-002",
+        "category": "Kitchen & Café",
+        "handle": "sattahipkitchen.ethos",
+        "name": { "native": "ครัวชายทะเลสัตหีบ", "en": "Sattahip Coastal Kitchen & Café" },
+        "zone": "Sattahip Beach Road, Chon Buri",
+        "cash_out_1_to_1": true,
+        "verified_tx": 142,
+        "parity_score": "100.0% Par",
+        "target_module": "EBNF-MENU-104"
+      },
+      {
+        "id": "DIR-SAT-003",
+        "category": "Homestay & Hotel",
+        "handle": "bangsaraystay.ethos",
+        "name": { "native": "โรงแรมบูติกบางเสร่ ซีวิว", "en": "Bang Saray Seaview Boutique Hotel" },
+        "zone": "Bang Saray Promenade, Sattahip",
+        "cash_out_1_to_1": false,
+        "verified_tx": 215,
+        "parity_score": "100.0% Par",
+        "target_module": "EBNF-STAY-123"
+      },
+      {
+        "id": "DIR-SAT-004",
+        "category": "Property & Leases",
+        "handle": "sattahiphomes.ethos",
+        "name": { "native": "พอร์ทัลบ้านและร้านค้าให้เช่า สัตหีบ", "en": "Sattahip Direct Owner Homes & Shopfronts" },
+        "zone": "Phlu Ta Luang & Sattahip District",
+        "cash_out_1_to_1": false,
+        "verified_tx": 64,
+        "parity_score": "100.0% Par",
+        "target_module": "EBNF-PROPERTY-121"
+      }
+    ]
+  }
+}

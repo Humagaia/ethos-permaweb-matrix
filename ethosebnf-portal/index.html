@@ -2251,7 +2251,7 @@ out.textContent = [
 "Property: " + (it.title.en || it.id) + " (ETHOS-HABITAT Deed: " + it.habitat_deed + ")",
 "Specs: " + (it.area_sqm || 0) + " m² | Zone: " + (it.zone || "Verified Parcel"),
 "Settlement Mode: " + (useVoucher ? "ETHOS-VOUCHER 105% Subsistence Rent Credit" : "ETHOS-SIGN + ETHOS-ESCROW Direct Parity"),
-"Tenant / Buyer Paid: " + baseEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(it.monthly_or_price_thb, curCode) + ")",
+"Tenant / Buyer Paid: " + baseEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(it.monthly_or_price_thb, curObj) + ")",
 "Landlord / Seller Settled: " + landlordCredited.toLocaleString() + " $ETHOS | Estate-Agent Commission: £0.00 (0.00%)",
 "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
 ].join("\n");

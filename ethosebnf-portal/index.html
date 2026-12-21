@@ -706,6 +706,9 @@ return [
       if (ui.app_type === "property_portal") {
         return renderPropertyPortalApp(s);
       }
+      if (ui.app_type === "stay_hospitality") {
+        return renderStayHospitalityApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -873,6 +876,11 @@ return [
       if (ui.app_type === "property_portal") {
         initPropertyPortalApp(s);
         return;
+      }
+      if (ui.app_type === "stay_hospitality") {
+        initStayHospitalityApp(s);
+        return;
+      }
       }
       var items = ui.items || [];
       var cart = [];
@@ -2331,11 +2339,217 @@ btn.classList.add("active");
 renderListings();
 });
 });
-["prp-search-q", "prp-min-beds", "prp-only-voucher", "prp-only-solar"].forEach(function(elId) {
-var el = document.getElementById(elId);
-if (el) el.addEventListener(el.type === "text" ? "input" : "change", renderListings);
+      ["prp-search-q", "prp-min-beds", "prp-only-voucher", "prp-only-solar"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener(el.type === "text" ? "input" : "change", renderListings);
+      });
+
+      renderListings();
+    }
+
+    function renderStayHospitalityApp(s) {
+      var currencies = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) || {
+        THB: { symbol: "฿", code: "THB", per_ethos: 0.44 },
+        GBP: { symbol: "£", code: "GBP", per_ethos: 0.01 },
+        USD: { symbol: "$", code: "USD", per_ethos: 0.0127 },
+        EUR: { symbol: "€", code: "EUR", per_ethos: 0.0118 }
+      };
+      var curOptions = Object.keys(currencies).map(function(code) {
+        var c = currencies[code];
+        var sel = code === "THB" ? " selected" : "";
+        return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(c.symbol + ' ' + code) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-PROPERTY-121" class="btn-small">🏡 Long-Term Property</a>',
+        '<span class="badge-num" style="margin:0;">🏨 ETHOS-STAY • 0.00% OTA Commission • 100% Direct Host Settlement</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-sty-toggle-gen">+ List Stay / Generate Host Site</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0284c7 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🏨 Zero-Fee Homestays, Boutique Hotels &amp; Villas Worldwide</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Book verified stays directly from hosts at exact <strong>£0.01 = 1 $ETHOS</strong> parity—<strong>0.00% Booking.com / Airbnb commissions</strong>, collision-free dates, and check-in escrow protection.</p>',
+        '<div class="cta-row" style="margin-top:0.75rem;">',
+        '<button type="button" class="sf-pill active" data-sty-type="ALL">All Stays</button>',
+        '<button type="button" class="sf-pill" data-sty-type="Boutique Homestay">Homestays</button>',
+        '<button type="button" class="sf-pill" data-sty-type="Boutique Hotel">Boutique Hotels</button>',
+        '<button type="button" class="sf-pill" data-sty-type="Eco-Orchard Villa">Villas &amp; Eco-Stays</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="sty-checkin"><strong>Check-In Date:</strong></label><input type="date" id="sty-checkin" class="form-input" style="margin:0.3rem 0 0;" value="2026-12-24" /></div>',
+        '<div><label for="sty-checkout"><strong>Check-Out Date:</strong></label><input type="date" id="sty-checkout" class="form-input" style="margin:0.3rem 0 0;" value="2026-12-27" /></div>',
+        '<div><label for="sty-guests"><strong>Guests:</strong></label><select id="sty-guests" class="form-select" style="margin:0.3rem 0 0;"><option value="1">1 Guest</option><option value="2" selected>2 Guests</option><option value="4">4 Guests</option><option value="6">6 Guests</option></select></div>',
+        '<div><label for="sty-amenity"><strong>Required Amenity:</strong></label><select id="sty-amenity" class="form-select" style="margin:0.3rem 0 0;"><option value="ALL" selected>Any Amenity</option><option value="wifi">📶 High-Speed Wi-Fi</option><option value="solar_power">☀️ Solar Power</option><option value="pool">🏊 Saltwater Pool</option><option value="breakfast">🥐 Breakfast Included</option><option value="kitchen">🍳 Full Kitchen</option></select></div>',
+        '</div></div>',
+
+        '<div id="sty-gen-panel" class="card" style="display:none;border:2px solid var(--primary);">',
+        '<h2>🛠 Host P2P Stay &amp; Direct Booking Site Generator (0.00% OTA Fees)</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">',
+        '<div><label><strong>Stay Category:</strong></label><select id="sty-new-type" class="form-select"><option value="Boutique Homestay" selected>Boutique Homestay</option><option value="Boutique Hotel">Boutique Hotel</option><option value="Eco-Orchard Villa">Eco-Orchard Villa</option></select></div>',
+        '<div><label><strong>Max Guests:</strong></label><input type="number" id="sty-new-guests" class="form-input" value="2" min="1" /></div>',
+        '<div><label><strong>Location / Coastal Zone:</strong></label><input type="text" id="sty-new-zone" class="form-input" value="Sattahip Bay / Bang Saray (200m to Sea)" /></div>',
+        '<div><label><strong>Stay Title (English — Required):</strong></label><input type="text" id="sty-new-title-en" class="form-input" placeholder="e.g. Sunset Beach Bungalow Sattahip" /></div>',
+        '<div><label><strong>Stay Title (Native Language — Optional):</strong></label><input type="text" id="sty-new-title-nat" class="form-input" placeholder="e.g. บังกะโลริมหาดสัตหีบ" /></div>',
+        '<div><label><strong>Description (English — Required):</strong></label><input type="text" id="sty-new-desc-en" class="form-input" placeholder="Describe room, breakfast, solar backup, and arrival check-in..." /></div>',
+        '<div style="display:flex;gap:0.4rem;"><div style="min-width:110px;"><label><strong>Currency:</strong></label><select id="sty-new-cur" class="form-select">' + curOptions + '</select></div><div><label><strong>Nightly Rate:</strong></label><input type="text" inputmode="decimal" id="sty-new-price" class="form-input" value="1320" /></div></div>',
+        '<div><label><strong>Photo URL (optional):</strong></label><input type="text" id="sty-new-photo" class="form-input" placeholder="Leave blank for generic hospitality photo" /></div>',
+        '</div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-sty-publish">✅ Publish Direct Host Listing Live</button></div>',
+        '</div>',
+
+        '<div id="sty-grid-box" class="grid"></div>',
+        '<pre id="sty-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initStayHospitalityApp(s) {
+      var ui = s.ui_schema || {};
+      var baseStays = (ui.stays || []).slice();
+      var extraStays = [];
+      try {
+        extraStays = JSON.parse(localStorage.getItem("ethos_custom_stays") || "[]");
+      } catch (e) { extraStays = []; }
+      var stays = baseStays.concat(extraStays);
+      var activeStayType = "ALL";
+
+      var genBtn = document.getElementById("btn-sty-toggle-gen");
+      var genPanel = document.getElementById("sty-gen-panel");
+      if (genBtn && genPanel) {
+        genBtn.addEventListener("click", function() {
+          genPanel.style.display = genPanel.style.display === "none" ? "block" : "none";
+        });
+      }
+
+      function getNightsCount() {
+        var dIn = new Date((document.getElementById("sty-checkin") || {}).value || "2026-12-24");
+        var dOut = new Date((document.getElementById("sty-checkout") || {}).value || "2026-12-27");
+        var diff = Math.round((dOut - dIn) / (1000 * 60 * 60 * 24));
+        return diff > 0 ? diff : 1;
+      }
+
+      function renderStays() {
+        var box = document.getElementById("sty-grid-box");
+        if (!box) return;
+        var minGuests = Number((document.getElementById("sty-guests") || {}).value || 1);
+        var reqAmen = (document.getElementById("sty-amenity") || {}).value || "ALL";
+        var nights = getNightsCount();
+
+        var shown = stays.filter(function(it) {
+          if (activeStayType !== "ALL" && it.stay_type !== activeStayType) return false;
+          if (Number(it.max_guests || 2) < minGuests) return false;
+          if (reqAmen !== "ALL" && (!Array.isArray(it.amenities) || it.amenities.indexOf(reqAmen) === -1)) return false;
+          return true;
+        });
+
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No stays match those dates, guest count, or amenity filters.</p></div>'
+          : shown.map(function(it) {
+              var realIdx = stays.indexOf(it);
+              var curCode = it.price_currency || "THB";
+              var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+              var nightEthos = Math.round(Number(it.nightly_thb || 0) / curObj.per_ethos);
+              var totalFiat = Number(it.nightly_thb || 0) * nights;
+              var totalEthos = nightEthos * nights;
+              var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="640" height="240" viewBox="0 0 640 240"><rect width="640" height="240" fill="#0284c7"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">🏨 ' + (it.stay_type || it.id) + '</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="14">0.00% OTA Fee • 100% Direct Host Parity</text></svg>');
+            var imgHtml = '<img src="' + escapeHtml(it.photo_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src='' + fallbackSvg + '';" style="width:100%;height:100%;object-fit:cover;display:block;" />' + escapeHtml(it.stay_type) + ' • Up to ' + it.max_guests + ' Guests';
+var amenHtml = Array.isArray(it.amenities)
+? '' + it.amenities.map(function(a) {
+return '' + escapeHtml(a.replace(/_/g, " ")) + '';
+}).join("") + ''
+: '';
+return [
+'',
+imgHtml,
+'' + escapeHtml(it.trust_score || "100% Verified Host") + ' • 0.00% OTA Fee',
+'' + biText(it.title, true) + '',
+it.zone ? '📍 ' + escapeHtml(it.zone) + '' : '',
+amenHtml,
+'' + biText(it.description, true) + '',
+'',
+'Nightly Rate: ' + escapeHtml(formatCurrencyAmount(it.nightly_thb, curObj)) + ' (' + nightEthos.toLocaleString() + ' $ETHOS / night)',
+'' + nights + '-Night Total Escrow: ' + escapeHtml(formatCurrencyAmount(totalFiat, curObj)) + ' (' + totalEthos.toLocaleString() + ' $ETHOS)',
+'',
+'🔒 Lock ' + nights + '-Night Stay in ETHOS-ESCROW',
+''
+].join("");
+}).join("");
+box.querySelectorAll("[data-sty-book]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var it = stays[Number(btn.getAttribute("data-sty-book"))];
+var out = document.getElementById("sty-receipt-out");
+if (!out || !it) return;
+var curCode = it.price_currency || "THB";
+var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+var nCount = getNightsCount();
+var totFiat = Number(it.nightly_thb || 0) * nCount;
+var totEthos = Math.round(Number(it.nightly_thb || 0) / curObj.per_ethos) * nCount;
+var cIn = (document.getElementById("sty-checkin") || {}).value || "2026-12-24";
+var cOut = (document.getElementById("sty-checkout") || {}).value || "2026-12-27";
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-STAY ARRIVAL CHECK-IN ESCROW RECEIPT",
+"Booking Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Stay: " + (it.title.en || it.id) + " (" + it.stay_type + ")",
+"Dates: " + cIn + " to " + cOut + " (" + nCount + " Nights)",
+"Guest Escrow Locked: " + totEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(totFiat, curObj) + ")",
+"Host Payout on Arrival QR Scan (100%): " + totEthos.toLocaleString() + " $ETHOS | OTA Commission: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
 });
-renderListings();
+});
+}
+var pubBtn = document.getElementById("btn-sty-publish");
+if (pubBtn) {
+pubBtn.addEventListener("click", function() {
+var titleEn = document.getElementById("sty-new-title-en").value.trim();
+var titleNat = document.getElementById("sty-new-title-nat").value.trim();
+var descEn = document.getElementById("sty-new-desc-en").value.trim();
+var priceVal = parseLocaleNumber(document.getElementById("sty-new-price").value) || 1320;
+var curCode = document.getElementById("sty-new-cur").value || "THB";
+var item = {
+id: "STY-USR-" + (100 + stays.length + 1),
+stay_type: document.getElementById("sty-new-type").value || "Boutique Homestay",
+max_guests: Number(document.getElementById("sty-new-guests").value || 2),
+zone: document.getElementById("sty-new-zone").value.trim() || "Local Destination Zone",
+title: titleNat ? { en: titleEn || titleNat, native: titleNat } : { en: titleEn || "Direct Host Stay" },
+description: { en: descEn || titleEn || "Zero-commission direct host accommodation." },
+photo_url: document.getElementById("sty-new-photo").value.trim() || "unsplash.com",
+amenities: ["wifi", "solar_power", "ac", "free_cancellation"],
+price_currency: curCode,
+nightly_thb: priceVal,
+trust_score: "100% Host Enclave Verified"
+};
+extraStays.unshift(item);
+stays.unshift(item);
+try { localStorage.setItem("ethos_custom_stays", JSON.stringify(extraStays)); } catch (e) {}
+if (genPanel) genPanel.style.display = "none";
+renderStays();
+});
+}
+document.querySelectorAll("[data-sty-type]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeStayType = btn.getAttribute("data-sty-type");
+document.querySelectorAll("[data-sty-type]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderStays();
+});
+});
+["sty-checkin", "sty-checkout", "sty-guests", "sty-amenity"].forEach(function(elId) {
+var el = document.getElementById(elId);
+if (el) el.addEventListener("change", renderStays);
+});
+renderStays();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

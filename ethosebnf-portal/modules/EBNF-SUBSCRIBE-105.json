@@ -1,0 +1,97 @@
+{
+  "id": "EBNF-SUBSCRIBE-105",
+  "module_num": 105,
+  "anchor": "0xSUBSCRIBE",
+  "name": "ETHOS-SUBSCRIBE",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • User-Push-Only Recurring Farm Boxes, Water & Memberships (Zero Corporate Auto-Debit)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "User-push-only recurring subscription protocol for weekly organic farm boxes, drinking water jugs, solar co-op shares, and local memberships. Enforces 0xHUMAN-PRIME strict pull-ban: merchants can never auto-debit a user's wallet; every cycle is pushed explicitly by the subscriber with one-tap pause, skip, or instant exit, 0.00% platform fees, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบสมาชิกและจัดส่งประจำแบบผู้ใช้กดยืนยันเองเท่านั้น ห้ามหักเงินอัตโนมัติ",
+    "en": "ETHOS, open user-push-only subscriptions for weekly farm boxes, water jugs, and memberships with zero corporate auto-debit.",
+    "pt": "ETHOS, abra assinaturas controladas apenas pelo usuário para cestas semanais e água sem débito automático.",
+    "es": "ETHOS, abre suscripciones impulsadas solo por el usuario para cajas semanales y agua sin débito automático.",
+    "fr": "ETHOS, ouvre les abonnements à déclenchement utilisateur uniquement pour paniers hebdomadaires sans prélèvement automatique.",
+    "de": "ETHOS, öffne nutzergesteuerte Abonnements für Wochenkisten und Wasser ohne automatische Abbuchung."
+  },
+  "frontend_ebnf": "(* User-Push-Only Recurring Deliveries & Memberships — HIL <= 64 KB *) ETHOS_Subscribe_User_Frontend = [ \"BROWSE_PLANS:Weekly_Farm_Box|Drinking_Water_Jugs|Community_Coop_Pass|AUTO_PULL:BANNED\" ] < \"<-\" > [ \"USER_PUSH_CONTROL:One_Tap_Push_Next_Cycle|Skip_Week|Instant_Zero_Friction_Pause\" ] , [ \"ACCESSIBILITY:Step_Free_Doorstep_Drop(♿)|Speak_Plan_Status(👁️)|Visual_Renewal_Banner(👂)|Easy_Read(🧠)\" ] ;",
+  "backend_ebnf": "(* Anti-Auto-Debit Pull Guard, User-Push Cycle Settler & Escrow Delivery Trigger *) ETHOS_Subscribe_Core_Backend = GenesisAttributionHeader_SB , PullDebitProhibitionGuard , UserPushCycleEscrowSettler ; GenesisAttributionHeader_SB = [ \"MODULE:ETHOS-SUBSCRIBE|ANCHOR:0xSUBSCRIBE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-HUMAN-PRIME|MERCHANT_PULL:BANNED\" ] ; PullDebitProhibitionGuard = [ \"MERCHANT_PULL_ATTEMPT\" ] < \"<-\" > [ \"HALT_IMMEDIATELY:Only_Subscriber_Enclave_Signature_Can_Initiate_Cycle_Payment\" ] ! ; UserPushCycleEscrowSettler = [ \"USER_TAP_PUSH_CYCLE:Subscriber_Anchor+Plan_ID+Parity_Amount\" ] < \"=>\" > [ \"LOCK_&_DISPATCH:100%_Direct_To_Producer_Upon_Delivery_Scan(0xSCAN)|FEE:0.00%\" ] -> [ \"Producer_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open user-push-only subscriptions for weekly farm boxes, water jugs, and memberships with zero corporate auto-debit.",
+      "steps": [
+        "Every subscription is 100% user-push: your wallet can never be silently auto-debited by a merchant.",
+        "Tap 'Push Next Cycle' when you want a delivery, or tap 'Skip / Pause' with zero cancellation hoops."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, offer a weekly organic farm box or drinking-water refill plan on ETHOS-SUBSCRIBE.",
+      "steps": [
+        "Set your per-cycle local currency price, delivery frequency, and step-free doorstep drop note.",
+        "You receive 100% of every pushed cycle with zero recurring SaaS fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace SaaS recurring-billing traps with user-push ETHOS-SUBSCRIBE plans.",
+      "steps": [
+        "Eliminate 3%–5% recurring card processor fees and involuntary churn from expired cards.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 0xHUMAN-PRIME pull-debit prohibition invariants on EBNF-SUBSCRIBE-105.",
+      "steps": [
+        "PullDebitProhibitionGuard triggers a (!) halt on any merchant-initiated pull instruction.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "user_push_subscriptions",
+    "local_currency": "THB",
+    "plans": [
+      {
+        "id": "SUB-SAT-001",
+        "cadence": "Weekly (Every Tuesday)",
+        "provider": "Phlu Ta Luang Organic Growers Co-op",
+        "title": { "native": "ตะกร้าผักผลไม้ออร์แกนิกประจำสัปดาห์ (ส่งถึงหน้าบ้าน)", "en": "Weekly Organic Harvest & Herb Box (Farm-to-Doorstep)" },
+        "description": { "native": "ผักสดปลอดสาร ผลไม้ตามฤดูกาล และไข่ไก่อารมณ์ดี 10 ฟอง กดยืนยันรับเฉพาะสัปดาห์ที่ต้องการ ไม่หักเงินอัตโนมัติ", "en": "Seasonal chemical-free greens, tropical fruit, and 10 free-range eggs—push renewal only for weeks you want, zero auto-debit." },
+        "cycle_thb": 220,
+        "step_free_drop": true,
+        "cycles_completed": 4,
+        "status": "ACTIVE_USER_PUSH",
+        "easy_read": "🧠 Easy-Read: Fresh organic food box for ฿220 THB (500 $ETHOS). You only pay when you press the green Push button!"
+      },
+      {
+        "id": "SUB-SAT-002",
+        "cadence": "Every 5 Days",
+        "provider": "Sattahip Solar-Purified Water Station",
+        "title": { "native": "น้ำดื่มสะอาดกรองระบบโซลาร์ RO ถัง 18.9 ลิตร (2 ถัง/รอบ)", "en": "Solar-Powered RO Drinking Water Refill (2 × 18.9L Jugs)" },
+        "description": { "native": "เปลี่ยนถังน้ำดื่มสะอาดถึงหน้าประตูบ้านแบบไม่มีขั้นบันได กดสั่งรอบถัดไปได้ทุกเมื่อ", "en": "Two sterilized 18.9L pure water jugs delivered straight to your doorstep—zero auto-billing, zero delivery fee." },
+        "cycle_thb": 44,
+        "step_free_drop": true,
+        "cycles_completed": 9,
+        "status": "ACTIVE_USER_PUSH",
+        "easy_read": "🧠 Easy-Read: 2 big water jugs delivered to your door for ฿44 THB (100 $ETHOS). No automatic bills."
+      },
+      {
+        "id": "SUB-SAT-003",
+        "cadence": "Monthly (Optional)",
+        "provider": "Sattahip Community Tool Library & Workshop",
+        "title": { "native": "สมาชิกห้องสมุดเครื่องมือช่างและศูนย์โซลาร์ชุมชน", "en": "Community Tool Library & Solar Maker-Space Monthly Pass" },
+        "description": { "native": "ยืมเครื่องมือช่าง จักรเย็บผ้า และใช้พื้นที่เวิร์กช็อปทางลาดรถเข็นได้ไม่จำกัด ต่ออายุเฉพาะเดือนที่ใช้งาน", "en": "Unlimited borrowing from the neighborhood tool library and wheelchair-accessible maker workshop—renew only months you use." },
+        "cycle_thb": 110,
+        "step_free_drop": true,
+        "cycles_completed": 2,
+        "status": "PAUSED_BY_USER",
+        "easy_read": "🧠 Easy-Read: Borrow tools & use the workshop for ฿110 THB (250 $ETHOS) a month. Pause or skip anytime in 1 tap."
+      }
+    ]
+  }
+}
+Use code with caution

@@ -1,0 +1,167 @@
+{
+  "id": "EBNF-BAZAAR-101",
+  "module_num": 101,
+  "anchor": "0xBAZAAR",
+  "name": "ETHOS-BAZAAR",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • P2P Bazaar, Side Live Stream, Category Scanner, Volumetric Postage & Sensory Cadence",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.4.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-fee peer-to-peer classifieds, used goods, direct barter, tool lending, and reverse 'Wanted' board featuring an uncategorized live side-streaming feed (thumbnail + short description) linked directly to a categorized directory dropdown, distinct color highlights and audio cadences differentiating 'Wanted' vs. 'For Sale' items for blind and deaf users, and Local/Regional/International volumetric postage.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดตลาดนัดชุมชน P2P พร้อมฟีดรายการล่าสุดด้านข้าง หมวดหมู่สินค้า ค่าจัดส่งตามน้ำหนักและขนาด และระบบเสียง/สีแยกประกาศซื้อขายกับประกาศตามหา",
+    "en": "ETHOS, open the peer-to-peer bazaar with uncategorized live side stream, category dropdown, volumetric postage, and distinct Wanted vs. For Sale colors and sound cadences.",
+    "pt": "ETHOS, abra o bazar P2P com fluxo lateral ao vivo, filtro de categorias, frete volumétrico e cores e cadências sonoras distintas.",
+    "es": "ETHOS, abre el bazar P2P con transmisión lateral en vivo, categorías, envío volumétrico y colores y cadencias sonoras distintas.",
+    "fr": "ETHOS, ouvre le bazar P2P avec flux latéral en direct, catégories, affranchissement volumétrique et codes couleurs/sonores distincts.",
+    "de": "ETHOS, öffne den P2P-Basar mit unstrukturiertem Live-Seitenstream, Kategorien, Volumengewicht-Porto und unterscheidbaren Farben/Klangmustern."
+  },
+  "frontend_ebnf": "(* P2P Bazaar: Uncategorized Side Stream + Category Dropdown + Sensory Cadences + Volumetric Postage — HIL <= 64 KB *) ETHOS_Bazaar_User_Frontend = [ \"DUAL_DISCOVERY:Uncategorized_Side_Live_Stream(Thumbnail+Short_Desc)<->Category_Dropdown_Scanner\" ] < \"<-\" > [ \"SENSORY_DIFFERENTIATION:Distinct_Color_Badge_&_Audio_Cadence_For_WANTED(ISO)_vs_FOR_SALE_Items\" ] , [ \"FULFILLMENT_&_POSTAGE:Local|Regional|International+Pickup_Or_Paid_Delivery(Weight_&_LxWxH_cm)\" ] ;",
+  "backend_ebnf": "(* Live Side-Stream Relay, Categorized Indexer, Sensory Cadence & Volumetric Postage Engine *) ETHOS_Bazaar_Core_Backend = GenesisAttributionHeader_BZ , DualStreamAndCategoryIndexer , SensoryColorAndCadenceDispatcher , VolumetricPostageAndDeliveryEscrow ; GenesisAttributionHeader_BZ = [ \"MODULE:ETHOS-BAZAAR|ANCHOR:0xBAZAAR|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-VERACITY+ETHOS-MATH+ETHOS-PSYCHE|PLATFORM_CUT:0.00%\" ] ; DualStreamAndCategoryIndexer = [ \"NEW_POSTING:Thumbnail+Short_Desc+Category_Tag+Type(FOR_SALE|WANTED_ISO|BARTER|BORROW|FREE)\" ] < \"->\" > [ \"RELAY_BOTH:Append_To_Uncategorized_Side_Stream_AND_Index_In_Category_Selector\" ] ; SensoryColorAndCadenceDispatcher = [ \"ITEM_TYPE:WANTED_ISO_vs_FOR_SALE\" ] < \"=>\" > [ \"DEAF_VISUAL:Distinct_Color_Frame(Amber_Violet_Wanted_vs_Emerald_For_Sale)+Icon\" ] , [ \"BLIND_AUDIO:Distinct_Pitch_&_Cadence_Tone_Pattern_Before_Voice_Readout\" ] ; VolumetricPostageAndDeliveryEscrow = [ \"SCOPE(Local|Regional|International)+Method(Pickup|Delivery)+Weight_kg+LxWxH_cm\" ] < \"<-\" > [ \"COMPUTE_POSTAGE:Chargeable_kg=max(Weight_kg,(L*W*H)/5000)*Scope_Rate(0_If_Pickup)\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the peer-to-peer bazaar with uncategorized live side stream, category dropdown, volumetric postage, and distinct Wanted vs. For Sale colors and sound cadences.",
+      "steps": [
+        "Scan new postings chronologically in the uncategorized Live Side Stream (showing thumbnail and short summary) or select a specific category from the dropdown to compare similar items.",
+        "For Sale items display in Emerald Green with an ascending two-note cadence; Wanted (ISO) requests display in Royal Purple/Amber with a distinctive three-pulse cadence so blind and deaf users distinguish them immediately."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, publish a new For Sale or Wanted posting into both the side live stream and category index.",
+      "steps": [
+        "Click '+ Post Listing / Wanted Request', pick a category, enter weight and box dimensions, and publish.",
+        "Your post relays immediately to the uncategorized side stream and registers under its category for structured scanning."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional P2P bazaar with sensory color/sound cadences and volumetric postage.",
+      "steps": [
+        "Zero listing or final-value fees; 100% of item price goes to the seller and 100% of postage goes to the courier.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify distinct Wanted vs. For Sale color and sound cadence rules on EBNF-BAZAAR-101.",
+      "steps": [
+        "SensoryColorAndCadenceDispatcher guarantees unmistakable visual contrast and acoustic cadence separation.",
+        "All accessibility preferences execute locally in browser RAM with zero PII."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "p2p_bazaar",
+    "local_currency": "THB",
+    "categories": [
+      "Bicycles & Mobility",
+      "Power Tools & Hardware",
+      "Home & Garden",
+      "Accessibility & Care Aids",
+      "Electronics & Solar"
+    ],
+    "postage_rates_thb": {
+      "local": { "label": "Local (Sattahip & Chon Buri)", "base_thb": 25, "per_kg_thb": 10, "pickup_allowed": true },
+      "regional": { "label": "Regional (Thailand Domestic)", "base_thb": 45, "per_kg_thb": 18, "pickup_allowed": true },
+      "international": { "label": "International (Tracked Air / Parcel)", "base_thb": 380, "per_kg_thb": 140, "pickup_allowed": false }
+    },
+    "listings": [
+      {
+        "id": "BZR-SAT-001",
+        "deal_type": "FOR_SALE",
+        "category": "Bicycles & Mobility",
+        "condition": "Like New • 0xVERACITY Verified",
+        "title": { "native": "จักรยานแม่บ้านญี่ปุ่นตะกร้าหน้า พร้อมปั่น", "en": "Japanese City Step-Through Bicycle with Front Basket" },
+        "short_desc": "Clean 3-speed step-through city bike with basket; Phlu Ta Luang Market pickup or Local/Regional delivery.",
+        "description": { "native": "สภาพดีมาก ยางใหม่ เกียร์ลื่น เหมาะสำหรับปั่นไปตลาดพลูตาหลวง นัดรับหรือจัดส่งในพื้นที่/ภูมิภาคได้", "en": "Clean step-through frame, fresh tires, smooth 3-speed hub—available for step-free market pickup or Local/Regional courier delivery." },
+        "thumb_url": "https://unsplash.com",
+        "zone": "Phlu Ta Luang Market Entrance (Step-Free Hub)",
+        "price_thb": 1540,
+        "weight_kg": 14.5,
+        "dims_cm":,
+        "scopes_supported": ["local", "regional"],
+        "barter_want": "Accepts binding counter-offers or swap for electric rice cooker",
+        "step_free_handover": true,
+        "trust_trades": 19,
+        "easy_read": "🧠 FOR SALE: Used city bicycle (14.5 kg). ฿1,540 THB (3,500 $ETHOS). Free pickup or Local/Regional delivery."
+      },
+      {
+        "id": "BZR-SAT-004",
+        "deal_type": "WANTED_ISO",
+        "category": "Accessibility & Care Aids",
+        "condition": "WANTED (ISO) • Buyer Request",
+        "title": { "native": "ตามหา: เก้าอี้อาบน้ำผู้สูงอายุหรือทางลาดพกพาสำหรับรถเข็น", "en": "WANTED: Portable Wheelchair Threshold Ramp or Shower Chair" },
+        "short_desc": "Phlu Ta Luang family seeking sturdy portable wheelchair ramp; paying up to ฿660 THB + postage.",
+        "description": { "native": "ครอบครัวในพลูตาหลวงต้องการซื้อต่อหรือแลกเปลี่ยนทางลาดพกพามือสองสภาพดี รับเองหรือส่งพัสดุได้", "en": "Local Phlu Ta Luang family looking to buy or barter for a sturdy portable wheelchair ramp—pickup or Regional/International parcel accepted." },
+        "thumb_url": "https://unsplash.com",
+        "zone": "Phlu Ta Luang / Sattahip Corridor",
+        "price_thb": 660,
+        "weight_kg": 4.5,
+        "dims_cm":,
+        "scopes_supported": ["local", "regional", "international"],
+        "barter_want": "Offering up to ฿660 THB (1,500 $ETHOS) + postage covered",
+        "step_free_handover": true,
+        "trust_trades": 27,
+        "easy_read": "🧠 WANTED REQUEST: Neighbor needs a wheelchair ramp (4.5 kg). Offering ฿660 THB + delivery postage."
+      },
+      {
+        "id": "BZR-SAT-002",
+        "deal_type": "FOR_SALE",
+        "category": "Power Tools & Hardware",
+        "condition": "Good Working Order • Serial Checked",
+        "title": { "native": "ชุดเครื่องมือช่างไม้และสว่านไร้สาย 18V", "en": "18V Cordless Drill & Woodworking Hand-Tool Kit" },
+        "short_desc": "18V cordless drill with 2 batteries & hand tools; ships Local, Regional, or Worldwide.",
+        "description": { "native": "สว่านไร้สายพร้อมแบต 2 ก้อนและกล่องเครื่องมือ ขายราคาแบ่งปันหรือแลกผลผลิตเกษตรอินทรีย์ ส่งได้ทั่วโลก", "en": "Includes two 18V batteries, charger, and hand planes—ships Local, Regional, or International by weight & box size." },
+        "thumb_url": "https://unsplash.com",
+        "zone": "Sattahip Central Pier / Co-op Hub",
+        "price_thb": 1100,
+        "weight_kg": 3.8,
+        "dims_cm":,
+        "scopes_supported": ["local", "regional", "international"],
+        "barter_want": "Direct barter: 15 kg organic rice or 4 kg honey",
+        "step_free_handover": true,
+        "trust_trades": 34,
+        "easy_read": "🧠 FOR SALE: Cordless drill kit (3.8 kg). ฿1,100 THB (2,500 $ETHOS). Pickup or Local/Regional/Worldwide shipping."
+},
+{
+"id": "BZR-SAT-006",
+"deal_type": "WANTED_ISO",
+"category": "Electronics & Solar",
+"condition": "WANTED (ISO) • Buyer Request",
+"title": { "native": "ตามหา: แผงโซลาร์เซลล์ 100W–200W หรืออินเวอร์เตอร์มือสอง", "en": "WANTED: 100W–200W Monocrystalline Solar Panel or Pure Sine Inverter" },
+"short_desc": "Looking for working 12V solar panel or inverter for backyard shed; Local pickup or Regional courier.",
+"description": { "native": "ต้องการแผงโซลาร์เซลล์มือสองสภาพใช้งานได้สำหรับโรงเรือนเกษตร รับเองในสัตหีบหรือส่งพัสดุภูมิภาค", "en": "Seeking a clean, tested 100W–200W solar panel or 12V inverter for a garden shed—Local pickup or Regional delivery.", "pt": "Procuro painel solar 100W–200W usado em bom estado." },
+"thumb_url": "unsplash.com",
+"zone": "Sattahip / Bang Saray",
+"price_thb": 1320,
+"weight_kg": 8.2,
+"dims_cm":,
+"scopes_supported": ["local", "regional"],
+"barter_want": "Paying up to ฿1,320 THB (3,000 $ETHOS) + regional postage",
+"step_free_handover": true,
+"trust_trades": 22,
+"easy_read": "🧠 WANTED REQUEST: Neighbor wants a 100W–200W solar panel (8.2 kg). Paying up to ฿1,320 THB."
+},
+{
+"id": "BZR-SAT-003",
+"deal_type": "TOOL_BORROW",
+"category": "Home & Garden",
+"condition": "Community Tool Library • 100% Refundable Deposit",
+"title": { "native": "เครื่องฉีดน้ำแรงดันสูงและบันไดอลูมิเนียม (ยืมใช้ในชุมชน)", "en": "High-Pressure Washer & Folding Ladder (3-Day Neighbor Borrow)" },
+"short_desc": "Free 3-day neighbor borrow; ฿440 deposit auto-refunds 100% upon QR return scan.",
+"description": { "native": "แบ่งปันให้เพื่อนบ้านยืมทำความสะอาดบ้านหรือหลังคาโซลาร์ มัดจำคืนเต็ม 100% เมื่อสแกน QR ส่งคืน", "en": "Borrow for up to 3 days; 100% of escrow deposit auto-refunds on return. Local pickup or local van drop-off." },
+"thumb_url": "unsplash.com",
+"zone": "Phlu Ta Luang Community Solar Hub",
+"price_thb": 440,
+"weight_kg": 11.2,
+"dims_cm":,
+"scopes_supported": ["local"],
+"barter_want": "100% Refundable Escrow Deposit (฿0 Rental Fee)",
+"step_free_handover": true,
+"trust_trades": 41,
+"easy_read": "🧠 BORROW FREE: Washer & ladder for 3 days. Pay ฿440 deposit now, get all ฿440 back when returned!"
+}
+]
+}
+}

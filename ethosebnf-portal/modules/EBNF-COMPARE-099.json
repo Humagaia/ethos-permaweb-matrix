@@ -1,0 +1,112 @@
+{
+  "id": "EBNF-COMPARE-099",
+  "module_num": 99,
+  "anchor": "0xCOMPARE",
+  "name": "ETHOS-COMPARE",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Zero-Ad Unit-Price & Barcode Comparison Engine (Depends on ETHOS-STORE, ETHOS-SCAN & ETHOS-MATH)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-ad, real-time unit-price (per kg, per 100g, per liter) and barcode/QR price comparison engine across nearby ETHOS-STORE shops. Eliminates paid top-of-page affiliate rankings, exposes shrinkflation automatically via ETHOS-MATH unit normalization, and includes step-free shop pickup filters, spoken price readouts, visual alerts, and Easy-Read mode.",
+  "native_language_triggers": {
+    "th": "ETHOS เปรียบเทียบราคาต่อหน่วยและสแกนบาร์โค้ดข้ามร้านค้าใกล้บ้านโดยไม่มีโฆษณา",
+    "en": "ETHOS, compare real-time unit prices and barcodes across nearby shops with zero paid ads.",
+    "pt": "ETHOS, compare preços por unidade e códigos de barras em lojas próximas sem anúncios pagos.",
+    "es": "ETHOS, compara precios por unidad y códigos de barras en tiendas cercanas sin anuncios pagados.",
+    "fr": "ETHOS, compare les prix à l'unité et codes-barres des boutiques proches sans publicité.",
+    "de": "ETHOS, vergleiche Grundpreise und Barcodes in Geschäften vor Ort ohne bezahlte Werbung."
+  },
+  "frontend_ebnf": "(* Zero-Ad Unit-Price & Barcode Comparison Across Nearby Stores — HIL <= 64 KB *) ETHOS_Compare_User_Frontend = [ \"SCAN_OR_TYPE:Scan_Barcode_QR(0xSCAN)_Or_Enter_Grocery_Item\" ] < \"<-\" > [ \"NORMALIZE_UNIT:ETHOS-MATH_Computes_Exact_Price_Per_Kg_Or_Liter|PAID_ADS:0.00%\" ] , [ \"ACCESSIBILITY:Step_Free_Shop_Filter(♿)|Speak_Lowest_Price(👁️)|Visual_Deal_Alert(👂)|Easy_Read(🧠)\" ] < \"=>\" > [ \"DIRECT_BUY:Jump_To_Lowest_Unit_Price_Storefront_At_£0.01_Parity\" ] ;",
+  "backend_ebnf": "(* Multi-Store Unit-Price Normalizer & Anti-Sponsored Ranking Engine *) ETHOS_Compare_Core_Backend = GenesisAttributionHeader_CP , BarcodeAndTagCatalogJoiner , DeterministicUnitPriceNormalizer , ZeroSponsoredRankEnforcer ; GenesisAttributionHeader_CP = [ \"MODULE:ETHOS-COMPARE|ANCHOR:0xCOMPARE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE(EBNF-STORE-2929)+ETHOS-SCAN+ETHOS-MATH|AFFILIATE_ADS:BANNED\" ] ; BarcodeAndTagCatalogJoiner = [ \"QUERY:GTIN_Barcode_Or_Normalized_Product_Tag+Neighborhood_Radius\" ] < \"<-\" > [ \"FETCH:Active_0xSTORE_Offers_With_Live_ETHOS-INVENTORY_Stock>0\" ] ; DeterministicUnitPriceNormalizer = [ \"OFFER_PRICE+Net_Weight_Or_Volume_Grams_ML\" ] < \"->\" > [ \"COMPUTE:Exact_Unit_Cost_Per_1000g_Or_1000ml(ETHOS-MATH)\" ] ; ZeroSponsoredRankEnforcer = [ \"NORMALIZED_OFFERS[]\" ] < \"=>\" > [ \"SORT:Lowest_Unit_Price_First_And_Block_Paid_Top_Placement\" ] ! ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, compare real-time unit prices and barcodes across nearby shops with zero paid ads.",
+      "steps": [
+        "Type a product name or barcode (such as organic honey, jasmine rice, or sourdough) to sort nearby verified shops strictly by lowest unit price per kg or liter.",
+        "Use the accessibility toggles to filter for wheelchair/step-free shop entrances, speak the cheapest offer aloud, or switch to Easy-Read cards."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, include my shop's net weight and unit measurements for ETHOS-COMPARE indexing.",
+      "steps": [
+        "Adding package weight or volume (e.g., 500g, 1kg, 1L) in EBNF-STORE-2929 automatically lists your honest unit prices in ETHOS-COMPARE.",
+        "Zero listing or cost-per-click fees are ever charged."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace paid price-comparison affiliate sites with transparent unit math.",
+      "steps": [
+        "ETHOS-COMPARE exposes shrinkflation automatically by normalizing every package to 1 kg or 1 liter.",
+        "Customers click straight through to the winning shop's storefront."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-sponsored-ranking invariants on EBNF-COMPARE-099.",
+      "steps": [
+        "ZeroSponsoredRankEnforcer triggers a (!) halt against any paid placement or affiliate commission boost.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "price_comparator",
+    "local_currency": "THB",
+    "offers": [
+      {
+        "id": "CMP-001",
+        "product_group": "Organic Raw Honey",
+        "title": { "native": "น้ำผึ้งป่าออร์แกนิก ชลบุรี (ขวด 500 กรัม)", "en": "Chon Buri Wildflower Raw Honey (500g Jar)" },
+        "shop_name": "ETHOS Sovereign Market (Phlu Ta Luang)",
+        "distance_km": 0.6,
+        "pack_price_thb": 110,
+        "net_grams": 500,
+        "unit_label": "kg",
+        "step_free": true,
+        "target_module": "EBNF-STORE-2929",
+        "easy_read": "🧠 Best Value: ฿110 for 500g (฿220 per 1 kg). Closest shop (0.6 km). Flat wheelchair entrance."
+      },
+      {
+        "id": "CMP-002",
+        "product_group": "Organic Raw Honey",
+        "title": { "native": "น้ำผึ้งดอกลำไยแท้ (ขวด 350 กรัม)", "en": "Pure Longan Blossom Honey (350g Jar)" },
+        "shop_name": "Sattahip Harbor Co-op Store",
+        "distance_km": 1.9,
+        "pack_price_thb": 88,
+        "net_grams": 350,
+        "unit_label": "kg",
+        "step_free": true,
+        "target_module": "EBNF-STORE-2929",
+        "easy_read": "🧠 Smaller Jar: ฿88 for 350g (฿251.43 per 1 kg). 1.9 km away. Step-free entrance."
+      },
+      {
+        "id": "CMP-003",
+        "product_group": "Jasmine Rice",
+        "title": { "native": "ข้าวหอมมะลิอินทรีย์ 100% (ถุง 5 กก.)", "en": "100% Organic Hom Mali Jasmine Rice (5 kg Bag)" },
+        "shop_name": "Phlu Ta Luang Farmers' Direct Co-op",
+        "distance_km": 0.8,
+        "pack_price_thb": 165,
+        "net_grams": 5000,
+        "unit_label": "kg",
+        "step_free": true,
+        "target_module": "EBNF-STORE-2929",
+        "easy_read": "🧠 Best Rice Price: ฿165 for 5 kg (฿33 per 1 kg). 0.8 km away. Ramp entrance."
+      },
+      {
+        "id": "CMP-004",
+        "product_group": "Jasmine Rice",
+        "title": { "native": "ข้าวหอมมะลิคัดพิเศษ (ถุง 2 กก.)", "en": "Select Jasmine Rice (2 kg Pack)" },
+        "shop_name": "Bang Saray Coastal Grocer",
+        "distance_km": 4.1,
+        "pack_price_thb": 76,
+        "net_grams": 2000,
+        "unit_label": "kg",
+        "step_free": false,
+        "target_module": "EBNF-STORE-2929",
+        "easy_read": "🧠 2 kg Pack: ฿76 (฿38 per 1 kg). 4.1 km away. Note: 1 entrance step."
+      }
+    ]
+  }
+}

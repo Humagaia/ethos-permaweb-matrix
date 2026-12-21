@@ -703,6 +703,9 @@ return [
       if (ui.app_type === "double_entry_ledger") {
         return renderDoubleEntryLedgerApp(s);
       }
+      if (ui.app_type === "property_portal") {
+        return renderPropertyPortalApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -865,6 +868,10 @@ return [
       }
       if (ui.app_type === "double_entry_ledger") {
         initDoubleEntryLedgerApp(s);
+        return;
+      }
+      if (ui.app_type === "property_portal") {
+        initPropertyPortalApp(s);
         return;
       }
       var items = ui.items || [];
@@ -2086,7 +2093,249 @@ rec.start();
       renderLedger();
     }
 
-    function renderContributePage(queryStr) {
+    function renderPropertyPortalApp(s) {
+      var currencies = (ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) || {
+        THB: { symbol: "฿", code: "THB", per_ethos: 0.44 },
+        GBP: { symbol: "£", code: "GBP", per_ethos: 0.01 },
+        USD: { symbol: "$", code: "USD", per_ethos: 0.0127 },
+        EUR: { symbol: "€", code: "EUR", per_ethos: 0.0118 }
+      };
+      var curOptions = Object.keys(currencies).map(function(code) {
+        var c = currencies[code];
+        var sel = code === "THB" ? " selected" : "";
+        return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(c.symbol + ' ' + code) + '</option>';
+      }).join("");
+
+      return [
+        '<div class="sf-shell">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-VOUCHER-036" class="btn-small">🎟 105% Rent Vouchers</a>',
+        '<span class="badge-num" style="margin:0;">🏡 ETHOS-PROPERTY • P2P Real Estate &amp; Site Generator • 0.00% Broker Fees</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-prp-toggle-gen">+ List Property / Generate P2P Site</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🏡 Peer-to-Peer Homes, Shops &amp; Land Portal + Site Generator</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Search verified <strong>ETHOS-HABITAT</strong> deeds with floorplans, photo galleries, and transit proximity—or generate your own bilingual P2P property site with <strong>0.00% estate-agent fees</strong> and <strong>105% rent voucher</strong> support.</p>',
+        '<div class="cta-row" style="margin-top:0.75rem;">',
+        '<button type="button" class="sf-pill active" data-prp-filter="ALL">All Listings</button>',
+        '<button type="button" class="sf-pill" data-prp-filter="RENT">Residential Rent</button>',
+        '<button type="button" class="sf-pill" data-prp-filter="COMMERCIAL_LEASE">Commercial Shops</button>',
+        '<button type="button" class="sf-pill" data-prp-filter="SALE">Direct Sales</button>',
+        '<button type="button" class="sf-pill" data-prp-filter="LAND">Land Plots</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="prp-search-q"><strong>Location / Keyword:</strong></label><input type="text" id="prp-search-q" class="form-input" style="margin:0.3rem 0 0;" placeholder="e.g. Sattahip, Bang Saray, Shop..." /></div>',
+        '<div><label for="prp-min-beds"><strong>Min Bedrooms:</strong></label><select id="prp-min-beds" class="form-select" style="margin:0.3rem 0 0;"><option value="0" selected>Any (0+ / Commercial / Land)</option><option value="1">1+ Bedrooms</option><option value="2">2+ Bedrooms</option><option value="3">3+ Bedrooms</option></select></div>',
+        '<div><label style="font-weight:700;cursor:pointer;"><input type="checkbox" id="prp-only-voucher" /> 🎟 Accepts 105% Rent Vouchers Only</label></div>',
+        '<div><label style="font-weight:700;cursor:pointer;"><input type="checkbox" id="prp-only-solar" /> ☀️ Solar-Ready / ETHOS-GRID Only</label></div>',
+        '</div></div>',
+
+        '<div id="prp-gen-panel" class="card" style="display:none;border:2px solid var(--primary);">',
+        '<h2>🛠 Owner P2P Property &amp; Standalone Website Generator (0.00% Broker Fees)</h2>',
+        '<p>Enter your <strong>ETHOS-HABITAT</strong> parcel deed and property specs to publish a bilingual listing and export a standalone Arweave property portal JSON.</p>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">',
+        '<div><label><strong>Transaction Mode:</strong></label><select id="prp-new-mode" class="form-select"><option value="RENT" selected>Residential Rent</option><option value="COMMERCIAL_LEASE">Commercial Shopfront Lease</option><option value="SALE">Direct Owner Sale</option><option value="LAND">Land Plot Sale</option></select></div>',
+        '<div><label><strong>Property Type:</strong></label><input type="text" id="prp-new-type" class="form-input" value="Detached Pool Villa" /></div>',
+        '<div><label><strong>ETHOS-HABITAT Deed Hash:</strong></label><input type="text" id="prp-new-deed" class="form-input" value="0xHABITAT_TH_CHON_9901" /></div>',
+        '<div><label><strong>Neighborhood / Transit Zone:</strong></label><input type="text" id="prp-new-zone" class="form-input" value="Phlu Ta Luang, Sattahip (500m to Market)" /></div>',
+        '<div><label><strong>Title (English — Required):</strong></label><input type="text" id="prp-new-title-en" class="form-input" placeholder="e.g. Modern 3-Bed Family Home Near Sattahip Pier" /></div>',
+        '<div><label><strong>Title (Native Language — Optional):</strong></label><input type="text" id="prp-new-title-nat" class="form-input" placeholder="e.g. บ้านเดี่ยว 3 ห้องนอน ใกล้ท่าเรือสัตหีบ" /></div>',
+        '<div><label><strong>Description (English — Required):</strong></label><input type="text" id="prp-new-desc-en" class="form-input" placeholder="Describe rooms, garden, solar power, and lease/sale terms..." /></div>',
+        '<div><label><strong>Floorplan &amp; Layout Summary:</strong></label><input type="text" id="prp-new-floorplan" class="form-input" value="Single-Level • 3 Beds • 2 Baths • Open Kitchen & Covered Patio" /></div>',
+        '<div style="display:flex;gap:0.4rem;"><div><label><strong>Beds:</strong></label><input type="number" id="prp-new-beds" class="form-input" value="3" min="0" /></div><div><label><strong>Baths:</strong></label><input type="number" id="prp-new-baths" class="form-input" value="2" min="0" /></div><div><label><strong>Area (m²):</strong></label><input type="number" id="prp-new-area" class="form-input" value="140" min="1" /></div></div>',
+        '<div style="display:flex;gap:0.4rem;"><div style="min-width:110px;"><label><strong>Currency:</strong></label><select id="prp-new-cur" class="form-select">' + curOptions + '</select></div><div><label><strong>Rent / Sale Price:</strong></label><input type="text" inputmode="decimal" id="prp-new-price" class="form-input" value="12000" /></div></div>',
+        '<div><label><strong>Photo URL (optional):</strong></label><input type="text" id="prp-new-photo" class="form-input" placeholder="Leave blank for verified generic architectural photo" /></div>',
+        '<div style="display:flex;align-items:center;padding-top:1.2rem;"><label style="font-weight:700;cursor:pointer;"><input type="checkbox" id="prp-new-vch" checked /> 🎟 Accept 105% Rent Vouchers</label></div>',
+        '</div>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-prp-publish">✅ Publish P2P Listing Live</button>',
+        '<button type="button" class="btn btn-outline" id="btn-prp-export">📦 Export Standalone Property Portal JSON</button>',
+        '</div>',
+        '<pre id="prp-export-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div>',
+
+        '<div id="prp-grid-box" class="grid"></div>',
+        '<pre id="prp-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initPropertyPortalApp(s) {
+      var ui = s.ui_schema || {};
+      var baseListings = (ui.listings || []).slice();
+      var extraListings = [];
+      try {
+        extraListings = JSON.parse(localStorage.getItem("ethos_custom_properties") || "[]");
+      } catch (e) { extraListings = []; }
+      var listings = baseListings.concat(extraListings);
+      var activeFilter = "ALL";
+
+      var genBtn = document.getElementById("btn-prp-toggle-gen");
+      var genPanel = document.getElementById("prp-gen-panel");
+      if (genBtn && genPanel) {
+        genBtn.addEventListener("click", function() {
+          genPanel.style.display = genPanel.style.display === "none" ? "block" : "none";
+        });
+      }
+
+      function renderListings() {
+        var box = document.getElementById("prp-grid-box");
+        if (!box) return;
+        var q = String((document.getElementById("prp-search-q") || {}).value || "").toLowerCase().trim();
+        var minBeds = Number((document.getElementById("prp-min-beds") || {}).value || 0);
+        var onlyVch = Boolean((document.getElementById("prp-only-voucher") || {}).checked);
+        var onlySolar = Boolean((document.getElementById("prp-only-solar") || {}).checked);
+
+        var shown = listings.filter(function(it) {
+          if (activeFilter !== "ALL" && it.mode !== activeFilter) return false;
+          if (minBeds > 0 && Number(it.beds || 0) < minBeds) return false;
+          if (onlyVch && !it.accepts_105_voucher) return false;
+          if (onlySolar && !it.solar_ready) return false;
+          if (q && JSON.stringify(it).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No properties match those filters. Clear a filter or click <strong>+ List Property / Generate P2P Site</strong> to add one.</p></div>'
+          : shown.map(function(it) {
+              var realIdx = listings.indexOf(it);
+            var curCode = it.price_currency || "THB";
+var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+var ethosAmt = Math.round(Number(it.monthly_or_price_thb || 0) / curObj.per_ethos);
+var depEthos = Math.round(Number(it.deposit_thb || 0) / curObj.per_ethos);
+var modeLabel = (it.mode === "SALE" || it.mode === "LAND") ? "Direct Sale Price" : "Monthly Rent";
+var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('🏡 ' + (it.property_type || it.id) + 'ETHOS-HABITAT Verified Deed • 0.00% Broker Fees');
+var imgHtml = '<img src="' + escapeHtml(it.photo_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src='' + fallbackSvg + '';" style="width:100%;height:100%;object-fit:cover;display:block;" />' + escapeHtml(it.property_type || it.mode) + '' + (it.solar_ready ? '☀️ Solar / 0xGRID Ready' : '') + '';
+var specsLine = (it.beds ? ('🛏 ' + it.beds + ' Bed • ') : '') + (it.baths ? ('🛁 ' + it.baths + ' Bath • ') : '') + (it.area_sqm ? ('📐 ' + it.area_sqm + ' m² • ') : '') + escapeHtml(it.furnishing || "");
+return [
+'',
+imgHtml,
+'' + escapeHtml(it.mode) + ' • Deed: ' + escapeHtml(it.habitat_deed) + ' • 0.00% Broker Fee',
+'' + biText(it.title, true) + '',
+'' + specsLine + '',
+it.zone ? '📍 ' + escapeHtml(it.zone) + '' : '',
+'' + biText(it.description, true) + '',
+it.floorplan_note ? '🗺 Floorplan & Layout: ' + escapeHtml(it.floorplan_note) + '' : '',
+'',
+'' + modeLabel + ': ' + escapeHtml(formatCurrencyAmount(it.monthly_or_price_thb, curCode)) + ' (' + ethosAmt.toLocaleString() + ' $ETHOS)',
+'Escrow Bond/Deposit: ' + escapeHtml(formatCurrencyAmount(it.deposit_thb, curCode)) + ' (' + depEthos.toLocaleString() + ' $ETHOS)' + (it.accepts_105_voucher ? ' • 🎟 Accepts 105% Rent Vouchers' : '') + '',
+'',
+'',
+'🔒 Co-Sign & Lock Escrow (100% Par)',
+it.accepts_105_voucher ? '🎟 Pay Rent via 105% Voucher' : '',
+''
+].join("");
+}).join("");
+function emitPropertyReceipt(it, useVoucher) {
+var out = document.getElementById("prp-receipt-out");
+if (!out || !it) return;
+var curCode = it.price_currency || "THB";
+var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+var baseEthos = Math.round(Number(it.monthly_or_price_thb || 0) / curObj.per_ethos);
+var landlordCredited = useVoucher ? Math.round(baseEthos * 1.05) : baseEthos;
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-PROPERTY ESCROW & LEASE/SALE CONTRACT RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Property: " + (it.title.en || it.id) + " (ETHOS-HABITAT Deed: " + it.habitat_deed + ")",
+"Specs: " + (it.area_sqm || 0) + " m² | Zone: " + (it.zone || "Verified Parcel"),
+"Settlement Mode: " + (useVoucher ? "ETHOS-VOUCHER 105% Subsistence Rent Credit" : "ETHOS-SIGN + ETHOS-ESCROW Direct Parity"),
+"Tenant / Buyer Paid: " + baseEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(it.monthly_or_price_thb, curCode) + ")",
+"Landlord / Seller Settled: " + landlordCredited.toLocaleString() + " $ETHOS | Estate-Agent Commission: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+box.querySelectorAll("[data-prp-lock]").forEach(function(b) {
+b.addEventListener("click", function() {
+emitPropertyReceipt(listings[Number(b.getAttribute("data-prp-lock"))], false);
+});
+});
+box.querySelectorAll("[data-prp-vch]").forEach(function(b) {
+b.addEventListener("click", function() {
+emitPropertyReceipt(listings[Number(b.getAttribute("data-prp-vch"))], true);
+});
+});
+}
+function buildNewListingObj() {
+var titleEn = document.getElementById("prp-new-title-en").value.trim();
+var titleNat = document.getElementById("prp-new-title-nat").value.trim();
+var descEn = document.getElementById("prp-new-desc-en").value.trim();
+var priceVal = parseLocaleNumber(document.getElementById("prp-new-price").value) || 12000;
+var curCode = document.getElementById("prp-new-cur").value || "THB";
+return {
+id: "PRP-USR-" + (100 + listings.length + 1),
+mode: document.getElementById("prp-new-mode").value || "RENT",
+property_type: document.getElementById("prp-new-type").value.trim() || "Residential Home",
+beds: Number(document.getElementById("prp-new-beds").value || 0),
+baths: Number(document.getElementById("prp-new-baths").value || 0),
+area_sqm: Number(document.getElementById("prp-new-area").value || 100),
+furnishing: "Owner Specified",
+solar_ready: true,
+zone: document.getElementById("prp-new-zone").value.trim() || "Local Neighborhood Zone",
+title: titleNat ? { en: titleEn || titleNat, native: titleNat } : { en: titleEn || "Direct Owner Property" },
+description: { en: descEn || titleEn || "Verified ETHOS-HABITAT direct owner listing with zero agent fees." },
+photo_url: document.getElementById("prp-new-photo").value.trim() || "unsplash.com",
+floorplan_note: document.getElementById("prp-new-floorplan").value.trim(),
+habitat_deed: document.getElementById("prp-new-deed").value.trim() || "0xHABITAT_VERIFIED",
+price_currency: curCode,
+monthly_or_price_thb: priceVal,
+deposit_thb: priceVal,
+accepts_105_voucher: Boolean(document.getElementById("prp-new-vch").checked)
+};
+}
+var pubBtn = document.getElementById("btn-prp-publish");
+if (pubBtn) {
+pubBtn.addEventListener("click", function() {
+var item = buildNewListingObj();
+extraListings.unshift(item);
+listings.unshift(item);
+try { localStorage.setItem("ethos_custom_properties", JSON.stringify(extraListings)); } catch (e) {}
+if (genPanel) genPanel.style.display = "none";
+renderListings();
+});
+}
+var expBtn = document.getElementById("btn-prp-export");
+if (expBtn) {
+expBtn.addEventListener("click", function() {
+var item = buildNewListingObj();
+var out = document.getElementById("prp-export-out");
+if (!out) return;
+out.style.display = "block";
+out.textContent = JSON.stringify({
+arweave_tags: [
+{ name: "App-Name", value: "ETHOS-EBNF-SCRIPT" },
+{ name: "Module-ID", value: "EBNF-PROPERTY-121" },
+{ name: "Habitat-Deed", value: item.habitat_deed },
+{ name: "Creator-Anchor", value: "Charles_Fox_0x00-GENESIS-FOX" }
+],
+standalone_property_site: item
+}, null, 2);
+});
+}
+document.querySelectorAll("[data-prp-filter]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeFilter = btn.getAttribute("data-prp-filter");
+document.querySelectorAll("[data-prp-filter]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderListings();
+});
+});
+["prp-search-q", "prp-min-beds", "prp-only-voucher", "prp-only-solar"].forEach(function(elId) {
+var el = document.getElementById(elId);
+if (el) el.addEventListener(el.type === "text" ? "input" : "change", renderListings);
+});
+renderListings();
+}
+function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {
         amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);

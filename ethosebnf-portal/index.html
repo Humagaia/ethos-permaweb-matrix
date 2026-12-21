@@ -3251,8 +3251,84 @@ initLiveApp = function(scriptId) {
 _origInitLiveApp(scriptId);
 bindStorefrontVoiceOverride();
 };
-window.addEventListener("hashchange", renderRoute);
-bindGlobalControls();
+    (function mountGlobalAccessibilityControls() {
+      if (document.getElementById("global-a11y-bar")) return;
+      var bar = document.createElement("div");
+      bar.id = "global-a11y-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Universal Accessibility Controls");
+      bar.style.cssText = "max-width:1160px;margin:0.5rem auto 0;padding:0.45rem 1rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;justify-content:space-between;";
+      bar.innerHTML = [
+        '<span style="font-size:0.84rem;font-weight:700;color:#0f172a;">♿ Universal Accessibility:</span>',
+        '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">',
+        '<button type="button" class="btn-small" id="global-a11y-contrast">👁️ High-Contrast</button>',
+        '<button type="button" class="btn-small" id="global-a11y-speak">🔊 Speak Screen</button>',
+        '<button type="button" class="btn-small" id="global-a11y-deaf">👂 Visual Alerts</button>',
+        '<button type="button" class="btn-small" id="global-a11y-easy">🧠 Easy-Read</button>',
+        '</div>'
+      ].join("");
+
+      var vBox = document.createElement("div");
+      vBox.id = "global-visual-alert";
+      vBox.setAttribute("role", "status");
+      vBox.setAttribute("aria-live", "polite");
+      vBox.style.cssText = "display:none;max-width:1160px;margin:0.5rem auto 0;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.75rem 1rem;font-weight:700;";
+
+      var appRoot = document.getElementById("app") || document.body;
+      if (appRoot && appRoot.parentNode && appRoot !== document.body) {
+        appRoot.parentNode.insertBefore(bar, appRoot);
+        appRoot.parentNode.insertBefore(vBox, appRoot);
+      } else {
+        document.body.insertBefore(vBox, document.body.firstChild);
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+
+      var visualModeOn = false;
+      function notifyVisual(msg) {
+        if (visualModeOn && msg) {
+          vBox.style.display = "block";
+          vBox.textContent = "👂 VISUAL ALERT: " + msg;
+        } else {
+          vBox.style.display = "none";
+        }
+      }
+
+      document.getElementById("global-a11y-contrast").addEventListener("click", function() {
+        var on = document.body.style.filter === "contrast(1.2)";
+        document.body.style.filter = on ? "" : "contrast(1.2)";
+        document.body.style.fontSize = on ? "" : "1.08rem";
+        notifyVisual(on ? "" : "High-contrast and large-print mode enabled across all modules.");
+      });
+
+      document.getElementById("global-a11y-easy").addEventListener("click", function() {
+        var on = document.body.style.lineHeight === "1.85";
+        document.body.style.lineHeight = on ? "" : "1.85";
+        document.body.style.letterSpacing = on ? "" : "0.02em";
+        notifyVisual(on ? "" : "Easy-Read wide spacing mode enabled across all modules.");
+      });
+
+      document.getElementById("global-a11y-deaf").addEventListener("click", function() {
+        visualModeOn = !visualModeOn;
+        notifyVisual(visualModeOn ? "Visual live text alert banner enabled across all modules." : "");
+      });
+
+      document.getElementById("global-a11y-speak").addEventListener("click", function() {
+        var target = document.getElementById("app") || document.body;
+        var txt = target ? target.innerText.replace(/\s+/g, " ").trim().slice(0, 600) : "";
+        if (!txt) return;
+        notifyVisual("Speaking active screen summary aloud.");
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(txt);
+          u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    })();
+
+    window.addEventListener("hashchange", renderRoute);
+    loadAllRegistries();
 loadGlobalCore().then(loadSharedLanguages).then(loadAllRegistries);
     </script>
 </body>

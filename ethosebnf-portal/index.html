@@ -3585,7 +3585,7 @@ renderMap();
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) {
             var ctx = new AudioCtx();
-            var freqs = isWanted ? [520, 390, 520] :;
+            var freqs = isWanted ? new Array(520, 390, 520) : new Array(440, 660);
             freqs.forEach(function(f, i) {
               var osc = ctx.createOscillator();
               var gain = ctx.createGain();
@@ -3623,39 +3623,42 @@ b.textContent = (isWanted ? "🟣👂 WANTED (3-PULSE CADENCE): " : "🟢👂 FO
 b.style.display = "none";
 }
 }
-function computePostageThb(item, scope, method) {
-var r = rates[scope] || rates.local;
-if (method === "pickup" && r.pickup_allowed) return { postageThb: 0, chargeableKg: 0, forcedDelivery: false };
-var forced = (method === "pickup" && !r.pickup_allowed);
-var actualKg = Number(item.weight_kg || 1);
-var d = Array.isArray(item.dims_cm) && item.dims_cm.length === 3 ? item.dims_cm :;
-var volKg = (Number(d[0]) * Number(d[1]) * Number(d[2])) / 5000;
-var chargeableKg = Math.max(actualKg, volKg);
-var postageThb = Math.round(Number(r.base_thb || 25) + chargeableKg * Number(r.per_kg_thb || 10));
-return { postageThb: postageThb, chargeableKg: chargeableKg.toFixed(2), forcedDelivery: forced };
-}
-function renderAll() {
-var rootEl = document.getElementById("bzr-a11y-root");
-if (rootEl) {
-rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
-rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
-}
-var catVal = (document.getElementById("bzr-cat-filter") || {}).value || "ALL";
-var typeVal = (document.getElementById("bzr-type-filter") || {}).value || "ALL";
-var scopeVal = (document.getElementById("bzr-ship-scope") || {}).value || "local";
-var methodEl = document.getElementById("bzr-ship-method");
-if (scopeVal === "international" && methodEl) methodEl.value = "delivery";
-var methodVal = (methodEl && methodEl.value) || "pickup";
-var sideBox = document.getElementById("bzr-side-stream");
-if (sideBox) {
-sideBox.innerHTML = listings.map(function(it) {
-var isWanted = it.deal_type === "WANTED_ISO";
-var pillStyle = isWanted
-? "background:#ede9fe;color:#5b21b6;border-left:5px solid #7c3aed;"
-: "background:#ecfdf5;color:#065f46;border-left:5px solid #059669;";
-var fallbackThumb = "data:image/svg+xml;utf8," + encodeURIComponent('' + (isWanted ? 'WANTED' : 'SALE') + '');
-return [
-'',
+      function computePostageThb(item, scope, method) {
+        var r = rates[scope] || rates.local;
+        if (method === "pickup" && r.pickup_allowed) return { postageThb: 0, chargeableKg: 0, forcedDelivery: false };
+        var forced = (method === "pickup" && !r.pickup_allowed);
+        var actualKg = Number(item.weight_kg || 1);
+        var d = Array.isArray(item.dims_cm) && item.dims_cm.length === 3 ? item.dims_cm : new Array(30, 20, 15);
+        var volKg = (Number(d[0]) * Number(d[1]) * Number(d[2])) / 5000;
+        var chargeableKg = Math.max(actualKg, volKg);
+        var postageThb = Math.round(Number(r.base_thb || 25) + chargeableKg * Number(r.per_kg_thb || 10));
+        return { postageThb: postageThb, chargeableKg: chargeableKg.toFixed(2), forcedDelivery: forced };
+      }
+
+      function renderAll() {
+        var rootEl = document.getElementById("bzr-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var catVal = (document.getElementById("bzr-cat-filter") || {}).value || "ALL";
+        var typeVal = (document.getElementById("bzr-type-filter") || {}).value || "ALL";
+        var scopeVal = (document.getElementById("bzr-ship-scope") || {}).value || "local";
+        var methodEl = document.getElementById("bzr-ship-method");
+        if (scopeVal === "international" && methodEl) methodEl.value = "delivery";
+        var methodVal = (methodEl && methodEl.value) || "pickup";
+
+        var sideBox = document.getElementById("bzr-side-stream");
+        if (sideBox) {
+          sideBox.innerHTML = listings.map(function(it) {
+            var isWanted = it.deal_type === "WANTED_ISO";
+            var pillStyle = isWanted
+              ? "background:#ede9fe;color:#5b21b6;border-left:5px solid #7c3aed;"
+              : "background:#ecfdf5;color:#065f46;border-left:5px solid #059669;";
+            var fallbackThumb = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" fill="' + (isWanted ? '#6d28d9' : '#059669') + '"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">' + (isWanted ? 'WANTED' : 'SALE') + '</text></svg>');
+            return [
+              '<div data-bzr-jump="' + escapeHtml(it.id) + '" style="display:flex;gap:0.55rem;align-items:center;padding:0.5rem;border-radius:8px;cursor:pointer;' + pillStyle + '">',
 '<img src="' + escapeHtml(it.thumb_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src='' + fallbackThumb + '';" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;" />',
 '',
 '' + (isWanted ? '🟣 WANTED (ISO)' : '🟢 FOR SALE') + ' • ฿' + Number(it.price_thb || 0).toLocaleString() + '',
@@ -3699,7 +3702,7 @@ var itemEthos = Math.round(Number(it.price_thb || 0) / 0.44);
 var postEthos = Math.round(pCalc.postageThb / 0.44);
 var totThb = Number(it.price_thb || 0) + pCalc.postageThb;
 var totEthos = itemEthos + postEthos;
-var dArr = Array.isArray(it.dims_cm) && it.dims_cm.length === 3 ? it.dims_cm :;
+var dArr = Array.isArray(it.dims_cm) && it.dims_cm.length === 3 ? it.dims_cm : new Array(30, 20, 15);
 var cardAccent = isWanted
 ? 'border:2px solid #7c3aed;background:#faf5ff;'
 : 'border:2px solid #059669;background:#f0fdf4;';

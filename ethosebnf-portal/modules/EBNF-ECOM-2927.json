@@ -1,0 +1,102 @@
+{
+  "id": "EBNF-ECOM-2927",
+  "module_num": 108,
+  "anchor": "0xECOM",
+  "name": "ETHOS-ECOM",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 • Accessible <15s Video Commerce & One-Tap Instant Buy (Depends on ETHOS-STORE, ETHOS-MEDIA & ETHOS-ASSET-FLOW)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Short-form (<15s) video commerce storefront with one-tap £0.01 parity instant buy, 0.00% algorithmic ad boosts or platform sales cuts, Section 4.7 video creator micro-royalties (0xCOMMONS or PROPRIETARY), and full accessibility (deaf synchronized video captions, blind spoken item readouts, step-free pickup tags, and Easy-Read mode).",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดร้านค้าวิดีโอสั้นไม่เกิน 15 วินาที ซื้อได้ทันทีในคลิกเดียว พร้อมคำบรรยายภาพและเสียงบรรยาย",
+    "en": "ETHOS, open short-form video commerce clips with one-tap instant buy, deaf captions, blind audio, and Easy-Read mode.",
+    "pt": "ETHOS, abra clipes de comércio em vídeo curto com compra instantânea, legendas e áudio descritivo.",
+    "es": "ETHOS, abre clips de comercio en video corto con compra instantánea, subtítulos y audio descriptivo.",
+    "fr": "ETHOS, ouvre les clips vidéo marchands avec achat instantané, sous-titres et audiodescription.",
+    "de": "ETHOS, öffne Kurzvideo-Shopping-Clips mit Sofortkauf, Untertiteln und Audiobeschreibung."
+  },
+  "frontend_ebnf": "(* Accessible <15s Video Commerce & One-Tap Instant Buy — HIL <= 64 KB *) ETHOS_Ecom_User_Frontend = [ \"BROWSE_CLIPS:Watch_Sub_15s_Artisan_Or_Shop_Clip|ALGO_AD_BOOSTS:0.00%\" ] < \"<-\" > [ \"ACCESSIBILITY:Deaf_Live_Video_Captions(👂)|Blind_Spoken_Item_Description(👁️)|Easy_Read(🧠)|Step_Free_Pickup(♿)\" ] , [ \"ONE_TAP_BUY:Instant_£0.01_Parity_Checkout_From_Clip_Overlay\" ] < \"=>\" > [ \"ROYALTY_SPLIT:100%_Item_Price_To_Merchant+Section_4.7_Video_Creator_Yield\" ] ;",
+  "backend_ebnf": "(* Content-Addressed Video SKU Binder, Zero-Ad Feed & Creator Royalty Router *) ETHOS_Ecom_Core_Backend = GenesisAttributionHeader_EC , Sub15SecVideoManifestBinder , ZeroAlgorithmicBoostFeed , InstantClipCheckoutAndRoyaltyRouter ; GenesisAttributionHeader_EC = [ \"MODULE:ETHOS-ECOM|ANCHOR:0xECOM|CODE:EBNF-ECOM-2927|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE(EBNF-STORE-2929)+ETHOS-MEDIA+ETHOS-ASSET-FLOW|SALES_CUT:0.00%\" ] ; Sub15SecVideoManifestBinder = [ \"MEDIA_PIN:Arweave_Sub_15s_Clip_Hash+Closed_Captions+SKU_Pointer\" ] < \"->\" > [ \"VERIFY_BOUNDS:Enforce_Duration<=15s_&_HIL_Container<=64KB\" ] ; ZeroAlgorithmicBoostFeed = [ \"FEED_QUERY:Local_Proximity_Or_Category_Tag\" ] < \"<-\" > [ \"RANK:Chronological_&_0xTRUST_Verified_Sales_Only|PAID_BOOSTS:BANNED\" ] ! ; InstantClipCheckoutAndRoyaltyRouter = [ \"TAP_BUY:Buyer_Enclave_Signed_Transfer\" ] < \"=>\" > [ \"PAY_100_PERCENT_MERCHANT:Direct_To_Shop_Anchor\" ] -> [ \"Merchant_Wallet\" ] , [ \"PAY_VIDEO_CREATOR:Section_4.7_Micro_Royalty_From_20%_Incentives_Pool\" ] -> [ \"Video_Creator_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open short-form video commerce clips with one-tap instant buy, deaf captions, blind audio, and Easy-Read mode.",
+      "steps": [
+        "Watch <15s clips from local farmers, bakers, and makers ranked chronologically and by real 0xTRUST sales—zero paid ad boosts.",
+        "Toggle Deaf Video Captions, Blind Spoken Readout, or Easy-Read summaries anytime, and tap Instant Buy to pay at exact £0.01 parity."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, attach a 15-second demo clip and closed captions to my EBNF-STORE-2929 product.",
+      "steps": [
+        "Link any <=15s product clip with synchronized text captions and choose 0xCOMMONS or PROPRIETARY creator licensing.",
+        "You keep 100% of every sale with zero platform commission."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, migrate our TikTok Shop or Instagram video catalog onto EBNF-ECOM-2927.",
+      "steps": [
+        "Eliminate 8%–15% social-commerce commissions and algorithm pay-to-play fees.",
+        "Every video clip carries your permanent ETHOS-LINK referral and store pointer."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify Section 4.7 video creator micro-royalty routing on EBNF-ECOM-2927.",
+      "steps": [
+        "Video creators earn automatic micro-royalties from the 20% Ecosystem Incentives Pool without deducting from merchant revenue.",
+        "Section 4.7 creator attribution remains permanently locked."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "video_commerce",
+    "local_currency": "THB",
+    "clips": [
+      {
+        "id": "VID-SAT-001",
+        "sku": "SKU-001",
+        "duration_sec": 12,
+        "merchant": "Sattahip Sovereign Market (EBNF-STORE-2929)",
+        "video_creator_anchor": "0xCREATOR_APIARY_FILM_01",
+        "license": "0xCOMMONS",
+        "title": { "native": "เก็บน้ำผึ้งป่าแท้จากสวนชลบุรี (12 วิ)", "en": "Harvesting Raw Wildflower Honey in Chon Buri (12s Clip)" },
+        "caption_text": "👂 [00:00–00:12 Captions]: Fresh golden honeycomb pressed cold at our Chon Buri orchard—100% pure, zero sugar added.",
+        "easy_read": "🧠 Easy-Read: Pure local honey in a glass jar. No added sugar. ฿110 THB (250 $ETHOS). Wheelchair pickup ready.",
+        "poster_url": "https://unsplash.com",
+        "price_thb": 110,
+        "step_free_pickup": true
+      },
+      {
+        "id": "VID-SAT-002",
+        "sku": "MNU-001",
+        "duration_sec": 14,
+        "merchant": "Sattahip Coastal Kitchen (EBNF-MENU-104)",
+        "video_creator_anchor": "0xCREATOR_WOK_CLIP_02",
+        "license": "PROPRIETARY",
+        "title": { "native": "ผัดไทยกุ้งสดกระทะร้อน ริมอ่าวสัตหีบ (14 วิ)", "en": "Sizzling Harbor Prawn Pad Thai Fresh Off the Wok (14s Clip)" },
+        "caption_text": "👂 [00:00–00:14 Captions]: Fresh Sattahip harbor prawns tossed with tamarind sauce, rice noodles, and roasted peanuts.",
+        "easy_read": "🧠 Easy-Read: Hot prawn noodles made fresh. Contains shellfish & peanuts. ฿120 THB (273 $ETHOS). Ramp access.",
+        "poster_url": "https://unsplash.com",
+        "price_thb": 120,
+        "step_free_pickup": true
+      },
+      {
+        "id": "VID-SAT-003",
+        "sku": "SKU-002",
+        "duration_sec": 11,
+        "merchant": "Sattahip Artisan Mill (EBNF-STORE-2929)",
+        "video_creator_anchor": "0xCREATOR_BAKERY_03",
+        "license": "0xCOMMONS",
+        "title": { "native": "ขนมปังซาวโดวจ์อบใหม่จากเตาเช้านี้ (11 วิ)", "en": "Crusty Stone-Milled Sourdough Fresh From the Morning Oven (11s Clip)" },
+        "caption_text": "👂 [00:00–00:11 Captions]: Crisp golden crust cracking open—naturally leavened 24-hour sourdough loaf.",
+        "easy_read": "🧠 Easy-Read: Fresh warm sourdough bread loaf. 100% vegan. ฿75 THB (170 $ETHOS). Flat shop entrance.",
+        "poster_url": "https://unsplash.com",
+        "price_thb": 75,
+        "step_free_pickup": true
+      }
+    ]
+  }
+}

@@ -2462,96 +2462,104 @@ renderListings();
               var totalFiat = Number(it.nightly_thb || 0) * nights;
               var totalEthos = nightEthos * nights;
               var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="640" height="240" viewBox="0 0 640 240"><rect width="640" height="240" fill="#0284c7"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">🏨 ' + (it.stay_type || it.id) + '</text><text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="14">0.00% OTA Fee • 100% Direct Host Parity</text></svg>');
-            var imgHtml = '<img src="' + escapeHtml(it.photo_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src='' + fallbackSvg + '';" style="width:100%;height:100%;object-fit:cover;display:block;" />' + escapeHtml(it.stay_type) + ' • Up to ' + it.max_guests + ' Guests';
-var amenHtml = Array.isArray(it.amenities)
-? '' + it.amenities.map(function(a) {
-return '' + escapeHtml(a.replace(/_/g, " ")) + '';
-}).join("") + ''
-: '';
-return [
-'',
-imgHtml,
-'' + escapeHtml(it.trust_score || "100% Verified Host") + ' • 0.00% OTA Fee',
-'' + biText(it.title, true) + '',
-it.zone ? '📍 ' + escapeHtml(it.zone) + '' : '',
-amenHtml,
-'' + biText(it.description, true) + '',
-'',
-'Nightly Rate: ' + escapeHtml(formatCurrencyAmount(it.nightly_thb, curObj)) + ' (' + nightEthos.toLocaleString() + ' $ETHOS / night)',
-'' + nights + '-Night Total Escrow: ' + escapeHtml(formatCurrencyAmount(totalFiat, curObj)) + ' (' + totalEthos.toLocaleString() + ' $ETHOS)',
-'',
-'🔒 Lock ' + nights + '-Night Stay in ETHOS-ESCROW',
-''
-].join("");
-}).join("");
-box.querySelectorAll("[data-sty-book]").forEach(function(btn) {
-btn.addEventListener("click", function() {
-var it = stays[Number(btn.getAttribute("data-sty-book"))];
-var out = document.getElementById("sty-receipt-out");
-if (!out || !it) return;
-var curCode = it.price_currency || "THB";
-var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
-var nCount = getNightsCount();
-var totFiat = Number(it.nightly_thb || 0) * nCount;
-var totEthos = Math.round(Number(it.nightly_thb || 0) / curObj.per_ethos) * nCount;
-var cIn = (document.getElementById("sty-checkin") || {}).value || "2026-12-24";
-var cOut = (document.getElementById("sty-checkout") || {}).value || "2026-12-27";
-out.style.display = "block";
-out.textContent = [
-"✅ ETHOS-STAY ARRIVAL CHECK-IN ESCROW RECEIPT",
-"Booking Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
-"Stay: " + (it.title.en || it.id) + " (" + it.stay_type + ")",
-"Dates: " + cIn + " to " + cOut + " (" + nCount + " Nights)",
-"Guest Escrow Locked: " + totEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(totFiat, curObj) + ")",
-"Host Payout on Arrival QR Scan (100%): " + totEthos.toLocaleString() + " $ETHOS | OTA Commission: £0.00 (0.00%)",
-"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
-].join("\n");
-});
-});
-}
-var pubBtn = document.getElementById("btn-sty-publish");
-if (pubBtn) {
-pubBtn.addEventListener("click", function() {
-var titleEn = document.getElementById("sty-new-title-en").value.trim();
-var titleNat = document.getElementById("sty-new-title-nat").value.trim();
-var descEn = document.getElementById("sty-new-desc-en").value.trim();
-var priceVal = parseLocaleNumber(document.getElementById("sty-new-price").value) || 1320;
-var curCode = document.getElementById("sty-new-cur").value || "THB";
-var item = {
-id: "STY-USR-" + (100 + stays.length + 1),
-stay_type: document.getElementById("sty-new-type").value || "Boutique Homestay",
-max_guests: Number(document.getElementById("sty-new-guests").value || 2),
-zone: document.getElementById("sty-new-zone").value.trim() || "Local Destination Zone",
-title: titleNat ? { en: titleEn || titleNat, native: titleNat } : { en: titleEn || "Direct Host Stay" },
-description: { en: descEn || titleEn || "Zero-commission direct host accommodation." },
-photo_url: document.getElementById("sty-new-photo").value.trim() || "unsplash.com",
-amenities: ["wifi", "solar_power", "ac", "free_cancellation"],
-price_currency: curCode,
-nightly_thb: priceVal,
-trust_score: "100% Host Enclave Verified"
-};
-extraStays.unshift(item);
-stays.unshift(item);
-try { localStorage.setItem("ethos_custom_stays", JSON.stringify(extraStays)); } catch (e) {}
-if (genPanel) genPanel.style.display = "none";
-renderStays();
-});
-}
-document.querySelectorAll("[data-sty-type]").forEach(function(btn) {
-btn.addEventListener("click", function() {
-activeStayType = btn.getAttribute("data-sty-type");
-document.querySelectorAll("[data-sty-type]").forEach(function(b) { b.classList.remove("active"); });
-btn.classList.add("active");
-renderStays();
-});
-});
-["sty-checkin", "sty-checkout", "sty-guests", "sty-amenity"].forEach(function(elId) {
-var el = document.getElementById(elId);
-if (el) el.addEventListener("change", renderStays);
-});
-renderStays();
-}
-function renderContributePage(queryStr) {
+              var imgHtml = '<div style="position:relative;height:175px;overflow:hidden;border-radius:8px;margin-bottom:0.75rem;background:#0284c7;"><img src="' + escapeHtml(it.photo_url || "") + '" alt="' + escapeHtml(it.id) + '" onerror="this.onerror=null;this.src=\'' + fallbackSvg + '\';" style="width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(15,23,42,0.85);color:#ffffff;font-size:0.74rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:6px;">' + escapeHtml(it.stay_type) + ' • Up to ' + it.max_guests + ' Guests</span></div>';
+              var amenHtml = Array.isArray(it.amenities)
+                ? '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.4rem 0;">' + it.amenities.map(function(a) {
+                    return '<span style="background:#e0f2fe;color:#0369a1;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.76rem;font-weight:700;">' + escapeHtml(a.replace(/_/g, " ")) + '</span>';
+                  }).join("") + '</div>'
+                : '';
+
+              return [
+                '<div class="script-card">',
+                imgHtml,
+                '<div class="badge-num">' + escapeHtml(it.trust_score || "100% Verified Host") + ' • 0.00% OTA Fee</div>',
+                '<h3>' + biText(it.title, true) + '</h3>',
+                it.zone ? '<p style="font-size:0.84rem;color:var(--muted);margin:0.2rem 0;">📍 ' + escapeHtml(it.zone) + '</p>' : '',
+                amenHtml,
+                '<p style="font-size:0.9rem;color:var(--muted);">' + biText(it.description, true) + '</p>',
+                '<div class="highlight-box">',
+                '<div><strong>Nightly Rate:</strong> ' + escapeHtml(formatCurrencyAmount(it.nightly_thb, curObj)) + ' (' + nightEthos.toLocaleString() + ' $ETHOS / night)</div>',
+                '<div style="font-size:0.86rem;color:var(--muted);"><strong>' + nights + '-Night Total Escrow:</strong> ' + escapeHtml(formatCurrencyAmount(totalFiat, curObj)) + ' (<strong>' + totalEthos.toLocaleString() + ' $ETHOS</strong>)</div>',
+                '</div>',
+                '<div class="cta-row">',
+                '<button type="button" class="btn btn-accent" data-sty-book="' + realIdx + '">🔒 Lock ' + nights + '-Night Stay in ETHOS-ESCROW</button>',
+                '</div></div>'
+              ].join("");
+            }).join("");
+
+        box.querySelectorAll("[data-sty-book]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var it = stays[Number(btn.getAttribute("data-sty-book"))];
+            var out = document.getElementById("sty-receipt-out");
+            if (!out || !it) return;
+            var curCode = it.price_currency || "THB";
+            var curObj = getCurrencyByCode(curCode) || { symbol: "฿", code: "THB", per_ethos: 0.44 };
+            var nCount = getNightsCount();
+            var totFiat = Number(it.nightly_thb || 0) * nCount;
+            var totEthos = Math.round(Number(it.nightly_thb || 0) / curObj.per_ethos) * nCount;
+            var cIn = (document.getElementById("sty-checkin") || {}).value || "2026-12-24";
+            var cOut = (document.getElementById("sty-checkout") || {}).value || "2026-12-27";
+            out.style.display = "block";
+            out.textContent = [
+              "✅ ETHOS-STAY ARRIVAL CHECK-IN ESCROW RECEIPT",
+              "Booking Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+              "Stay: " + (it.title.en || it.id) + " (" + it.stay_type + ")",
+              "Dates: " + cIn + " to " + cOut + " (" + nCount + " Nights)",
+              "Guest Escrow Locked: " + totEthos.toLocaleString() + " $ETHOS (" + formatCurrencyAmount(totFiat, curObj) + ")",
+              "Host Payout on Arrival QR Scan (100%): " + totEthos.toLocaleString() + " $ETHOS | OTA Commission: £0.00 (0.00%)",
+              "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+            ].join("\\n");
+          });
+        });
+      }
+
+      var pubBtn = document.getElementById("btn-sty-publish");
+      if (pubBtn) {
+        pubBtn.addEventListener("click", function() {
+          var titleEn = document.getElementById("sty-new-title-en").value.trim();
+          var titleNat = document.getElementById("sty-new-title-nat").value.trim();
+          var descEn = document.getElementById("sty-new-desc-en").value.trim();
+          var priceVal = parseLocaleNumber(document.getElementById("sty-new-price").value) || 1320;
+          var curCode = document.getElementById("sty-new-cur").value || "THB";
+          var item = {
+            id: "STY-USR-" + (100 + stays.length + 1),
+            stay_type: document.getElementById("sty-new-type").value || "Boutique Homestay",
+            max_guests: Number(document.getElementById("sty-new-guests").value || 2),
+            zone: document.getElementById("sty-new-zone").value.trim() || "Local Destination Zone",
+            title: titleNat ? { en: titleEn || titleNat, native: titleNat } : { en: titleEn || "Direct Host Stay" },
+            description: { en: descEn || titleEn || "Zero-commission direct host accommodation." },
+            photo_url: document.getElementById("sty-new-photo").value.trim() || "https://unsplash.com",
+            amenities: ["wifi", "solar_power", "ac", "free_cancellation"],
+            price_currency: curCode,
+            nightly_thb: priceVal,
+            trust_score: "100% Host Enclave Verified"
+          };
+          extraStays.unshift(item);
+          stays.unshift(item);
+          try { localStorage.setItem("ethos_custom_stays", JSON.stringify(extraStays)); } catch (e) {}
+          if (genPanel) genPanel.style.display = "none";
+          renderStays();
+        });
+      }
+
+      document.querySelectorAll("[data-sty-type]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          activeStayType = btn.getAttribute("data-sty-type");
+          document.querySelectorAll("[data-sty-type]").forEach(function(b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderStays();
+        });
+      });
+
+      ["sty-checkin", "sty-checkout", "sty-guests", "sty-amenity"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener("change", renderStays);
+      });
+
+      renderStays();
+    }
+
+    function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {
         amendId = decodeURIComponent(queryStr.split("amend=")[1].split("&")[0]);

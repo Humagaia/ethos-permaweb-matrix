@@ -35,6 +35,13 @@
     "km_to_mi": 0.621371,
     "l_to_us_gal": 0.264172
   },
+  "global_accessibility_tags": {
+    "wheelchair_step_free": { "en": "♿ Wheelchair / Step-Free", "th": "♿ ทางลาดรถเข็น / ไม่มีขั้นบันได", "pt": "♿ Acesso para Cadeirantes", "es": "♿ Acceso en Silla de Ruedas", "fr": "♿ Accès Fauteuil Roulant", "de": "♿ Rollstuhlgerecht / Stufenlos" },
+    "accessible_wc": { "en": "🚻 Accessible Restroom", "th": "🚻 ห้องน้ำผู้พิการ", "pt": "🚻 Banheiro Acessível", "es": "🚻 Baño Adaptado", "fr": "🚻 Toilettes Accessibles", "de": "🚻 Barrierefreies WC" },
+    "blind_audio_tactile": { "en": "👁️ Blind: Audio & Tactile", "th": "👁️ เสียงนำทางและอักษรเบรลล์", "pt": "👁️ Áudio e Piso Tátil", "es": "👁️ Audio y Guía Táctil", "fr": "👁️ Audio et Repères Tactiles", "de": "👁️ Audio & Taktile Führung" },
+    "deaf_visual_counter": { "en": "👂 Deaf: Visual / Text Ready", "th": "👂 จอข้อความและภาษามือ", "pt": "👂 Atendimento Visual / Texto", "es": "👂 Atención Visual / Texto", "fr": "👂 Accueil Visuel / Texte", "de": "👂 Visueller / Text-Service" },
+    "easy_read_mode": { "en": "🧠 Easy-Read Simple Mode", "th": "🧠 โหมดอ่านง่ายและภาพสัญลักษณ์", "pt": "🧠 Modo Leitura Fácil", "es": "🧠 Modo Lectura Fácil", "fr": "🧠 Mode Lecture Facile", "de": "🧠 Leichte Sprache" }
+  },
   "global_ui_actions": {
     "add_to_bag": { "en": "Add to Bag", "th": "ใส่ตะกร้า", "pt": "Adicionar ao Saco", "es": "Añadir a la Bolsa", "fr": "Ajouter au Panier", "de": "In den Warenkorb", "zh": "加入购物袋", "ja": "バッグに追加", "hi": "बैग में जोड़ें", "ar": "أضف إلى الحقيبة" },
     "checkout": { "en": "Checkout", "th": "ชำระเงิน", "pt": "Finalizar Compra", "es": "Pagar", "fr": "Commander", "de": "Zur Kasse", "zh": "结账", "ja": "お会計", "hi": "चेकआउट", "ar": "الدفع" },

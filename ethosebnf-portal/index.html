@@ -730,6 +730,9 @@ return [
       if (ui.app_type === "p2p_bazaar") {
         return renderP2PBazaarApp(s);
       }
+      if (ui.app_type === "p2p_auction") {
+        return renderP2PAuctionApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -928,6 +931,10 @@ return [
       }
       if (ui.app_type === "p2p_bazaar") {
         initP2PBazaarApp(s);
+        return;
+      }
+      if (ui.app_type === "p2p_auction") {
+        initP2PAuctionApp(s);
         return;
       }
       var items = ui.items || [];
@@ -3825,11 +3832,338 @@ bindToggle("btn-bzr-wheelchair", "wheelchair");
 bindToggle("btn-bzr-blind", "blind");
 bindToggle("btn-bzr-deaf", "deaf");
 bindToggle("btn-bzr-easy", "easy");
-["bzr-cat-filter", "bzr-type-filter", "bzr-ship-scope", "bzr-ship-method"].forEach(function(elId) {
-var el = document.getElementById(elId);
-if (el) el.addEventListener("change", renderAll);
+      ["bzr-cat-filter", "bzr-type-filter", "bzr-ship-scope", "bzr-ship-method"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener("change", renderAll);
+      });
+
+      renderAll();
+    }
+
+    function renderP2PAuctionApp(s) {
+      return [
+        '<div class="sf-shell" id="auc-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-BAZAAR-101" class="btn-small">🏷 Buy-It-Now Bazaar</a>',
+        '<a href="#/app/EBNF-LEDGER-136" class="btn-small">📒 Audit Ledger</a>',
+        '<span class="badge-num" style="margin:0;">🔨 ETHOS-AUCTION • 0.00% ETHOS Protocol Fee • Supervised &amp; P2P</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" id="btn-auc-toggle-houses">🏛 Accredited Auctioneers</button>',
+        '<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-auc-toggle-vault">🏦 Individual / Corporate Vault Quick-List</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#78350f 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🔨 Multi-Format Auctions, Accredited Houses &amp; Worldwide Dispatch</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">ETHOS charges <strong>0.00% protocol fees</strong>. Run self-service P2P lots at 0% fee or consign to an <strong>accredited local/specialized auctioneer</strong> with transparent commission + VAT routed straight into <strong>ETHOS-LEDGER</strong> audit books.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-auc-wheelchair">♿ Step-Free Viewing &amp; Pickup</button>',
+        '<button type="button" class="sf-pill" id="btn-auc-blind">👁️ Blind: High-Contrast + Speak Lot &amp; Bid</button>',
+        '<button type="button" class="sf-pill" id="btn-auc-deaf">👂 Deaf: Visual Gavel &amp; Outbid Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-auc-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div>',
+        '<div class="cta-row" style="margin-top:0.55rem;">',
+        '<button type="button" class="sf-pill active" data-auc-fmt="ALL">All Formats</button>',
+        '<button type="button" class="sf-pill" data-auc-fmt="ROLLING">7–10 Day Rolling</button>',
+        '<button type="button" class="sf-pill" data-auc-fmt="SCHEDULED">Scheduled Catalog</button>',
+        '<button type="button" class="sf-pill" data-auc-fmt="SEALED_TENDER">Sealed Tender / Immediate</button>',
+        '<button type="button" class="sf-pill" data-auc-fmt="VEHICLE">🚜 Mechanical Vehicles</button>',
+        '<button type="button" class="sf-pill" data-auc-fmt="PROPERTY">🏡 Verified Property</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="auc-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+
+        '<div id="auc-houses-panel" class="card" style="display:none;border:2px solid #b45309;margin-bottom:1rem;">',
+        '<h2>🏛 Accredited Local &amp; Specialized Auctioneers (0.00% ETHOS Protocol Fee)</h2>',
+        '<p>Choose Self-Service P2P (0% fee) or consign to a physical specialist. Auctioneer commissions and statutory VAT route automatically to <code>ETHOS-LEDGER</code> &amp; <code>ETHOS-TAX-ESCROW</code>.</p>',
+        '<div id="auc-houses-grid" class="grid"></div>',
+        '</div>',
+
+        '<div id="auc-vault-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">',
+        '<h2>🏦 Individual &amp; Corporate Asset Vault (One-Click List on Auction &amp;/or Bazaar)</h2>',
+        '<p>Select any verified personal or corporate asset and deploy it in one click to <strong>ETHOS-AUCTION</strong>, <strong>ETHOS-BAZAAR (Buy-It-Now)</strong>, or <strong>Both</strong>:</p>',
+        '<div id="auc-vault-grid" class="grid"></div>',
+        '</div>',
+
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="auc-house-filter"><strong>1. Filter by Auctioneer / Custody:</strong></label><select id="auc-house-filter" class="form-select" style="margin:0.3rem 0 0;"><option value="ALL" selected>All Auctioneers &amp; Self-P2P</option></select></div>',
+        '<div><label for="auc-ship-scope"><strong>2. Delivery / Dispatch Scope:</strong></label><select id="auc-ship-scope" class="form-select" style="margin:0.3rem 0 0;"><option value="local" selected>Local Pickup / Van (Sattahip &amp; Chon Buri)</option><option value="regional">Regional Courier (Thailand Domestic)</option><option value="international">Worldwide Insured Air / Freight Dispatch</option></select></div>',
+        '<div><label for="auc-ship-method"><strong>3. Handover / Dispatch Mode:</strong></label><select id="auc-ship-method" class="form-select" style="margin:0.3rem 0 0;"><option value="pickup" selected>🤝 Hall / Hub Pickup (฿0.00)</option><option value="delivery">✈️ Paid Tracked / Worldwide Dispatch</option></select></div>',
+        '</div></div>',
+
+        '<div id="auc-lots-grid" class="grid" style="margin-top:1rem;"></div>',
+        '<pre id="auc-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initP2PAuctionApp(s) {
+      var ui = s.ui_schema || {};
+      var auctioneers = ui.auctioneers || [];
+      var vaultAssets = ui.vault_assets || [];
+      var rates = ui.postage_rates_thb || {
+        local: { base_thb: 40, per_kg_thb: 12, pickup_allowed: true },
+        regional: { base_thb: 85, per_kg_thb: 22, pickup_allowed: true },
+        international: { base_thb: 480, per_kg_thb: 165, pickup_allowed: false }
+      };
+      var lots = (ui.lots || []).map(function(x) { return Object.assign({}, x); });
+      var activeFmt = "ALL";
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakAuction(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("auc-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 AUCTION GAVEL & ESCROW NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function computeShippingThb(lot, scope, method) {
+        var r = rates[scope] || rates.local;
+        if (method === "pickup" && r.pickup_allowed) return { shipThb: 0, volKg: 0 };
+        var actKg = Number(lot.weight_kg || 1);
+        var vKg = (Number(lot.length_cm || 30) * Number(lot.width_cm || 20) * Number(lot.height_cm || 15)) / 5000;
+        var chgKg = Math.max(actKg, vKg);
+        return { shipThb: Math.round(Number(r.base_thb || 40) + chgKg * Number(r.per_kg_thb || 12)), volKg: chgKg.toFixed(2) };
+      }
+
+      var houseSel = document.getElementById("auc-house-filter");
+      if (houseSel) {
+        auctioneers.forEach(function(h) {
+          var opt = document.createElement("option");
+          opt.value = h.id;
+          opt.textContent = (h.name.en || h.id) + " (" + h.commission_pct + "% Fee)";
+          houseSel.appendChild(opt);
+        });
+      }
+
+      var housesGrid = document.getElementById("auc-houses-grid");
+      if (housesGrid) {
+        housesGrid.innerHTML = auctioneers.map(function(h) {
+          return [
+            '<div class="script-card">',
+            '<div class="badge-num">' + h.commission_pct + '% House Fee + ' + h.vat_pct + '% VAT • 0% ETHOS Fee</div>',
+            '<h3>' + biText(h.name, true) + '</h3>',
+            '<p style="font-size:0.86rem;color:var(--muted);margin:0.2rem 0;"><strong>Specialty:</strong> ' + escapeHtml(h.specialty) + '<br>📍 ' + escapeHtml(h.location) + ' • <code>' + escapeHtml(h.handle) + '</code></p>',
+            '<p style="font-size:0.84rem;font-weight:700;color:var(--primary);">✅ ' + h.verified_sales + ' Verified Settlements • ' + (h.worldwide_export ? '✈️ Worldwide Crate & Air Dispatch' : '🤝 Local / Digital') + (h.step_free_hall ? ' • ♿ Step-Free Hall' : '') + '</p>',
+            '</div>'
+          ].join("");
+        }).join("");
+      }
+
+      function renderVaultAssets() {
+        var vGrid = document.getElementById("auc-vault-grid");
+        if (!vGrid) return;
+        vGrid.innerHTML = vaultAssets.map(function(v, idx) {
+          var houseOptions = auctioneers.map(function(h) {
+            var sel = h.id === v.default_auctioneer_id ? " selected" : "";
+            return '<option value="' + escapeHtml(h.id) + '"' + sel + '>' + escapeHtml((h.name.en || h.id) + " (" + h.commission_pct + "% Fee)") + '</option>';
+          }).join("");
+          return [
+            '<div class="script-card">',
+            '<div class="badge-num">' + escapeHtml(v.owner_type) + ' • ' + escapeHtml(v.provenance_badge) + '</div>',
+            '<h3>' + biText(v.title, true) + '</h3>',
+            '<p style="font-size:0.86rem;">Vault Valuation: <strong>฿' + Number(v.valuation_thb).toLocaleString() + ' THB</strong> • Suggested Auction Start: <strong>฿' + Number(v.suggested_auction_start_thb).toLocaleString() + ' THB</strong></p>',
+            'Assign Auctioneer:',
+'' + houseOptions + '',
+'',
+'🔨 1-Click List on Auction',
+'🏷 1-Click List on Bazaar',
+''
+].join("");
+}).join("");
+vGrid.querySelectorAll("[data-vlt-to-auc]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var idx = Number(btn.getAttribute("data-vlt-to-auc"));
+var v = vaultAssets[idx];
+if (!v) return;
+var chosenId = (document.getElementById("vlt-house-" + idx) || {}).value || v.default_auctioneer_id || "AUC-HSE-SELF";
+var house = auctioneers.find(function(h) { return h.id === chosenId; }) || auctioneers[0];
+lots.unshift({
+id: "AUC-VLT-" + (100 + lots.length + 1),
+format: v.format || "ROLLING",
+format_label: "Vault Asset Listed • " + (v.owner_type || "Verified"),
+auctioneer_id: house.id,
+custody_mode: house.commission_pct > 0 ? "SUPERVISED" : "SELF_P2P",
+auctioneer_fee_pct: house.commission_pct,
+vat_pct: house.vat_pct,
+custodian_info: "👮 " + (house.name.en || house.id) + " (" + house.commission_pct + "% Fee + " + house.vat_pct + "% VAT -> 0xLEDGER • 0% ETHOS Fee)",
+category: v.category || "Home & Garden",
+title: v.title,
+description: { en: "Moved in one click from " + v.owner_type + " (" + v.provenance_badge + "). 0.00% ETHOS protocol fee." },
+provenance_badge: v.provenance_badge,
+zone: v.zone,
+current_bid_thb: v.suggested_auction_start_thb,
+bid_step_thb: Math.max(110, Math.round(v.suggested_auction_start_thb * 0.02)),
+deposit_pct: (v.format === "VEHICLE" || v.format === "PROPERTY") ? 5 : 0,
+bid_count: 0,
+schedule_info: "Live 7-Day Rolling / Consigned Clock",
+weight_kg: v.weight_kg,
+length_cm: v.length_cm,
+width_cm: v.width_cm,
+height_cm: v.height_cm,
+step_free: v.step_free,
+easy_read: "🧠 Vault Asset on Auction: " + (v.title.en || v.vault_id) + ". Start bid ฿" + Number(v.suggested_auction_start_thb).toLocaleString() + " THB."
 });
-renderAll();
+var vp = document.getElementById("auc-vault-panel");
+if (vp) vp.style.display = "none";
+showBanner("Vault asset moved to live auction under " + (house.name.en || house.id) + "!");
+renderLots();
+});
+});
+}
+function renderLots() {
+var rootEl = document.getElementById("auc-a11y-root");
+if (rootEl) {
+rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+}
+var hFilter = (document.getElementById("auc-house-filter") || {}).value || "ALL";
+var scopeVal = (document.getElementById("auc-ship-scope") || {}).value || "local";
+var methodEl = document.getElementById("auc-ship-method");
+if (scopeVal === "international" && methodEl) methodEl.value = "delivery";
+var methodVal = (methodEl && methodEl.value) || "pickup";
+var shown = lots.filter(function(l) {
+if (activeFmt !== "ALL" && l.format !== activeFmt) return false;
+if (hFilter !== "ALL" && l.auctioneer_id !== hFilter) return false;
+if (state.wheelchair && !l.step_free) return false;
+return true;
+});
+var grid = document.getElementById("auc-lots-grid");
+if (!grid) return;
+grid.innerHTML = !shown.length
+? 'No auction lots match that format or auctioneer filter.'
+: shown.map(function(l) {
+var realIdx = lots.indexOf(l);
+var sh = computeShippingThb(l, scopeVal, methodVal);
+var bidEthos = Math.round(Number(l.current_bid_thb || 0) / 0.44);
+var nextBidThb = Number(l.current_bid_thb || 0) + Number(l.bid_step_thb || 110);
+var feePct = Number(l.auctioneer_fee_pct || 0);
+var vatPct = Number(l.vat_pct || 0);
+return [
+'',
+'' + escapeHtml(l.format_label) + ' • ' + escapeHtml(l.schedule_info) + '',
+'' + biText(l.title, true) + '',
+'' + escapeHtml(l.custodian_info) + '',
+'📍 ' + escapeHtml(l.zone) + ' • ' + (l.step_free ? '♿ Step-Free' : '') + '',
+state.easy && l.easy_read ? '' + escapeHtml(l.easy_read) + '' : '' + biText(l.description, true) + '',
+'',
+'Current Bid / Reserve: ฿' + Number(l.current_bid_thb).toLocaleString() + ' THB (' + bidEthos.toLocaleString() + ' $ETHOS) • ' + l.bid_count + ' Bids',
+'ETHOS Fee: 0.00% (£0.00) • Auctioneer Fee: ' + feePct + '% + ' + vatPct + '% VAT (to 0xLEDGER)',
+'Dispatch (' + escapeHtml(scopeVal.toUpperCase()) + '): ' + (sh.shipThb === 0 ? '฿0.00 Pickup' : '฿' + sh.shipThb.toLocaleString() + ' THB (' + sh.volKg + ' kg vol.)') + '',
+'',
+'',
+'🔨 Bid ฿' + nextBidThb.toLocaleString() + ' (+ Audit Split)',
+'🔊 Speak Lot',
+'🏷 Move to Buy-It-Now',
+''
+].join("");
+}).join("");
+grid.querySelectorAll("[data-auc-speak]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var l = lots[Number(btn.getAttribute("data-auc-speak"))];
+if (!l) return;
+var msg = (l.title.en || l.id) + ". Current bid " + l.current_bid_thb + " Thai Baht. ETHOS protocol fee zero percent. Auctioneer commission " + l.auctioneer_fee_pct + " percent.";
+showBanner(msg);
+speakAuction(msg);
+});
+});
+grid.querySelectorAll("[data-auc-bid]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var idx = Number(btn.getAttribute("data-auc-bid"));
+var l = lots[idx];
+if (!l) return;
+l.current_bid_thb = Number(l.current_bid_thb || 0) + Number(l.bid_step_thb || 110);
+l.bid_count = Number(l.bid_count || 0) + 1;
+var sh = computeShippingThb(l, scopeVal, methodVal);
+var hammer = l.current_bid_thb;
+var houseFee = Math.round(hammer * (Number(l.auctioneer_fee_pct || 0) / 100));
+var vatOnFee = Math.round(houseFee * (Number(l.vat_pct || 0) / 100));
+var netConsignor = hammer - houseFee - vatOnFee;
+var totalEscrowThb = hammer + sh.shipThb;
+var totalEscrowEthos = Math.round(totalEscrowThb / 0.44);
+var out = document.getElementById("auc-receipt-out");
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-AUCTION ESCROW BID & 4-WAY AUDIT LEDGER SPLIT RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Lot: " + (l.title.en || l.id) + " [" + l.format_label + "]",
+"Gross Hammer Bid: ฿" + hammer.toLocaleString() + " THB (" + Math.round(hammer / 0.44).toLocaleString() + " $ETHOS)",
+"1. ETHOS Protocol Fee: £0.00 (0.00% — Zero Platform Extraction)",
+"2. Net Consignor Proceeds: ฿" + netConsignor.toLocaleString() + " THB -> Consignor Wallet Anchor",
+"3. Physical Auctioneer Commission (" + l.auctioneer_fee_pct + "%): ฿" + houseFee.toLocaleString() + " THB -> Auctioneer ETHOS-LEDGER Credit",
+"4. Statutory VAT on Auctioneer Fee (" + l.vat_pct + "%): ฿" + vatOnFee.toLocaleString() + " THB -> ETHOS-TAX-ESCROW Audit Container",
+"5. Courier / Worldwide Dispatch Postage: ฿" + sh.shipThb.toLocaleString() + " THB -> Carrier Anchor",
+"Total Bidder Escrow Locked: ฿" + totalEscrowThb.toLocaleString() + " THB (" + totalEscrowEthos.toLocaleString() + " $ETHOS)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = "Bid confirmed at " + hammer + " Thai Baht! Zero ETHOS protocol fee.";
+showBanner(msg);
+if (state.blind) speakAuction(msg);
+renderLots();
+});
+});
+}
+document.querySelectorAll("[data-auc-fmt]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeFmt = btn.getAttribute("data-auc-fmt");
+document.querySelectorAll("[data-auc-fmt]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderLots();
+});
+});
+var hBtn = document.getElementById("btn-auc-toggle-houses");
+var hPanel = document.getElementById("auc-houses-panel");
+if (hBtn && hPanel) {
+hBtn.addEventListener("click", function() {
+hPanel.style.display = hPanel.style.display === "none" ? "block" : "none";
+});
+}
+var vBtn = document.getElementById("btn-auc-toggle-vault");
+var vPanel = document.getElementById("auc-vault-panel");
+if (vBtn && vPanel) {
+vBtn.addEventListener("click", function() {
+vPanel.style.display = vPanel.style.display === "none" ? "block" : "none";
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderLots();
+});
+}
+bindToggle("btn-auc-wheelchair", "wheelchair");
+bindToggle("btn-auc-blind", "blind");
+bindToggle("btn-auc-deaf", "deaf");
+bindToggle("btn-auc-easy", "easy");
+["auc-house-filter", "auc-ship-scope", "auc-ship-method"].forEach(function(elId) {
+var el = document.getElementById(elId);
+if (el) el.addEventListener("change", renderLots);
+});
+renderVaultAssets();
+renderLots();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

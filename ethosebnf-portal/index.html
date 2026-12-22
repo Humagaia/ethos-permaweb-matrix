@@ -5041,19 +5041,54 @@ renderNotices();
 
     function initParityLiquiditySwapApp(s) {
       var ui = s.ui_schema || {};
-      var coreCurrencies = (typeof ETHOS_GLOBAL_CORE !== "undefined" && ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) ? ETHOS_GLOBAL_CORE.currencies : {};
-      var fallbackMap = (typeof ETHOS_FALLBACK_RATES !== "undefined" && ETHOS_FALLBACK_RATES) ? ETHOS_FALLBACK_RATES : { THB: 0.44, GBP: 0.01, USD: 0.0127, EUR: 0.0118 };
       var allCodesMap = {};
-      Object.keys(fallbackMap).forEach(function(code) {
-        allCodesMap[code] = { label: code, rate: Number(fallbackMap[code]) };
-      });
-      Object.keys(coreCurrencies).forEach(function(code) {
-        var entry = coreCurrencies[code] || {};
-        var sym = entry.symbol ? entry.symbol + " " : "";
-        var nm = entry.name || code;
-        var rt = Number(entry.per_ethos || entry.rate_per_ethos || fallbackMap[code] || 0.01);
-        allCodesMap[code] = { label: nm + " (" + sym + code + ")", rate: rt };
-      });
+      var ccyNames = null;
+      try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+
+      function registerCcy(code, rawVal) {
+        if (!code || !/^[A-Z]{3}$/.test(code)) return;
+        var rt = 0.01;
+        var sym = "";
+        var nm = (ccyNames && ccyNames.of(code)) || code;
+        if (typeof rawVal === "number" && rawVal > 0) {
+          rt = rawVal;
+        } else if (rawVal && typeof rawVal === "object") {
+          rt = Number(rawVal.per_ethos || rawVal.rate_per_ethos || rawVal.rate || rawVal.fx_per_gbp ? (Number(rawVal.fx_per_gbp) * 0.01) : 0) || 0.01;
+          if (rawVal.symbol) sym = rawVal.symbol + " ";
+          if (rawVal.name) nm = rawVal.name;
+        }
+        if (!allCodesMap[code] || rt !== 0.01 || code === "GBP") {
+          allCodesMap[code] = { label: nm + " (" + sym + code + ")", rate: Math.round(rt * 1000000) / 1000000 };
+        }
+      }
+
+      function scanCoreForCurrencies(obj, depth) {
+        if (!obj || typeof obj !== "object" || depth > 3) return;
+        Object.keys(obj).forEach(function(k) {
+          var v = obj[k];
+          if (/^[A-Z]{3}$/.test(k)) {
+            registerCcy(k, v);
+          } else if (typeof v === "string" && /^[A-Z]{3}$/.test(v)) {
+            registerCcy(v, 0.01);
+          } else if (v && typeof v === "object") {
+            if (v.currency && /^[A-Z]{3}$/.test(v.currency)) registerCcy(v.currency, v);
+            scanCoreForCurrencies(v, depth + 1);
+          }
+        });
+      }
+
+      if (typeof ETHOS_GLOBAL_CORE !== "undefined" && ETHOS_GLOBAL_CORE) {
+        scanCoreForCurrencies(ETHOS_GLOBAL_CORE, 0);
+      }
+      if (typeof ETHOS_FALLBACK_RATES !== "undefined" && ETHOS_FALLBACK_RATES) {
+        scanCoreForCurrencies(ETHOS_FALLBACK_RATES, 0);
+      }
+      if (!Object.keys(allCodesMap).length) {
+        registerCcy("GBP", 0.01);
+        registerCcy("THB", 0.44);
+        registerCcy("USD", 0.0127);
+        registerCcy("EUR", 0.0118);
+      }
 
       var ccySel = document.getElementById("swp-ccy");
       var defaultCcy = (typeof getActiveCurrencyCode === "function" ? getActiveCurrencyCode() : "") || "THB";

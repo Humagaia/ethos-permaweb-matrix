@@ -1,0 +1,101 @@
+{
+  "id": "EBNF-DISPUTE-032",
+  "module_num": 32,
+  "anchor": "0xDISPUTE",
+  "name": "ETHOS-DISPUTE",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 2 - Context-Free Parametric Breach Evaluator & Instant Escrow Restitution",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Context-free parametric breach evaluator executing instant, zero-fee escrow restitution from objective evidence (missed ETHOS-CHRONOS deadlines, 0xVERACITY serial mismatches, weight/quantity shortfalls, and sensor damage) across all 160+ world currencies at £0.01 parity, delegating subjective mediation to ETHOS-COURT, and including full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบตัดสินข้อพิพาทอัตโนมัติตามหลักฐานจริง คืนเงินจาก Escrow ทันทีโดยไม่มีค่าธรรมเนียม",
+    "en": "ETHOS, open the zero-fee parametric dispute evaluator for instant evidence-backed escrow restitution.",
+    "pt": "ETHOS, abra o avaliador paramétrico de disputas sem taxas para restituição instantânea de custódia.",
+    "es": "ETHOS, abre el evaluador paramétrico de disputas sin comisiones para restitución instantánea de depósito.",
+    "fr": "ETHOS, ouvre l'évaluateur paramétrique de litiges sans frais pour restitution instantanée du séquestre.",
+    "de": "ETHOS, öffne den gebührenfreien parametrischen Streitbeileger für sofortige Treuhand-Rückerstattung."
+  },
+  "frontend_ebnf": "(* Zero-Fee Parametric Breach Evaluator & Instant Escrow Restitution — HIL <= 64 KB *) ETHOS_Dispute_User_Frontend = [ \"SUBMIT_OR_EVALUATE_CLAIM:Missed_Deadline|Serial_Mismatch|Quantity_Shortfall|Sensor_Damage|FEE:0.00%\" ] < \"<-\" > [ \"RESTITUTION_MATH:All_160+_World_Currencies_At_£0.01_Parity+Instant_Escrow_Split\" ] , [ \"DELEGATION_&_A11Y:Escalate_Subjective_To_ETHOS-COURT|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Deterministic Parametric Breach Evaluator & Escrow Restitution Dispatcher *) ETHOS_Dispute_Core_Backend = GenesisAttributionHeader_DP , ParametricEvidenceValidator , InstantRestitutionOrEscalationRouter ; GenesisAttributionHeader_DP = [ \"MODULE:ETHOS-DISPUTE|ANCHOR:0xDISPUTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-CHRONOS+ETHOS-VERACITY+ETHOS-COURT+ETHOS-CLEANSE|FEE:0.00%\" ] ; ParametricEvidenceValidator = [ \"CLAIM_INPUT:Escrow_ID+Objective_Proof(0xCHRONOS|0xVERACITY|0xORACLE)+Parity_Amount\" ] < \"->\" > [ \"EVALUATE:Compute_Deterministic_Refund_Ratio_Without_Human_Bias\" ] ! ; InstantRestitutionOrEscalationRouter = [ \"VERDICT_READY\" ] < \"=>\" > [ \"IF_OBJECTIVE_BREACH:Execute_Instant_Restitution_From_0xESCROW|IF_SUBJECTIVE:Route_To_0xCOURT\" ] -> [ \"Claimant_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee parametric dispute evaluator for instant evidence-backed escrow restitution.",
+      "steps": [
+        "Select an active breach claim or file a new parametric claim backed by objective evidence such as missed delivery deadlines or serial mismatches.",
+        "ETHOS-DISPUTE computes the exact restitution payout in any world currency with 0.00% dispute fee, or escalates subjective cases to ETHOS-COURT."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, file a parametric escrow breach claim with objective proof.",
+      "steps": [
+        "Enter the escrow reference, choose the objective breach type, select your world currency, and execute instant restitution.",
+        "Eliminates multi-week chargeback delays and arbitrary platform dispute fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a deterministic trade-dispute and warranty restitution engine on Arweave.",
+      "steps": [
+        "Subjective disputes escalate cleanly to ETHOS-COURT (0xCOURT) while proven fraud flags ETHOS-CLEANSE (0xCLEANSE).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-fee restitution and objective proof invariants on EBNF-DISPUTE-032.",
+      "steps": [
+        "ParametricEvidenceValidator enforces deterministic math on objective proofs and bans arbitrary fund holds.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "parametric_dispute",
+    "claims": [
+      {
+        "id": "DSP-SAT-001",
+        "breach_type": "MISSED_DEADLINE",
+        "breach_label": "⏰ Missed Delivery Deadline (ETHOS-CHRONOS)",
+        "title": { "native": "ล่าช้าเกินกำหนด 72 ชม.: ชุดอะไหล่ปั๊มน้ำโซลาร์ (คืนเงิน 100%)", "en": "72h Delivery Deadline Missed: Solar Water Pump Spare Kit (100% Restitution)" },
+        "evidence": "0xCHRONOS Timestamp Elapsed + 0xPARCEL Scan = Unshipped",
+        "escrow_ref": "ESC-SAT-014",
+        "amount_gbp": 120.0,
+        "refund_pct": 100,
+        "status": "READY_FOR_INSTANT_REFUND",
+        "hub": "Phlu Ta Luang Community Hub (Step-Free)",
+        "step_free": true,
+        "easy_read": "Delivery was 3 days late and never shipped. Automatic 100% refund of £120 GBP (12,000 $ETHOS) with £0.00 fee."
+      },
+      {
+        "id": "DSP-SAT-002",
+        "breach_type": "QUANTITY_SHORTFALL",
+        "breach_label": "⚖️ Weight / Quantity Shortfall (ETHOS-SCAN)",
+        "title": { "native": "น้ำหนักขาดไป 20%: ล็อตข้าวกล้องออร์แกนิก 50 กก. รับจริง 40 กก.", "en": "20% Weight Shortfall: 50 kg Organic Brown Rice Lot Delivered at 40 kg" },
+        "evidence": "0xSCAN Scale Verification: 40.0 kg received vs. 50.0 kg contracted",
+        "escrow_ref": "ESC-SAT-019",
+        "amount_gbp": 50.0,
+        "refund_pct": 20,
+        "status": "PRO_RATA_SPLIT_READY",
+        "hub": "Sattahip Central Co-op Weighbridge (Step-Free)",
+        "step_free": true,
+        "easy_read": "40 kg arrived instead of 50 kg. Buyer gets 20% refund (£10 GBP) and farmer gets 80% (£40 GBP) automatically."
+      },
+      {
+        "id": "DSP-SAT-003",
+        "breach_type": "SERIAL_MISMATCH",
+        "breach_label": "🔍 Serial / Spec Mismatch (0xVERACITY)",
+        "title": { "native": "สเปกไม่ตรงประกาศ: ส่งรุ่น 12V แทนรุ่น 24V (คืนเงินเต็ม 100%)", "en": "Hardware Spec Mismatch: 12V Inverter Shipped Instead of 24V Model" },
+        "evidence": "0xVERACITY Serial Barcode Scan Mismatch at Handover",
+        "escrow_ref": "ESC-SAT-022",
+        "amount_gbp": 200.0,
+        "refund_pct": 100,
+        "status": "READY_FOR_INSTANT_REFUND",
+        "hub": "Phlu Ta Luang Tech Verification Desk (Step-Free)",
+        "step_free": true,
+        "easy_read": "Wrong voltage model sent. Automatic 100% refund of £200 GBP (20,000 $ETHOS) upon return QR scan."
+      }
+    ]
+  }
+}

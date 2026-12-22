@@ -1,0 +1,86 @@
+{
+  "id": "EBNF-SWAP-026",
+  "module_num": 26,
+  "anchor": "0xSWAP",
+  "name": "ETHOS-SWAP",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 2 • 10% AMM Insulation Buffer & Zero-Slippage £0.01 Parity Liquidity Router (Depends on ETHOS-VAULT, ETHOS-ERASER & ETHOS-MATH)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "10% AMM insulation buffer controller (100M $ETHOS) and zero-slippage £0.01 parity liquidity router. Absorbs external exchange volatility, routes zero-fee conversions between local currencies (THB, GBP, USD, EUR, JPY, BRL) and $ETHOS via ETHOS-MATH fixed-point arithmetic, backs 1:1 physical cash-out pools, delegates macro-supply to ETHOS-VAULT, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบแลกเปลี่ยนความเที่ยงตรง £0.01 ไร้ค่าความคลาดเคลื่อนและตัวกันชนสภาพคล่อง AMM 10%",
+    "en": "ETHOS, open the 10% AMM insulation buffer and zero-slippage £0.01 parity liquidity router.",
+    "pt": "ETHOS, abra o controlador de amortecimento AMM de 10% e o roteador de liquidez de paridade £0,01 sem derrapagem.",
+    "es": "ETHOS, abre el controlador de amortiguación AMM del 10 % y el enrutador de liquidez de paridad £0,01 sin deslizamiento.",
+    "fr": "ETHOS, ouvre le contrôleur tampon AMM de 10 % et le routeur de liquidité à parité £0,01 sans glissement.",
+    "de": "ETHOS, öffne den 10-%-AMM-Puffer-Controller und den schlupffreien £0,01-Paritäts-Liquiditätsrouter."
+  },
+  "frontend_ebnf": "(* 10% AMM Insulation Buffer & Zero-Slippage £0.01 Parity Liquidity Router — HIL <= 64 KB *) ETHOS_Swap_User_Frontend = [ \"PARITY_CONVERTER:Local_Fiat(THB|GBP|USD|EUR|JPY|BRL)<->100_$ETHOS_Per_GBP|SLIPPAGE:0.00%|FEE:0.00%\" ] < \"<-\" > [ \"BUFFER_TELEMETRY:10%_AMM_Insulation_Pool(100M_$ETHOS)_Absorbs_External_DEX_Drift\" ] , [ \"ACCESSIBILITY:Step_Free_Liquidity_Desks(♿)|Speak_Parity_Quote(👁️)|Visual_Peg_Banner(👂)|Easy_Read(🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Slippage Fixed-Point Parity Router & 10% AMM Shock Absorber *) ETHOS_Swap_Core_Backend = GenesisAttributionHeader_SW , FixedPointParitySwapRouter , TenPercentAmmInsulationGovernor ; GenesisAttributionHeader_SW = [ \"MODULE:ETHOS-SWAP|ANCHOR:0xSWAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-VAULT(0xVAULT)+ETHOS-ERASER(0xERASER)+ETHOS-MATH(0xMATH)|SWAP_FEE:0.00%\" ] ; FixedPointParitySwapRouter = [ \"SWAP_REQUEST:Source_Currency+Amount+Target_Currency\" ] < \"->\" > [ \"COMPUTE_EXACT:ETHOS-MATH_Fixed_Point_At_GBP_0.01_Anchor|SLIPPAGE:0.00%\" ] ; TenPercentAmmInsulationGovernor = [ \"EXTERNAL_DEX_DRIFT_DETECTED\" ] < \"=>\" > [ \"DAMPEN_SHOCK:Deploy_10%_AMM_Buffer(100M_$ETHOS)_To_Preserve_1:1_Merchant_Parity\" ] ! ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the 10% AMM insulation buffer and zero-slippage £0.01 parity liquidity router.",
+      "steps": [
+        "Enter any amount in THB, GBP, USD, EUR, JPY, or BRL to convert to or from $ETHOS at exact £0.01 parity with 0.00% slippage and 0.00% swap fees.",
+        "Inspect live 10% AMM Insulation Buffer health and local liquidity pools backing 1:1 cash-out counters."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, pledge local currency liquidity into a community 1:1 cash-out parity pool.",
+      "steps": [
+        "Local cooperatives and verified merchants can pledge local fiat reserves to back instant 1:1 cash-out counters in their neighborhood.",
+        "Zero speculative leverage or algorithmic impermanent-loss traps exist."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a zero-slippage parity liquidity desk for a regional co-op on Arweave.",
+      "steps": [
+        "Eliminate 1%–4% foreign-exchange spreads, card conversion fees, and AMM slippage taxes.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify £0.01 parity anchor and 10% AMM buffer isolation invariants on EBNF-SWAP-026.",
+      "steps": [
+        "FixedPointParitySwapRouter enforces exact £0.01 = 1 $ETHOS parity via ETHOS-MATH.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "parity_liquidity_swap",
+    "local_currency": "THB",
+    "rates_per_ethos": {
+      "THB": { "label": "Thai Baht (฿ THB)", "rate": 0.44 },
+      "GBP": { "label": "British Pound (£ GBP — Root Anchor)", "rate": 0.01 },
+      "USD": { "label": "US Dollar ($ USD)", "rate": 0.0127 },
+      "EUR": { "label": "Euro (€ EUR)", "rate": 0.0118 },
+      "BRL": { "label": "Brazilian Real (R$ BRL)", "rate": 0.072 },
+      "JPY": { "label": "Japanese Yen (¥ JPY)", "rate": 1.95 }
+    },
+    "liquidity_pools": [
+      {
+        "id": "POOL-SAT-THB",
+        "name": "Sattahip & Phlu Ta Luang THB 1:1 Parity Reserve",
+        "reserve_display": "฿4,400,000 THB <-> 10,000,000 $ETHOS",
+        "buffer_status": "10% AMM Insulation Buffer Active (100% Peg Stability • 0.00% Slippage)",
+        "hub": "Phlu Ta Luang Community Solar Hub & Sovereign Market",
+        "step_free": true,
+        "easy_read": "🧠 Thai Baht Parity Pool: ฿0.44 THB always equals 1 $ETHOS. Zero swap fees, zero price drift, wheelchair accessible desk."
+      },
+      {
+        "id": "POOL-GEN-GBP",
+        "name": "Genesis Root GBP (£0.01) Sovereign Parity Anchor",
+        "reserve_display": "£1,000,000 GBP <-> 100,000,000 $ETHOS (10% AMM Buffer)",
+        "buffer_status": "Hardcoded 0xVAULT 10% Insulation Pool • Speculative Volatility Dampened",
+        "hub": "Global Permaweb Clearing & ETHOS-ERASER Bridge",
+        "step_free": true,
+        "easy_read": "🧠 British Pound Root Pool: £1.00 GBP always equals 100 $ETHOS. Protects everyday prices from outside market swings."
+      }
+    ]
+  }
+}

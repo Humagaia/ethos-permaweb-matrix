@@ -1,0 +1,90 @@
+{
+  "id": "EBNF-COURT-033",
+  "module_num": 33,
+  "anchor": "0xCOURT",
+  "name": "ETHOS-COURT",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 2 - Encrypted Multi-Party Commercial Mediation & Dual-Consent Arbitration Chamber",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Encrypted peer-to-peer commercial mediation and multi-party arbitration chamber with dual-consent neutral mediator selection, encrypted evidence dossiers, and atomic ETHOS-ESCROW settlement execution across all 160+ world currencies at £0.01 parity. Enforces 0.00% ETHOS platform fee, delegates objective sensor/deadline math to ETHOS-DISPUTE and video hearings to ETHOS-MEET, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดห้องไกล่เกลี่ยข้อพิพาทเชิงพาณิชย์แบบเข้ารหัส เลือกผู้ไกล่เกลี่ยที่ทั้งสองฝ่ายยินยอมพร้อมกัน",
+    "en": "ETHOS, open the encrypted peer-to-peer mediation and dual-consent arbitration chamber.",
+    "pt": "ETHOS, abra a câmara criptografada de mediação comercial P2P e arbitragem por consentimento mútuo.",
+    "es": "ETHOS, abre la cámara cifrada de mediación comercial P2P y arbitraje por consentimiento mutuo.",
+    "fr": "ETHOS, ouvre la chambre chiffrée de médiation commerciale P2P et d'arbitrage par consentement mutuel.",
+    "de": "ETHOS, öffne die verschlüsselte P2P-Wirtschaftsmediations- und Schiedskammer mit beidseitiger Zustimmung."
+  },
+  "frontend_ebnf": "(* Encrypted Multi-Party Commercial Mediation & Dual-Consent Arbitration — HIL <= 64 KB *) ETHOS_Court_User_Frontend = [ \"CHAMBER_WORKFLOW:Dual_Consent_Mediator_Pick|Encrypted_Evidence_Dossier|Binding_Escrow_Split|ETHOS_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_SETTLEMENT:All_160+_World_Currencies_At_£0.01_Parity+Optional_Flat_Mediator_Split\" ] , [ \"LINKS_&_A11Y:Video_Room(ETHOS-MEET)+Captions(ETHOS-CAPTION)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Dual-Consent Mediator Gate, Encrypted Dossier & Atomic Escrow Ruling Settler *) ETHOS_Court_Core_Backend = GenesisAttributionHeader_CT , DualConsentMediatorGate , BindingMediationEscrowSettler ; GenesisAttributionHeader_CT = [ \"MODULE:ETHOS-COURT|ANCHOR:0xCOURT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-MEET+ETHOS-CONCILIUM|ETHOS_CUT:0.00%\" ] ; DualConsentMediatorGate = [ \"MEDIATOR_SELECTION:Claimant_Sign(0xSIGN)+Respondent_Sign(0xSIGN)+Mediator_Anchor(0xTRUST)\" ] < \"->\" > [ \"UNLOCK_CHAMBER:Ban_Unilateral_Forum_Shopping_&_Protect_Concilium_Invariants\" ] ! ; BindingMediationEscrowSettler = [ \"DUAL_SIGNED_SETTLEMENT:Escrow_ID+Party_A_Share_%+Party_B_Share_%+Mediator_Flat_Fee\" ] < \"=>\" > [ \"DISBURSE_ATOMICALLY:Execute_Split_In_ETHOS-ESCROW|ETHOS_Platform_Fee:£0.00\" ] -> [ \"Party_A_&_Party_B_Anchors\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the encrypted peer-to-peer mediation and dual-consent arbitration chamber.",
+      "steps": [
+        "Both parties sign to approve a neutral 0xTRUST mediator from the directory—preventing biased corporate arbitration clauses.",
+        "Once both parties co-sign the mediated settlement split, ETHOS-ESCROW disburses funds immediately in any world currency with 0.00% platform fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, open a dual-consent commercial mediation docket on ETHOS-COURT.",
+      "steps": [
+        "Link your escrow ID, select a mutually agreed neutral mediator, attach notarized evidence hashes, and propose a fair settlement split.",
+        "Live video hearings launch directly via ETHOS-MEET with synchronized ETHOS-CAPTION subtitles."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional cooperative or trade guild mediation chamber on Arweave.",
+      "steps": [
+        "Eliminate predatory arbitration filing fees while keeping rulings strictly bounded by ETHOS-CONCILIUM invariants.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify dual-consent mediator lock and Concilium firewall invariants on EBNF-COURT-033.",
+      "steps": [
+        "DualConsentMediatorGate blocks any ruling unless both disputing parties signed the mediator appointment.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "mediation_court",
+    "mediators": [
+      { "id": "MED-01", "name": "Sattahip Community Co-op Elders & Trade Panel", "specialty": "Local Commerce, Agriculture & Neighbor Disputes", "flat_fee_gbp": 0, "resolved_cases": 148, "step_free": true },
+      { "id": "MED-02", "name": "Chon Buri Licensed Civil & Construction Mediator (#08)", "specialty": "Custom Fabrication, Solar Engineering & Property Leases", "flat_fee_gbp": 15, "resolved_cases": 92, "step_free": true },
+      { "id": "MED-03", "name": "Eastern Seaboard Maritime & Cross-Border Trade Arbitrator", "specialty": "International Freight, Customs & Export Contracts", "flat_fee_gbp": 25, "resolved_cases": 64, "step_free": true }
+    ],
+    "dockets": [
+      {
+        "id": "CRT-SAT-001",
+        "mediator_id": "MED-02",
+        "title": { "native": "ข้อพิพาทงานต่อเติมหลังคาโซลาร์และทางลาดรถเข็น (ตกลงไกล่เกลี่ยร่วมกัน)", "en": "Custom Solar Canopy & Wheelchair Ramp Schedule Variance Mediation" },
+        "parties": "Client: Phlu Ta Luang Co-op <-> Contractor: 0xBUILDER_CHON_09",
+        "consent_status": "DUAL_CONSENT_SIGNED (Both Parties Approved Mediator)",
+        "escrow_ref": "ESC-SAT-002",
+        "amount_gbp": 300.0,
+        "proposed_claimant_pct": 30,
+        "hub": "Phlu Ta Luang Mediation Room (Step-Free Access)",
+        "step_free": true,
+        "easy_read": "Both sides agreed on a neutral mediator. £300 GBP held in escrow: proposed 30% (£90) refund to client and 70% (£210) to builder."
+      },
+      {
+        "id": "CRT-SAT-002",
+        "mediator_id": "MED-01",
+        "title": { "native": "ข้อตกลงแบ่งปันค่าซ่อมรั้วสวนผลไม้ร่วมกัน (ไกล่เกลี่ยชุมชนฟรี)", "en": "Shared Orchard Boundary Fence & Irrigation Repair Cost Split" },
+        "parties": "Neighbor A: 0xFARMER_BANG_04 <-> Neighbor B: 0xORCHARD_SAT_11",
+        "consent_status": "DUAL_CONSENT_SIGNED (Community Panel Approved)",
+        "escrow_ref": "ESC-SAT-031",
+        "amount_gbp": 150.0,
+        "proposed_claimant_pct": 50,
+        "hub": "Bang Saray Community Hall (Step-Free)",
+        "step_free": true,
+        "easy_read": "Free community mediation! £150 GBP split 50/50 (£75 each) to pay for shared garden fence repairs."
+      }
+    ]
+  }
+}

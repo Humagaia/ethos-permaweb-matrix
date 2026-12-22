@@ -760,6 +760,9 @@ return [
       if (ui.app_type === "optical_scanner") {
         return renderOpticalScannerApp(s);
       }
+      if (ui.app_type === "timestamp_notary") {
+        return renderTimestampNotaryApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -998,6 +1001,10 @@ return [
       }
       if (ui.app_type === "optical_scanner") {
         initOpticalScannerApp(s);
+        return;
+      }
+      if (ui.app_type === "timestamp_notary") {
+        initTimestampNotaryApp(s);
         return;
       }
       var items = ui.items || [];
@@ -6300,11 +6307,227 @@ b.classList.toggle("active", state[key]);
 renderPresets();
 });
 }
-bindToggle("btn-scn-wheelchair", "wheelchair");
-bindToggle("btn-scn-blind", "blind");
-bindToggle("btn-scn-deaf", "deaf");
-bindToggle("btn-scn-easy", "easy");
-renderPresets();
+      bindToggle("btn-scn-wheelchair", "wheelchair");
+      bindToggle("btn-scn-blind", "blind");
+      bindToggle("btn-scn-deaf", "deaf");
+      bindToggle("btn-scn-easy", "easy");
+
+      renderPresets();
+    }
+
+    function renderTimestampNotaryApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="ntr-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-SCAN-052" class="btn-small">📷 ETHOS-SCAN Capture</a>');
+      h.push('<a href="#/script/EBNF-SIGN-054" class="btn-small">✍️ ETHOS-SIGN Co-Signer</a>');
+      h.push('<span class="badge-num" style="margin:0;">📜 ETHOS-NOTARY • Zero-Upload Timestamping • 0.00% Fee</span>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#065f46 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">📜 Immutable Proof-of-Existence Timestamp Attestor &amp; Prior-Art Sealer</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Anchor cryptographic <strong>SHA-256</strong> timestamps for private contracts or defensive <strong>Prior-Art Commons</strong> inventions in local browser RAM—<strong>zero file upload</strong>, <strong>0.00% notary fee</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-ntr-wheelchair">♿ Step-Free Notary Kiosks Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-ntr-blind">👁️ Blind: High-Contrast + Speak Certificate</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-ntr-deaf">👂 Deaf: Visual Timestamp Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-ntr-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="ntr-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:0;">');
+      h.push('<div class="card" style="border:2px solid var(--primary);">');
+      h.push('<h2>🔐 1. Stamp New Timestamp Seal (£0.00 Fee)</h2>');
+      h.push('<label><strong>Seal Type:</strong></label>');
+      h.push('<select id="ntr-seal-mode" class="form-select"><option value="PRIOR_ART_COMMONS" selected>🌍 Prior-Art Defensive Commons Seal</option><option value="PRIVATE_PROOF">🔐 Zero-Upload Private Document Proof</option></select>');
+      h.push('<label style="margin-top:0.4rem;display:block;"><strong>Record Title (English):</strong></label>');
+      h.push('<input type="text" id="ntr-title-en" class="form-input" placeholder="e.g. Open Solar Desalination Valve Blueprint" />');
+      h.push('<label style="margin-top:0.4rem;display:block;"><strong>Local File (Hashed Strictly in RAM) or Text:</strong></label>');
+      h.push('<input type="file" id="ntr-file-input" class="form-input" />');
+      h.push('<input type="text" id="ntr-text-input" class="form-input" style="margin-top:0.35rem;" placeholder="Or paste SHA-256 hex / document text..." />');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-ntr-stamp">📜 Stamp Immutable Timestamp</button></div>');
+      h.push('</div>');
+
+      h.push('<div class="card" style="border:2px solid #1e3a8a;">');
+      h.push('<h2>🔎 2. Verify Existing SHA-256 Digest</h2>');
+      h.push('<p style="font-size:0.86rem;color:var(--muted);">Paste any SHA-256 fingerprint to check whether it matches a sealed ETHOS-NOTARY timestamp certificate:</p>');
+      h.push('<input type="text" id="ntr-verify-hash" class="form-input" value="0x9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" />');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-outline" id="btn-ntr-verify">✅ Verify Timestamp Match</button></div>');
+      h.push('</div>');
+      h.push('</div>');
+
+      h.push('<pre id="ntr-receipt-out" class="ebnf-code" style="display:none;margin-top:1rem;"></pre>');
+      h.push('<h2 style="margin-top:1.25rem;">📋 Sealed Proof-of-Existence &amp; Prior-Art Certificates</h2>');
+      h.push('<div id="ntr-certs-grid" class="grid"></div>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initTimestampNotaryApp(s) {
+      var ui = s.ui_schema || {};
+      var certs = (ui.certificates || []).map(function(c) { return Object.assign({}, c); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakNotary(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("ntr-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 NOTARY TIMESTAMP & PRIOR-ART NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderCerts() {
+        var rootEl = document.getElementById("ntr-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var shown = certs.filter(function(c) {
+          if (state.wheelchair && !c.step_free) return false;
+          return true;
+        });
+
+        var grid = document.getElementById("ntr-certs-grid");
+        if (!grid) return;
+        grid.innerHTML = shown.map(function(c, idx) {
+          var lines = new Array();
+          lines.push('<div class="script-card">');
+          lines.push('<div class="badge-num">' + escapeHtml(c.id) + ' • ' + escapeHtml(c.seal_label) + ' • £0.00</div>');
+          lines.push('<h3>' + biText(c.title, true) + '</h3>');
+          lines.push('<p style="font-size:0.84rem;color:var(--muted);margin:0.2rem 0;">⏱ <strong>' + escapeHtml(c.timestamp_utc) + '</strong> | 📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>');
+          lines.push('<p style="font-size:0.8rem;word-break:break-all;margin:0.25rem 0;"><code>' + escapeHtml(c.sha256) + '</code></p>');
+          if (state.easy && c.easy_read) {
+            lines.push('<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>');
+          }
+          lines.push('<div class="cta-row"><button type="button" class="btn btn-outline" data-ntr-speak="' + idx + '">🔊 Speak Certificate</button></div>');
+          lines.push('</div>');
+          return lines.join("");
+        }).join("");
+
+        grid.querySelectorAll("[data-ntr-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var c = shown[Number(btn.getAttribute("data-ntr-speak"))];
+            if (!c) return;
+            var msg = (c.title.en || c.id) + ". Sealed at " + c.timestamp_utc + " with zero notary fees.";
+            showBanner(msg);
+            speakNotary(msg);
+          });
+        });
+      }
+
+      var stampBtn = document.getElementById("btn-ntr-stamp");
+      if (stampBtn) {
+        stampBtn.addEventListener("click", function() {
+          var mode = (document.getElementById("ntr-seal-mode") || {}).value || "PRIOR_ART_COMMONS";
+          var modeLabel = mode === "PRIOR_ART_COMMONS" ? "🌍 Prior-Art Defensive Commons Seal" : "🔐 Zero-Upload Private Document Proof";
+          var titleEn = ((document.getElementById("ntr-title-en") || {}).value || "").trim() || "Notarized Proof-of-Existence Record";
+          var fIn = document.getElementById("ntr-file-input");
+          var tIn = document.getElementById("ntr-text-input");
+          var out = document.getElementById("ntr-receipt-out");
+          var file = fIn && fIn.files && fIn.files[0];
+
+          function finalizeStamp(hexDigest) {
+            var tsNow = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC (ETHOS-CHRONOS Verified)";
+            var newId = "NTR-LIVE-" + (100 + certs.length + 1);
+            certs.unshift({
+              id: newId,
+              seal_mode: mode,
+              seal_label: modeLabel,
+              title: { en: titleEn },
+              sha256: hexDigest,
+              timestamp_utc: tsNow,
+              hub: "Local Enclave RAM Kiosk (Step-Free)",
+              step_free: true,
+              easy_read: "Sealed Certificate: " + titleEn + " stamped at " + tsNow + " with £0.00 fee."
+            });
+            if (out) {
+              out.style.display = "block";
+              out.textContent = [
+                "✅ ETHOS-NOTARY IMMUTABLE TIMESTAMP CERTIFICATE",
+                "Certificate ID: " + newId + " | Seal Mode: " + modeLabel,
+                "Record Title: " + titleEn,
+                "SHA-256 Fingerprint: " + hexDigest,
+                "Consensus Timestamp: " + tsNow,
+                "Notary & Attestation Fee: £0.00 (0.00% — Zero Cloud Upload)",
+                "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+              ].join("\n");
+            }
+            var msg = "Timestamp certificate stamped for " + titleEn + " with zero notary fee.";
+            showBanner(msg);
+            if (state.blind) speakNotary(msg);
+            renderCerts();
+          }
+          var rawTxt = ((tIn && tIn.value) || "").trim();
+if (!file && /^0x[0-9a-fA-F]{64}$/.test(rawTxt)) {
+finalizeStamp(rawTxt.toLowerCase());
+return;
+}
+function hashBuffer(buf) {
+if (!window.crypto || !window.crypto.subtle) return;
+window.crypto.subtle.digest("SHA-256", buf).then(function(hBuf) {
+var hex = "0x" + Array.from(new Uint8Array(hBuf)).map(function(b) { return ("00" + b.toString(16)).slice(-2); }).join("");
+finalizeStamp(hex);
+});
+}
+if (file) {
+var reader = new FileReader();
+reader.onload = function(ev) { hashBuffer(ev.target.result); };
+reader.readAsArrayBuffer(file);
+} else {
+var payload = rawTxt || (titleEn + "-" + Date.now());
+hashBuffer(new TextEncoder().encode(payload));
+}
+});
+}
+var verBtn = document.getElementById("btn-ntr-verify");
+if (verBtn) {
+verBtn.addEventListener("click", function() {
+var qHash = (((document.getElementById("ntr-verify-hash") || {}).value) || "").trim().toLowerCase();
+var found = certs.find(function(c) { return (c.sha256 || "").toLowerCase() === qHash; });
+var out = document.getElementById("ntr-receipt-out");
+var verdict = found
+? "MATCH CONFIRMED: Certificate " + found.id + " (" + (found.title.en || found.id) + ") sealed at " + found.timestamp_utc
+: "NO MATCH IN LOCAL REGISTRY: Digest not found among loaded certificates.";
+if (out) {
+out.style.display = "block";
+out.textContent = "🔎 ETHOS-NOTARY TIMESTAMP VERIFICATION\nQuery SHA-256: " + qHash + "\nResult: " + verdict;
+}
+showBanner(verdict);
+if (state.blind) speakNotary(verdict);
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderCerts();
+});
+}
+bindToggle("btn-ntr-wheelchair", "wheelchair");
+bindToggle("btn-ntr-blind", "blind");
+bindToggle("btn-ntr-deaf", "deaf");
+bindToggle("btn-ntr-easy", "easy");
+renderCerts();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

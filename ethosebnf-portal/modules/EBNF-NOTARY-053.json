@@ -1,0 +1,81 @@
+{
+  "id": "EBNF-NOTARY-053",
+  "module_num": 53,
+  "anchor": "0xNOTARY",
+  "name": "ETHOS-NOTARY",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 3 - Immutable Proof-of-Existence Timestamp Attestor & Prior-Art Sealer",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Immutable proof-of-existence timestamp attestor and prior-art intellectual property sealer. Binds local RAM SHA-256 digests to consensus ETHOS-CHRONOS timestamps with 0.00% notary fee, prevents patent-troll capture via defensive prior-art seals, verifies document integrity without revealing private contents, delegates multi-party contract signing to ETHOS-SIGN, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบประทับเวลาดิจิทัลรับรองการมีอยู่จริงของเอกสารและผลงานวิจัยถาวรบน Permaweb ฟรี",
+    "en": "ETHOS, open the zero-fee proof-of-existence timestamp attestor and prior-art intellectual property sealer.",
+    "pt": "ETHOS, abra o atestador de carimbo de tempo de prova de existência sem taxas e selador de anterioridade.",
+    "es": "ETHOS, abre el certificador de sello de tiempo de prueba de existencia sin comisiones y sellador de arte previo.",
+    "fr": "ETHOS, ouvre l'horodateur de preuve d'existence sans frais et scelleur d'antériorité intellectuelle.",
+    "de": "ETHOS, öffne den gebührenfreien Existenzbeweis-Zeitstempel und Prior-Art-Versiegler."
+  },
+  "frontend_ebnf": "(* Zero-Fee Proof-of-Existence Timestamp Attestor & Prior-Art Sealer — HIL <= 64 KB *) ETHOS_Notary_User_Frontend = [ \"SEAL_OR_VERIFY:Hash_File_In_RAM|Paste_SHA256_Digest|Prior_Art_Defensive_Seal|Verify_Certificate|FEE:0.00%\" ] < \"<-\" > [ \"CHRONOS_ANCHOR:Bind_SHA256_To_ETHOS-CHRONOS_Timestamp_Without_Uploading_Private_File\" ] , [ \"LINKS_&_A11Y:ETHOS-SIGN(Co-Sign)|ETHOS-SCAN(Capture)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Upload SHA-256 Timestamp Attestor & Prior-Art Registry *) ETHOS_Notary_Core_Backend = GenesisAttributionHeader_NT , ZeroUploadTimestampAttestor , PriorArtAndCertificateVerifier ; GenesisAttributionHeader_NT = [ \"MODULE:ETHOS-NOTARY|ANCHOR:0xNOTARY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-CHRONOS+ETHOS-SCAN+ETHOS-SIGN+ETHOS-ARCHIVE|NOTARY_FEE:0.00%\" ] ; ZeroUploadTimestampAttestor = [ \"DIGEST_INPUT:SHA256_Hex+Title+Seal_Mode(PRIVATE_PROOF|PRIOR_ART_COMMONS)\" ] < \"->\" > [ \"ANCHOR_TIMESTAMP:Pair_SHA256_With_ETHOS-CHRONOS_Block_Time|FEE:£0.00\" ] ; PriorArtAndCertificateVerifier = [ \"VERIFY_QUERY:Candidate_SHA256_Hex\" ] < \"=>\" > [ \"RETURN_PROOF:Exact_Timestamp_Match_&_Section_4.7_Attribution\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee proof-of-existence timestamp attestor and prior-art intellectual property sealer.",
+      "steps": [
+        "Select any local document or enter a SHA-256 digest to anchor an immutable proof-of-existence timestamp with 0.00% notary fee—your private file never leaves your device.",
+        "Use Prior-Art Defensive Seal to permanently timestamp open-source designs, herbal cures, or community inventions."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, stamp a prior-art or contract proof-of-existence seal on ETHOS-NOTARY.",
+      "steps": [
+        "Choose Private Document Proof or Prior-Art Open Commons Seal, select your file or enter text, and click Stamp Timestamp Certificate.",
+        "Eliminates notary fees and third-party timestamping subscriptions."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional cooperative or university prior-art timestamp registry on Arweave.",
+      "steps": [
+        "Pairs cleanly with ETHOS-SCAN (0xSCAN) for paper intake and ETHOS-SIGN (0xSIGN) for multi-party co-signing.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-upload privacy and 0.00% notary fee invariants on EBNF-NOTARY-053.",
+      "steps": [
+        "ZeroUploadTimestampAttestor stores only the cryptographic SHA-256 fingerprint and timestamp, keeping private document bytes on the user's device.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "timestamp_notary",
+    "certificates": [
+      {
+        "id": "NTR-SAT-001",
+        "seal_mode": "PRIOR_ART_COMMONS",
+        "seal_label": "🌍 Prior-Art Defensive Commons Seal",
+        "title": { "native": "บันทึกสิทธิบัตรเปิด: แบบวงจรเครื่องกรองน้ำพลังงานแสงอาทิตย์ชุมชนสัตหีบ", "en": "Open Prior-Art Seal: Sattahip Community Solar UV Water Purifier Schematics" },
+        "sha256": "0x9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "timestamp_utc": "2026-12-20 09:14:22 UTC (ETHOS-CHRONOS Verified)",
+        "hub": "Phlu Ta Luang Engineering & Commons Desk (Step-Free)",
+        "step_free": true,
+        "easy_read": "Open Invention Seal: Proves this solar water purifier design existed on 20 Dec 2026 so no company can patent-lock it."
+      },
+      {
+        "id": "NTR-SAT-002",
+        "seal_mode": "PRIVATE_PROOF",
+        "seal_label": "🔐 Zero-Upload Private Document Proof",
+        "title": { "native": "หลักฐานประทับเวลาสัญญาเช่าสวนผลไม้และโรงเรือนบางเสร่", "en": "Bang Saray Cooperative Orchard & Greenhouse Lease Agreement Hash" },
+        "sha256": "0x4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "timestamp_utc": "2026-12-21 15:40:08 UTC (ETHOS-CHRONOS Verified)",
+        "hub": "Bang Saray Community Notary Kiosk (Step-Free)",
+        "step_free": true,
+        "easy_read": "Private Lease Proof: Proves the exact lease wording existed on 21 Dec 2026 without uploading private files online."
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "EBNF-CLASSIFIED-110",
+  "module_num": 110,
+  "anchor": "0xCLASSIFIED",
+  "name": "ETHOS-CLASSIFIED",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 • Free Hyper-Local Neighborhood Bulletin, Swaps, Lost & Found & Zone-Private Notices",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Free hyper-local neighborhood bulletin board for mutual-aid swaps, curbside giveaways, Lost & Found, car-pools, and zone-private community notices. Enforces coarse geohash privacy, auto-expiring TTLs, zero ad spam, direct encrypted ETHOS-CHAT replies, delegation to ETHOS-BAZAAR/GIG/ALERT, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดกระดานข่าวชุมชนฟรี สำหรับแบ่งปันสิ่งของ แลกเปลี่ยน ของหายได้คืน และประกาศในละแวกบ้าน",
+    "en": "ETHOS, open the free hyper-local neighborhood bulletin board for swaps, giveaways, Lost & Found, and zone-private notices.",
+    "pt": "ETHOS, abra o mural comunitário gratuito para trocas, doações, achados e perdidos e avisos locais.",
+    "es": "ETHOS, abre el tablón vecinal gratuito para intercambios, donaciones, objetos perdidos y avisos locales.",
+    "fr": "ETHOS, ouvre le panneau d'annonces de quartier gratuit pour trocs, dons, objets trouvés et avis locaux.",
+    "de": "ETHOS, öffne das kostenlose Nachbarschafts-Schwarze-Brett für Tausch, Verschenken, Fundbüro und lokale Hinweise."
+  },
+  "frontend_ebnf": "(* Free Hyper-Local Neighborhood Bulletin, Swaps, Lost & Found & Zone-Private Notices — HIL <= 64 KB *) ETHOS_Classified_User_Frontend = [ \"BOARDS:Free_Giveaway|Skill_Item_Swap|Lost_&_Found|Community_Notices|Carpool_Share|FEES:0.00%\" ] < \"<-\" > [ \"PRIVACY_&_TTL:Coarse_Geohash_Zone+Auto_Expire_TTL(7d|14d|30d)+Zero_Phone_Scrape\" ] , [ \"REPLY_&_ACCESSIBILITY:Encrypted_ETHOS-CHAT_Reply+Step_Free_Meetup(♿)+Speak_Board(👁️)+Visual_Banner(👂)+Easy_Read(🧠)\" ] ;",
+  "backend_ebnf": "(* Zone-Private Geohash Bulletin Relayer, TTL Expirer & Anti-Spam Guard *) ETHOS_Classified_Core_Backend = GenesisAttributionHeader_CL , ZonePrivateBulletinIndexer , EncryptedNeighborReplyRouter ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLASSIFIED|ANCHOR:0xCLASSIFIED|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-CHAT+ETHOS-MAP+ETHOS-RELAY+ETHOS-CHRONOS|FEES:0.00%|COMMERCIAL_ADS:BANNED\" ] ; ZonePrivateBulletinIndexer = [ \"POST_INPUT:Board_Tag+Bilingual_Notice+Coarse_Zone+Expiry_Days\" ] < \"->\" > [ \"RELAY_MESH:Pin_To_Neighborhood_ETHOS-RELAY_&_Auto_Archive_At_TTL\" ] ; EncryptedNeighborReplyRouter = [ \"NEIGHBOR_TAP_REPLY:Sender_Anchor+Post_ID\" ] < \"=>\" > [ \"OPEN_CHANNEL:Direct_Encrypted_ETHOS-CHAT_Without_Exposing_Phone_Or_Address\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the free hyper-local neighborhood bulletin board for swaps, giveaways, Lost & Found, and zone-private notices.",
+      "steps": [
+        "Filter neighborhood notices across Free Giveaways, Swaps, Lost & Found, Community Skill-Shares, and Carpools—zero ads or listing fees.",
+        "Post a new notice in seconds; your home address and phone number stay hidden behind coarse neighborhood zones and encrypted ETHOS-CHAT replies."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, post a free giveaway, swap, or Lost & Found notice on ETHOS-CLASSIFIED.",
+      "steps": [
+        "Click '+ Post Free Bulletin Notice', choose your board category and auto-expiry window, and publish directly to your neighborhood mesh.",
+        "Works offline over local village ETHOS-RELAY nodes."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a zero-ad neighborhood bulletin board for our village or housing co-op.",
+      "steps": [
+        "Replaces ad-tracked social neighborhood groups with chronological, zone-private community notices.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-PII phone/address protection and TTL expiry rules on EBNF-CLASSIFIED-110.",
+      "steps": [
+        "ZonePrivateBulletinIndexer strips exact street coordinates and auto-archives expired listings via ETHOS-CHRONOS.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "neighborhood_classifieds",
+    "notices": [
+      {
+        "id": "CLS-SAT-001",
+        "board": "LOST_FOUND",
+        "board_label": "🔍 Lost & Found",
+        "title": { "native": "พบพวงกุญแจพร้อมรีโมทรถยนต์และบัตรห้องสมุด บริเวณหน้าตลาดพลูตาหลวง", "en": "FOUND: Keyring With Car Remote & Library Card Near Phlu Ta Luang Market" },
+        "body": { "native": "เก็บได้เมื่อเช้าเวลา 08:15 น. ฝากไว้ที่จุดบริการชุมชนหน้าตลาดพลูตาหลวง (ทางลาดรถเข็นเข้าถึงได้) ติดต่อรับคืนได้ฟรี", "en": "Found this morning at 08:15 near the Phlu Ta Luang Market entrance—held safely at the step-free Community Info Desk for free pickup." },
+        "zone": "Phlu Ta Luang Market Entrance",
+        "expires_in": "Expires in 13 days",
+        "step_free": true,
+        "easy_read": "🧠 FOUND ITEM: Keys found near Phlu Ta Luang Market. Pick up free at the Community Info Desk (flat wheelchair access)."
+      },
+      {
+        "id": "CLS-SAT-002",
+        "board": "SWAP",
+        "board_label": "🔄 Mutual-Aid & Skill Swap",
+        "title": { "native": "แลกเปลี่ยนทักษะ: สอนซ่อมแผงโซลาร์เบื้องต้น แลกกับผักสวนครัวหรือผลไม้", "en": "SKILL SWAP: Basic Solar Panel & Battery Troubleshooting in Exchange for Garden Produce" },
+        "body": { "native": "ช่างไฟฟ้าเกษียณในสัตหีบ ยินดีช่วยตรวจเช็กระบบโซลาร์ 12V/24V ให้เพื่อนบ้าน แลกกับผลไม้หรือผักสวนครัวตามฤดูกาล", "en": "Retired Sattahip electrician happy to check neighbors' 12V/24V home solar setups in exchange for fresh backyard fruit or vegetables." },
+        "zone": "Sattahip Central / Phlu Ta Luang Corridor",
+        "expires_in": "Expires in 28 days",
+        "step_free": true,
+        "easy_read": "🧠 SKILL SWAP: Retired electrician checks home solar systems in swap for fresh garden fruit or vegetables."
+      },
+      {
+        "id": "CLS-SAT-003",
+        "board": "GIVEAWAY",
+        "board_label": "🎁 Free Curbside Giveaway",
+        "title": { "native": "แจกฟรี: หนังสือเรียนภาษาอังกฤษ-ไทย และนิทานเด็ก 2 กล่องใหญ่", "en": "FREE GIVEAWAY: 2 Boxes of Bilingual English-Thai Storybooks & Study Guides" },
+        "body": { "native": "สภาพสะอาดเรียบร้อย เหมาะสำหรับเด็กประถมและศูนย์การเรียนรู้ชุมชน รับได้ฟรีที่ศูนย์โซลาร์ชุมชนพลูตาหลวง", "en": "Clean, gently used children's storybooks and bilingual workbooks—free for families or community learning rooms at Phlu Ta Luang Solar Hub." },
+        "zone": "Phlu Ta Luang Community Solar Hub",
+        "expires_in": "Expires in 6 days",
+        "step_free": true,
+        "easy_read": "🧠 FREE BOOKS: 2 boxes of children's English & Thai books free at Phlu Ta Luang Solar Hub. Flat ramp entrance."
+      },
+      {
+        "id": "CLS-SAT-004",
+        "board": "CARPOOL",
+        "board_label": "🚐 Neighborhood Carpool & Errand Share",
+        "title": { "native": "รถกระบะมีหลังคาไปตัวเมืองชลบุรีทุกวันพุธเช้า (ว่าง 3 ที่นั่ง • ใส่รถเข็นพับได้)", "en": "Covered Pickup Ride-Share to Chon Buri Town Every Wednesday 07:30 (3 Seats + Folding Wheelchair Space)" },
+        "body": { "native": "เดินทางไปโรงพยาบาลและตลาดชลบุรีทุกวันพุธ 07:30 น. กลับ 13:00 น. แบ่งปันเพื่อนบ้านเดินทางฟรีหรือช่วยค่าน้ำมันตามสะดวก", "en": "Heading to Chon Buri Hospital & central market every Wednesday at 07:30, returning 13:00—space for 3 neighbors plus a folding wheelchair." },
+        "zone": "Phlu Ta Luang Highway 331 Junction",
+        "expires_in": "Expires in 14 days",
+        "step_free": true,
+        "easy_read": "🧠 FREE CARPOOL: Wednesday 7:30 AM ride to Chon Buri Hospital & Market. 3 seats + space for folding wheelchair."
+      }
+    ]
+  }
+}

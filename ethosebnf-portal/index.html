@@ -5234,7 +5234,7 @@ renderNotices();
           var out = document.getElementById("swp-receipt-out");
           if (out) {
             out.style.display = "block";
-            out.textContent = [
+           out.textContent = [
               "✅ ETHOS-SWAP ZERO-SLIPPAGE PARITY SETTLEMENT RECEIPT",
               "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
 "Conversion: " + q.inLabel + " -> " + q.outLabel,
@@ -5394,8 +5394,7 @@ renderNotices();
             '<div class="badge-num">' + escapeHtml(c.catalyst_label) + ' • ' + escapeHtml(c.status) + '</div>',
             '<h3>' + biText(c.title, true) + '</h3>',
             '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">' + escapeHtml(c.parties) + '<br>📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>',
-            state.easy && c.easy_read ? '' + escapeHtml(c.easy_read) + '' : '',
-'Escrow Locked: ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (' + ethosVal.toLocaleString() + ' $ETHOS / £' + gbpVal.toFixed(2) + ') • Escrow Fee: £0.00 (0.00%)',
+            state.easy && c.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>' : '','Escrow Locked: ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (' + ethosVal.toLocaleString() + ' $ETHOS / £' + gbpVal.toFixed(2) + ') • Escrow Fee: £0.00 (0.00%)',
 '',
 !isReleased && !isDisputed ? '✅ Fire Catalyst & Release 100%' : '',
 !isReleased && !isDisputed ? '⚖️ Route Breach to 0xDISPUTE' : '',
@@ -5498,7 +5497,6 @@ bindToggle("btn-esc-deaf", "deaf");
 bindToggle("btn-esc-easy", "easy");
 if (ccySel) ccySel.addEventListener("change", renderContracts);
 renderContracts();
-}
 }
 function renderContributePage(queryStr) {
       var amendId = "";

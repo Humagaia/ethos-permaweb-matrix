@@ -5665,8 +5665,7 @@ renderNotices();
           lines.push('<div class="script-card"' + (isSettled ? ' style="border:2px solid var(--primary);"' : '') + '>');
 lines.push('' + escapeHtml(c.breach_label) + ' • ' + escapeHtml(c.status) + '');
 lines.push('' + biText(c.title, true) + '');
-lines.push('Escrow: ' + escapeHtml(c.escrow_ref) + ' • Proof: ' + escapeHtml(c.evidence) + '
-📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '');
+ lines.push('<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;"><strong>Escrow:</strong> ' + escapeHtml(c.escrow_ref) + ' • <strong>Proof:</strong> ' + escapeHtml(c.evidence) + ' | 📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>');
 if (state.easy && c.easy_read) {
 lines.push('' + escapeHtml(c.easy_read) + '');
 }

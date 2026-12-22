@@ -745,6 +745,9 @@ return [
       if (ui.app_type === "neighborhood_classifieds") {
         return renderNeighborhoodClassifiedsApp(s);
       }
+      if (ui.app_type === "parity_liquidity_swap") {
+        return renderParityLiquiditySwapApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -963,6 +966,10 @@ return [
       }
       if (ui.app_type === "neighborhood_classifieds") {
         initNeighborhoodClassifiedsApp(s);
+        return;
+      }
+      if (ui.app_type === "parity_liquidity_swap") {
+        initParityLiquiditySwapApp(s);
         return;
       }
       var items = ui.items || [];
@@ -4978,11 +4985,207 @@ b.classList.toggle("active", state[key]);
 renderNotices();
 });
 }
-bindToggle("btn-cls-wheelchair", "wheelchair");
-bindToggle("btn-cls-blind", "blind");
-bindToggle("btn-cls-deaf", "deaf");
-bindToggle("btn-cls-easy", "easy");
-renderNotices();
+      bindToggle("btn-cls-wheelchair", "wheelchair");
+      bindToggle("btn-cls-blind", "blind");
+      bindToggle("btn-cls-deaf", "deaf");
+      bindToggle("btn-cls-easy", "easy");
+
+      renderNotices();
+    }
+
+    function renderParityLiquiditySwapApp(s) {
+      return [
+        '<div class="sf-shell" id="swp-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-ERASER-2930" class="btn-small">💱 ETHOS-ERASER 1:1 Cash-Out</a>',
+        '<a href="#/script/EBNF-VAULT-024" class="btn-small">🏦 ETHOS-VAULT 1B Supply</a>',
+        '<span class="badge-num" style="margin:0;">⚖️ ETHOS-SWAP • 0.00% Slippage • 10% AMM Insulation Buffer</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">⚖️ Zero-Slippage £0.01 Parity Router &amp; 10% AMM Insulation Buffer</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Convert local currencies (<strong>THB, GBP, USD, EUR, BRL, JPY</strong>) to or from <strong>$ETHOS</strong> at exact <strong>£0.01 = 1 $ETHOS</strong> fixed-point parity—<strong>0.00% slippage</strong>, <strong>0.00% fee</strong>, backed by the <strong>100M $ETHOS</strong> insulation buffer.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-swp-wheelchair">♿ Step-Free Liquidity Desks Only</button>',
+        '<button type="button" class="sf-pill" id="btn-swp-blind">👁️ Blind: High-Contrast + Speak Parity Quote</button>',
+        '<button type="button" class="sf-pill" id="btn-swp-deaf">👂 Deaf: Visual Peg-Lock Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-swp-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="swp-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+
+        '<div class="card" style="border:2px solid var(--primary);">',
+        '<h2>🔄 Fixed-Point Parity Converter (0.00% Slippage • 0.00% Fee)</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;">',
+        '<div><label for="swp-dir"><strong>Direction:</strong></label><select id="swp-dir" class="form-select"><option value="FIAT_TO_ETHOS" selected>Local Currency → $ETHOS</option><option value="ETHOS_TO_FIAT">$ETHOS → Local Currency (1:1 Parity)</option></select></div>',
+        '<div><label for="swp-ccy"><strong>Local Currency:</strong></label><select id="swp-ccy" class="form-select"><option value="THB" selected>Thai Baht (฿ THB • 0.44 / $ETHOS)</option><option value="GBP">British Pound (£ GBP • 0.01 / $ETHOS)</option><option value="USD">US Dollar ($ USD • 0.0127 / $ETHOS)</option><option value="EUR">Euro (€ EUR • 0.0118 / $ETHOS)</option><option value="BRL">Brazilian Real (R$ BRL • 0.072 / $ETHOS)</option><option value="JPY">Japanese Yen (¥ JPY • 1.95 / $ETHOS)</option></select></div>',
+        '<div><label for="swp-amt"><strong>Amount:</strong></label><input type="text" inputmode="decimal" id="swp-amt" class="form-input" value="440" /></div>',
+        '</div>',
+        '<div id="swp-quote-box" class="highlight-box" style="margin-top:0.85rem;"></div>',
+        '<div class="cta-row">',
+        '<button type="button" class="btn btn-accent" id="btn-swp-exec">⚡ Execute Zero-Slippage Parity Swap</button>',
+        '<button type="button" class="btn btn-outline" id="btn-swp-speak">🔊 Speak Parity Quote Aloud</button>',
+        '</div>',
+        '<pre id="swp-receipt-out" class="ebnf-code" style="display:none;margin-top:0.85rem;"></pre>',
+        '</div>',
+
+        '<h2 style="margin-top:1.25rem;">🏦 10% AMM Insulation Buffer &amp; Community 1:1 Parity Liquidity Pools</h2>',
+        '<div id="swp-pools-grid" class="grid"></div>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initParityLiquiditySwapApp(s) {
+      var ui = s.ui_schema || {};
+      var rates = ui.rates_per_ethos || {
+        THB: { label: "Thai Baht (฿ THB)", rate: 0.44 },
+        GBP: { label: "British Pound (£ GBP)", rate: 0.01 },
+        USD: { label: "US Dollar ($ USD)", rate: 0.0127 },
+        EUR: { label: "Euro (€ EUR)", rate: 0.0118 },
+        BRL: { label: "Brazilian Real (R$ BRL)", rate: 0.072 },
+        JPY: { label: "Japanese Yen (¥ JPY)", rate: 1.95 }
+      };
+      var pools = ui.liquidity_pools || [];
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakSwap(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("swp-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 PARITY LIQUIDITY NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function computeQuote() {
+        var dir = (document.getElementById("swp-dir") || {}).value || "FIAT_TO_ETHOS";
+        var ccy = (document.getElementById("swp-ccy") || {}).value || "THB";
+        var rawAmt = parseLocaleNumber((document.getElementById("swp-amt") || {}).value) || 0;
+        var rObj = rates[ccy] || rates.THB;
+        var r = Number(rObj.rate || 0.44);
+        if (dir === "FIAT_TO_ETHOS") {
+          var outEthos = Math.round((rawAmt / r) * 100) / 100;
+          return {
+            dir: dir,
+            ccy: ccy,
+            inLabel: rawAmt.toLocaleString() + " " + ccy,
+            outLabel: outEthos.toLocaleString() + " $ETHOS",
+            speech: rawAmt + " " + ccy + " equals " + outEthos + " ETHOS at exact 1 penny British Pound parity with zero slippage."
+          };
+        } else {
+          var outFiat = Math.round((rawAmt * r) * 100) / 100;
+          return {
+            dir: dir,
+            ccy: ccy,
+            inLabel: rawAmt.toLocaleString() + " $ETHOS",
+            outLabel: outFiat.toLocaleString() + " " + ccy,
+            speech: rawAmt + " ETHOS equals " + outFiat + " " + ccy + " at exact 1 to 1 cash parity with zero slippage."
+          };
+        }
+      }
+
+      function renderSwap() {
+        var rootEl = document.getElementById("swp-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var q = computeQuote();
+        var qBox = document.getElementById("swp-quote-box");
+        if (qBox) {
+          qBox.innerHTML = '<strong>Deterministic Parity Quote:</strong> ' + escapeHtml(q.inLabel) + ' &rarr; <strong>' + escapeHtml(q.outLabel) + '</strong> • Slippage: <strong>0.00%</strong> • Fee: <strong>£0.00</strong> • 10% AMM Insulation Buffer: <strong>ACTIVE</strong>';
+        }
+
+        var shownPools = pools.filter(function(p) {
+          if (state.wheelchair && !p.step_free) return false;
+          return true;
+        });
+
+        var pGrid = document.getElementById("swp-pools-grid");
+        if (pGrid) {
+          pGrid.innerHTML = shownPools.map(function(p) {
+            return [
+              '<div class="script-card">',
+              '<div class="badge-num">' + escapeHtml(p.id) + (p.step_free ? ' • ♿ Step-Free Desk' : '') + '</div>',
+              '<h3>' + escapeHtml(p.name) + '</h3>',
+              '<p style="font-size:0.88rem;font-weight:700;color:var(--primary);margin:0.25rem 0;">' + escapeHtml(p.reserve_display) + '</p>',
+              '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">📍 ' + escapeHtml(p.hub) + '<br>🛡 ' + escapeHtml(p.buffer_status) + '</p>',
+              state.easy && p.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(p.easy_read) + '</p>' : '',
+              '</div>'
+            ].join("");
+          }).join("");
+        }
+      }
+
+      function bindToggle(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          state[key] = !state[key];
+          b.classList.toggle("active", state[key]);
+          renderSwap();
+        });
+      }
+
+      bindToggle("btn-swp-wheelchair", "wheelchair");
+      bindToggle("btn-swp-blind", "blind");
+      bindToggle("btn-swp-deaf", "deaf");
+      bindToggle("btn-swp-easy", "easy");
+
+      ["swp-dir", "swp-ccy"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener("change", renderSwap);
+      });
+      var amtIn = document.getElementById("swp-amt");
+      if (amtIn) amtIn.addEventListener("input", renderSwap);
+
+      var speakBtn = document.getElementById("btn-swp-speak");
+      if (speakBtn) {
+        speakBtn.addEventListener("click", function() {
+          var q = computeQuote();
+          showBanner(q.speech);
+          speakSwap(q.speech);
+        });
+      }
+
+      var execBtn = document.getElementById("btn-swp-exec");
+      if (execBtn) {
+        execBtn.addEventListener("click", function() {
+          var q = computeQuote();
+          var out = document.getElementById("swp-receipt-out");
+          if (out) {
+            out.style.display = "block";
+            out.textContent = [
+              "✅ ETHOS-SWAP ZERO-SLIPPAGE PARITY SETTLEMENT RECEIPT",
+              "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Conversion: " + q.inLabel + " -> " + q.outLabel,
+"Root Parity Anchor: £0.01 GBP = 1 $ETHOS (ETHOS-MATH Fixed-Point)",
+"Slippage Drift: 0.00% | Swap / FX Fee: £0.00 (0.00%)",
+"10% AMM Insulation Buffer: Nominal (100,000,000 $ETHOS Buffer Healthy)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+showBanner("Swap executed: " + q.inLabel + " -> " + q.outLabel);
+if (state.blind) speakSwap(q.speech);
+});
+}
+renderSwap();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

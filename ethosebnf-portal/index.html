@@ -5398,20 +5398,20 @@ renderNotices();
           var isDisputed = c.status === "ROUTED_TO_0xDISPUTE";
 
           var lines = new Array();
-          lines.push('<div class="script-card"' + (isReleased ? ' style="border:2px solid var(--primary);"' : '') + '>');
-          lines.push('<div class="badge-num">' + escapeHtml(c.catalyst_label) + ' • ' + escapeHtml(c.status) + '</div>');
+          lines.push('<div class="script-card"' + (isSettled ? ' style="border:2px solid var(--primary);"' : '') + '>');
+          lines.push('<div class="badge-num">' + escapeHtml(c.breach_label) + ' • ' + escapeHtml(c.status) + '</div>');
           lines.push('<h3>' + biText(c.title, true) + '</h3>');
-          lines.push('<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">' + escapeHtml(c.parties) + '<br>📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>');
+          lines.push('<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;"><strong>Escrow:</strong> ' + escapeHtml(c.escrow_ref) + ' • <strong>Proof:</strong> ' + escapeHtml(c.evidence) + '<br>📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>');
           if (state.easy && c.easy_read) {
             lines.push('<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>');
           }
-          lines.push('<div class="highlight-box" style="margin:0.5rem 0;"><strong>Escrow Locked:</strong> ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (<strong>' + ethosVal.toLocaleString() + ' $ETHOS</strong> / £' + gbpVal.toFixed(2) + ') • <strong>Escrow Fee:</strong> £0.00 (0.00%)</div>');
+          lines.push('<div class="highlight-box" style="margin:0.5rem 0;"><strong>Escrow Total:</strong> ' + localTotal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' • <strong>Parametric Restitution (' + refPct + '%):</strong> ' + localRefund.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (<strong>' + ethosRefund.toLocaleString() + ' $ETHOS</strong>) • <strong>Dispute Fee:</strong> £0.00</div>');
           lines.push('<div class="cta-row">');
-          if (!isReleased && !isDisputed) {
-            lines.push('<button type="button" class="btn btn-accent" data-esc-release="' + realIdx + '">✅ Fire Catalyst &amp; Release 100%</button>');
-            lines.push('<a href="#/script/EBNF-DISPUTE-032" class="btn btn-outline">⚖️ Route Breach to 0xDISPUTE</a>');
+          if (!isSettled) {
+            lines.push('<button type="button" class="btn btn-accent" data-dsp-exec="' + realIdx + '">⚡ Execute Instant Restitution (' + refPct + '%)</button>');
+            lines.push('<a href="#/script/EBNF-COURT-033" class="btn btn-outline">🏛 Escalate to ETHOS-COURT</a>');
           }
-          lines.push('<button type="button" class="btn btn-outline" data-esc-speak="' + realIdx + '">🔊 Speak Status</button>');
+          lines.push('<button type="button" class="btn btn-outline" data-dsp-speak="' + realIdx + '">🔊 Speak Verdict</button>');
           lines.push('</div></div>');
           return lines.join("");
         }).join("");

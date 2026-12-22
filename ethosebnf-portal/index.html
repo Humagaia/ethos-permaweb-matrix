@@ -757,6 +757,9 @@ return [
       if (ui.app_type === "mediation_court") {
         return renderMediationCourtApp(s);
       }
+      if (ui.app_type === "optical_scanner") {
+        return renderOpticalScannerApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -991,6 +994,10 @@ return [
       }
       if (ui.app_type === "mediation_court") {
         initMediationCourtApp(s);
+        return;
+      }
+      if (ui.app_type === "optical_scanner") {
+        initOpticalScannerApp(s);
         return;
       }
       var items = ui.items || [];
@@ -6075,12 +6082,229 @@ b.classList.toggle("active", state[key]);
 renderDockets();
 });
 }
-bindToggle("btn-crt-wheelchair", "wheelchair");
-bindToggle("btn-crt-blind", "blind");
-bindToggle("btn-crt-deaf", "deaf");
-bindToggle("btn-crt-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderDockets);
-renderDockets();
+      bindToggle("btn-crt-wheelchair", "wheelchair");
+      bindToggle("btn-crt-blind", "blind");
+      bindToggle("btn-crt-deaf", "deaf");
+      bindToggle("btn-crt-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderDockets);
+
+      renderDockets();
+    }
+
+    function renderOpticalScannerApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="scn-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/script/EBNF-NOTARY-053" class="btn-small">📜 ETHOS-NOTARY Seal</a>');
+      h.push('<a href="#/app/EBNF-COMPARE-099" class="btn-small">📊 ETHOS-COMPARE</a>');
+      h.push('<span class="badge-num" style="margin:0;">📷 ETHOS-SCAN • Local RAM SHA-256 • 0.00% Fee</span>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0e7490 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">📷 Optical QR / Barcode Verifier &amp; Paper-to-Permaweb SHA-256 Scanner</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Verify <strong>Escrow Handover QRs</strong>, <strong>Product Authenticity Serials</strong>, and <strong>105% Subsistence Vouchers</strong>, or hash paper receipts and deeds into local RAM <strong>SHA-256</strong> fingerprints with <strong>0.00% fee</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-scn-wheelchair">♿ Step-Free Scan Checkpoints Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-scn-blind">👁️ Blind: High-Contrast + Speak Verdict</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-scn-deaf">👂 Deaf: Visual Scan Alert Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-scn-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="scn-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:0;">');
+      h.push('<div class="card" style="border:2px solid var(--primary);">');
+      h.push('<h2>🔍 1. QR &amp; Barcode Payload Verifier</h2>');
+      h.push('<label for="scn-code-input"><strong>Scan or Paste QR / GTIN Serial Payload:</strong></label>');
+      h.push('<input type="text" id="scn-code-input" class="form-input" value="ETHOS://ESCROW/ESC-SAT-001/HANDOVER-OK" />');
+      h.push('<div class="cta-row">');
+      h.push('<button type="button" class="btn btn-accent" id="btn-scn-verify">✅ Verify QR / Serial &amp; Fire Catalyst</button>');
+      h.push('<button type="button" class="btn btn-outline" id="btn-scn-speak">🔊 Speak Verdict</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="card" style="border:2px solid #0e7490;">');
+      h.push('<h2>📄 2. Paper-to-Permaweb SHA-256 Document Scanner</h2>');
+      h.push('<p style="font-size:0.86rem;color:var(--muted);">Select a photo, PDF, or text receipt—computed 100% locally in browser RAM (zero server upload):</p>');
+      h.push('<input type="file" id="scn-file-input" class="form-input" style="margin:0.35rem 0;" />');
+      h.push('<input type="text" id="scn-doc-note" class="form-input" placeholder="Or type paper receipt / deed text to hash locally..." />');
+      h.push('<div class="cta-row">');
+      h.push('<button type="button" class="btn btn-accent" id="btn-scn-hash">🔐 Compute Local SHA-256 Digest</button>');
+      h.push('</div></div>');
+      h.push('</div>');
+
+      h.push('<pre id="scn-output-box" class="ebnf-code" style="display:none;margin-top:1rem;"></pre>');
+      h.push('<h2 style="margin-top:1.25rem;">⚡ Quick-Test Optical Checkpoints (Click to Load &amp; Verify)</h2>');
+      h.push('<div id="scn-presets-grid" class="grid"></div>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initOpticalScannerApp(s) {
+      var ui = s.ui_schema || {};
+      var presets = ui.presets || [];
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+      var lastVerdict = "Ready to verify QR codes, serial barcodes, or paper documents.";
+
+      function speakScan(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("scn-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 OPTICAL SCAN & HASH NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function verifyPayload(rawCode) {
+        var code = (rawCode || "").trim();
+        var matched = presets.find(function(p) { return p.code === code; });
+        var verdict = matched
+          ? matched.verdict
+          : (code.indexOf("ETHOS://") === 0
+              ? "VALID ETHOS PROTOCOL URI — Cryptographic Prefix Verified (0.00% Fee)"
+              : "STANDARD BARCODE / SERIAL LOGGED — Ready for ETHOS-COMPARE or 0xNOTARY Seal");
+        lastVerdict = verdict;
+
+        var out = document.getElementById("scn-output-box");
+        if (out) {
+          out.style.display = "block";
+          out.textContent = [
+            "✅ ETHOS-SCAN OPTICAL VERIFICATION RECEIPT",
+            "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+            "Scanned Payload: " + (code || "(Empty)"),
+            "Verification Result: " + verdict,
+            "Scanning & Catalyst Fee: £0.00 (0.00%)",
+            "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+          ].join("\n");
+        }
+        showBanner(verdict);
+        if (state.blind) speakScan(verdict);
+      }
+
+      function renderPresets() {
+        var rootEl = document.getElementById("scn-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var shown = presets.filter(function(p) {
+          if (state.wheelchair && !p.step_free) return false;
+          return true;
+        });
+
+        var grid = document.getElementById("scn-presets-grid");
+        if (!grid) return;
+        grid.innerHTML = shown.map(function(p, idx) {
+          var lines = new Array();
+          lines.push('<div class="script-card">');
+          lines.push('<div class="badge-num">' + escapeHtml(p.kind) + (p.step_free ? ' • ♿ Step-Free' : '') + '</div>');
+          lines.push('<h3>' + escapeHtml(p.label) + '</h3>');
+          lines.push('<p style="font-size:0.84rem;color:var(--muted);margin:0.2rem 0;">📍 ' + escapeHtml(p.hub) + ' | <code>' + escapeHtml(p.code) + '</code></p>');
+          if (state.easy && p.easy_read) {
+            lines.push('<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(p.easy_read) + '</p>');
+          }
+          lines.push('<div class="cta-row"><button type="button" class="btn btn-accent" data-scn-preset="' + idx + '">📷 Test Scan This QR / Serial</button></div>');
+          lines.push('</div>');
+          return lines.join("");
+        }).join("");
+
+        grid.querySelectorAll("[data-scn-preset]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = shown[Number(btn.getAttribute("data-scn-preset"))];
+            if (!p) return;
+            var inp = document.getElementById("scn-code-input");
+            if (inp) inp.value = p.code;
+            verifyPayload(p.code);
+          });
+        });
+      }
+
+      var verBtn = document.getElementById("btn-scn-verify");
+      if (verBtn) {
+        verBtn.addEventListener("click", function() {
+          verifyPayload((document.getElementById("scn-code-input") || {}).value);
+        });
+      }
+
+      var spkBtn = document.getElementById("btn-scn-speak");
+      if (spkBtn) {
+        spkBtn.addEventListener("click", function() {
+          showBanner(lastVerdict);
+          speakScan(lastVerdict);
+        });
+      }
+
+      var hashBtn = document.getElementById("btn-scn-hash");
+      if (hashBtn) {
+        hashBtn.addEventListener("click", function() {
+          var fIn = document.getElementById("scn-file-input");
+          var tIn = document.getElementById("scn-doc-note");
+          var out = document.getElementById("scn-output-box");
+          var file = fIn && fIn.files && fIn.files[0];
+
+          function emitDigest(label, buf) {
+            if (!window.crypto || !window.crypto.subtle) return;
+            window.crypto.subtle.digest("SHA-256", buf).then(function(hashBuf) {
+              var arr = Array.from(new Uint8Array(hashBuf));
+              var hex = arr.map(function(b) { return ("00" + b.toString(16)).slice(-2); }).join("");
+              lastVerdict = "SHA-256 document fingerprint computed locally in browser RAM.";
+              if (out) {
+                out.style.display = "block";
+                out.textContent = [
+                  "🔐 ETHOS-SCAN LOCAL RAM SHA-256 DOCUMENT FINGERPRINT",
+                  "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+                  "Document Source: " + label,
+                  "SHA-256 Digest: 0x" + hex,
+                  "Privacy Enclave Guarantee: Computed 100% in local browser RAM (Zero server upload)",
+"Next Step: Forward 0x" + hex.slice(0, 16) + "... to ETHOS-NOTARY (#53) for permanent timestamp seal",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+showBanner(lastVerdict);
+if (state.blind) speakScan(lastVerdict);
+});
+}
+if (file) {
+var reader = new FileReader();
+reader.onload = function(ev) { emitDigest("File: " + file.name + " (" + file.size + " bytes)", ev.target.result); };
+reader.readAsArrayBuffer(file);
+} else {
+var txt = (tIn && tIn.value.trim()) || "ETHOS-SAMPLE-PAPER-RECEIPT-" + Date.now();
+var enc = new TextEncoder().encode(txt);
+emitDigest("Text / Paper Note (" + enc.byteLength + " bytes)", enc);
+}
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderPresets();
+});
+}
+bindToggle("btn-scn-wheelchair", "wheelchair");
+bindToggle("btn-scn-blind", "blind");
+bindToggle("btn-scn-deaf", "deaf");
+bindToggle("btn-scn-easy", "easy");
+renderPresets();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

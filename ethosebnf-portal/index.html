@@ -4708,7 +4708,7 @@ var p = products[idx];
 if (!p) return;
 var qTxt = window.prompt("Enter a public pre-purchase question for " + p.seller + ":");
 if (!qTxt || !qTxt.trim()) return;
-p.qa_note = "New Buyer Q: "" + qTxt.trim() + "" (Awaiting signed seller reply)";
+p.qa_note = "New Buyer Q: '" + qTxt.trim() + "' (Awaiting signed seller reply)";
 showBanner("Public question posted to " + (p.title.en || p.id));
 renderProducts();
 });

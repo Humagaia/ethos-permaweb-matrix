@@ -1,0 +1,104 @@
+{
+  "id": "EBNF-SIGN-054",
+  "module_num": 54,
+  "anchor": "0xSIGN",
+  "name": "ETHOS-SIGN",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 3 - Zero-Fee Multi-Party Digital Contract Co-Signer & Escrow Activator",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-fee multi-party digital contract signing protocol with automatic ETHOS-ESCROW activation across all 160+ world currencies at £0.01 parity. Enforces plain-language term summaries, hardware-enclave co-signatures (2-of-2 / N-of-N) without per-envelope SaaS fees, delegates timestamping to ETHOS-NOTARY and fund holding to ETHOS-ESCROW, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบลงนามสัญญาดิจิทัลหลายฝ่ายฟรี พร้อมเปิดใช้งานตู้พักเงิน Escrow อัตโนมัติทันทีที่ลงนามครบ",
+    "en": "ETHOS, open the zero-fee multi-party digital contract co-signer with automatic escrow activation.",
+    "pt": "ETHOS, abra o co-assinador digital de contratos multipartidários sem taxas com ativação automática de custódia.",
+    "es": "ETHOS, abre el co-firmante digital de contratos multiparte sin comisiones con activación automática de depósito.",
+    "fr": "ETHOS, ouvre le co-signataire numérique de contrats multipartites sans frais avec activation automatique du séquestre.",
+    "de": "ETHOS, öffne den gebührenfreien digitalen Mehrparteien-Vertragsunterzeichner mit automatischer Treuhandaktivierung."
+  },
+  "frontend_ebnf": "(* Zero-Fee Multi-Party Digital Contract Co-Signer & Escrow Activator — HIL <= 64 KB *) ETHOS_Sign_User_Frontend = [ \"CONTRACT_ENVELOPE:Bilingual_Terms+Plain_Language_Summary+Co_Signers(2_of_2|N_of_N)|FEE:0.00%\" ] < \"<-\" > [ \"ATOMIC_ACTIVATION:Final_Enclave_Signature_Triggers_ETHOS-ESCROW_Across_160+_Currencies\" ] , [ \"LINKS_&_A11Y:ETHOS-NOTARY(Timestamp)|ETHOS-ESCROW(Funds)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Enclave Multi-Signature Threshold Verifier & Escrow Catalyst Emitter *) ETHOS_Sign_Core_Backend = GenesisAttributionHeader_SG , MultiPartyEnclaveSignatureVerifier , AtomicEscrowActivationCatalyst ; GenesisAttributionHeader_SG = [ \"MODULE:ETHOS-SIGN|ANCHOR:0xSIGN|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IDENTITY+ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-HABITAT|ENVELOPE_FEE:0.00%\" ] ; MultiPartyEnclaveSignatureVerifier = [ \"CONTRACT_HASH:SHA256_Digest+Required_Signer_Anchors[]+Signed_Anchors[]\" ] < \"->\" > [ \"VERIFY_THRESHOLD:Confirm_All_Required_Enclave_Signatures_Without_Coercion\" ] ! ; AtomicEscrowActivationCatalyst = [ \"THRESHOLD_REACHED(100%_Signed)\" ] < \"=>\" > [ \"EMIT_CATALYST:Activate_Linked_ETHOS-ESCROW_Container|FEE:£0.00\" ] -> [ \"ETHOS-ESCROW_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee multi-party digital contract co-signer with automatic escrow activation.",
+      "steps": [
+        "Review the plain-language contract summary, verify the SHA-256 document digest, and co-sign with your hardware enclave at 0.00% fee.",
+        "Once the final required signer co-signs, any linked ETHOS-ESCROW deposit activates automatically."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, draft a multi-party contract envelope with automatic escrow activation on ETHOS-SIGN.",
+      "steps": [
+        "Enter the contract title, plain-language summary, co-signer handles, and optional escrow parity amount in any world currency.",
+        "Eliminates per-envelope SaaS subscriptions and monthly seat taxes."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional cooperative lease, trade, or bill-of-sale signing desk on Arweave.",
+      "steps": [
+        "Pairs seamlessly with ETHOS-PROPERTY (0xPROPERTY) and ETHOS-AUCTION (0xAUCTION) for atomic deed and vehicle transfers.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero-coercion multi-signature threshold and 0.00% envelope fee invariants on EBNF-SIGN-054.",
+      "steps": [
+        "MultiPartyEnclaveSignatureVerifier blocks contract execution until every named party signs independently.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "enclave_cosigner",
+    "envelopes": [
+      {
+        "id": "SGN-SAT-001",
+        "kind": "ESCROW_CONTRACT",
+        "kind_label": "🔒 Contract + Auto-Escrow Activation",
+        "title": { "native": "สัญญาซื้อขายและโอนกรรมสิทธิ์รถกระบะดีเซล 2.5L (พร้อมเปิดตู้พักเงิน Escrow)", "en": "2019 Diesel Pickup Truck Bill of Sale & Green Book Transfer Agreement" },
+        "summary_plain": "Seller transfers unencumbered Green Book title; Buyer locks £4,000 GBP (400,000 $ETHOS) in ETHOS-ESCROW upon final co-signature.",
+        "signers_status": "1 of 2 Signed (Seller Signed • Awaiting Your Co-Signature)",
+        "signed_count": 1,
+        "required_count": 2,
+        "escrow_ref": "ESC-VEH-003",
+        "amount_gbp": 4000.0,
+        "hub": "Phlu Ta Luang Vehicle Inspection Bay (Step-Free)",
+        "step_free": true,
+        "easy_read": "Vehicle Bill of Sale: Seller already signed. When you tap Co-Sign, £4,000 GBP locks safely in escrow for the truck."
+      },
+      {
+        "id": "SGN-SAT-002",
+        "kind": "LEASE_AGREEMENT",
+        "kind_label": "🏡 Co-op Lease + 105% Subsistence Voucher Ready",
+        "title": { "native": "สัญญาเช่าพื้นที่ร้านค้าและเวิร์กช็อปทางลาดรถเข็น ตลาดพลูตาหลวง (12 เดือน)", "en": "12-Month Step-Free Market Stall & Solar Workshop Lease — Phlu Ta Luang" },
+        "summary_plain": "Fixed monthly parity rent with zero agency commission; accepts 105% ETHOS-VOUCHER landlord subsistence credits.",
+        "signers_status": "1 of 2 Signed (Co-op Steward Signed • Awaiting Tenant Co-Signature)",
+        "signed_count": 1,
+        "required_count": 2,
+        "escrow_ref": "ESC-PRP-012",
+        "amount_gbp": 150.0,
+        "hub": "Phlu Ta Luang Sovereign Market Office (Step-Free)",
+        "step_free": true,
+        "easy_read": "Shop Lease Agreement: Fixed monthly rent (£150 GBP) with zero agent fees. Tap Co-Sign to finalize."
+      },
+      {
+        "id": "SGN-SAT-003",
+        "kind": "COOP_CHARTER",
+        "kind_label": "🤝 3-Party Cooperative Bulk Supply Pact",
+        "title": { "native": "บันทึกข้อตกลงจัดซื้อปุ๋ยอินทรีย์และเมล็ดพันธุ์รวมกลุ่มเกษตรกรสัตหีบ", "en": "Sattahip Growers 3-Farm Bulk Organic Seed & Compost Supply Pact" },
+        "summary_plain": "Three local farms co-sign shared bulk delivery schedule via ETHOS-COOP with pro-rata escrow split.",
+        "signers_status": "3 of 3 Signed (FULLY EXECUTED & ESCROW ACTIVE)",
+        "signed_count": 3,
+        "required_count": 3,
+        "escrow_ref": "ESC-COP-008",
+        "amount_gbp": 300.0,
+        "hub": "Sattahip Agricultural Co-op Hall (Step-Free)",
+        "step_free": true,
+        "easy_read": "Completed Farm Pact: All 3 farms signed. £300 GBP bulk seed order is active in escrow."
+      }
+    ]
+  }
+}

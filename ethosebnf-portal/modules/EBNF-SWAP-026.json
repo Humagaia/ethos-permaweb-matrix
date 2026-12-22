@@ -51,17 +51,10 @@
       ]
     }
   },
-  "ui_schema": {
+ "ui_schema": {
     "app_type": "parity_liquidity_swap",
+    "currency_source": "ETHOS_GLOBAL_CORE_ALL_WORLD_CURRENCIES",
     "local_currency": "THB",
-    "rates_per_ethos": {
-      "THB": { "label": "Thai Baht (฿ THB)", "rate": 0.44 },
-      "GBP": { "label": "British Pound (£ GBP — Root Anchor)", "rate": 0.01 },
-      "USD": { "label": "US Dollar ($ USD)", "rate": 0.0127 },
-      "EUR": { "label": "Euro (€ EUR)", "rate": 0.0118 },
-      "BRL": { "label": "Brazilian Real (R$ BRL)", "rate": 0.072 },
-      "JPY": { "label": "Japanese Yen (¥ JPY)", "rate": 1.95 }
-    },
     "liquidity_pools": [
       {
         "id": "POOL-SAT-THB",

@@ -5407,7 +5407,7 @@ renderNotices();
           }
           lines.push('<div class="highlight-box" style="margin:0.5rem 0;"><strong>Escrow Total:</strong> ' + localTotal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' • <strong>Parametric Restitution (' + refPct + '%):</strong> ' + localRefund.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (<strong>' + ethosRefund.toLocaleString() + ' $ETHOS</strong>) • <strong>Dispute Fee:</strong> £0.00</div>');
           lines.push('<div class="cta-row">');
-          if (!isSettled) {
+          if (!isSettled) { 
             lines.push('<button type="button" class="btn btn-accent" data-dsp-exec="' + realIdx + '">⚡ Execute Instant Restitution (' + refPct + '%)</button>');
             lines.push('<a href="#/script/EBNF-COURT-033" class="btn btn-outline">🏛 Escalate to ETHOS-COURT</a>');
           }

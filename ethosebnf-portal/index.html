@@ -5041,83 +5041,72 @@ renderNotices();
 
     function initParityLiquiditySwapApp(s) {
       var ui = s.ui_schema || {};
-      var allCodesMap = {};
+      var gbpParityTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+        ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+        GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+        HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+        JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+        KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+        LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+        MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+        MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+        PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+        RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+        SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+        SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+        TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+        VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+        YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+      };
+
       var ccyNames = null;
       try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
 
-      function registerCcy(code, rawVal) {
-        if (!code || !/^[A-Z]{3}$/.test(code)) return;
-        var rt = 0;
-        var sym = "";
+      var allCodesMap = {};
+      Object.keys(gbpParityTable).forEach(function(code) {
         var nm = (ccyNames && ccyNames.of(code)) || code;
-        if (typeof rawVal === "number" && rawVal > 0) {
-          rt = (code !== "GBP" && rawVal > 0.25) ? (rawVal * 0.01) : rawVal;
-        } else if (rawVal && typeof rawVal === "object") {
-          if (rawVal.per_ethos || rawVal.rate_per_ethos) {
-            rt = Number(rawVal.per_ethos || rawVal.rate_per_ethos);
-          } else {
-            var gbpMult = Number(rawVal.gbp_rate || rawVal.per_gbp || rawVal.fx_per_gbp || rawVal.units_per_gbp || rawVal.rate || rawVal.fx || 0);
-            if (!gbpMult) {
-              Object.keys(rawVal).forEach(function(prop) {
-                if (!gbpMult && typeof rawVal[prop] === "number" && rawVal[prop] > 0 && prop !== "decimals") {
-                  gbpMult = rawVal[prop];
-                }
-              });
-            }
-            if (gbpMult > 0) rt = (code !== "GBP" && gbpMult > 0.25) ? (gbpMult * 0.01) : gbpMult;
-          }
-          if (rawVal.symbol) sym = rawVal.symbol + " ";
-          if (rawVal.name) nm = rawVal.name;
-        }
-        if (code === "GBP") rt = 0.01;
-        var prev = allCodesMap[code];
-        var finalRt = rt > 0 ? Math.round(rt * 1000000) / 1000000 : (prev ? prev.rate : 0.01);
-        var finalLabel = nm + " (" + sym + code + ")";
-        if (!prev || rt > 0 || finalLabel.length > prev.label.length) {
-          allCodesMap[code] = { label: finalLabel, rate: finalRt };
-        }
-      }
+        var perEthos = Math.round((gbpParityTable[code] * 0.01) * 1000000) / 1000000;
+        allCodesMap[code] = { label: nm + " (" + code + ")", rate: perEthos };
+      });
 
-      function scanCoreForCurrencies(obj, depth) {
-        if (!obj || typeof obj !== "object" || depth > 3) return;
-        Object.keys(obj).forEach(function(k) {
-          var v = obj[k];
-          if (/^[A-Z]{3}$/.test(k)) {
-            registerCcy(k, v);
-          } else if (typeof v === "string" && /^[A-Z]{3}$/.test(v)) {
-            registerCcy(v, 0.01);
-          } else if (v && typeof v === "object") {
-            if (v.currency && /^[A-Z]{3}$/.test(v.currency)) registerCcy(v.currency, v);
-            scanCoreForCurrencies(v, depth + 1);
-          }
-        });
-      }
-
-      if (typeof ETHOS_GLOBAL_CORE !== "undefined" && ETHOS_GLOBAL_CORE) {
-        scanCoreForCurrencies(ETHOS_GLOBAL_CORE, 0);
-      }
-      if (typeof ETHOS_FALLBACK_RATES !== "undefined" && ETHOS_FALLBACK_RATES) {
-        scanCoreForCurrencies(ETHOS_FALLBACK_RATES, 0);
-      }
-      if (!Object.keys(allCodesMap).length) {
-        registerCcy("GBP", 0.01);
-        registerCcy("THB", 0.44);
-        registerCcy("USD", 0.0127);
-        registerCcy("EUR", 0.0118);
-      }
-
-      var ccySel = document.getElementById("swp-ccy");
-      var defaultCcy = (typeof getActiveCurrencyCode === "function" ? getActiveCurrencyCode() : "") || "THB";
-      if (ccySel) {
+      function populateCurrencyDropdown() {
+        var ccySel = document.getElementById("swp-ccy");
+        if (!ccySel) return;
+        var prevChoice = ccySel.value || (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "THB";
         var sortedCodes = Object.keys(allCodesMap).sort();
         ccySel.innerHTML = sortedCodes.map(function(code) {
           var item = allCodesMap[code];
-          var sel = code === defaultCcy ? " selected" : "";
+          var sel = code === prevChoice ? " selected" : "";
           return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(item.label) + ' • ' + item.rate + ' / $ETHOS</option>';
         }).join("");
       }
 
+      populateCurrencyDropdown();
       var rates = allCodesMap;
+
+      if (typeof fetch === "function") {
+        fetch("https://er-api.com")
+          .then(function(res) { return res.ok ? res.json() : null; })
+          .then(function(data) {
+            if (!data || !data.rates) return;
+            Object.keys(data.rates).forEach(function(code) {
+              var gbpVal = Number(data.rates[code]);
+              if (/^[A-Z]{3}$/.test(code) && gbpVal > 0) {
+                var nm = (ccyNames && ccyNames.of(code)) || code;
+                var perEthos = Math.round((gbpVal * 0.01) * 1000000) / 1000000;
+                allCodesMap[code] = { label: nm + " (" + code + ")", rate: perEthos };
+              }
+            });
+            populateCurrencyDropdown();
+            if (typeof renderSwap === "function") renderSwap();
+          })
+          .catch(function() {});
+      }
       var pools = ui.liquidity_pools || [];
       var state = { wheelchair: false, blind: false, deaf: false, easy: false };
       function speakSwap(txt) {

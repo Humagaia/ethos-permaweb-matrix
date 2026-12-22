@@ -1,0 +1,125 @@
+{
+  "id": "EBNF-MARKET-109",
+  "module_num": 109,
+  "anchor": "0xMARKET",
+  "name": "ETHOS-MARKET",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 • Direct P2P Local & Global Marketplace (Variants, Tiered Bulk Pricing, Public Q&A & Escrow)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.2.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Direct peer-to-peer local and global marketplace featuring multi-variant selectors (voltage, plug, size), tiered volume bulk discounts, public seller Q&A, upfront ETHOS-ESCROW buyer protection, 100% direct seller payout (0.00% platform fee), Local/Regional/Worldwide volumetric shipping, delegation to ETHOS-TRADE/DISPUTE/WARRANTY, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดตลาดซื้อขายตรง P2P ทั่วโลก เลือกรุ่นสินค้า ราคาส่งหลายชิ้น ถามตอบผู้ขาย และคุ้มครองด้วย Escrow 100%",
+    "en": "ETHOS, open the direct peer-to-peer local and global marketplace with variant options, tiered bulk discounts, public Q&A, and upfront escrow.",
+    "pt": "ETHOS, abra o mercado direto P2P local e global com variantes, descontos por quantidade, perguntas públicas e custódia.",
+    "es": "ETHOS, abre el mercado directo P2P local y global con variantes, descuentos por volumen, preguntas públicas y depósito en garantía.",
+    "fr": "ETHOS, ouvre la place de marché directe P2P locale et mondiale avec variantes, remises sur volume, Q&R publiques et séquestre.",
+    "de": "ETHOS, öffne den direkten lokalen und globalen P2P-Marktplatz mit Varianten, Staffelpreisen, öffentlichen Fragen und Treuhandschutz."
+  },
+  "frontend_ebnf": "(* Direct P2P Local & Global Marketplace: Variants, Bulk Tiers, Public Q&A & Escrow — HIL <= 64 KB *) ETHOS_Market_User_Frontend = [ \"SELECT_PRODUCT:Variant(Voltage|Plug|Size)+Quantity_Tier(1x|3x|10x)+Public_Seller_QA|PLATFORM_CUT:0.00%\" ] < \"<-\" > [ \"UPFRONT_ESCROW:Lock_Item_Parity+Volumetric_Parcel_Postage(Local|Regional|Global)->Release_100%_On_Delivery\" ] , [ \"CROSS_MODULE_LINKS:ETHOS-TRADE(Customs)|ETHOS-WARRANTY(Serial)|ETHOS-DISPUTE|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Non-Custodial P2P Marketplace Escrow, Tiered Volume Math & Cross-Module Delegation *) ETHOS_Market_Core_Backend = GenesisAttributionHeader_MK , ZeroAdTrustCatalogIndexer , VariantAndVolumeTierCalculator , UpfrontP2PEscrowAndDelegationRouter ; GenesisAttributionHeader_MK = [ \"MODULE:ETHOS-MARKET|ANCHOR:0xMARKET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-TRUST+ETHOS-PARCEL+ETHOS-TRADE+ETHOS-WARRANTY|SALES_CUT:0.00%\" ] ; ZeroAdTrustCatalogIndexer = [ \"SELLER_OFFER:Bilingual_Spec+Variants[]+Tier_Discounts+Public_QA[]+0xTRUST_Verified_Sales\" ] < \"->\" > [ \"RANK:Chronological_&_Verified_0xTRUST_Proof_Only|PAID_ADS:BANNED\" ] ; VariantAndVolumeTierCalculator = [ \"QTY+Variant_Delta+Weight_kg+LxWxH_cm\" ] < \"<-\" > [ \"COMPUTE:ETHOS-MATH_Tiered_Unit_Parity+Volumetric_Postage\" ] ; UpfrontP2PEscrowAndDelegationRouter = [ \"CHECKOUT:Lock_100%_Item+100%_Postage_In_ETHOS-ESCROW\" ] < \"=>\" > [ \"ON_DELIVERY(0xSCAN):Settle_100%_Seller_&_Courier|DELEGATE:0xTRADE_Customs|0xWARRANTY_Serial|0xDISPUTE_Restitution\" ] -> [ \"Seller_&_Courier_Anchors\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the direct peer-to-peer local and global marketplace with variant options, tiered bulk discounts, public Q&A, and upfront escrow.",
+      "steps": [
+        "Choose your product variant (such as 12V/24V or plug type), set quantity to unlock automatic tiered bulk discounts, and read public buyer-seller Q&A.",
+        "Lock payment safely in ETHOS-ESCROW—100% goes to the seller and 100% of postage goes to the carrier upon delivery scan."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, list a multi-variant product with bulk quantity discounts on ETHOS-MARKET.",
+      "steps": [
+        "Define product variants, tiered volume discounts, weight, and box dimensions in English and your local language.",
+        "Zero listing fees, zero referral commissions, and zero sponsored ad taxes."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, replace high-commission global marketplaces with zero-fee ETHOS-MARKET.",
+      "steps": [
+        "Cross-border customs manifests delegate cleanly to ETHOS-TRADE (0xTRADE) while warranties bind to ETHOS-WARRANTY (0xWARRANTY).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% seller payout and zero-sponsored-ad invariants on EBNF-MARKET-109.",
+      "steps": [
+        "ZeroAdTrustCatalogIndexer blocks paid search boosts; UpfrontP2PEscrowAndDelegationRouter enforces £0.00 platform cut.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "p2p_global_market",
+    "local_currency": "THB",
+    "postage_rates_thb": {
+      "local": { "label": "Local Pickup / Courier (Sattahip & Chon Buri)", "base_thb": 30, "per_kg_thb": 10, "pickup_allowed": true },
+      "regional": { "label": "Regional Parcel (Thailand Domestic)", "base_thb": 55, "per_kg_thb": 18, "pickup_allowed": true },
+      "international": { "label": "Global Tracked Air Parcel (0xTRADE Customs Ready)", "base_thb": 420, "per_kg_thb": 150, "pickup_allowed": false }
+    },
+    "products": [
+      {
+        "id": "MKT-SAT-001",
+        "scope": "GLOBAL",
+        "seller": "Chon Buri Apiary & Botanical Collective",
+        "trust_sales": 614,
+        "warranty_tag": "0xWARRANTY Batch Seal #CB-2026",
+        "title": { "native": "ชุดน้ำผึ้งป่าและบาล์มสมุนไพรออร์แกนิกส่งออก (แพ็กกล่องกันกระแทก)", "en": "Export-Grade Wildflower Honey & Herbal Balm Gift Box (Shock-Packed)" },
+        "description": { "native": "คัดสรรจากสวนเกษตรอินทรีย์ชลบุรี บรรจุกล่องกันกระแทกมาตรฐานส่งออก รับเองหรือส่งพัสดุทั่วโลก", "en": "Single-origin Chon Buri wildflower honey and organic lemongrass balm—shock-packed for local pickup or worldwide tracked parcel." },
+        "variants": ["Standard Gift Box (2×350g)", "Family Refill Jar (1 kg Pure Honey)", "Traveler Pocket Tin Set (4×100g)"],
+        "bulk_3_plus_pct": 8,
+        "qa_note": "Q: Is the honey raw and unheated? A: Yes, cold-pressed in Phlu Ta Luang with 0xVERACITY harvest seal.",
+        "zone": "Phlu Ta Luang Co-op Hub (Step-Free)",
+        "price_thb": 550,
+        "weight_kg": 1.6,
+        "length_cm": 28,
+        "width_cm": 20,
+        "height_cm": 12,
+        "step_free": true,
+        "easy_read": "🧠 Honey & Herbal Balm Box (1.6 kg): ฿550 THB (1,250 $ETHOS). Buy 3+ for 8% off. Worldwide shipping or flat pickup."
+      },
+      {
+        "id": "MKT-SAT-002",
+        "scope": "LOCAL_REGIONAL",
+        "seller": "Sattahip Solar & Off-Grid Hardware Co-op",
+        "trust_sales": 289,
+        "warranty_tag": "0xWARRANTY 24-Month Replacement Hash",
+        "title": { "native": "ชุดควบคุมการชาร์จโซลาร์ MPPT 40A พร้อมหน้าจอ LCD", "en": "40A MPPT Solar Charge Controller With Backlit LCD & USB Ports" },
+        "description": { "native": "ตัวควบคุมการชาร์จโซลาร์เซลล์ประสิทธิภาพสูง รองรับแบตเตอรี่ 12V/24V LiFePO4 รับประกันเปลี่ยนใหม่ทันที", "en": "High-efficiency 40A MPPT solar charge controller compatible with 12V/24V LiFePO4 batteries—24-month ETHOS-WARRANTY protection." },
+        "variants": ["12V / 24V Auto-Detect (40A)", "48V High-Voltage Bank Edition (40A)"],
+        "bulk_3_plus_pct": 10,
+        "qa_note": "Q: Does it support LiFePO4 lithium charging profiles? A: Yes, preset LiFePO4, Gel, and AGM profiles built in.",
+        "zone": "Sattahip Pier Tech Depot (Step-Free)",
+        "price_thb": 1760,
+        "weight_kg": 1.9,
+        "length_cm": 26,
+        "width_cm": 19,
+        "height_cm": 10,
+        "step_free": true,
+        "easy_read": "🧠 40A Solar Charge Controller (1.9 kg): ฿1,760 THB (4,000 $ETHOS). Buy 3+ for 10% off. Safe escrow payment."
+      },
+      {
+        "id": "MKT-SAT-003",
+        "scope": "GLOBAL",
+        "seller": "Eastern Seaboard Handloom & Natural Dye Guild",
+        "trust_sales": 452,
+        "warranty_tag": "0xVERACITY Handloom Origin Hash",
+        "title": { "native": "ชุดเครื่องนอนผ้าฝ้ายทอมือออร์แกนิก 100% ย้อมสีธรรมชาติ", "en": "100% Organic Handloom Cotton Throw & Cushion Cover Set" },
+        "description": { "native": "ทอมือจากฝ้ายออร์แกนิกไม่ฟอกขาว นุ่มสบาย ระบายอากาศดีเยี่ยม จัดส่งตรงจากช่างทอถึงบ้านคุณทั่วโลก", "en": "Unbleached organic handloom cotton throw and matching cushion covers—shipped direct from Sattahip weavers worldwide." },
+        "variants": ["Natural Unbleached Ecru", "Botanical Indigo Blue", "Mangosteen Husk Earth Brown"],
+        "bulk_3_plus_pct": 12,
+        "qa_note": "Q: Machine washable? A: Yes, cold gentle cycle; pre-washed so zero shrinkage.",
+        "zone": "Bang Saray Weaving Studio (Step-Free)",
+        "price_thb": 1320,
+        "weight_kg": 2.2,
+        "length_cm": 40,
+        "width_cm": 32,
+        "height_cm": 14,
+        "step_free": true,
+        "easy_read": "🧠 Organic Cotton Throw & Cushions (2.2 kg): ฿1,320 THB (3,000 $ETHOS). Buy 3+ for 12% off. Worldwide shipping."
+      }
+    ]
+  }
+}

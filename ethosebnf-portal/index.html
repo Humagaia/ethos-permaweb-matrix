@@ -5045,22 +5045,7 @@ renderNotices();
       var ccyNames = null;
       try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
 
-      function registerCcy(code, rawVal) {
-        if (!code || !/^[A-Z]{3}$/.test(code)) return;
-        var rt = 0.01;
-        var sym = "";
-        var nm = (ccyNames && ccyNames.of(code)) || code;
-        if (typeof rawVal === "number" && rawVal > 0) {
-          rt = rawVal;
-        } else if (rawVal && typeof rawVal === "object") {
-          rt = Number(rawVal.per_ethos || rawVal.rate_per_ethos || rawVal.rate || rawVal.fx_per_gbp ? (Number(rawVal.fx_per_gbp) * 0.01) : 0) || 0.01;
-          if (rawVal.symbol) sym = rawVal.symbol + " ";
-          if (rawVal.name) nm = rawVal.name;
-        }
-        if (!allCodesMap[code] || rt !== 0.01 || code === "GBP") {
-          allCodesMap[code] = { label: nm + " (" + sym + code + ")", rate: Math.round(rt * 1000000) / 1000000 };
-        }
-      }
+function registerCcy
 
       function scanCoreForCurrencies(obj, depth) {
         if (!obj || typeof obj !== "object" || depth > 3) return;

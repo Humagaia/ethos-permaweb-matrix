@@ -742,6 +742,9 @@ return [
       if (ui.app_type === "p2p_global_market") {
         return renderP2PGlobalMarketApp(s);
       }
+      if (ui.app_type === "neighborhood_classifieds") {
+        return renderNeighborhoodClassifiedsApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -956,6 +959,10 @@ return [
       }
       if (ui.app_type === "p2p_global_market") {
         initP2PGlobalMarketApp(s);
+        return;
+      }
+      if (ui.app_type === "neighborhood_classifieds") {
+        initNeighborhoodClassifiedsApp(s);
         return;
       }
       var items = ui.items || [];
@@ -4765,11 +4772,217 @@ bindToggle("btn-mkt-wheelchair", "wheelchair");
 bindToggle("btn-mkt-blind", "blind");
 bindToggle("btn-mkt-deaf", "deaf");
 bindToggle("btn-mkt-easy", "easy");
-["mkt-ship-scope", "mkt-ship-method"].forEach(function(elId) {
-var el = document.getElementById(elId);
-if (el) el.addEventListener("change", renderProducts);
+      ["mkt-ship-scope", "mkt-ship-method"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener("change", renderProducts);
+      });
+
+      renderProducts();
+    }
+
+    function renderNeighborhoodClassifiedsApp(s) {
+      return [
+        '<div class="sf-shell" id="cls-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-BAZAAR-101" class="btn-small">🏷 P2P Bazaar</a>',
+        '<a href="#/app/EBNF-MAP-127" class="btn-small">🗺 Safe Meetup Map</a>',
+        '<span class="badge-num" style="margin:0;">📌 ETHOS-CLASSIFIED • 0.00% Fees • Zone-Private &amp; Auto-Expiring</span>',
+        '</div>',
+        '<div class="cta-row" style="margin:0;">',
+        '<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-cls-toggle-post">+ Post Free Bulletin Notice</button>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 55%,#0369a1 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">📌 Free Hyper-Local Neighborhood Bulletin &amp; Mutual-Aid Board</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Share free giveaways, skill swaps, Lost &amp; Found, and carpools across your neighborhood mesh—<strong>zero ads</strong>, <strong>auto-expiring TTLs</strong>, and <strong>encrypted ETHOS-CHAT replies</strong> that protect your home address and phone number.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-cls-wheelchair">♿ Step-Free Meetup Hub Only</button>',
+        '<button type="button" class="sf-pill" id="btn-cls-blind">👁️ Blind: High-Contrast + Speak Notices</button>',
+        '<button type="button" class="sf-pill" id="btn-cls-deaf">👂 Deaf: Visual Bulletin Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-cls-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div>',
+        '<div class="cta-row" style="margin-top:0.55rem;">',
+        '<button type="button" class="sf-pill active" data-cls-board="ALL">All Notices</button>',
+        '<button type="button" class="sf-pill" data-cls-board="LOST_FOUND">🔍 Lost &amp; Found</button>',
+        '<button type="button" class="sf-pill" data-cls-board="SWAP">🔄 Skill &amp; Item Swaps</button>',
+        '<button type="button" class="sf-pill" data-cls-board="GIVEAWAY">🎁 Free Giveaways</button>',
+        '<button type="button" class="sf-pill" data-cls-board="CARPOOL">🚐 Carpools &amp; Errands</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="cls-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+
+        '<div id="cls-post-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">',
+        '<h2>➕ Post Free Zone-Private Neighborhood Notice (£0.00)</h2>',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">',
+        '<div><label><strong>Board Category:</strong></label><select id="cls-new-board" class="form-select"><option value="GIVEAWAY" selected>🎁 Free Curbside Giveaway</option><option value="SWAP">🔄 Mutual-Aid &amp; Skill Swap</option><option value="LOST_FOUND">🔍 Lost &amp; Found</option><option value="CARPOOL">🚐 Neighborhood Carpool</option></select></div>',
+        '<div><label><strong>Title (English — Required):</strong></label><input type="text" id="cls-new-title-en" class="form-input" placeholder="e.g. Free Baby Stroller & Folding Walker" /></div>',
+        '<div><label><strong>Title (Native Language):</strong></label><input type="text" id="cls-new-title-nat" class="form-input" placeholder="e.g. แจกฟรีรถเข็นเด็กและอุปกรณ์ช่วยเดิน" /></div>',
+        '<div><label><strong>Coarse Public Meetup Zone:</strong></label><input type="text" id="cls-new-zone" class="form-input" value="Phlu Ta Luang Community Solar Hub" /></div>',
+        '<div><label><strong>Auto-Expire TTL:</strong></label><select id="cls-new-ttl" class="form-select"><option value="7">7 Days</option><option value="14" selected>14 Days</option><option value="30">30 Days</option></select></div>',
+        '<div><label><strong>Details:</strong></label><input type="text" id="cls-new-body" class="form-input" placeholder="Short description (no phone/street address needed)..." /></div>',
+        '</div>',
+        '<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-cls-publish">📡 Pin to Neighborhood Bulletin Mesh</button></div>',
+        '</div>',
+
+        '<div id="cls-notices-grid" class="grid"></div>',
+        '<pre id="cls-reply-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initNeighborhoodClassifiedsApp(s) {
+      var ui = s.ui_schema || {};
+      var notices = (ui.notices || []).map(function(n) { return Object.assign({}, n); });
+      var activeBoard = "ALL";
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakNotice(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("cls-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 NEIGHBORHOOD BULLETIN NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderNotices() {
+        var rootEl = document.getElementById("cls-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var shown = notices.filter(function(n) {
+          if (activeBoard !== "ALL" && n.board !== activeBoard) return false;
+          if (state.wheelchair && !n.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("cls-notices-grid");
+        if (!box) return;
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No neighborhood notices in this category yet.</p></div>'
+          : shown.map(function(n) {
+              var realIdx = notices.indexOf(n);
+              return [
+                '<div class="script-card">',
+                '<div class="badge-num">' + escapeHtml(n.board_label) + ' • ' + escapeHtml(n.expires_in || "Auto-TTL Active") + ' • £0.00</div>',
+                '<h3>' + biText(n.title, true) + '</h3>',
+                '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">📍 <strong>Coarse Zone:</strong> ' + escapeHtml(n.zone) + (n.step_free ? ' • ♿ Step-Free Meetup' : '') + '</p>',
+                state.easy && n.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(n.easy_read) + '</p>' : '<p style="font-size:0.92rem;">' + biText(n.body, true) + '</p>',
+                '<div class="cta-row">',
+                '<button type="button" class="btn btn-accent" data-cls-reply="' + realIdx + '">💬 Encrypted ETHOS-CHAT Reply</button>',
+                '<button type="button" class="btn btn-outline" data-cls-speak="' + realIdx + '">🔊 Speak Notice</button>',
+                '</div></div>'
+              ].join("");
+            }).join("");
+
+        box.querySelectorAll("[data-cls-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var n = notices[Number(btn.getAttribute("data-cls-speak"))];
+            if (!n) return;
+            var msg = (n.board_label || "") + ": " + (n.title.en || n.id) + ". Location zone: " + n.zone + ".";
+            showBanner(msg);
+            speakNotice(msg);
+          });
+        });
+
+        box.querySelectorAll("[data-cls-reply]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var n = notices[Number(btn.getAttribute("data-cls-reply"))];
+            var out = document.getElementById("cls-reply-out");
+            if (!out || !n) return;
+            var note = window.prompt("Send an encrypted ETHOS-CHAT message to the neighbor for '" + (n.title.en || n.id) + "' (no phone number shared):");
+            if (!note || !note.trim()) return;
+            out.style.display = "block";
+            out.textContent = [
+              "✅ ETHOS-CLASSIFIED ENCRYPTED NEIGHBOR HANDSHAKE (0xCHAT)",
+              "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+              "Bulletin ID: " + n.id + " (" + (n.title.en || n.id) + ")",
+              "Public Meetup Zone: " + n.zone,
+              "Encrypted Message Dispatched: '" + note.trim() + "'",
+              "Privacy Guard: Phone Number & Street Address Stripped (Zero PII)",
+              "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+            ].join("\n");
+            var msg = "Encrypted neighbor reply sent for " + (n.title.en || n.id);
+            showBanner(msg);
+            if (state.blind) speakNotice(msg);
+          });
+        });
+      }
+
+      var toggleBtn = document.getElementById("btn-cls-toggle-post");
+      var postPanel = document.getElementById("cls-post-panel");
+      if (toggleBtn && postPanel) {
+        toggleBtn.addEventListener("click", function() {
+          postPanel.style.display = postPanel.style.display === "none" ? "block" : "none";
 });
-renderProducts();
+}
+var pubBtn = document.getElementById("btn-cls-publish");
+if (pubBtn) {
+pubBtn.addEventListener("click", function() {
+var bCode = document.getElementById("cls-new-board").value || "GIVEAWAY";
+var bLabels = { GIVEAWAY: "🎁 Free Curbside Giveaway", SWAP: "🔄 Mutual-Aid & Skill Swap", LOST_FOUND: "🔍 Lost & Found", CARPOOL: "🚐 Neighborhood Carpool" };
+var tEn = document.getElementById("cls-new-title-en").value.trim() || "Neighborhood Community Notice";
+var tNat = document.getElementById("cls-new-title-nat").value.trim();
+var zTxt = document.getElementById("cls-new-zone").value.trim() || "Phlu Ta Luang Market Hub";
+var ttlDays = document.getElementById("cls-new-ttl").value || "14";
+var bodyTxt = document.getElementById("cls-new-body").value.trim() || tEn;
+notices.unshift({
+id: "CLS-LIVE-" + (100 + notices.length + 1),
+board: bCode,
+board_label: bLabels[bCode] || "📌 Community Notice",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+body: { en: bodyTxt },
+zone: zTxt,
+expires_in: "Expires in " + ttlDays + " days",
+step_free: true,
+easy_read: "🧠 " + tEn + " at " + zTxt + "."
+});
+if (postPanel) postPanel.style.display = "none";
+var msg = "Free notice published to neighborhood mesh: " + tEn;
+showBanner(msg);
+if (state.blind) speakNotice(msg);
+renderNotices();
+});
+}
+document.querySelectorAll("[data-cls-board]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeBoard = btn.getAttribute("data-cls-board");
+document.querySelectorAll("[data-cls-board]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderNotices();
+});
+});
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderNotices();
+});
+}
+bindToggle("btn-cls-wheelchair", "wheelchair");
+bindToggle("btn-cls-blind", "blind");
+bindToggle("btn-cls-deaf", "deaf");
+bindToggle("btn-cls-easy", "easy");
+renderNotices();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

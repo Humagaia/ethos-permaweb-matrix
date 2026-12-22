@@ -1,0 +1,95 @@
+{
+  "id": "EBNF-ESCROW-031",
+  "module_num": 31,
+  "anchor": "0xESCROW",
+  "name": "ETHOS-ESCROW",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 2 • Self-Executing Non-Custodial Conditional Holding Container (Depends on ETHOS-WALLET, ETHOS-SCAN & ETHOS-SIGN)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Self-executing non-custodial escrow holding container bound to QR handover scans (ETHOS-SCAN), multi-stage milestones, dual enclave signatures (ETHOS-SIGN), or auto-refund time-locks. Charges 0.00% escrow fees across all 160+ world currencies at £0.01 parity, delegates breach restitution to ETHOS-DISPUTE and mediation to ETHOS-COURT, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดตู้พักเงิน Escrow ไร้ค่าธรรมเนียม ปลดล็อกเงินอัตโนมัติเมื่อสแกน QR รับของหรือครบกำหนดงาน",
+    "en": "ETHOS, open the zero-fee non-custodial escrow container for QR delivery, milestone, and time-locked settlements.",
+    "pt": "ETHOS, abra o contêiner de custódia não custodial sem taxas para entrega via QR, marcos e prazos.",
+    "es": "ETHOS, abre el contenedor de depósito en garantía sin comisiones para entregas con QR, hitos y plazos.",
+    "fr": "ETHOS, ouvre le conteneur de séquestre non-custodial sans frais pour livraison QR, jalons et échéances.",
+    "de": "ETHOS, öffne den gebührenfreien Treuhand-Container für QR-Übergabe, Meilensteine und Zeitfristen."
+  },
+  "frontend_ebnf": "(* Zero-Fee Non-Custodial Conditional Escrow Container — HIL <= 64 KB *) ETHOS_Escrow_User_Frontend = [ \"CREATE_OR_MANAGE_ESCROW:QR_Delivery_Handshake|Milestone_Stages|Dual_Enclave_Sign|Time_Lock_Refund|FEE:0.00%\" ] < \"<-\" > [ \"CURRENCY_&_CURRENCY_PARITY:All_160+_World_Currencies_At_£0.01_Parity+Inspection_Window\" ] , [ \"DELEGATION_&_A11Y:ETHOS-DISPUTE(Breach)|ETHOS-COURT(Mediation)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Non-Custodial Catalyst-Bound Escrow State Machine & Atomic Disburser *) ETHOS_Escrow_Core_Backend = GenesisAttributionHeader_ES , CatalystBoundEscrowLocker , AtomicMilestoneOrRestitutionDisburser ; GenesisAttributionHeader_ES = [ \"MODULE:ETHOS-ESCROW|ANCHOR:0xESCROW|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-WALLET+ETHOS-SCAN+ETHOS-SIGN+ETHOS-DISPUTE+ETHOS-COURT|ESCROW_FEE:0.00%\" ] ; CatalystBoundEscrowLocker = [ \"LOCK_INPUT:Depositor_Anchor+Beneficiary_Anchor+Parity_Amount+Catalyst_Rule(0xSCAN|0xSIGN|0xCHRONOS)\" ] < \"->\" > [ \"HOLD_NON_CUSTODIAL:Zero_Admin_Freeze_&_Immutable_Release_Predicate\" ] ! ; AtomicMilestoneOrRestitutionDisburser = [ \"CATALYST_VERIFIED:QR_Scan_OR_Milestone_Sign_OR_Inspection_Window_Elapsed\" ] < \"=>\" > [ \"RELEASE_100%:Direct_To_Beneficiary_Wallet|IF_BREACH:Route_To_0xDISPUTE\" ] -> [ \"Beneficiary_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee non-custodial escrow container for QR delivery, milestone, and time-locked settlements.",
+      "steps": [
+        "Create a new zero-fee escrow lock in any world currency or inspect active contracts bound to QR delivery scans, milestones, or dual signatures.",
+        "When the delivery QR or milestone catalyst fires, 100% of funds release immediately with £0.00 escrow fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, lock a milestone or QR-delivery escrow contract with zero fees.",
+      "steps": [
+        "Enter the contract title, choose your currency and parity amount, select the release catalyst (QR Scan, Milestone, or Dual Signature), and lock.",
+        "Eliminates the 1%–6% fees charged by traditional escrow services."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional trade or construction milestone escrow vault on Arweave.",
+      "steps": [
+        "Disputes route automatically to ETHOS-DISPUTE (0xDISPUTE) and complex mediation to ETHOS-COURT (0xCOURT).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify non-custodial zero-freeze and 0.00% escrow fee invariants on EBNF-ESCROW-031.",
+      "steps": [
+        "CatalystBoundEscrowLocker prevents third-party administrative freezes; only the defined cryptographic catalyst or mutual release moves funds.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "conditional_escrow",
+    "contracts": [
+      {
+        "id": "ESC-SAT-001",
+        "catalyst": "QR_HANDSHAKE",
+        "catalyst_label": "📷 QR Delivery Handshake (ETHOS-SCAN)",
+        "title": { "native": "สัญญาพักเงินซื้อชุดแบตเตอรี่โซลาร์ 5kWh (ปลดล็อกเมื่อสแกน QR รับของ)", "en": "5kWh LiFePO4 Solar Battery Purchase (Releases on QR Handover Scan)" },
+        "parties": "Buyer: 0xBUYER_PHLU_01 -> Seller: Sattahip Solar Co-op",
+        "amount_gbp": 450.0,
+        "status": "LOCKED_AWAITING_QR",
+        "hub": "Phlu Ta Luang Solar Hub (Step-Free Bay)",
+        "step_free": true,
+        "easy_read": "🧠 QR Delivery Escrow: £450 GBP (45,000 $ETHOS) held safely. Seller gets 100% the moment you scan the delivery QR code."
+      },
+      {
+        "id": "ESC-SAT-002",
+        "catalyst": "MILESTONE_2STAGE",
+        "catalyst_label": "🏗 2-Stage Work Milestone (ETHOS-SIGN)",
+        "title": { "native": "งานติดตั้งทางลาดรถเข็นและหลังคาโซลาร์ชุมชน (แบ่งจ่าย 2 งวด)", "en": "Community Wheelchair Ramp & Solar Canopy Fabrication (2-Stage Milestone)" },
+        "parties": "Client: Sattahip Community Hub -> Builder: 0xBUILDER_CHON_09",
+        "amount_gbp": 600.0,
+        "status": "STAGE_1_PAID_50PCT",
+        "hub": "Phlu Ta Luang Community Center (Step-Free)",
+        "step_free": true,
+        "easy_read": "🧠 Milestone Escrow: £600 GBP total (50% paid for materials, £300 GBP held until finished ramp passes inspection)."
+      },
+      {
+        "id": "ESC-SAT-003",
+        "catalyst": "TIMELOCK_INSPECTION",
+        "catalyst_label": "⏳ 48h Inspection Window Auto-Release",
+        "title": { "native": "จัดส่งล็อตน้ำผึ้งป่าออร์แกนิก 20 กก. (ตรวจรับภายใน 48 ชม.)", "en": "20 kg Organic Wildflower Honey Bulk Lot (48h Inspection Auto-Release)" },
+        "parties": "Buyer: Bang Saray Cafe -> Producer: Chon Buri Apiary",
+        "amount_gbp": 100.0,
+        "status": "IN_INSPECTION_WINDOW",
+        "hub": "Bang Saray Coastal Road (Step-Free Drop)",
+        "step_free": true,
+        "easy_read": "🧠 Inspection Escrow: £100 GBP (10,000 $ETHOS). Check honey quality on arrival; releases automatically after 48 hours."
+      }
+    ]
+  }
+}

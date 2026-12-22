@@ -5446,22 +5446,73 @@ renderNotices();
           });
         });
       }
-function bindToggle(id, key) {
-var b = document.getElementById(id);
-if (!b) return;
-b.addEventListener("click", function() {
-state[key] = !state[key];
-b.classList.toggle("active", state[key]);
-renderContracts();
-});
-}
-bindToggle("btn-esc-wheelchair", "wheelchair");
-bindToggle("btn-esc-blind", "blind");
-bindToggle("btn-esc-deaf", "deaf");
-bindToggle("btn-esc-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderContracts);
-renderContracts();
-}
+
+      var toggleNew = document.getElementById("btn-esc-toggle-new");
+      var newPanel = document.getElementById("esc-new-panel");
+      if (toggleNew && newPanel) {
+        toggleNew.addEventListener("click", function() {
+          newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+        });
+      }
+
+      var createBtn = document.getElementById("btn-esc-create");
+      if (createBtn) {
+        createBtn.addEventListener("click", function() {
+          var catCode = document.getElementById("esc-new-cat").value || "QR_HANDSHAKE";
+          var catLabels = {
+            QR_HANDSHAKE: "📷 QR Delivery Handshake (ETHOS-SCAN)",
+            MILESTONE_2STAGE: "🏗 2-Stage Work Milestone (ETHOS-SIGN)",
+            TIMELOCK_INSPECTION: "⏳ 48h Inspection Window Auto-Release"
+          };
+          var tEn = document.getElementById("esc-new-title-en").value.trim() || "Non-Custodial Escrow Contract";
+          var tNat = document.getElementById("esc-new-title-nat").value.trim();
+          var partiesTxt = document.getElementById("esc-new-parties").value.trim() || "Buyer -> Seller";
+          var hubTxt = document.getElementById("esc-new-hub").value.trim() || "Phlu Ta Luang Community Hub";
+          var activeCcy = (ccySel && ccySel.value) || "THB";
+          var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+          var rawLocal = parseLocaleNumber(document.getElementById("esc-new-amt").value) || 4400;
+          var gbpEq = rawLocal / gbpMult;
+
+          contracts.unshift({
+            id: "ESC-LIVE-" + (100 + contracts.length + 1),
+            catalyst: catCode,
+            catalyst_label: catLabels[catCode] || "🔒 Conditional Escrow",
+            title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+            parties: partiesTxt,
+            amount_gbp: gbpEq,
+            status: "LOCKED_IN_ENCLAVE",
+            hub: hubTxt,
+            step_free: true,
+            easy_read: "🧠 New Escrow: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + ") locked safely with £0.00 fee."
+          });
+
+          if (newPanel) newPanel.style.display = "none";
+          var msg = "New zero-fee escrow locked for " + tEn;
+          showBanner(msg);
+          if (state.blind) speakEscrow(msg);
+          renderContracts();
+        });
+      }
+
+      function bindToggle(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          state[key] = !state[key];
+          b.classList.toggle("active", state[key]);
+          renderContracts();
+        });
+      }
+
+      bindToggle("btn-esc-wheelchair", "wheelchair");
+      bindToggle("btn-esc-blind", "blind");
+      bindToggle("btn-esc-deaf", "deaf");
+      bindToggle("btn-esc-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderContracts);
+
+      renderContracts();
+    }
 function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

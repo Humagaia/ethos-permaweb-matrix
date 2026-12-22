@@ -739,6 +739,9 @@ return [
       if (ui.app_type === "artisan_craft_market") {
         return renderArtisanCraftApp(s);
       }
+      if (ui.app_type === "p2p_global_market") {
+        return renderP2PGlobalMarketApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -949,6 +952,10 @@ return [
       }
       if (ui.app_type === "artisan_craft_market") {
         initArtisanCraftApp(s);
+        return;
+      }
+      if (ui.app_type === "p2p_global_market") {
+        initP2PGlobalMarketApp(s);
         return;
       }
       var items = ui.items || [];
@@ -4548,9 +4555,221 @@ bindToggle("btn-crf-wheelchair", "wheelchair");
 bindToggle("btn-crf-blind", "blind");
 bindToggle("btn-crf-deaf", "deaf");
 bindToggle("btn-crf-easy", "easy");
-var sSel = document.getElementById("crf-ship-scope");
-if (sSel) sSel.addEventListener("change", renderCrafts);
-renderCrafts();
+      var sSel = document.getElementById("crf-ship-scope");
+      if (sSel) sSel.addEventListener("change", renderCrafts);
+
+      renderCrafts();
+    }
+
+    function renderP2PGlobalMarketApp(s) {
+      return [
+        '<div class="sf-shell" id="mkt-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/script/EBNF-TRADE-130" class="btn-small">🌐 ETHOS-TRADE Customs</a>',
+        '<a href="#/script/EBNF-WARRANTY-100" class="btn-small">🛡 ETHOS-WARRANTY</a>',
+        '<span class="badge-num" style="margin:0;">🌍 ETHOS-MARKET • 0.00% Platform Fee • 100% Seller Payout</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#1d4ed8 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🌍 Direct P2P Local &amp; Global Marketplace</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Buy directly from verified <strong>0xTRUST</strong> makers and co-ops with <strong>variant options</strong>, <strong>3+ unit bulk discounts</strong>, <strong>public Q&amp;A</strong>, and upfront <strong>ETHOS-ESCROW</strong>—0.00% platform cut, 100% seller payout.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-mkt-wheelchair">♿ Step-Free Pickup Only</button>',
+        '<button type="button" class="sf-pill" id="btn-mkt-blind">👁️ Blind: High-Contrast + Speak Offers</button>',
+        '<button type="button" class="sf-pill" id="btn-mkt-deaf">👂 Deaf: Visual Escrow &amp; Q&amp;A Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-mkt-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div>',
+        '<div class="cta-row" style="margin-top:0.55rem;">',
+        '<button type="button" class="sf-pill active" data-mkt-scope="ALL">All P2P Offers</button>',
+        '<button type="button" class="sf-pill" data-mkt-scope="GLOBAL">✈️ Worldwide Export Ready</button>',
+        '<button type="button" class="sf-pill" data-mkt-scope="LOCAL_REGIONAL">🚚 Local &amp; Regional</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="mkt-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+        '<div class="card" style="padding:1rem 1.25rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="mkt-ship-scope"><strong>1. Shipping / Pickup Destination:</strong></label><select id="mkt-ship-scope" class="form-select" style="margin:0.3rem 0 0;"><option value="local" selected>Local Pickup / Courier (Sattahip &amp; Chon Buri)</option><option value="regional">Regional Parcel (Thailand Domestic)</option><option value="international">Global Tracked Air Parcel (0xTRADE Ready)</option></select></div>',
+        '<div><label for="mkt-ship-method"><strong>2. Fulfillment Mode:</strong></label><select id="mkt-ship-method" class="form-select" style="margin:0.3rem 0 0;"><option value="pickup" selected>🤝 Hub Pickup (฿0.00 — Local/Regional)</option><option value="delivery">📦 Paid Tracked Parcel Delivery</option></select></div>',
+        '</div></div>',
+        '<div id="mkt-products-grid" class="grid" style="margin-top:1rem;"></div>',
+        '<pre id="mkt-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initP2PGlobalMarketApp(s) {
+      var ui = s.ui_schema || {};
+      var rates = ui.postage_rates_thb || {
+        local: { base_thb: 30, per_kg_thb: 10, pickup_allowed: true },
+        regional: { base_thb: 55, per_kg_thb: 18, pickup_allowed: true },
+        international: { base_thb: 420, per_kg_thb: 150, pickup_allowed: false }
+      };
+      var products = (ui.products || []).map(function(p) { return Object.assign({}, p); });
+      var activeFilter = "ALL";
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakMarket(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("mkt-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 P2P MARKETPLACE ESCROW NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function calcParcelThb(item, qty, scope, method) {
+        var r = rates[scope] || rates.local;
+        if (method === "pickup" && r.pickup_allowed) return { postThb: 0, volKg: 0 };
+        var actKg = Number(item.weight_kg || 1) * qty;
+        var vKg = ((Number(item.length_cm || 30) * Number(item.width_cm || 20) * Number(item.height_cm || 15)) / 5000) * qty;
+        var chgKg = Math.max(actKg, vKg);
+        return { postThb: Math.round(Number(r.base_thb || 30) + chgKg * Number(r.per_kg_thb || 10)), volKg: chgKg.toFixed(2) };
+      }
+
+      function renderProducts() {
+        var rootEl = document.getElementById("mkt-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var scopeVal = (document.getElementById("mkt-ship-scope") || {}).value || "local";
+        var methodEl = document.getElementById("mkt-ship-method");
+        if (scopeVal === "international" && methodEl) methodEl.value = "delivery";
+        var methodVal = (methodEl && methodEl.value) || "pickup";
+
+        var shown = products.filter(function(p) {
+          if (activeFilter !== "ALL" && p.scope !== activeFilter) return false;
+          if (state.wheelchair && !p.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("mkt-products-grid");
+        if (!box) return;
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No marketplace offers match the active filter.</p></div>'
+          : shown.map(function(p) {
+              var realIdx = products.indexOf(p);
+              var varList = Array.isArray(p.variants) && p.variants.length ? p.variants : new Array("Standard Edition");
+              var varOpts = varList.map(function(v) {
+                return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>';
+              }).join("");
+              var ethosUnit = Math.round(Number(p.price_thb || 0) / 0.44);
+              var sh1 = calcParcelThb(p, 1, scopeVal, methodVal);
+
+              return [
+                '<div class="script-card">',
+                '<div class="badge-num">✅ ' + p.trust_sales + ' 0xTRUST Sales • ' + escapeHtml(p.warranty_tag || "Escrow Protected") + '</div>',
+                '<h3>' + biText(p.title, true) + '</h3>',
+                '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">🏪 <strong>' + escapeHtml(p.seller) + '</strong> • 📍 ' + escapeHtml(p.zone) + (p.step_free ? ' • ♿ Step-Free' : '') + '</p>',
+                state.easy && p.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(p.easy_read) + '</p>' : '<p style="font-size:0.9rem;">' + biText(p.description, true) + '</p>',
+                '<div style="display:grid;grid-template-columns:2fr 1fr;gap:0.45rem;margin:0.45rem 0;">',
+                '<div><label style="font-size:0.8rem;font-weight:700;">Variant Option:</label><select id="mkt-var-' + realIdx + '" class="form-select" style="margin:0.2rem 0 0;">' + varOpts + '</select></div>',
+                '<div><label style="font-size:0.8rem;font-weight:700;">Qty (3+ = -' + (p.bulk_3_plus_pct || 10) + '%):</label><input type="number" id="mkt-qty-' + realIdx + '" class="form-input" style="margin:0.2rem 0 0;" value="1" min="1" max="100" /></div>',
+                '</div>',
+                '<div class="highlight-box" style="margin:0.45rem 0;font-size:0.86rem;"><strong>Public Seller Q&amp;A:</strong> ' + escapeHtml(p.qa_note || "Verified direct maker offer.") + '</div>',
+                '<div class="highlight-box" style="margin:0.45rem 0;"><strong>Unit Parity:</strong> ฿' + Number(p.price_thb).toLocaleString() + ' THB (' + ethosUnit.toLocaleString() + ' $ETHOS) • <strong>Est. Postage (1x):</strong> ฿' + sh1.postThb + ' • <strong>Platform Cut:</strong> £0.00</div>',
+                '<div class="cta-row">',
+                '<button type="button" class="btn btn-accent" data-mkt-buy="' + realIdx + '">🔒 Lock Escrow &amp; Order</button>',
+                '<button type="button" class="btn btn-outline" data-mkt-ask="' + realIdx + '">💬 Ask Public Question</button>',
+                '<button type="button" class="btn btn-outline" data-mkt-speak="' + realIdx + '">🔊 Speak</button>',
+                '</div></div>'
+              ].join("");
+            }).join("");
+
+        box.querySelectorAll("[data-mkt-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = products[Number(btn.getAttribute("data-mkt-speak"))];
+            if (!p) return;
+            var msg = (p.title.en || p.id) + " from " + p.seller + ". Unit price " + p.price_thb + " Thai Baht. Buy 3 or more for " + (p.bulk_3_plus_pct || 10) + " percent bulk discount. Zero platform fees.";
+            showBanner(msg);
+            speakMarket(msg);
+          });
+          });
+box.querySelectorAll("[data-mkt-ask]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var idx = Number(btn.getAttribute("data-mkt-ask"));
+var p = products[idx];
+if (!p) return;
+var qTxt = window.prompt("Enter a public pre-purchase question for " + p.seller + ":");
+if (!qTxt || !qTxt.trim()) return;
+p.qa_note = "New Buyer Q: "" + qTxt.trim() + "" (Awaiting signed seller reply)";
+showBanner("Public question posted to " + (p.title.en || p.id));
+renderProducts();
+});
+});
+box.querySelectorAll("[data-mkt-buy]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var idx = Number(btn.getAttribute("data-mkt-buy"));
+var p = products[idx];
+var out = document.getElementById("mkt-receipt-out");
+if (!out || !p) return;
+var chosenVar = ((document.getElementById("mkt-var-" + idx) || {}).value) || "Standard";
+var qty = Math.max(1, Number((document.getElementById("mkt-qty-" + idx) || {}).value || 1));
+var discPct = qty >= 3 ? Number(p.bulk_3_plus_pct || 10) : 0;
+var subThb = Math.round(Number(p.price_thb || 0) * qty * (1 - discPct / 100));
+var sh = calcParcelThb(p, qty, scopeVal, methodVal);
+var totThb = subThb + sh.postThb;
+var sellerEthos = Math.round(subThb / 0.44);
+var courierEthos = Math.round(sh.postThb / 0.44);
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-MARKET UPFRONT ESCROW & 100% SELLER PAYOUT RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Product: " + (p.title.en || p.id) + " | Variant: " + chosenVar + " | Qty: " + qty + (discPct > 0 ? " (" + discPct + "% Bulk Tier Applied)" : ""),
+"Warranty & Provenance: " + (p.warranty_tag || "ETHOS-ESCROW Protected"),
+"100% Seller Payout (Released on Delivery QR): ฿" + subThb.toLocaleString() + " THB (" + sellerEthos.toLocaleString() + " $ETHOS) -> " + p.seller,
+"100% Courier Postage (" + scopeVal.toUpperCase() + "): ฿" + sh.postThb.toLocaleString() + " THB (" + courierEthos.toLocaleString() + " $ETHOS)",
+"Total Escrow Locked: " + (sellerEthos + courierEthos).toLocaleString() + " $ETHOS | Platform Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+var msg = "Escrow locked for " + qty + "x " + (p.title.en || p.id) + ". Total " + (sellerEthos + courierEthos) + " ETHOS with zero platform fee.";
+showBanner(msg);
+if (state.blind) speakMarket(msg);
+});
+});
+}
+document.querySelectorAll("[data-mkt-scope]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeFilter = btn.getAttribute("data-mkt-scope");
+document.querySelectorAll("[data-mkt-scope]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderProducts();
+});
+});
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderProducts();
+});
+}
+bindToggle("btn-mkt-wheelchair", "wheelchair");
+bindToggle("btn-mkt-blind", "blind");
+bindToggle("btn-mkt-deaf", "deaf");
+bindToggle("btn-mkt-easy", "easy");
+["mkt-ship-scope", "mkt-ship-method"].forEach(function(elId) {
+var el = document.getElementById(elId);
+if (el) el.addEventListener("change", renderProducts);
+});
+renderProducts();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

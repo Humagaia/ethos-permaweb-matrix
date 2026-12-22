@@ -5389,99 +5389,63 @@ renderNotices();
           var isReleased = c.status === "RELEASED_100PCT";
           var isDisputed = c.status === "ROUTED_TO_0xDISPUTE";
 
-          return [
-            '<div class="script-card"' + (isReleased ? ' style="border:2px solid var(--primary);"' : '') + '>',
-            '<div class="badge-num">' + escapeHtml(c.catalyst_label) + ' • ' + escapeHtml(c.status) + '</div>',
-            '<h3>' + biText(c.title, true) + '</h3>',
-            '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">' + escapeHtml(c.parties) + '<br>📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>',
-            state.easy && c.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>' : '','Escrow Locked: ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (' + ethosVal.toLocaleString() + ' $ETHOS / £' + gbpVal.toFixed(2) + ') • Escrow Fee: £0.00 (0.00%)',
-'',
-!isReleased && !isDisputed ? '✅ Fire Catalyst & Release 100%' : '',
-!isReleased && !isDisputed ? '⚖️ Route Breach to 0xDISPUTE' : '',
-'🔊 Speak Status',
-''
-].join("");
-}).join("");
-box.querySelectorAll("[data-esc-speak]").forEach(function(btn) {
-btn.addEventListener("click", function() {
-var c = contracts[Number(btn.getAttribute("data-esc-speak"))];
-if (!c) return;
-var localVal = Math.round(Number(c.amount_gbp || 0) * gbpMult * 100) / 100;
-var msg = (c.title.en || c.id) + ". Amount locked: " + localVal + " " + activeCcy + ", or " + Math.round(c.amount_gbp * 100) + " ETHOS. Status: " + c.status + ". Zero escrow fees.";
-showBanner(msg);
-speakEscrow(msg);
-});
-});
-box.querySelectorAll("[data-esc-release]").forEach(function(btn) {
-btn.addEventListener("click", function() {
-var c = contracts[Number(btn.getAttribute("data-esc-release"))];
-if (!c) return;
-c.status = "RELEASED_100PCT";
-var localVal = Math.round(Number(c.amount_gbp || 0) * gbpMult * 100) / 100;
-var ethosVal = Math.round(Number(c.amount_gbp || 0) * 100);
-var out = document.getElementById("esc-receipt-out");
-if (out) {
-out.style.display = "block";
-out.textContent = [
-"✅ ETHOS-ESCROW ATOMIC CATALYST SETTLEMENT RECEIPT",
-"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
-"Contract: " + c.id + " — " + (c.title.en || c.id),
-"Catalyst Verified: " + c.catalyst_label,
-"100% Beneficiary Payout: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
-"Escrow Holding / Administrative Fee: £0.00 (0.00%)",
-"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
-].join("\n");
-}
-var msg = "Catalyst verified! 100% released (" + ethosVal + " ETHOS) with zero escrow fee.";
-showBanner(msg);
-if (state.blind) speakEscrow(msg);
-renderContracts();
-});
-});
-}
-var toggleNew = document.getElementById("btn-esc-toggle-new");
-var newPanel = document.getElementById("esc-new-panel");
-if (toggleNew && newPanel) {
-toggleNew.addEventListener("click", function() {
-newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
-});
-}
-var createBtn = document.getElementById("btn-esc-create");
-if (createBtn) {
-createBtn.addEventListener("click", function() {
-var catCode = document.getElementById("esc-new-cat").value || "QR_HANDSHAKE";
-var catLabels = {
-QR_HANDSHAKE: "📷 QR Delivery Handshake (ETHOS-SCAN)",
-MILESTONE_2STAGE: "🏗 2-Stage Work Milestone (ETHOS-SIGN)",
-TIMELOCK_INSPECTION: "⏳ 48h Inspection Window Auto-Release"
-};
-var tEn = document.getElementById("esc-new-title-en").value.trim() || "Non-Custodial Escrow Contract";
-var tNat = document.getElementById("esc-new-title-nat").value.trim();
-var partiesTxt = document.getElementById("esc-new-parties").value.trim() || "Buyer -> Seller";
-var hubTxt = document.getElementById("esc-new-hub").value.trim() || "Phlu Ta Luang Community Hub";
-var activeCcy = (ccySel && ccySel.value) || "THB";
-var gbpMult = Number(gbpTable[activeCcy] || 44.0);
-var rawLocal = parseLocaleNumber(document.getElementById("esc-new-amt").value) || 4400;
-var gbpEq = rawLocal / gbpMult;
-contracts.unshift({
-id: "ESC-LIVE-" + (100 + contracts.length + 1),
-catalyst: catCode,
-catalyst_label: catLabels[catCode] || "🔒 Conditional Escrow",
-title: tNat ? { en: tEn, native: tNat } : { en: tEn },
-parties: partiesTxt,
-amount_gbp: gbpEq,
-status: "LOCKED_IN_ENCLAVE",
-hub: hubTxt,
-step_free: true,
-easy_read: "🧠 New Escrow: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + ") locked safely with £0.00 fee."
-});
-if (newPanel) newPanel.style.display = "none";
-var msg = "New zero-fee escrow locked for " + tEn;
-showBanner(msg);
-if (state.blind) speakEscrow(msg);
-renderContracts();
-});
-}
+          var lines = new Array();
+          lines.push('<div class="script-card"' + (isReleased ? ' style="border:2px solid var(--primary);"' : '') + '>');
+          lines.push('<div class="badge-num">' + escapeHtml(c.catalyst_label) + ' • ' + escapeHtml(c.status) + '</div>');
+          lines.push('<h3>' + biText(c.title, true) + '</h3>');
+          lines.push('<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;">' + escapeHtml(c.parties) + '<br>📍 ' + escapeHtml(c.hub) + (c.step_free ? ' • ♿ Step-Free' : '') + '</p>');
+          if (state.easy && c.easy_read) {
+            lines.push('<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>');
+          }
+          lines.push('<div class="highlight-box" style="margin:0.5rem 0;"><strong>Escrow Locked:</strong> ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (<strong>' + ethosVal.toLocaleString() + ' $ETHOS</strong> / £' + gbpVal.toFixed(2) + ') • <strong>Escrow Fee:</strong> £0.00 (0.00%)</div>');
+          lines.push('<div class="cta-row">');
+          if (!isReleased && !isDisputed) {
+            lines.push('<button type="button" class="btn btn-accent" data-esc-release="' + realIdx + '">✅ Fire Catalyst &amp; Release 100%</button>');
+            lines.push('<a href="#/script/EBNF-DISPUTE-032" class="btn btn-outline">⚖️ Route Breach to 0xDISPUTE</a>');
+          }
+          lines.push('<button type="button" class="btn btn-outline" data-esc-speak="' + realIdx + '">🔊 Speak Status</button>');
+          lines.push('</div></div>');
+          return lines.join("");
+        }).join("");
+
+        box.querySelectorAll("[data-esc-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var c = contracts[Number(btn.getAttribute("data-esc-speak"))];
+            if (!c) return;
+            var localVal = Math.round(Number(c.amount_gbp || 0) * gbpMult * 100) / 100;
+            var msg = (c.title.en || c.id) + ". Amount locked: " + localVal + " " + activeCcy + ", or " + Math.round(c.amount_gbp * 100) + " ETHOS. Status: " + c.status + ". Zero escrow fees.";
+            showBanner(msg);
+            speakEscrow(msg);
+          });
+        });
+
+        box.querySelectorAll("[data-esc-release]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var c = contracts[Number(btn.getAttribute("data-esc-release"))];
+            if (!c) return;
+            c.status = "RELEASED_100PCT";
+            var localVal = Math.round(Number(c.amount_gbp || 0) * gbpMult * 100) / 100;
+            var ethosVal = Math.round(Number(c.amount_gbp || 0) * 100);
+            var out = document.getElementById("esc-receipt-out");
+            if (out) {
+              out.style.display = "block";
+              out.textContent = [
+                "✅ ETHOS-ESCROW ATOMIC CATALYST SETTLEMENT RECEIPT",
+                "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+                "Contract: " + c.id + " — " + (c.title.en || c.id),
+                "Catalyst Verified: " + c.catalyst_label,
+                "100% Beneficiary Payout: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
+                "Escrow Holding / Administrative Fee: £0.00 (0.00%)",
+                "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+              ].join("\n");
+            }
+            var msg = "Catalyst verified! 100% released (" + ethosVal + " ETHOS) with zero escrow fee.";
+            showBanner(msg);
+            if (state.blind) speakEscrow(msg);
+            renderContracts();
+          });
+        });
+      }
 function bindToggle(id, key) {
 var b = document.getElementById(id);
 if (!b) return;

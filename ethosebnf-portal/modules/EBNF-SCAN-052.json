@@ -1,0 +1,86 @@
+{
+  "id": "EBNF-SCAN-052",
+  "module_num": 52,
+  "anchor": "0xSCAN",
+  "name": "ETHOS-SCAN",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 3 - Optical QR/Barcode Verifier & Paper-to-Permaweb Cryptographic Document Scanner",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Optical QR/barcode verifier and paper-to-permaweb cryptographic document scanner. Verifies ETHOS-ESCROW handover QRs, parcel waybills, anti-counterfeit product serials, and 105% subsistence vouchers, computes local SHA-256 document hashes in browser RAM with 0.00% fee, delegates timestamp sealing to ETHOS-NOTARY, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดเครื่องสแกน QR บาร์โค้ด และสแกนเอกสารกระดาษเป็นรหัส SHA-256 บน Permaweb ฟรี",
+    "en": "ETHOS, open the optical QR/barcode verifier and paper-to-permaweb cryptographic document scanner.",
+    "pt": "ETHOS, abra o verificador óptico de QR/código de barras e scanner criptográfico de documentos para a Permaweb.",
+    "es": "ETHOS, abre el verificador óptico de QR/códigos de barras y escáner criptográfico de documentos para la Permaweb.",
+    "fr": "ETHOS, ouvre le vérificateur optique QR/code-barres et scanner cryptographique de documents vers le Permaweb.",
+    "de": "ETHOS, öffne den optischen QR-/Barcode-Prüfer und kryptografischen Dokumentenscanner für das Permaweb."
+  },
+  "frontend_ebnf": "(* Optical QR/Barcode Verifier & Paper-to-Permaweb Document Scanner — HIL <= 64 KB *) ETHOS_Scan_User_Frontend = [ \"SCAN_MODES:QR_Escrow_Handover|Parcel_Waybill|Serial_Barcode|Paper_To_SHA256_Document|FEE:0.00%\" ] < \"<-\" > [ \"LOCAL_ENCLAVE_HASH:Compute_SHA256_In_Browser_RAM+Trigger_Escrow_Or_Notary_Seal\" ] , [ \"A11Y_&_LINKS:ETHOS-NOTARY(Timestamp)|ETHOS-COMPARE(Price)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Optical Payload Decoder, Enclave SHA-256 Hasher & Escrow Catalyst Dispatcher *) ETHOS_Scan_Core_Backend = GenesisAttributionHeader_SC , OpticalPayloadAndSerialVerifier , PaperToPermawebSha256Hasher ; GenesisAttributionHeader_SC = [ \"MODULE:ETHOS-SCAN|ANCHOR:0xSCAN|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-VERACITY+ETHOS-VOUCHER|SCAN_FEE:0.00%\" ] ; OpticalPayloadAndSerialVerifier = [ \"OPTICAL_INPUT:QR_Payload_OR_Barcode_GTIN\" ] < \"->\" > [ \"VERIFY_SIGNATURE:Confirm_0xESCROW_Handover_OR_0xVERACITY_Serial|FIRE_CATALYST\" ] ; PaperToPermawebSha256Hasher = [ \"DOCUMENT_CAPTURE:Paper_Receipt_Deed_Or_Certificate\" ] < \"=>\" > [ \"HASH_LOCALLY:Emit_SHA256_Digest_For_ETHOS-NOTARY_Without_Cloud_Leak|FEE:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the optical QR/barcode verifier and paper-to-permaweb cryptographic document scanner.",
+      "steps": [
+        "Scan or verify any Escrow Handover QR, Parcel Waybill QR, Product Serial Barcode, or 105% Subsistence Voucher QR with 0.00% fee.",
+        "Drop or select any paper document photo or file to compute an instant local SHA-256 fingerprint ready for ETHOS-NOTARY timestamping."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, hash a paper receipt or land certificate into a permanent SHA-256 proof.",
+      "steps": [
+        "Select your document in the Paper-to-Permaweb SHA-256 Scanner; hashing runs 100% locally in browser RAM so private files never touch a third-party server.",
+        "Forward the resulting SHA-256 digest to ETHOS-NOTARY (0xNOTARY) for permanent timestamp attestation."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy an offline market QR checkpoint and document scanner on Arweave.",
+      "steps": [
+        "Works offline at village market stalls, delivery bays, and community hubs with zero SaaS scanner fees.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify local RAM SHA-256 hashing and zero-cloud-leak invariants on EBNF-SCAN-052.",
+      "steps": [
+        "PaperToPermawebSha256Hasher computes digests strictly via WebCrypto subtle.digest in browser RAM.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "optical_scanner",
+    "presets": [
+      {
+        "code": "ETHOS://ESCROW/ESC-SAT-001/HANDOVER-OK",
+        "kind": "QR_ESCROW",
+        "label": "📷 Escrow Handover QR (ESC-SAT-001 • 5kWh Solar Battery)",
+        "verdict": "VALID 0xESCROW HANDOVER CATALYST — Releases 45,000 $ETHOS (£450.00) to Sattahip Solar Co-op (0.00% Fee)",
+        "hub": "Phlu Ta Luang Solar Hub (Step-Free Bay)",
+        "step_free": true,
+        "easy_read": "Valid Delivery QR Code! Scanning this releases £450 GBP safely to the seller with zero fees."
+      },
+      {
+        "code": "ETHOS://SERIAL/0xVERACITY-885912340019/HONEY-CB2026",
+        "kind": "SERIAL_BARCODE",
+        "label": "🔍 Anti-Counterfeit Product Serial (Chon Buri Apiary Batch #CB-2026)",
+        "verdict": "AUTHENTIC 0xVERACITY ORIGIN — Harvested & Cold-Pressed in Phlu Ta Luang, Sattahip (Zero Counterfeit Flags)",
+        "hub": "Phlu Ta Luang Co-op Market Stall (Step-Free)",
+        "step_free": true,
+        "easy_read": "Genuine Local Product! Verified real honey from Phlu Ta Luang farms."
+      },
+      {
+        "code": "ETHOS://VOUCHER/VCH-105-SAT-009/SUBSISTENCE-GROCER",
+        "kind": "VOUCHER_QR",
+        "label": "🎟 105% Subsistence Grocer Voucher QR (ETHOS-VOUCHER)",
+        "verdict": "VALID 105% SUBSISTENCE CREDIT — Grocer Receives +5% Community Uplift Bonus Upon Scan (£0.00 Fee)",
+        "hub": "Sattahip Fresh Market Grocer Counter (Step-Free)",
+        "step_free": true,
+        "easy_read": "Valid Food Voucher! Gives the local grocery shop an extra 5% bonus at zero cost to you."
+      }
+    ]
+  }
+}

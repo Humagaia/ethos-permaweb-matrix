@@ -5045,7 +5045,38 @@ renderNotices();
       var ccyNames = null;
       try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
 
-function registerCcy
+      function registerCcy(code, rawVal) {
+        if (!code || !/^[A-Z]{3}$/.test(code)) return;
+        var rt = 0;
+        var sym = "";
+        var nm = (ccyNames && ccyNames.of(code)) || code;
+        if (typeof rawVal === "number" && rawVal > 0) {
+          rt = (code !== "GBP" && rawVal > 0.25) ? (rawVal * 0.01) : rawVal;
+        } else if (rawVal && typeof rawVal === "object") {
+          if (rawVal.per_ethos || rawVal.rate_per_ethos) {
+            rt = Number(rawVal.per_ethos || rawVal.rate_per_ethos);
+          } else {
+            var gbpMult = Number(rawVal.gbp_rate || rawVal.per_gbp || rawVal.fx_per_gbp || rawVal.units_per_gbp || rawVal.rate || rawVal.fx || 0);
+            if (!gbpMult) {
+              Object.keys(rawVal).forEach(function(prop) {
+                if (!gbpMult && typeof rawVal[prop] === "number" && rawVal[prop] > 0 && prop !== "decimals") {
+                  gbpMult = rawVal[prop];
+                }
+              });
+            }
+            if (gbpMult > 0) rt = (code !== "GBP" && gbpMult > 0.25) ? (gbpMult * 0.01) : gbpMult;
+          }
+          if (rawVal.symbol) sym = rawVal.symbol + " ";
+          if (rawVal.name) nm = rawVal.name;
+        }
+        if (code === "GBP") rt = 0.01;
+        var prev = allCodesMap[code];
+        var finalRt = rt > 0 ? Math.round(rt * 1000000) / 1000000 : (prev ? prev.rate : 0.01);
+        var finalLabel = nm + " (" + sym + code + ")";
+        if (!prev || rt > 0 || finalLabel.length > prev.label.length) {
+          allCodesMap[code] = { label: finalLabel, rate: finalRt };
+        }
+      }
 
       function scanCoreForCurrencies(obj, depth) {
         if (!obj || typeof obj !== "object" || depth > 3) return;

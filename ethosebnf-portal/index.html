@@ -1659,7 +1659,7 @@ rec.start();
         '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 60%,#047857 100%);">',
         '<div class="sf-hero-inner">',
         '<h1 style="color:#ffffff;margin-bottom:0.35rem;">💱 £1.00 = 100 $ETHOS Parity Gateway &amp; Spoken 1:1 Cash-Out</h1>',
-        '<p style="color:#e2e8f0;max-width:860px;">Convert local currency into spendable <strong>$ETHOS</strong> at exact <strong>£0.01 = 1 $ETHOS</strong> fixed parity (0.00% exchange spread), or execute a spoken <strong>ETHOS-VOICE 1:1 cash-out</strong> at any Merchant-Anchor exchange shop.</p>',
+        '<p style="color:#e2e8f0;max-width:860px;">Convert <strong>all world currencies</strong> (sourced live from <code>ethos_global_core.json</code>) to or from <strong>$ETHOS</strong> at exact <strong>£0.01 = 1 $ETHOS</strong> fixed-point parity—<strong>0.00% slippage</strong>, <strong>0.00% fee</strong>, backed by the <strong>100M $ETHOS</strong> insulation buffer.</p>',
         '</div></div>',
         '<div class="sf-main">',
         '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">',
@@ -5022,7 +5022,7 @@ renderNotices();
         '<h2>🔄 Fixed-Point Parity Converter (0.00% Slippage • 0.00% Fee)</h2>',
         '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;">',
         '<div><label for="swp-dir"><strong>Direction:</strong></label><select id="swp-dir" class="form-select"><option value="FIAT_TO_ETHOS" selected>Local Currency → $ETHOS</option><option value="ETHOS_TO_FIAT">$ETHOS → Local Currency (1:1 Parity)</option></select></div>',
-        '<div><label for="swp-ccy"><strong>Local Currency:</strong></label><select id="swp-ccy" class="form-select"><option value="THB" selected>Thai Baht (฿ THB • 0.44 / $ETHOS)</option><option value="GBP">British Pound (£ GBP • 0.01 / $ETHOS)</option><option value="USD">US Dollar ($ USD • 0.0127 / $ETHOS)</option><option value="EUR">Euro (€ EUR • 0.0118 / $ETHOS)</option><option value="BRL">Brazilian Real (R$ BRL • 0.072 / $ETHOS)</option><option value="JPY">Japanese Yen (¥ JPY • 1.95 / $ETHOS)</option></select></div>',
+                '<div><label for="swp-ccy"><strong>World Currency (All 190+ Currencies):</strong></label><select id="swp-ccy" class="form-select"></select></div>',
         '<div><label for="swp-amt"><strong>Amount:</strong></label><input type="text" inputmode="decimal" id="swp-amt" class="form-input" value="440" /></div>',
         '</div>',
         '<div id="swp-quote-box" class="highlight-box" style="margin-top:0.85rem;"></div>',
@@ -5041,17 +5041,34 @@ renderNotices();
 
     function initParityLiquiditySwapApp(s) {
       var ui = s.ui_schema || {};
-      var rates = ui.rates_per_ethos || {
-        THB: { label: "Thai Baht (฿ THB)", rate: 0.44 },
-        GBP: { label: "British Pound (£ GBP)", rate: 0.01 },
-        USD: { label: "US Dollar ($ USD)", rate: 0.0127 },
-        EUR: { label: "Euro (€ EUR)", rate: 0.0118 },
-        BRL: { label: "Brazilian Real (R$ BRL)", rate: 0.072 },
-        JPY: { label: "Japanese Yen (¥ JPY)", rate: 1.95 }
-      };
+      var coreCurrencies = (typeof ETHOS_GLOBAL_CORE !== "undefined" && ETHOS_GLOBAL_CORE && ETHOS_GLOBAL_CORE.currencies) ? ETHOS_GLOBAL_CORE.currencies : {};
+      var fallbackMap = (typeof ETHOS_FALLBACK_RATES !== "undefined" && ETHOS_FALLBACK_RATES) ? ETHOS_FALLBACK_RATES : { THB: 0.44, GBP: 0.01, USD: 0.0127, EUR: 0.0118 };
+      var allCodesMap = {};
+      Object.keys(fallbackMap).forEach(function(code) {
+        allCodesMap[code] = { label: code, rate: Number(fallbackMap[code]) };
+      });
+      Object.keys(coreCurrencies).forEach(function(code) {
+        var entry = coreCurrencies[code] || {};
+        var sym = entry.symbol ? entry.symbol + " " : "";
+        var nm = entry.name || code;
+        var rt = Number(entry.per_ethos || entry.rate_per_ethos || fallbackMap[code] || 0.01);
+        allCodesMap[code] = { label: nm + " (" + sym + code + ")", rate: rt };
+      });
+
+      var ccySel = document.getElementById("swp-ccy");
+      var defaultCcy = (typeof getActiveCurrencyCode === "function" ? getActiveCurrencyCode() : "") || "THB";
+      if (ccySel) {
+        var sortedCodes = Object.keys(allCodesMap).sort();
+        ccySel.innerHTML = sortedCodes.map(function(code) {
+          var item = allCodesMap[code];
+          var sel = code === defaultCcy ? " selected" : "";
+          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(item.label) + ' • ' + item.rate + ' / $ETHOS</option>';
+        }).join("");
+      }
+
+      var rates = allCodesMap;
       var pools = ui.liquidity_pools || [];
       var state = { wheelchair: false, blind: false, deaf: false, easy: false };
-
       function speakSwap(txt) {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();

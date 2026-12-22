@@ -763,6 +763,9 @@ return [
       if (ui.app_type === "timestamp_notary") {
         return renderTimestampNotaryApp(s);
       }
+      if (ui.app_type === "enclave_cosigner") {
+        return renderEnclaveCosignerApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1005,6 +1008,10 @@ return [
       }
       if (ui.app_type === "timestamp_notary") {
         initTimestampNotaryApp(s);
+        return;
+      }
+      if (ui.app_type === "enclave_cosigner") {
+        initEnclaveCosignerApp(s);
         return;
       }
       var items = ui.items || [];
@@ -6523,11 +6530,284 @@ b.classList.toggle("active", state[key]);
 renderCerts();
 });
 }
-bindToggle("btn-ntr-wheelchair", "wheelchair");
-bindToggle("btn-ntr-blind", "blind");
-bindToggle("btn-ntr-deaf", "deaf");
-bindToggle("btn-ntr-easy", "easy");
-renderCerts();
+      bindToggle("btn-ntr-wheelchair", "wheelchair");
+      bindToggle("btn-ntr-blind", "blind");
+      bindToggle("btn-ntr-deaf", "deaf");
+      bindToggle("btn-ntr-easy", "easy");
+
+      renderCerts();
+    }
+Use code with caution.
+
+✅ Replacement Code
+
+javascript
+      bindToggle("btn-ntr-wheelchair", "wheelchair");
+      bindToggle("btn-ntr-blind", "blind");
+      bindToggle("btn-ntr-deaf", "deaf");
+      bindToggle("btn-ntr-easy", "easy");
+
+      renderCerts();
+    }
+
+    function renderEnclaveCosignerApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="sgn-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-NOTARY-053" class="btn-small">📜 ETHOS-NOTARY</a>');
+      h.push('<a href="#/script/EBNF-ESCROW-031" class="btn-small">🔒 ETHOS-ESCROW</a>');
+      h.push('<span class="badge-num" style="margin:0;">✍️ ETHOS-SIGN • Multi-Party Co-Signer • 0.00% Envelope Fee</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-sgn-toggle-new">+ Draft Zero-Fee Contract Envelope</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#1e3a8a 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">✍️ Zero-Fee Multi-Party Digital Contract Co-Signer &amp; Escrow Activator</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Co-sign bilingual agreements directly from your hardware enclave with <strong>plain-language term summaries</strong> and automatic <strong>ETHOS-ESCROW</strong> activation across all 160+ world currencies—<strong>£0.00 per envelope</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-sgn-wheelchair">♿ Step-Free Co-Signing Kiosks Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-sgn-blind">👁️ Blind: High-Contrast + Speak Contract</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-sgn-deaf">👂 Deaf: Visual Co-Signature Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-sgn-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="sgn-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="sgn-display-ccy"><strong>Escrow Parity Currency (All 160+ Currencies):</strong></label><select id="sgn-display-ccy" class="form-select" style="margin:0.3rem 0 0;"></select></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="sgn-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Create Multi-Party Enclave Contract Envelope (£0.00 Fee)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Contract Type:</strong></label><select id="sgn-new-kind" class="form-select"><option value="ESCROW_CONTRACT" selected>🔒 Contract + Auto-Escrow Activation</option><option value="LEASE_AGREEMENT">🏡 Co-op Lease Agreement</option><option value="COOP_CHARTER">🤝 Multi-Party Supply Pact</option></select></div>');
+      h.push('<div><label><strong>Title (English):</strong></label><input type="text" id="sgn-new-title-en" class="form-input" placeholder="e.g. Solar Microgrid Maintenance & Battery Warranty Pact" /></div>');
+      h.push('<div><label><strong>Title (Native):</strong></label><input type="text" id="sgn-new-title-nat" class="form-input" placeholder="e.g. สัญญาบำรุงรักษาระบบโซลาร์และรับประกันแบตเตอรี่" /></div>');
+      h.push('<div><label><strong>Plain-Language Summary:</strong></label><input type="text" id="sgn-new-plain" class="form-input" value="Both parties agree to milestone deliverables; escrow activates on final signature." /></div>');
+      h.push('<div><label><strong>Linked Escrow Amount (in selected currency):</strong></label><input type="text" inputmode="decimal" id="sgn-new-amt" class="form-input" value="8800" /></div>');
+      h.push('<div><label><strong>Required Co-Signers:</strong></label><input type="number" id="sgn-new-req" class="form-input" value="2" min="2" max="10" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-sgn-create">✍️ Publish Envelope For Co-Signing</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="sgn-envelopes-grid" class="grid"></div>');
+      h.push('<pre id="sgn-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initEnclaveCosignerApp(s) {
+      var ui = s.ui_schema || {};
+      var gbpTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+        ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+        GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+        HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+        JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+        KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+        LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+        MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+        MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+        PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+        RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+        SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+        SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+        TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+        VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+        YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+      };
+      var ccyNames = null;
+      try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+
+      var ccySel = document.getElementById("sgn-display-ccy");
+      if (ccySel) {
+        var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "THB";
+        ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+          var nm = (ccyNames && ccyNames.of(code)) || code;
+          var sel = code === defaultCcy ? " selected" : "";
+          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '</option>';
+        }).join("");
+      }
+
+      var envelopes = (ui.envelopes || []).map(function(e) { return Object.assign({}, e); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakSign(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("sgn-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 ENCLAVE CO-SIGNATURE & ESCROW NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderEnvelopes() {
+        var rootEl = document.getElementById("sgn-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var activeCcy = (ccySel && ccySel.value) || "THB";
+        var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+
+        var shown = envelopes.filter(function(e) {
+          if (state.wheelchair && !e.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("sgn-envelopes-grid");
+        if (!box) return;
+        box.innerHTML = shown.map(function(e) {
+          var realIdx = envelopes.indexOf(e);
+          var gbpVal = Number(e.amount_gbp || 0);
+          var localVal = Math.round(gbpVal * gbpMult * 100) / 100;
+          var ethosVal = Math.round(gbpVal * 100);
+          var isComplete = Number(e.signed_count || 0) >= Number(e.required_count || 2);
+
+          var lines = new Array();
+          lines.push('<div class="script-card"' + (isComplete ? ' style="border:2px solid var(--primary);"' : '') + '>');
+          lines.push('' + escapeHtml(e.kind_label) + ' • ' + e.signed_count + '/' + e.required_count + ' Signed');
+lines.push('' + biText(e.title, true) + '');
+lines.push('Status: ' + escapeHtml(e.signers_status) + ' | 📍 ' + escapeHtml(e.hub) + (e.step_free ? ' • ♿ Step-Free' : '') + '');
+if (state.easy && e.easy_read) {
+lines.push('' + escapeHtml(e.easy_read) + '');
+} else {
+lines.push('Plain-Language Terms: ' + escapeHtml(e.summary_plain) + '');
+}
+lines.push('Linked Escrow (' + escapeHtml(e.escrow_ref) + '): ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (' + ethosVal.toLocaleString() + ' $ETHOS) • Envelope Fee: £0.00');
+lines.push('');
+if (!isComplete) {
+lines.push('✍️ Co-Sign With Hardware Enclave');
+}
+lines.push('🔊 Speak Terms');
+lines.push('');
+return lines.join("");
+}).join("");
+box.querySelectorAll("[data-sgn-speak]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var e = envelopes[Number(btn.getAttribute("data-sgn-speak"))];
+if (!e) return;
+var msg = (e.title.en || e.id) + ". Plain summary: " + e.summary_plain + ". Status: " + e.signers_status + ". Zero envelope fees.";
+showBanner(msg);
+speakSign(msg);
+});
+});
+box.querySelectorAll("[data-sgn-sign]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var e = envelopes[Number(btn.getAttribute("data-sgn-sign"))];
+if (!e) return;
+e.signed_count = Math.min(Number(e.required_count || 2), Number(e.signed_count || 0) + 1);
+var isDone = e.signed_count >= Number(e.required_count || 2);
+e.signers_status = isDone
+? (e.signed_count + " of " + e.required_count + " Signed (FULLY EXECUTED & ESCROW ACTIVE)")
+: (e.signed_count + " of " + e.required_count + " Signed (Awaiting Remaining Co-Signatures)");
+var localVal = Math.round(Number(e.amount_gbp || 0) * gbpMult * 100) / 100;
+var ethosVal = Math.round(Number(e.amount_gbp || 0) * 100);
+var out = document.getElementById("sgn-receipt-out");
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-SIGN ENCLAVE CO-SIGNATURE & ESCROW ACTIVATION RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Envelope ID: " + e.id + " — " + (e.title.en || e.id),
+"Signature Threshold: " + e.signed_count + " of " + e.required_count + " Co-Signers Verified",
+"Escrow Catalyst (" + e.escrow_ref + "): " + (isDone ? "ACTIVATED (" + localVal.toLocaleString() + " " + activeCcy + " / " + ethosVal.toLocaleString() + " $ETHOS)" : "PENDING FINAL SIGNATURE"),
+"Digital Signature & Envelope Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = isDone
+? "Final co-signature complete! Contract executed and " + ethosVal + " ETHOS escrow activated with zero fee."
+: "Enclave signature added (" + e.signed_count + " of " + e.required_count + ").";
+showBanner(msg);
+if (state.blind) speakSign(msg);
+renderEnvelopes();
+});
+});
+}
+var toggleNew = document.getElementById("btn-sgn-toggle-new");
+var newPanel = document.getElementById("sgn-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-sgn-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var kCode = document.getElementById("sgn-new-kind").value || "ESCROW_CONTRACT";
+var kLabels = {
+ESCROW_CONTRACT: "🔒 Contract + Auto-Escrow Activation",
+LEASE_AGREEMENT: "🏡 Co-op Lease Agreement",
+COOP_CHARTER: "🤝 Multi-Party Supply Pact"
+};
+var tEn = document.getElementById("sgn-new-title-en").value.trim() || "Multi-Party Digital Agreement";
+var tNat = document.getElementById("sgn-new-title-nat").value.trim();
+var plainTxt = document.getElementById("sgn-new-plain").value.trim() || "Mutual agreement backed by ETHOS-ESCROW.";
+var reqCnt = Math.min(10, Math.max(2, Number(document.getElementById("sgn-new-req").value || 2)));
+var activeCcy = (ccySel && ccySel.value) || "THB";
+var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+var rawLocal = parseLocaleNumber(document.getElementById("sgn-new-amt").value) || 8800;
+var gbpEq = rawLocal / gbpMult;
+envelopes.unshift({
+id: "SGN-LIVE-" + (100 + envelopes.length + 1),
+kind: kCode,
+kind_label: kLabels[kCode] || "✍️ Digital Contract",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+summary_plain: plainTxt,
+signers_status: "1 of " + reqCnt + " Signed (Creator Signed • Awaiting Co-Signers)",
+signed_count: 1,
+required_count: reqCnt,
+escrow_ref: "ESC-LIVE-" + (200 + envelopes.length + 1),
+amount_gbp: gbpEq,
+hub: "Phlu Ta Luang Community Hub (Step-Free)",
+step_free: true,
+easy_read: "New Contract: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + "). Tap Co-Sign to complete."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Contract envelope published for " + tEn;
+showBanner(msg);
+if (state.blind) speakSign(msg);
+renderEnvelopes();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderEnvelopes();
+});
+}
+bindToggle("btn-sgn-wheelchair", "wheelchair");
+bindToggle("btn-sgn-blind", "blind");
+bindToggle("btn-sgn-deaf", "deaf");
+bindToggle("btn-sgn-easy", "easy");
+if (ccySel) ccySel.addEventListener("change", renderEnvelopes);
+renderEnvelopes();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

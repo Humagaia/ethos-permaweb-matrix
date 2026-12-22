@@ -733,6 +733,9 @@ return [
       if (ui.app_type === "p2p_auction") {
         return renderP2PAuctionApp(s);
       }
+      if (ui.app_type === "user_push_subscriptions") {
+        return renderUserPushSubscriptionsApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -935,6 +938,10 @@ return [
       }
       if (ui.app_type === "p2p_auction") {
         initP2PAuctionApp(s);
+        return;
+      }
+      if (ui.app_type === "user_push_subscriptions") {
+        initUserPushSubscriptionsApp(s);
         return;
       }
       var items = ui.items || [];
@@ -4158,13 +4165,171 @@ bindToggle("btn-auc-wheelchair", "wheelchair");
 bindToggle("btn-auc-blind", "blind");
 bindToggle("btn-auc-deaf", "deaf");
 bindToggle("btn-auc-easy", "easy");
-["auc-house-filter", "auc-ship-scope", "auc-ship-method"].forEach(function(elId) {
-var el = document.getElementById(elId);
-if (el) el.addEventListener("change", renderLots);
-});
-renderVaultAssets();
-renderLots();
-}
+      ["auc-house-filter", "auc-ship-scope", "auc-ship-method"].forEach(function(elId) {
+        var el = document.getElementById(elId);
+        if (el) el.addEventListener("change", renderLots);
+      });
+
+      renderVaultAssets();
+      renderLots();
+    }
+
+    function renderUserPushSubscriptionsApp(s) {
+      return [
+        '<div class="sf-shell" id="sub-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/app/EBNF-STORE-2929" class="btn-small">🛒 Sovereign Store</a>',
+        '<a href="#/app/EBNF-COOP-102" class="btn-small">🤝 Group Pools</a>',
+        '<span class="badge-num" style="margin:0;">🔄 ETHOS-SUBSCRIBE • 100% User-Push • Merchant Auto-Debit Banned</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#0284c7 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🔄 User-Push-Only Subscriptions &amp; Recurring Deliveries</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Protected by <strong>0xHUMAN-PRIME</strong>: merchants can <strong>never</strong> silently auto-debit your wallet. Push your next weekly organic farm box, solar RO water refill, or workshop pass in one tap—or pause/skip anytime with zero friction.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-sub-wheelchair">♿ Step-Free Doorstep Drop Only</button>',
+        '<button type="button" class="sf-pill" id="btn-sub-blind">👁️ Blind: High-Contrast + Speak Plans</button>',
+        '<button type="button" class="sf-pill" id="btn-sub-deaf">👂 Deaf: Visual Renewal Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-sub-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="sub-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+        '<div id="sub-plans-grid" class="grid"></div>',
+        '<pre id="sub-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initUserPushSubscriptionsApp(s) {
+      var ui = s.ui_schema || {};
+      var plans = (ui.plans || []).map(function(p) { return Object.assign({}, p); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakSub(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("sub-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 USER-PUSH SUBSCRIPTION NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderPlans() {
+        var rootEl = document.getElementById("sub-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var box = document.getElementById("sub-plans-grid");
+        if (!box) return;
+        var shown = plans.filter(function(p) {
+          if (state.wheelchair && !p.step_free_drop) return false;
+          return true;
+        });
+
+        box.innerHTML = shown.map(function(p) {
+          var realIdx = plans.indexOf(p);
+          var isPaused = p.status === "PAUSED_BY_USER";
+          var ethosCycle = Math.round(Number(p.cycle_thb || 0) / 0.44);
+          return [
+            '<div class="script-card"' + (!isPaused ? ' style="border:2px solid var(--primary);"' : '') + '>',
+            '<div class="badge-num">' + (isPaused ? '⏸ PAUSED BY USER • ' : '✅ USER-PUSH READY • ') + escapeHtml(p.cadence) + ' • ' + p.cycles_completed + ' Cycles Completed</div>',
+            '<h3>' + biText(p.title, true) + '</h3>',
+            '<p style="font-size:0.86rem;color:var(--muted);margin:0.2rem 0;">🏪 ' + escapeHtml(p.provider) + ' • ' + (p.step_free_drop ? '♿ Step-Free Doorstep Drop' : '') + '</p>',
+            state.easy && p.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(p.easy_read) + '</p>' : '<p style="font-size:0.9rem;">' + biText(p.description, true) + '</p>',
+            '<div class="highlight-box" style="margin:0.5rem 0;"><strong>Per-Cycle Parity:</strong> ฿' + Number(p.cycle_thb).toFixed(2) + ' THB (<strong>' + ethosCycle.toLocaleString() + ' $ETHOS</strong>) • Auto-Debit Pull: <strong>BANNED (£0.00)</strong></div>',
+            '<div class="cta-row">',
+            '<button type="button" class="btn btn-accent" data-sub-push="' + realIdx + '">⚡ Push Next Cycle (' + ethosCycle + ' $ETHOS)</button>',
+            '<button type="button" class="btn btn-outline" data-sub-toggle="' + realIdx + '">' + (isPaused ? '▶ Resume Plan' : '⏸ Pause / Skip') + '</button>',
+            '<button type="button" class="btn btn-outline" data-sub-speak="' + realIdx + '">🔊 Speak</button>',
+            '</div></div>'
+          ].join("");
+        }).join("");
+
+        box.querySelectorAll("[data-sub-speak]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = plans[Number(btn.getAttribute("data-sub-speak"))];
+            if (!p) return;
+            var msg = (p.title.en || p.id) + ". " + p.cadence + ", " + p.cycle_thb + " Thai Baht per cycle. Status: " + (p.status === "PAUSED_BY_USER" ? "Paused." : "Active user-push only. Zero automatic debits.");
+            showBanner(msg);
+            speakSub(msg);
+          });
+        });
+
+        box.querySelectorAll("[data-sub-toggle]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = plans[Number(btn.getAttribute("data-sub-toggle"))];
+            if (!p) return;
+            p.status = p.status === "PAUSED_BY_USER" ? "ACTIVE_USER_PUSH" : "PAUSED_BY_USER";
+            var msg = (p.title.en || p.id) + (p.status === "PAUSED_BY_USER" ? " paused instantaneously with zero friction." : " resumed in user-push mode.");
+            showBanner(msg);
+            if (state.blind) speakSub(msg);
+            renderPlans();
+          });
+        });
+
+        box.querySelectorAll("[data-sub-push]").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            var p = plans[Number(btn.getAttribute("data-sub-push"))];
+            if (!p) return;
+            p.status = "ACTIVE_USER_PUSH";
+            p.cycles_completed = Number(p.cycles_completed || 0) + 1;
+            var ethosCycle = Math.round(Number(p.cycle_thb || 0) / 0.44);
+            var out = document.getElementById("sub-receipt-out");
+            if (out) {
+              out.style.display = "block";
+              out.textContent = [
+                "✅ ETHOS-SUBSCRIBE USER-PUSH CYCLE ESCROW RECEIPT",
+                "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+                "Plan: " + (p.title.en || p.id) + " (" + p.provider + ")",
+                "Authorization Mode: Explicit Subscriber Enclave Push (0xHUMAN-PRIME Pull-Ban Active)",
+                "Cycle #" + p.cycles_completed + " Settled (100% Direct to Producer): " + ethosCycle.toLocaleString() + " $ETHOS (฿" + Number(p.cycle_thb).toFixed(2) + " THB)",
+                "Platform / Recurring Billing Fee: £0.00 (0.00%)",
+                "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+              ].join("\n");
+            }
+            var msg = "Cycle #" + p.cycles_completed + " pushed for " + (p.title.en || p.id) + " (" + ethosCycle + " ETHOS).";
+            showBanner(msg);
+            if (state.blind) speakSub(msg);
+            renderPlans();
+          });
+        });
+      }
+
+      function bindToggle(id, key) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.addEventListener("click", function() {
+          state[key] = !state[key];
+          b.classList.toggle("active", state[key]);
+          renderPlans();
+        });
+      }
+
+      bindToggle("btn-sub-wheelchair", "wheelchair");
+      bindToggle("btn-sub-blind", "blind");
+      bindToggle("btn-sub-deaf", "deaf");
+      bindToggle("btn-sub-easy", "easy");
+
+      renderPlans();
+    }
+Use code with 
 function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

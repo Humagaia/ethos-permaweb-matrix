@@ -736,6 +736,9 @@ return [
       if (ui.app_type === "user_push_subscriptions") {
         return renderUserPushSubscriptionsApp(s);
       }
+      if (ui.app_type === "artisan_craft_market") {
+        return renderArtisanCraftApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -942,6 +945,10 @@ return [
       }
       if (ui.app_type === "user_push_subscriptions") {
         initUserPushSubscriptionsApp(s);
+        return;
+      }
+      if (ui.app_type === "artisan_craft_market") {
+        initArtisanCraftApp(s);
         return;
       }
       var items = ui.items || [];
@@ -4329,6 +4336,222 @@ bindToggle("btn-auc-easy", "easy");
 
       renderPlans();
     }
+
+    function renderArtisanCraftApp(s) {
+      return [
+        '<div class="sf-shell" id="crf-a11y-root">',
+        '<div class="sf-topbar">',
+        '<div class="cta-row" style="margin:0;">',
+        '<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>',
+        '<a href="#/script/EBNF-CREATIVE-114" class="btn-small">🎨 ETHOS-CREATIVE Studio</a>',
+        '<a href="#/script/EBNF-GALLERY-118" class="btn-small">🖼 ETHOS-GALLERY CAD/Art</a>',
+        '<span class="badge-num" style="margin:0;">🏺 ETHOS-CRAFT • 0.00% Platform Cut • Verified Human Makers</span>',
+        '</div></div>',
+
+        '<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#7c2d12 55%,#0f766e 100%);">',
+        '<div class="sf-hero-inner">',
+        '<h1 style="color:#ffffff;margin-bottom:0.35rem;">🏺 Zero-Fee Artisan Goods, Bespoke Commissions &amp; Print-on-Demand</h1>',
+        '<p style="color:#e2e8f0;max-width:860px;">Support verified human makers with <strong>0.00% platform fees</strong>—100% direct artisan payout on handmade goods, transparent <strong>Artist Royalty + Local Printer</strong> splits on Print-on-Demand, and 90/10 digital patterns.</p>',
+        '<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">',
+        '<button type="button" class="sf-pill" id="btn-crf-wheelchair">♿ Step-Free Studio Pickup Only</button>',
+        '<button type="button" class="sf-pill" id="btn-crf-blind">👁️ Blind: High-Contrast + Speak Craft Story</button>',
+        '<button type="button" class="sf-pill" id="btn-crf-deaf">👂 Deaf: Visual Maker &amp; Split Banner</button>',
+        '<button type="button" class="sf-pill" id="btn-crf-easy">🧠 Easy-Read Simple Mode</button>',
+        '</div>',
+        '<div class="cta-row" style="margin-top:0.55rem;">',
+        '<button type="button" class="sf-pill active" data-crf-track="ALL">All Artisan Tracks</button>',
+        '<button type="button" class="sf-pill" data-crf-track="HANDMADE">🏺 Handmade &amp; Bespoke</button>',
+        '<button type="button" class="sf-pill" data-crf-track="PRINT_ON_DEMAND">🎨 Print-on-Demand</button>',
+        '<button type="button" class="sf-pill" data-crf-track="DIGITAL_PATTERN">📐 Digital Patterns &amp; CAD</button>',
+        '<button type="button" class="sf-pill" data-crf-track="SUPPLIES_KITS">🧶 Supplies &amp; DIY Kits</button>',
+        '</div></div></div>',
+
+        '<div class="sf-main">',
+        '<div id="crf-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>',
+        '<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;">',
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">',
+        '<div><label for="crf-ship-scope"><strong>Delivery / Fulfillment Scope:</strong></label><select id="crf-ship-scope" class="form-select" style="margin:0.3rem 0 0;"><option value="pickup" selected>🤝 Studio Pickup / Instant Digital (฿0.00)</option><option value="local">🚚 Local Courier — Sattahip &amp; Chon Buri (+฿35)</option><option value="regional">📦 Regional Parcel — Thailand (+฿65)</option><option value="international">✈️ Worldwide Tracked Air Parcel (+฿420)</option></select></div>',
+        '</div></div>',
+        '<div id="crf-grid-box" class="grid" style="margin-top:1rem;"></div>',
+        '<pre id="crf-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>',
+        '</div></div>'
+      ].join("");
+    }
+
+    function initArtisanCraftApp(s) {
+      var ui = s.ui_schema || {};
+      var crafts = ui.crafts || [];
+      var podBlanks = ui.pod_blanks || new Array(
+        { id: "BLK-TEE", label: "Organic Cotton T-Shirt (Local Eco-Screenprint)", print_cost_thb: 220 },
+        { id: "BLK-MUG", label: "Hand-Glazed Stoneware Mug (Kiln Transfer)", print_cost_thb: 176 }
+      );
+      var activeTrack = "ALL";
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakCraft(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("crf-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 ARTISAN PROVENANCE & ESCROW NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function getShipThb(c, scope) {
+        if (c.track === "DIGITAL_PATTERN" || scope === "pickup") return 0;
+        if (scope === "local") return 35;
+        if (scope === "regional") return 65;
+        return 420;
+      }
+
+      function renderCrafts() {
+        var rootEl = document.getElementById("crf-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var scopeVal = (document.getElementById("crf-ship-scope") || {}).value || "pickup";
+        var shown = crafts.filter(function(c) {
+          if (activeTrack !== "ALL" && c.track !== activeTrack) return false;
+          if (state.wheelchair && !c.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("crf-grid-box");
+        if (!box) return;
+        box.innerHTML = !shown.length
+          ? '<div class="card"><p style="margin:0;">No artisan items match the selected filter.</p></div>'
+          : shown.map(function(c) {
+              var realIdx = crafts.indexOf(c);
+              var isPod = c.track === "PRINT_ON_DEMAND";
+              var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://w3.org" width="640" height="260" viewBox="0 0 640 260"><rect width="640" height="260" fill="#7c2d12"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">' + escapeHtml(c.track_label || "Artisan Craft") + '</text><text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="14">0.00% Platform Fee • 0xVERACITY Verified Maker</text></svg>');
+              var mediaHtml = '<div style="position:relative;height:175px;overflow:hidden;border-radius:8px;margin-bottom:0.75rem;background:#431407;"><img src="' + escapeHtml(c.photo_url || "") + '" alt="' + escapeHtml(c.id) + '" onerror="this.onerror=null;this.src=\'' + fallbackSvg + '\';" style="width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(15,23,42,0.88);color:#ffffff;font-size:0.74rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:6px;">' + escapeHtml(c.track_label) + '</span>' + (c.step_free ? '<span style="position:absolute;top:8px;right:8px;background:rgba(6,95,70,0.92);color:#ecfdf5;font-size:0.74rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:6px;">♿ Step-Free</span>' : '') + '</div>';
+
+              var podSelectHtml = "";
+              if (isPod) {
+                var opts = podBlanks.map(function(b, bIdx) {
+                  return '<option value="' + bIdx + '">' + escapeHtml(b.label) + ' (+฿' + b.print_cost_thb + ' Local Print)</option>';
+                }).join("");
+                podSelectHtml = '<label style="font-size:0.82rem;font-weight:700;">Select Local Print-on-Demand Blank:</label><select id="crf-pod-blank-' + realIdx + '" class="form-select" style="margin:0.25rem 0 0.5rem;">' + opts + '</select>';
+              }
+
+              var customInputHtml = c.customizable
+                ? '<input type="text" id="crf-custom-note-' + realIdx + '" class="form-input" style="margin:0.25rem 0 0.5rem;" placeholder="Optional bespoke engraving, size, or color note..." />'
+                : '';
+
+              var shipThb = getShipThb(c, scopeVal);
+              var baseThb = Number(c.price_thb || 0);
+              var ethosBase = Math.round(baseThb / 0.44);
+
+              return [
+                '<div class="script-card">',
+                mediaHtml,
+                '<div class="badge-num">' + escapeHtml(c.provenance_seal) + '</div>',
+                '<h3>' + biText(c.title, true) + '</h3>',
+                '<p style="font-size:0.85rem;color:var(--muted);margin:0.2rem 0;"><strong>Maker:</strong> ' + escapeHtml(c.artisan) + '<br>📍 ' + escapeHtml(c.zone) + '</p>',
+                state.easy && c.easy_read ? '<p style="background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;">' + escapeHtml(c.easy_read) + '</p>' : '<p style="font-size:0.9rem;">' + biText(c.description, true) + '</p>',
+                podSelectHtml,
+                customInputHtml,
+                '<div class="highlight-box" style="margin:0.5rem 0;"><strong>' + (isPod ? 'Artist Royalty Base:' : 'Parity Price:') + '</strong> ฿' + baseThb.toLocaleString() + ' THB (' + ethosBase.toLocaleString() + ' $ETHOS) • <strong>Shipping:</strong> ฿' + shipThb + ' • <strong>Platform Cut:</strong> £0.00</div>',
+                '<div class="cta-row">',
+                '<button type="button" class="btn btn-outline" data-crf-speak="' + realIdx + '">🔊 Speak Story</button>',
+                '' + (c.track === "DIGITAL_PATTERN" ? '⬇ Instant Pattern Download' : '🔒 Order With Escrow') + '',
+''
+].join("");
+}).join("");
+box.querySelectorAll("[data-crf-speak]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var c = crafts[Number(btn.getAttribute("data-crf-speak"))];
+if (!c) return;
+var msg = (c.title.en || c.id) + " by " + c.artisan + ". Price " + c.price_thb + " Thai Baht. Zero platform fees.";
+showBanner(msg);
+speakCraft(msg);
+});
+});
+box.querySelectorAll("[data-crf-order]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+var idx = Number(btn.getAttribute("data-crf-order"));
+var c = crafts[idx];
+var out = document.getElementById("crf-receipt-out");
+if (!out || !c) return;
+var scopeVal = (document.getElementById("crf-ship-scope") || {}).value || "pickup";
+var shipThb = getShipThb(c, scopeVal);
+var customNote = ((document.getElementById("crf-custom-note-" + idx) || {}).value || "").trim();
+var isPod = c.track === "PRINT_ON_DEMAND";
+var blankObj = isPod ? podBlanks[Number((document.getElementById("crf-pod-blank-" + idx) || {}).value || 0)] : null;
+var printCostThb = blankObj ? Number(blankObj.print_cost_thb || 0) : 0;
+var baseThb = Number(c.price_thb || 0);
+var totalThb = baseThb + printCostThb + shipThb;
+var totalEthos = Math.round(totalThb / 0.44);
+var splitLines = [];
+if (isPod) {
+var artist90 = Math.round(baseThb * 0.9);
+var commons10 = baseThb - artist90;
+splitLines.push("1. Artist Royalty (90% of Art Fee): ฿" + artist90 + " THB -> Artist Anchor");
+splitLines.push("2. Community Creative Commons (10%): ฿" + commons10 + " THB -> Local Commons");
+splitLines.push("3. Local Print Workshop (" + (blankObj ? blankObj.label : "Blank") + "): ฿" + printCostThb + " THB (100% to Printer)");
+} else if (c.track === "DIGITAL_PATTERN") {
+var pat90 = Math.round(baseThb * 0.9);
+var pat10 = baseThb - pat90;
+splitLines.push("1. Pattern Creator Royalty (90%): ฿" + pat90 + " THB -> Creator Anchor");
+splitLines.push("2. Community Commons Pool (10%): ฿" + pat10 + " THB -> Local Commons");
+} else {
+splitLines.push("1. Direct Artisan / Maker Payout (100%): ฿" + baseThb + " THB -> " + c.artisan);
+}
+splitLines.push("4. Courier / Parcel Postage (" + scopeVal.toUpperCase() + "): ฿" + shipThb + " THB");
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-CRAFT ZERO-FEE ESCROW & MAKER ROYALTY RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Item: " + (c.title.en || c.id) + " [" + c.track_label + "]",
+customNote ? "Bespoke Personalization Note: " + customNote : "Personalization: Standard Artisan Finish",
+splitLines.join("\n"),
+"Total Settled: ฿" + totalThb.toLocaleString() + " THB (" + totalEthos.toLocaleString() + " $ETHOS) | ETHOS Platform Cut: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+var msg = "Order confirmed for " + (c.title.en || c.id) + ". Total " + totalEthos + " ETHOS with zero platform fee.";
+showBanner(msg);
+if (state.blind) speakCraft(msg);
+});
+});
+}
+document.querySelectorAll("[data-crf-track]").forEach(function(btn) {
+btn.addEventListener("click", function() {
+activeTrack = btn.getAttribute("data-crf-track");
+document.querySelectorAll("[data-crf-track]").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderCrafts();
+});
+});
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderCrafts();
+});
+}
+bindToggle("btn-crf-wheelchair", "wheelchair");
+bindToggle("btn-crf-blind", "blind");
+bindToggle("btn-crf-deaf", "deaf");
+bindToggle("btn-crf-easy", "easy");
+var sSel = document.getElementById("crf-ship-scope");
+if (sSel) sSel.addEventListener("change", renderCrafts);
+renderCrafts();
+}
 function renderContributePage(queryStr) {
       var amendId = "";
       if (queryStr && queryStr.indexOf("amend=") !== -1) {

@@ -19,8 +19,8 @@
     "fr": "ETHOS, ouvre le moteur d'enquêtes anonymes résistant aux attaques Sybil avec nullificateurs à divulgation nulle.",
     "de": "ETHOS, öffne die Sybil-resistente anonyme Umfrage-Engine mit Zero-Knowledge-Einzigartigkeits-Nullifiern."
   },
-  "frontend_ebnf": "(* Sybil-Resistant Anonymous Feedback Engine With ZK Uniqueness Nullifiers - HIL  [ \"AGGREGATE_TALLY:Live_Option_Percentages+Unlinkable_Nullifier_Receipt\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Governance)|ETHOS-FORM(Intake)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Knowledge Uniqueness Nullifier Verifier & Unlinkable Aggregate Tally *) ETHOS_Survey_Core_Backend = GenesisAttributionHeader_SV , ZkUniquenessNullifierVerifier , UnlinkableAggregateTallier ; GenesisAttributionHeader_SV = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IDENTITY(ZK)+ETHOS-VOTE+ETHOS-FORM+ETHOS-CENSUS|FEE:0.00%\" ] ; ZkUniquenessNullifierVerifier = [ \"ZK_PROOF+Survey_Nullifier_Hash\" ] < \"->\" > [ \"VERIFY_UNIQUE:Confirm_One_Human_One_Response_&_Reject_Duplicate_Nullifiers_Without_PII\" ] ! ; UnlinkableAggregateTallier = [ \"ANONYMOUS_CHOICE\" ] < \"=>\" > [ \"INCREMENT_TALLY:Update_Public_Percentages_Without_Identity_Graph|FEE:£0.00\" ] ;",
+  "frontend_ebnf": "ETHOS_Survey_User_Frontend = [ \"SUBMIT_OR_LAUNCH_SURVEY:ZK_Uniqueness_Nullifier+Zero_Identity_Link|FEE:0.00%\" ] ;",
+  "backend_ebnf": "ETHOS_Survey_Core_Backend = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX|FEE:0.00%\" ] ;",
   "voice_guide": {
     "how_to_use": {
       "voice_command": "ETHOS, open the Sybil-resistant anonymous feedback engine using zero-knowledge uniqueness nullifiers.",
@@ -39,7 +39,6 @@
         "kind_label": "🏪 Sovereign Market & Accessibility Audit",
         "title": { "native": "แบบสำรวจความพึงพอใจทางลาดรถเข็นและความสะอาดตลาดชุมชนพลูตาหลวง (นิรนาม 100%)", "en": "Phlu Ta Luang Market Step-Free Ramp & Hygiene Anonymous Member Audit" },
         "options": ["Excellent — Smooth & Safe Access", "Good — Minor Signage Needed", "Needs Urgent Ramp / Lighting Fix"],
-        "counts":,
         "hub": "Phlu Ta Luang Sovereign Market (Step-Free Kiosk)",
         "step_free": true,
         "easy_read": "Anonymous Market Survey: Tell us if the wheelchair ramps and stalls are safe. Your name is completely hidden."
@@ -50,7 +49,6 @@
         "kind_label": "☀️ Solar Co-op Schedule & Safety Feedback",
         "title": { "native": "ประเมินความสมดุลชั่วโมงทำงานและความปลอดภัยทีมติดตั้งโซลาร์สัตหีบ", "en": "Sattahip Solar Microgrid Crew Shift Fairness & Heat-Safety Anonymous Check" },
         "options": ["Safe & Fair Shift Rotation", "Adjust Midday Heat Break", "Request Extra Safety Gear"],
-        "counts":,
         "hub": "Sattahip Solar Co-op Hall (Step-Free)",
         "step_free": true,
         "easy_read": "Anonymous Crew Survey: Share honest feedback on heat breaks and safety gear without anyone knowing who wrote it."

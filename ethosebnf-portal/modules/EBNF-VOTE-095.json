@@ -1,0 +1,60 @@
+{
+  "id": "EBNF-VOTE-095",
+  "module_num": 95,
+  "anchor": "0xVOTE",
+  "name": "ETHOS-VOTE",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 5 - One-Human-One-Ballot Advisory Governance Polls Firewalled Against Overriding Concilium Invariants",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "One-human-one-ballot community and cooperative governance poll system firewalled against overriding ETHOS-CONCILIUM invariants. Bans plutocratic token-weighted voting, enforces 0.00% ballot fee, tracks live quorum and choice percentages, delegates anonymous feedback to ETHOS-SURVEY, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบลงมติชุมชน 1 คน 1 เสียง ป้องกันการซื้อเสียงและคุ้มครองกฎพื้นฐาน Concilium ฟรี",
+    "en": "ETHOS, open the one-human-one-ballot community governance poll system firewalled by ETHOS-CONCILIUM.",
+    "pt": "ETHOS, abra o sistema de votações comunitárias de um humano, um voto protegido pelo ETHOS-CONCILIUM.",
+    "es": "ETHOS, abre el sistema de votaciones comunitarias de un humano, un voto protegido por ETHOS-CONCILIUM.",
+    "fr": "ETHOS, ouvre le système de scrutins communautaires un humain, une voix protégé par ETHOS-CONCILIUM.",
+    "de": "ETHOS, öffne das Ein-Mensch-eine-Stimme-Abstimmungssystem mit ETHOS-CONCILIUM-Schutz."
+  },
+  "frontend_ebnf": "ETHOS_Vote_User_Frontend = [ \"CAST_OR_PROPOSE_BALLOT:One_Human_One_Vote+Concilium_Invariant_Firewall|FEE:0.00%\" ] ;",
+  "backend_ebnf": "ETHOS_Vote_Core_Backend = [ \"MODULE:ETHOS-VOTE|ANCHOR:0xVOTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX|CONCILIUM_FIREWALL:ENFORCED|FEE:0.00%\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the one-human-one-ballot community governance poll system firewalled by ETHOS-CONCILIUM.",
+      "steps": [
+        "Review active community or cooperative governance proposals, verify that the Concilium Constitutional Firewall check is PASSED, and cast your single human ballot at 0.00% fee.",
+        "Every member gets exactly one equal vote regardless of wallet balance."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "governance_vote",
+    "ballots": [
+      {
+        "id": "VOT-SAT-001",
+        "kind": "COMMONS_BUDGET",
+        "kind_label": "🏛 Community Commons Allocation Ballot (1 Human = 1 Vote)",
+        "title": { "native": "มติจัดสรรกองทุนชุมชน 10% ประจำไตรมาส: ติดตั้งหลังคาโซลาร์และทางลาดรถเข็นตลาดพลูตาหลวง", "en": "Q1 10% Civic Commons Allocation: Phlu Ta Luang Solar Market Canopy & Step-Free Ramps" },
+        "firewall_status": "CONCILIUM FIREWALL: PASSED (Preserves £0.01 Parity, 0% Fees & 0xHUMAN-PRIME)",
+        "options": ["Approve Solar Canopy & Ramps", "Defer to Q2 & Expand Water Kiosks", "Abstain"],
+        "hub": "Phlu Ta Luang Community Assembly Hall (Step-Free)",
+        "step_free": true,
+        "easy_read": "Community Vote: Should we spend the 10% community fund on a solar roof and wheelchair ramps for the market? 1 person = 1 vote."
+      },
+      {
+        "id": "VOT-SAT-002",
+        "kind": "MARKET_HOURS",
+        "kind_label": "🏪 Sovereign Market Operations Poll (1 Human = 1 Vote)",
+        "title": { "native": "ขยายเวลาเปิดตลาดเย็นวันเสาร์สำหรับเกษตรกรและช่างฝีมือท้องถิ่นถึง 21:00 น.", "en": "Extend Saturday Evening Farmer & Artisan Market Hours to 21:00" },
+        "firewall_status": "CONCILIUM FIREWALL: PASSED (Advisory Local Operations Poll)",
+        "options": ["Yes — Open Until 21:00 Saturdays", "No — Keep Current 18:00 Close", "Abstain"],
+        "hub": "Sattahip Central Market Pavilion (Step-Free)",
+        "step_free": true,
+        "easy_read": "Market Hours Vote: Keep the Saturday local market open until 9 PM so evening workers can shop? 1 person = 1 vote."
+      }
+    ]
+  }
+}

@@ -19,35 +19,14 @@
     "fr": "ETHOS, ouvre le moteur d'enquêtes anonymes résistant aux attaques Sybil avec nullificateurs à divulgation nulle.",
     "de": "ETHOS, öffne die Sybil-resistente anonyme Umfrage-Engine mit Zero-Knowledge-Einzigartigkeits-Nullifiern."
   },
-  "frontend_ebnf": "(* Sybil-Resistant Anonymous Feedback Engine With ZK Uniqueness Nullifiers — HIL  [ \"AGGREGATE_TALLY:Live_Option_Percentages+Unlinkable_Nullifier_Receipt_In_160+_Currencies\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Governance)|ETHOS-FORM(Intake)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Knowledge Uniqueness Nullifier Verifier & Unlinkable Aggregate Tally *) ETHOS_Survey_Core_Backend = GenesisAttributionHeader_SV , ZkUniquenessNullifierVerifier , UnlinkableAggregateTallier ; GenesisAttributionHeader_SV = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IDENTITY(ZK)+ETHOS-VOTE+ETHOS-FORM+ETHOS-CENSUS|FEE:0.00%\" ] ; ZkUniquenessNullifierVerifier = [ \"ZK_PROOF+Survey_Nullifier_Hash\" ] < \"->\" > [ \"VERIFY_UNIQUE:Confirm_One_Human_One_Response_&_Reject_Duplicate_Nullifiers_Without_PII\" ] ! ; UnlinkableAggregateTallier = [ \"ANONYMOUS_CHOICE+Optional_Comment\" ] < \"=>\" > [ \"INCREMENT_TALLY:Update_Public_Percentages_Without_Identity_Graph|FEE:£0.00\" ] ;",
+  "frontend_ebnf": "(* Sybil-Resistant Anonymous Feedback Engine With ZK Uniqueness Nullifiers - HIL  [ \"AGGREGATE_TALLY:Live_Option_Percentages+Unlinkable_Nullifier_Receipt\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Governance)|ETHOS-FORM(Intake)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Knowledge Uniqueness Nullifier Verifier & Unlinkable Aggregate Tally *) ETHOS_Survey_Core_Backend = GenesisAttributionHeader_SV , ZkUniquenessNullifierVerifier , UnlinkableAggregateTallier ; GenesisAttributionHeader_SV = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IDENTITY(ZK)+ETHOS-VOTE+ETHOS-FORM+ETHOS-CENSUS|FEE:0.00%\" ] ; ZkUniquenessNullifierVerifier = [ \"ZK_PROOF+Survey_Nullifier_Hash\" ] < \"->\" > [ \"VERIFY_UNIQUE:Confirm_One_Human_One_Response_&_Reject_Duplicate_Nullifiers_Without_PII\" ] ! ; UnlinkableAggregateTallier = [ \"ANONYMOUS_CHOICE\" ] < \"=>\" > [ \"INCREMENT_TALLY:Update_Public_Percentages_Without_Identity_Graph|FEE:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
       "voice_command": "ETHOS, open the Sybil-resistant anonymous feedback engine using zero-knowledge uniqueness nullifiers.",
       "steps": [
         "Select a community, workplace, or cooperative survey, pick your response option, and submit with a zero-knowledge uniqueness nullifier.",
         "Your answer counts once toward the live public tally while remaining mathematically unlinkable to your personal identity."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, launch a Sybil-resistant anonymous feedback survey on ETHOS-SURVEY.",
-      "steps": [
-        "Click '+ Launch Anonymous ZK Survey', enter the question and 3 response choices, and publish with 0.00% fee.",
-        "Eliminates bot-flooded polls and protects whistle-blowers or cooperative members from retaliation."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional cooperative or clinic patient-satisfaction anonymous survey on Arweave.",
-      "steps": [
-        "Formal governance ballots delegate cleanly to ETHOS-VOTE (0xVOTE) and regional infrastructure mapping to ETHOS-CENSUS (0xCENSUS).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify unlinkable ZK nullifier and Sybil-resistance invariants on EBNF-SURVEY-094.",
-      "steps": [
-        "ZkUniquenessNullifierVerifier prevents duplicate submissions per survey while keeping respondent identity completely unrecorded.",
-        "All accessibility modes execute locally in browser RAM."
       ]
     }
   },

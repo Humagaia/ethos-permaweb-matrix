@@ -1,0 +1,95 @@
+{
+  "id": "EBNF-TICKET-124",
+  "module_num": 124,
+  "anchor": "0xTICKET",
+  "name": "ETHOS-TICKET",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Cryptographic Event & Transit Ticketing With Anti-Scalping Face-Value Cap",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Cryptographic event, concert, ferry, and cultural venue ticketing engine with anti-scalping resale capped at <= 100% original face value, 100% direct organizer/artist payout, and 0.00% booking fee across all 160+ world currencies at £0.01 parity. Delegates gate QR scanning to ETHOS-SCAN and multi-leg itineraries to ETHOS-VOYAGE, with full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบจำหน่ายตั๋วงานแสดง เรือข้ามฟาก และกิจกรรมชุมชน ไร้ค่าธรรมเนียมจองและห้ามโก่งราคาตั๋วผี",
+    "en": "ETHOS, open the zero-fee cryptographic event and venue ticketing engine with anti-scalping face-value caps.",
+    "pt": "ETHOS, abra o sistema criptográfico de ingressos sem taxas com teto anti-cambismo de valor nominal.",
+    "es": "ETHOS, abre el sistema criptográfico de entradas sin comisiones con tope antirreventa al valor nominal.",
+    "fr": "ETHOS, ouvre la billetterie cryptographique sans frais avec plafond anti-spéculation à la valeur faciale.",
+    "de": "ETHOS, öffne das gebührenfreie kryptografische Ticketing-System mit Anti-Scalping-Nennwertgrenze."
+  },
+  "frontend_ebnf": "(* Zero-Fee Cryptographic Event & Venue Ticketing With Anti-Scalping Cap — HIL <= 64 KB *) ETHOS_Ticket_User_Frontend = [ \"ISSUE_OR_RESELL_TICKET:Select_Event_&_Tier|100%_Organizer_Payout|Anti_Scalping_Cap(<=100%_Face_Value)|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_QR_PASS:All_160+_Currencies_At_£0.01_Parity+Dynamic_ETHOS-SCAN_Gate_QR\" ] , [ \"LINKS_&_A11Y:ETHOS-SCAN(Gate_CheckIn)|ETHOS-VOYAGE(Travel)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Anti-Scalping Price Ceiling Enforcer & Cryptographic QR Ticket Minter *) ETHOS_Ticket_Core_Backend = GenesisAttributionHeader_TK , AntiScalpingFaceValueGovernor , CryptographicQrTicketMinter ; GenesisAttributionHeader_TK = [ \"MODULE:ETHOS-TICKET|ANCHOR:0xTICKET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SCAN+ETHOS-ESCROW+ETHOS-VOYAGE+ETHOS-MATH|BOOKING_FEE:0.00%\" ] ; AntiScalpingFaceValueGovernor = [ \"RESALE_OFFER:Ticket_ID+Proposed_Resale_GBP+Original_Face_GBP\" ] < \"->\" > [ \"ENFORCE_CEILING:Reject_If_Resale_GBP > Original_Face_GBP|Block_Bot_Scalpers\" ] ! ; CryptographicQrTicketMinter = [ \"PRIMARY_OR_CAPPED_RESALE_SETTLED\" ] < \"=>\" > [ \"MINT_QR_PASS:Route_100%_Direct_To_Organizer_Or_Capped_Seller|FEE:£0.00\" ] -> [ \"Organizer_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee cryptographic event and venue ticketing engine with anti-scalping face-value caps.",
+      "steps": [
+        "Select an event, concert, or island ferry pass, choose your ticket quantity in any world currency, and issue a cryptographic QR pass with 0.00% booking fee.",
+        "Any peer-to-peer ticket resale is cryptographically capped at or below original face value to eliminate ticket scalping."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, publish a zero-fee event or venue ticket tier on ETHOS-TICKET.",
+      "steps": [
+        "Click '+ Publish Event / Venue Tickets', enter the event name, venue accessibility notes, and face-value price in any world currency.",
+        "100% of every ticket sale routes directly to the organizer or performer with zero platform junk fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional theater, sports club, or community ferry ticketing portal on Arweave.",
+      "steps": [
+        "Gate check-in verifies rotating QR codes offline via ETHOS-SCAN (0xSCAN).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify anti-scalping face-value ceiling and 0.00% booking fee invariants on EBNF-TICKET-124.",
+      "steps": [
+        "AntiScalpingFaceValueGovernor rejects any secondary transfer priced above original face value.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "cryptographic_ticketing",
+    "events": [
+      {
+        "id": "TKT-SAT-001",
+        "kind": "CULTURAL_CONCERT",
+        "kind_label": "🎶 Live Acoustic & Traditional Arts Evening",
+        "title": { "native": "คอนเสิร์ตดนตรีพื้นบ้านและอะคูสติกริมอ่าวสัตหีบ (พื้นที่รถเข็นแถวหน้าฟรี)", "en": "Sattahip Bay Sunset Acoustic & Traditional Arts Concert (Step-Free Front Row)" },
+        "organizer": "Sattahip Coastal Musicians & Arts Guild",
+        "date_venue": "Sat 19:00 • Sattahip Waterfront Amphitheater (Step-Free + Companion Seat)",
+        "face_gbp": 8.0,
+        "seats_left": 64,
+        "step_free": true,
+        "easy_read": "Sunset Concert Ticket: £8.00 GBP (800 $ETHOS). Zero booking fees. Flat wheelchair seating with free companion spot."
+      },
+      {
+        "id": "TKT-SAT-002",
+        "kind": "ISLAND_FERRY",
+        "kind_label": "⛴ Community Eco-Ferry & Marine Sanctuary Pass",
+        "title": { "native": "ตั๋วเรือเฟอร์รี่พลังงานแสงอาทิตย์ไปเกาะแสมสาร (ทางลาดขึ้นเรือสำหรับรถเข็น)", "en": "Samae San Island Solar Eco-Ferry & Reef Conservation Day Pass (Ramp Boarding)" },
+        "organizer": "Samae San Community Marine Co-op",
+        "date_venue": "Daily 09:00 • Khao Ma Jor Pier, Sattahip (Step-Free Boarding Ramp)",
+        "face_gbp": 6.0,
+        "seats_left": 38,
+        "step_free": true,
+        "easy_read": "Island Ferry Pass: £6.00 GBP (600 $ETHOS) round-trip. Level boarding ramp for wheelchairs and strollers."
+      },
+      {
+        "id": "TKT-SAT-003",
+        "kind": "COMMUNITY_SPORTS",
+        "kind_label": "⚽ Regional Youth & Co-op Football Match",
+        "title": { "native": "การแข่งขันฟุตบอลกระชับมิตรเยาวชนภาคตะวันออก สนามพลูตาหลวง", "en": "Eastern Seaboard Youth & Co-op Cup Final — Phlu Ta Luang Stadium" },
+        "organizer": "Phlu Ta Luang Youth Athletics Club",
+        "date_venue": "Sun 16:30 • Phlu Ta Luang Municipal Stadium (Covered Step-Free Stand)",
+        "face_gbp": 3.0,
+        "seats_left": 145,
+        "step_free": true,
+        "easy_read": "Football Match Ticket: £3.00 GBP (300 $ETHOS). Covered grandstand with flat wheelchair access."
+      }
+    ]
+  }
+}

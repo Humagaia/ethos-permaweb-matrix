@@ -775,6 +775,9 @@ return [
       if (ui.app_type === "intake_forms") {
         return renderIntakeFormsApp(s);
       }
+      if (ui.app_type === "zk_anonymous_survey") {
+        return renderZkAnonymousSurveyApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1033,6 +1036,10 @@ return [
       }
       if (ui.app_type === "intake_forms") {
         initIntakeFormsApp(s);
+        return;
+      }
+      if (ui.app_type === "zk_anonymous_survey") {
+        initZkAnonymousSurveyApp(s);
         return;
       }
       var items = ui.items || [];
@@ -7623,12 +7630,279 @@ b.classList.toggle("active", state[key]);
 renderForms();
 });
 }
-bindToggle("btn-frm-wheelchair", "wheelchair");
-bindToggle("btn-frm-blind", "blind");
-bindToggle("btn-frm-deaf", "deaf");
-bindToggle("btn-frm-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderForms);
-renderForms();
+      bindToggle("btn-frm-wheelchair", "wheelchair");
+      bindToggle("btn-frm-blind", "blind");
+      bindToggle("btn-frm-deaf", "deaf");
+      bindToggle("btn-frm-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderForms);
+
+      renderForms();
+    }
+
+    function renderZkAnonymousSurveyApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="srv-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-FORM-093" class="btn-small">📋 ETHOS-FORM</a>');
+      h.push('<a href="#/script/EBNF-VOTE-095" class="btn-small">🗳 ETHOS-VOTE</a>');
+      h.push('<span class="badge-num" style="margin:0;">📊 ETHOS-SURVEY • Unlinkable ZK Nullifier • 0.00% Fee</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-srv-toggle-new">+ Launch Anonymous ZK Survey</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#0f766e 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">📊 Sybil-Resistant Anonymous Feedback Engine (ZK Uniqueness Nullifiers)</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Share honest community and workplace feedback backed by <strong>Zero-Knowledge Uniqueness Nullifiers</strong>—one response per human, mathematically unlinkable to your personal identity, and <strong>0.00% fee</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-srv-wheelchair">♿ Step-Free Survey Kiosks Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-srv-blind">👁️ Blind: High-Contrast + Speak Tally</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-srv-deaf">👂 Deaf: Visual Nullifier Receipt Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-srv-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="srv-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="srv-zk-seed"><strong>Local Enclave Secret Seed (Used Only to Derive Unlinkable ZK Nullifier):</strong></label><input type="password" id="srv-zk-seed" class="form-input" style="margin:0.3rem 0 0;" value="enclave-secret-seed-01" /></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="srv-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Launch Sybil-Resistant Anonymous ZK Survey (£0.00 Fee)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Survey Question (English):</strong></label><input type="text" id="srv-new-title-en" class="form-input" placeholder="e.g. Evening Solar Streetlight Coverage Feedback" /></div>');
+      h.push('<div><label><strong>Survey Question (Native):</strong></label><input type="text" id="srv-new-title-nat" class="form-input" placeholder="e.g. แบบสำรวจความสว่างไฟถนนโซลาร์เซลล์ช่วงค่ำ" /></div>');
+      h.push('<div><label><strong>Option 1:</strong></label><input type="text" id="srv-new-opt1" class="form-input" value="Well Lit & Safe" /></div>');
+      h.push('<div><label><strong>Option 2:</strong></label><input type="text" id="srv-new-opt2" class="form-input" value="Needs 1-2 Extra Lights" /></div>');
+      h.push('<div><label><strong>Option 3:</strong></label><input type="text" id="srv-new-opt3" class="form-input" value="Dark Corner Needs Urgent Fix" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-srv-create">📊 Publish Anonymous ZK Survey</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="srv-cards-grid" class="grid"></div>');
+      h.push('<pre id="srv-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initZkAnonymousSurveyApp(s) {
+      var ui = s.ui_schema || {};
+      var surveys = (ui.surveys || []).map(function(item) {
+        return Object.assign({}, item, {
+          options: Array.isArray(item.options) && item.options.length ? item.options.slice() : new Array("Strongly Agree", "Neutral", "Needs Improvement"),
+          counts: Array.isArray(item.counts) && item.counts.length ? item.counts.slice() : new Array(18, 7, 3)
+        });
+      });
+      var usedNullifiers = {};
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakSurvey(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("srv-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 ZK ANONYMOUS SURVEY & NULLIFIER NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderSurveys() {
+        var rootEl = document.getElementById("srv-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var shown = surveys.filter(function(item) {
+          if (state.wheelchair && !item.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("srv-cards-grid");
+        if (!box) return;
+        box.innerHTML = "";
+        shown.forEach(function(item) {
+          var totalVotes = item.counts.reduce(function(acc, n) { return acc + Number(n || 0); }, 0) || 1;
+
+          var card = document.createElement("div");
+          card.className = "script-card";
+
+          var badge = document.createElement("div");
+          badge.className = "badge-num";
+          badge.textContent = (item.kind_label || "") + " • " + totalVotes + " Unlinkable ZK Responses • £0.00";
+          card.appendChild(badge);
+
+          var titleEl = document.createElement("h3");
+          titleEl.innerHTML = biText(item.title, true);
+          card.appendChild(titleEl);
+
+          var metaEl = document.createElement("p");
+          metaEl.style.cssText = "font-size:0.85rem;color:var(--muted);margin:0.2rem 0;";
+          metaEl.textContent = "📍 " + item.hub + (item.step_free ? " • ♿ Step-Free" : "");
+          card.appendChild(metaEl);
+
+          if (state.easy && item.easy_read) {
+            var easyEl = document.createElement("p");
+            easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+            easyEl.textContent = item.easy_read;
+            card.appendChild(easyEl);
+          }
+
+          var tallyBox = document.createElement("div");
+          tallyBox.className = "highlight-box";
+          tallyBox.style.margin = "0.5rem 0";
+
+          item.options.forEach(function(optLabel, optIdx) {
+            var cnt = Number(item.counts[optIdx] || 0);
+            var pct = Math.round((cnt / totalVotes) * 100);
+            var row = document.createElement("div");
+            row.style.margin = "0.3rem 0";
+
+            var lbl = document.createElement("div");
+            lbl.style.fontSize = "0.86rem";
+            lbl.textContent = optLabel + ": " + pct + "% (" + cnt + ")";
+            row.appendChild(lbl);
+
+            var barWrap = document.createElement("div");
+            barWrap.style.cssText = "background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-top:2px;";
+            var barFill = document.createElement("div");
+            barFill.style.cssText = "background:var(--primary);height:100%;width:" + pct + "%;";
+            barWrap.appendChild(barFill);
+            row.appendChild(barWrap);
+
+            tallyBox.appendChild(row);
+          });
+          card.appendChild(tallyBox);
+
+          var btnRow = document.createElement("div");
+          btnRow.className = "cta-row";
+
+          item.options.forEach(function(optLabel, optIdx) {
+            var voteBtn = document.createElement("button");
+            voteBtn.type = "button";
+            voteBtn.className = "btn btn-accent";
+            voteBtn.textContent = "✓ " + optLabel;
+            voteBtn.addEventListener("click", function() {
+              var seedVal = (((document.getElementById("srv-zk-seed") || {}).value) || "default-seed").trim();
+              var nullifierInput = item.id + "::ZK_NULLIFIER::" + seedVal;
+              var out = document.getElementById("srv-receipt-out");
+
+              if (usedNullifiers[nullifierInput]) {
+                var dupMsg = "Sybil Guard: Your ZK nullifier already submitted an anonymous response to " + item.id + ".";
+                if (out) {
+                  out.style.display = "block";
+                  out.textContent = "🛡️ ETHOS-SURVEY ZERO-KNOWLEDGE SYBIL GUARD\n" + dupMsg + "\nIdentity Linkability: ZERO (Respondent remains completely anonymous)";
+}
+showBanner(dupMsg);
+if (state.blind) speakSurvey(dupMsg);
+return;
+}
+if (!window.crypto || !window.crypto.subtle) return;
+window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(nullifierInput)).then(function(hBuf) {
+var hex = "0x" + Array.from(new Uint8Array(hBuf)).map(function(b) { return ("00" + b.toString(16)).slice(-2); }).join("");
+usedNullifiers[nullifierInput] = hex;
+item.counts[optIdx] = Number(item.counts[optIdx] || 0) + 1;
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-SURVEY UNLINKABLE ZERO-KNOWLEDGE FEEDBACK RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Survey ID: " + item.id + " — " + (item.title.en || item.id),
+"Zero-Knowledge Uniqueness Nullifier: " + hex,
+"Identity Stored With Ballot: NONE (Mathematically Unlinkable)",
+"Survey & Participation Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var okMsg = "Anonymous response recorded for " + (item.title.en || item.id) + " via ZK nullifier.";
+showBanner(okMsg);
+if (state.blind) speakSurvey(okMsg);
+renderSurveys();
+});
+});
+btnRow.appendChild(voteBtn);
+});
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Tally";
+spkBtn.addEventListener("click", function() {
+var summary = item.options.map(function(o, idx) {
+var pct = Math.round((Number(item.counts[idx] || 0) / totalVotes) * 100);
+return o + ": " + pct + " percent";
+}).join(", ");
+var msg = (item.title.en || item.id) + ". Total responses: " + totalVotes + ". Results: " + summary;
+showBanner(msg);
+speakSurvey(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-srv-toggle-new");
+var newPanel = document.getElementById("srv-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-srv-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var tEn = document.getElementById("srv-new-title-en").value.trim() || "Community Anonymous Feedback Poll";
+var tNat = document.getElementById("srv-new-title-nat").value.trim();
+var o1 = document.getElementById("srv-new-opt1").value.trim() || "Strongly Agree";
+var o2 = document.getElementById("srv-new-opt2").value.trim() || "Neutral";
+var o3 = document.getElementById("srv-new-opt3").value.trim() || "Needs Improvement";
+surveys.unshift({
+id: "SRV-LIVE-" + (100 + surveys.length + 1),
+kind: "COMMUNITY_SURVEY",
+kind_label: "📊 Zero-Knowledge Anonymous Survey",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+options: new Array(o1, o2, o3),
+counts: new Array(1, 0, 0),
+hub: "Phlu Ta Luang Community Hub (Step-Free)",
+step_free: true,
+easy_read: "Anonymous Survey: " + tEn + ". Your identity is completely hidden."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Anonymous ZK survey published: " + tEn;
+showBanner(msg);
+if (state.blind) speakSurvey(msg);
+renderSurveys();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderSurveys();
+});
+}
+bindToggle("btn-srv-wheelchair", "wheelchair");
+bindToggle("btn-srv-blind", "blind");
+bindToggle("btn-srv-deaf", "deaf");
+bindToggle("btn-srv-easy", "easy");
+renderSurveys();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

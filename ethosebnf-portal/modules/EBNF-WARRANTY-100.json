@@ -1,0 +1,95 @@
+{
+  "id": "EBNF-WARRANTY-100",
+  "module_num": 100,
+  "anchor": "0xWARRANTY",
+  "name": "ETHOS-WARRANTY",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 6 - Immutable Digital Purchase Receipt, Anti-Counterfeit Serial Hash & Transferable Warranty",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Immutable digital purchase receipt, anti-counterfeit serial provenance hash, and zero-fee transferable warranty vault across all 160+ world currencies at £0.01 parity. Bans void-upon-resale clauses, transfers remaining warranty coverage atomically to secondary buyers on ETHOS-BAZAAR/AUCTION/MARKET, links to ETHOS-SCAN and ETHOS-REPAIR, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดสมุดรับประกันดิจิทัลถาวร ตรวจสอบเลขเครื่องแท้ และโอนสิทธิ์ประกันให้ผู้ซื้อต่อได้ฟรี 100%",
+    "en": "ETHOS, open the immutable digital purchase receipt, anti-counterfeit serial verifier, and transferable warranty vault.",
+    "pt": "ETHOS, abra o recibo digital imutável, verificador de série antifalsificação e garantia transferível sem taxas.",
+    "es": "ETHOS, abre el recibo digital inmutable, verificador de serie antifalsificación y garantía transferible sin comisiones.",
+    "fr": "ETHOS, ouvre le reçu numérique immuable, vérificateur de série anti-contrefaçon et garantie transférable sans frais.",
+    "de": "ETHOS, öffne den unveränderlichen digitalen Kaufbeleg, Fälschungsschutz-Serienprüfer und übertragbare Garantie."
+  },
+  "frontend_ebnf": "(* Immutable Digital Purchase Receipt, Serial Hash & Transferable Warranty — HIL <= 64 KB *) ETHOS_Warranty_User_Frontend = [ \"WARRANTY_VAULT:Verify_Serial_Origin(0xVERACITY)|Transfer_Ownership_Free|Trigger_Repair_Or_Replacement|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_RECEIPT:Original_Purchase_Value_In_160+_Currencies_At_£0.01_Parity+Remaining_Days\" ] , [ \"LINKS_&_A11Y:ETHOS-SCAN(Barcode)|ETHOS-REPAIR(Schematics)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Anti-Counterfeit Serial Binder & Atomic Secondary-Sale Warranty Transferrer *) ETHOS_Warranty_Core_Backend = GenesisAttributionHeader_WR , SerialProvenanceBinder , TransferableWarrantyRouter ; GenesisAttributionHeader_WR = [ \"MODULE:ETHOS-WARRANTY|ANCHOR:0xWARRANTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-VERACITY+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-REPAIR+ETHOS-DISPUTE|FEE:0.00%\" ] ; SerialProvenanceBinder = [ \"PRODUCT_SERIAL:Serial_Hash+Manufacturer_Anchor+Purchase_Receipt_GBP+Coverage_Months\" ] < \"->\" > [ \"SEAL_RECEIPT:Anchor_To_ETHOS-NOTARY_&_Ban_Void_On_Resale_Clauses\" ] ! ; TransferableWarrantyRouter = [ \"TRANSFER_OR_CLAIM:Warranty_ID+New_Owner_Anchor_OR_Claim_Proof\" ] < \"=>\" > [ \"EXECUTE:Reassign_Remaining_Coverage_At_£0.00_Fee_OR_Trigger_0xREPAIR_&_0xDISPUTE\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the immutable digital purchase receipt, anti-counterfeit serial verifier, and transferable warranty vault.",
+      "steps": [
+        "Inspect your digital purchase receipts, verify authentic manufacturer serial hashes, and check remaining warranty coverage in any world currency.",
+        "Transfer remaining warranty coverage to a new buyer in one tap at £0.00 fee when reselling an item."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, register a new product serial and digital warranty receipt on ETHOS-WARRANTY.",
+      "steps": [
+        "Enter the item name, serial number, original purchase value in any world currency, and warranty duration.",
+        "Bans corporate void-upon-resale restrictions permanently."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional cooperative appliance, solar, or vehicle warranty registry on Arweave.",
+      "steps": [
+        "Links directly with ETHOS-REPAIR (0xREPAIR) for spare parts and ETHOS-DISPUTE (0xDISPUTE) for defective-unit replacement.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify transferability and anti-counterfeit serial invariants on EBNF-WARRANTY-100.",
+      "steps": [
+        "SerialProvenanceBinder blocks any clause that cancels warranty coverage upon peer-to-peer resale.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "warranty_vault",
+    "warranties": [
+      {
+        "id": "WRN-SAT-001",
+        "serial_hash": "0xVERACITY-LIFEPO4-5KWH-8821",
+        "title": { "native": "แบตเตอรี่ลิเธียมโซลาร์ 5kWh (รับประกันเปลี่ยนใหม่ 60 เดือน โอนสิทธิ์ได้)", "en": "5kWh LiFePO4 Wall-Mount Solar Battery Bank (60-Month Transferable Warranty)" },
+        "maker": "Phlu Ta Luang Solar & Energy Co-op",
+        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
+        "purchase_gbp": 450.0,
+        "coverage_status": "ACTIVE • 54 Months Remaining (Transferable)",
+        "hub": "Phlu Ta Luang Solar Service Bay (Step-Free)",
+        "step_free": true,
+        "easy_read": "Solar Battery Warranty: 54 months left. Original price £450 GBP (45,000 $ETHOS). Free to transfer if you sell the battery."
+      },
+      {
+        "id": "WRN-SAT-002",
+        "serial_hash": "0xVERACITY-MPPT40A-4419",
+        "title": { "native": "ชุดควบคุมการชาร์จโซลาร์ MPPT 40A (รับประกัน 24 เดือน)", "en": "40A MPPT Solar Charge Controller With Backlit LCD (24-Month Warranty)" },
+        "maker": "Sattahip Off-Grid Hardware Co-op",
+        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
+        "purchase_gbp": 40.0,
+        "coverage_status": "ACTIVE • 21 Months Remaining (Transferable)",
+        "hub": "Sattahip Pier Tech Desk (Step-Free)",
+        "step_free": true,
+        "easy_read": "Solar Controller Warranty: 21 months left. Original price £40 GBP (4,000 $ETHOS). Instant replacement if faulty."
+      },
+      {
+        "id": "WRN-SAT-003",
+        "serial_hash": "0xVERACITY-TRIKE1500W-9904",
+        "title": { "native": "รถสามล้อไฟฟ้าบรรทุกสินค้า 1.5kW (รับประกันมอเตอร์และแบต 36 เดือน)", "en": "1.5kW Electric Cargo Utility Trike (36-Month Motor & Battery Warranty)" },
+        "maker": "Eastern Seaboard EV Mobility Collective",
+        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
+        "purchase_gbp": 1000.0,
+        "coverage_status": "ACTIVE • 31 Months Remaining (Transferable)",
+        "hub": "Phlu Ta Luang Vehicle Inspection Bay (Step-Free)",
+        "step_free": true,
+        "easy_read": "Electric Cargo Trike Warranty: 31 months left on motor and battery (£1,000 GBP value). Transfers free to next owner."
+      }
+    ]
+  }
+}

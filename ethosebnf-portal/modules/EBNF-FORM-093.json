@@ -1,1 +1,95 @@
-
+{
+  "id": "EBNF-FORM-093",
+  "module_num": 93,
+  "anchor": "0xFORM",
+  "name": "ETHOS-FORM",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 5 - Zero-Tracker Voice & Tap Intake Form Builder With Automatic TASK-26 SHA-256 Deduplication",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Ad-free voice and tap intake form builder with automatic TASK-26 one-way SHA-256 identity deduplication in local browser RAM, zero tracking cookies, optional £0.01-parity registration deposits across all 160+ world currencies, delegation to ETHOS-SURVEY/VOTE/CRM, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบสร้างแบบฟอร์มลงทะเบียนไร้โฆษณาและตัวติดตาม พร้อมเข้ารหัสป้องกันข้อมูลซ้ำ TASK-26 ฟรี",
+    "en": "ETHOS, open the zero-tracker voice and tap intake form builder with automatic TASK-26 SHA-256 deduplication.",
+    "pt": "ETHOS, abra o construtor de formulários sem rastreadores com desduplicação automática SHA-256 TASK-26.",
+    "es": "ETHOS, abre el creador de formularios sin rastreadores con deduplicación automática SHA-256 TASK-26.",
+    "fr": "ETHOS, ouvre le créateur de formulaires sans traceurs avec déduplication automatique SHA-256 TASK-26.",
+    "de": "ETHOS, öffne den trackerfreien Formular-Builder mit automatischer TASK-26-SHA-256-Deduplizierung."
+  },
+  "frontend_ebnf": "(* Zero-Tracker Voice & Tap Intake Form Builder With TASK-26 Deduplication — HIL <= 64 KB *) ETHOS_Form_User_Frontend = [ \"BUILD_OR_SUBMIT_FORM:Custom_Fields+Zero_Tracking_Cookies+Local_RAM_SHA256_TASK26_Hash|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_DEPOSIT:Optional_Refundable_Registration_In_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-SURVEY(Anon)|ETHOS-VOTE(Ballots)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Client-Side TASK-26 SHA-256 Deduplicator & Zero-Tracker Submission Receipt Emitter *) ETHOS_Form_Core_Backend = GenesisAttributionHeader_FM , LocalRamTask26Deduplicator , ZeroTrackerFormSubmissionRouter ; GenesisAttributionHeader_FM = [ \"MODULE:ETHOS-FORM|ANCHOR:0xFORM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-AUTH(TASK-26)+ETHOS-ESCROW+ETHOS-SURVEY+ETHOS-VOTE|FORM_FEE:0.00%\" ] ; LocalRamTask26Deduplicator = [ \"RESPONDENT_KEY_INPUT\" ] < \"->\" > [ \"HASH_IN_RAM:Emit_One_Way_SHA256_Nullifier_&_Discard_Raw_PII\" ] ! ; ZeroTrackerFormSubmissionRouter = [ \"FORM_SUBMISSION:Form_ID+Answers+TASK26_Hash+Optional_Parity_Deposit\" ] < \"=>\" > [ \"RECORD_SUBMISSION:Block_Duplicate_Hashes_&_Emit_Receipt|FEE:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-tracker voice and tap intake form builder with automatic TASK-26 SHA-256 deduplication.",
+      "steps": [
+        "Fill out community intake forms or build a custom form in seconds—zero ad trackers, zero CAPTCHA farms, and 0.00% fee.",
+        "Your identifier is hashed locally in browser RAM via TASK-26 SHA-256 to prevent duplicate entries without exposing raw personal details."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, publish a zero-tracker community registration or stall intake form on ETHOS-FORM.",
+      "steps": [
+        "Click '+ Build New Intake Form', enter the title, prompt question, and optional parity fee in any world currency, and publish immediately.",
+        "Replaces ad-tracked commercial form builders permanently."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a cooperative, school, or clinic intake form portal on Arweave.",
+      "steps": [
+        "Anonymous polls delegate to ETHOS-SURVEY (0xSURVEY) and governance ballots to ETHOS-VOTE (0xVOTE).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify local RAM TASK-26 hashing and zero-tracker invariants on EBNF-FORM-093.",
+      "steps": [
+        "LocalRamTask26Deduplicator computes SHA-256 digests strictly in client RAM and discards raw PII before submission.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "intake_forms",
+    "forms": [
+      {
+        "id": "FRM-SAT-001",
+        "kind": "MARKET_STALL",
+        "kind_label": "🏪 Sovereign Market Stall & Grower Intake",
+        "title": { "native": "แบบฟอร์มลงทะเบียนแผงค้าเกษตรอินทรีย์และช่างฝีมือ ตลาดพลูตาหลวง (ฟรี)", "en": "Phlu Ta Luang Sovereign Market Organic Grower & Artisan Stall Registration" },
+        "prompt_q": "Primary produce/craft category & table/ramp requirements:",
+        "fee_gbp": 0,
+        "submissions_count": 42,
+        "hub": "Phlu Ta Luang Sovereign Market Office (Step-Free)",
+        "step_free": true,
+        "easy_read": "Free Market Stall Form: Sign up for a step-free market table in Phlu Ta Luang. £0.00 fee, zero tracking."
+      },
+      {
+        "id": "FRM-SAT-002",
+        "kind": "SOLAR_WORKSHOP",
+        "kind_label": "☀️ Community Solar & Literacy Workshop Intake",
+        "title": { "native": "ลงทะเบียนอบรมการติดตั้งโซลาร์เซลล์และเขียนสคริปต์ EBNF รุ่นที่ 4", "en": "Cohort #4 Community Solar Microgrid & Open EBNF Literacy Workshop Intake" },
+        "prompt_q": "Preferred session day (Weekday / Weekend) & accessibility support needed:",
+        "fee_gbp": 0,
+        "submissions_count": 67,
+        "hub": "Sattahip Open Literacy & Solar Hub (Step-Free)",
+        "step_free": true,
+        "easy_read": "Free Workshop Form: Join the solar and coding class in Sattahip. £0.00 fee, wheel-chair accessible classroom."
+      },
+      {
+        "id": "FRM-SAT-003",
+        "kind": "TOOL_LIBRARY",
+        "kind_label": "🔧 Tool Library & Equipment Borrowing Pass",
+        "title": { "native": "สมัครบัตรสมาชิกยืมเครื่องมือช่างชุมชนสัตหีบ (มัดจำคืนได้ 100%)", "en": "Sattahip Neighborhood Tool Library & Maker-Space Borrowing Pass" },
+        "prompt_q": "Tools needed & preferred pickup hub:",
+        "fee_gbp": 5.0,
+        "submissions_count": 31,
+        "hub": "Phlu Ta Luang Tool & Repair Commons (Step-Free)",
+        "step_free": true,
+        "easy_read": "Tool Library Pass: Refundable £5 GBP (500 $ETHOS) tool deposit held in escrow. Borrow drills, saws & sewing machines."
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "EBNF-TABLE-126",
+  "module_num": 126,
+  "anchor": "0xTABLE",
+  "name": "ETHOS-TABLE",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Community Dining, Farm-to-Table & Direct Kitchen Ordering",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission community dining, home-cooked farm table reservation, and direct local kitchen ordering engine across all 160+ world currencies at £0.01 parity. Eliminates 25%-35% food-app commissions with 100% direct kitchen payout, supports 105% ETHOS-VOUCHER subsistence credits, delegates couriers to ETHOS-PARCEL, and includes full dietary and sensory/mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบจองโต๊ะอาหารชุมชนและสั่งอาหารตรงจากครัวท้องถิ่น ไร้ค่าคอมมิชชัน 100% และรองรับคูปองอาหาร 105%",
+    "en": "ETHOS, open the zero-commission community dining, farm-to-table reservation, and direct kitchen ordering engine.",
+    "pt": "ETHOS, abra o sistema sem comissões de reservas de mesas comunitárias e pedidos diretos da cozinha local.",
+    "es": "ETHOS, abre el sistema sin comisiones de reservas de mesas comunitarias y pedidos directos a cocinas locales.",
+    "fr": "ETHOS, ouvre le système sans commission de réservation de tables communautaires et commande directe en cuisine.",
+    "de": "ETHOS, öffne das provisionsfreie Gemeinschaftstisch-Reservierungs- und Direktküchen-Bestellsystem."
+  },
+  "frontend_ebnf": "(* Zero-Commission Community Dining & Direct Kitchen Ordering — HIL <= 64 KB *) ETHOS_Table_User_Frontend = [ \"DINE_OR_ORDER:Reserve_Step_Free_Table|Direct_Kitchen_Pickup|Neighbor_Courier(0xPARCEL)|APP_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_&_VOUCHER:100%_Direct_Kitchen_Payout_In_160+_Currencies+105%_ETHOS-VOUCHER_Food_Credit\" ] , [ \"A11Y_&_DIETARY:Halal|Plant_Based|Allergen_Tags|Step_Free_Table(♿)|Speak_Menu(👁️)|Visual_Banner(👂)|Easy_Read(🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Kitchen Settlement & 105% Food Voucher Redemption Router *) ETHOS_Table_Core_Backend = GenesisAttributionHeader_TB , DirectKitchenSettlementRouter , DietaryAndAccessibilityFilter ; GenesisAttributionHeader_TB = [ \"MODULE:ETHOS-TABLE|ANCHOR:0xTABLE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-VOUCHER(105%)+ETHOS-PARCEL+ETHOS-HARVEST|COMMISSION:0.00%\" ] ; DirectKitchenSettlementRouter = [ \"MEAL_ORDER_OR_TABLE:Kitchen_Anchor+Diners_Count+Parity_GBP+Voucher_Flag\" ] < \"->\" > [ \"DISBURSE_100%:Send_100%_Meal_Value_To_Cook_Anchor_&_100%_Courier_To_0xPARCEL|Platform_Cut:£0.00\" ] ! ; DietaryAndAccessibilityFilter = [ \"DIETARY_&_MOBILITY_PREFS\" ] < \"=>\" > [ \"FILTER_KITCHENS:Surface_Verified_Step_Free_&_Allergen_Safe_Tables\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission community dining, farm-to-table reservation, and direct kitchen ordering engine.",
+      "steps": [
+        "Choose a neighborhood farm kitchen, coastal seafood grill, or community lunch table, set your diner count in any world currency, and book or order directly.",
+        "100% of every meal payment goes straight to the kitchen with 0.00% app commission—and 105% food vouchers give the cook a +5% bonus."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, list a home kitchen, farm table, or community cafe on ETHOS-TABLE.",
+      "steps": [
+        "Click '+ List Kitchen / Community Table', enter your menu highlight, allergen/dietary tags, step-free seating details, and per-person parity price.",
+        "Zero tablet rental fees and zero 30% delivery app skims."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a village soup kitchen, school canteen, or farm-to-table cooperative on Arweave.",
+      "steps": [
+        "Pairs directly with ETHOS-VOUCHER (0xVOUCHER) for 105% subsistence meals and ETHOS-PARCEL (0xPARCEL) for local delivery.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% kitchen payout and zero-commission invariants on EBNF-TABLE-126.",
+      "steps": [
+        "DirectKitchenSettlementRouter blocks any percentage commission on food orders or table reservations.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "community_dining",
+    "tables": [
+      {
+        "id": "TBL-SAT-001",
+        "kind": "FARM_TABLE",
+        "kind_label": "🌿 Organic Orchard Farm-to-Table Kitchen",
+        "title": { "native": "ครัวสวนเกษตรอินทรีย์พลูตาหลวง: ชุดอาหารกลางวันผักสดและแกงสมุนไพร (ทางลาดรถเข็น)", "en": "Phlu Ta Luang Organic Orchard Farm Table: Fresh Herb Curry & Garden Harvest Set" },
+        "cook": "Auntie Malee & Phlu Ta Luang Growers Kitchen",
+        "dietary_info": "Plant-Based & Gluten-Free Options • Nut-Free • Accepts 105% ETHOS-VOUCHER",
+        "hub": "Phlu Ta Luang Orchard Pavilion (Step-Free Table & Accessible Restroom)",
+        "meal_gbp": 2.5,
+        "step_free": true,
+        "easy_read": "Orchard Farm Lunch: £2.50 GBP (250 $ETHOS) per person. Fresh garden food, nut-free, flat wheelchair access, 0% app fee."
+      },
+      {
+        "id": "TBL-SAT-002",
+        "kind": "COASTAL_GRILL",
+        "kind_label": "🐟 Sattahip Fisherfolk Direct Seafood & Halal Kitchen",
+        "title": { "native": "ครัวชาวประมงพื้นบ้านสัตหีบ: ปลาย่างสมุนไพรสดจากเรือประมงเช้านี้ (ฮาลาล 100%)", "en": "Sattahip Small-Boat Fisherfolk Grill: Morning-Catch Lemongrass Snapper (100% Halal)" },
+        "cook": "Sattahip Artisanal Fisherfolk Collective",
+        "dietary_info": "100% Halal • Dairy-Free • High-Protein • Accepts 105% ETHOS-VOUCHER",
+        "hub": "Sattahip Pier Waterfront Terrace (Step-Free Ground Seating)",
+        "meal_gbp": 4.0,
+        "step_free": true,
+        "easy_read": "Fisherfolk Grilled Fish Meal: £4.00 GBP (400 $ETHOS) per person. Halal, caught this morning, flat wheelchair terrace."
+      },
+      {
+        "id": "TBL-SAT-003",
+        "kind": "COMMUNITY_CANTEEN",
+        "kind_label": "🍲 Neighborhood Cooperative Lunch & Elder Canteen",
+        "title": { "native": "โรงครัวชุมชนพลูตาหลวง: ข้าวกล้องออร์แกนิกและต้มจืดเต้าหู้ผักรวม (ราคาประหยัด)", "en": "Phlu Ta Luang Community Canteen: Organic Brown Rice & Tofu Vegetable Broth Bowl" },
+        "cook": "Phlu Ta Luang Community Care & Kitchen Co-op",
+        "dietary_info": "Vegetarian • Low-Sodium Elder Friendly • Accepts 105% ETHOS-VOUCHER",
+        "hub": "Phlu Ta Luang Community Hub (Step-Free + Quiet Seating)",
+        "meal_gbp": 1.2,
+        "step_free": true,
+        "easy_read": "Community Lunch Bowl: £1.20 GBP (120 $ETHOS) per person. Gentle, healthy vegetarian meal with quiet flat seating."
+      }
+    ]
+  }
+}

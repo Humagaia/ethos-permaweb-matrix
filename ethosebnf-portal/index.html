@@ -121,13 +121,8 @@
         <a href="#/legal">Legal &amp; Compliance</a>
         <a href="#/privacy-and-safety">Privacy &amp; Safety</a>
         Contact
-ETHOS Depot Portal ↗
-
-
-ETHOS Depot Portal ↗
-
-
-ETHOS-EBNF-PORTAL-2026 (v1.0.0-PILOT) • Primitive Syntax Standard v1.0.0 ([...] <...> ! ^ v) • Bounded 64 KB Non-Recursive Stack • Section 4.7 Creator Attribution • Production Cutover: ethosebnf.com & ethosdepot.com.
+      <a href="https://ethosdepot.com" target="_blank" rel="noopener">ETHOS Depot Portal ↗</a><br>
+      ETHOS-EBNF-PORTAL-2026 (v1.0.0-PILOT) • Primitive Syntax Standard v1.0.0 ([...] &lt;...&gt; ! ^ v) • Bounded 64 KB Non-Recursive Stack • Section 4.7 Creator Attribution • Production Cutover: ethosebnf.com &amp; ethosdepot.com.
     </div>
   </footer>
 
@@ -426,33 +421,34 @@ ui_schema: { app_type: "ecommerce_storefront", store_name: { en: tags["Module-Na
 .catch(function() { return []; });
 }
 function loadExternalModule(scriptId, callback) {
-var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
-if (!s) {
-callback(null);
-return;
-}
-if (s.frontend_ebnf || s.backend_ebnf || MODULE_CACHE[scriptId]) {
-callback(s);
-return;
-}
-var fileUrl = s.module_file || ("./modules/" + encodeURIComponent(s.id) + ".json");
-fetch(fileUrl, { cache: "no-store" })
-.then(function(r) {
-if (!r.ok) throw new Error("HTTP " + r.status);
-return r.text();
-})
-.then(function(txt) {
-var payload = JSON.parse(txt.replace(/^\uFEFF/, "").trim());
-Object.assign(s, payload);
-s._module_loaded = true;
-s._module_missing = false;
-MODULE_CACHE[scriptId] = true;
-callback(s);
-})
-.catch(function() {
-s._module_missing = true;
-callback(s);
-});
+  var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
+  if (!s) {
+    callback(null);
+    return;
+  }
+  if ((s.frontend_ebnf || s.backend_ebnf) && MODULE_CACHE[scriptId]) {
+    callback(s);
+    return;
+  }
+  var fileUrl = s.module_file || ("./modules/" + encodeURIComponent(s.id) + ".json");
+  fetch(fileUrl, { cache: "no-store" })
+    .then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " on " + fileUrl);
+      return r.text();
+    })
+    .then(function(txt) {
+      var payload = JSON.parse(txt.replace(/^\uFEFF/, "").trim());
+      Object.assign(s, payload);
+      s._module_loaded = true;
+      s._module_missing = false;
+      MODULE_CACHE[scriptId] = true;
+      callback(s);
+    })
+    .catch(function(err) {
+      console.warn("ETHOS Module Loader:", scriptId, err && err.message ? err.message : err);
+      s._module_missing = true;
+      callback(s);
+    });
 }
 function loadAllRegistries() {
 fetch("./ethosebnf_scripts_registry.json", { cache: "no-store" })

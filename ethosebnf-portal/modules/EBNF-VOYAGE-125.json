@@ -1,1 +1,92 @@
-
+{
+  "id": "EBNF-VOYAGE-125",
+  "module_num": 125,
+  "anchor": "0xVOYAGE",
+  "name": "ETHOS-VOYAGE",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Direct Flights, Rail, Lodging & Multi-Leg Itinerary Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission direct flights, intercity rail, coastal ferry, and eco-lodging booking engine across all 160+ world currencies at £0.01 parity. Eliminates 15%-25% OTA middleman commissions with 100% carrier/host payout, supports multi-leg itinerary bundling, delegates local buses to ETHOS-TRANSIT and dining to ETHOS-TABLE, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบจองตั๋วเครื่องบิน รถไฟ และที่พักตรงกับผู้ให้บริการ ไร้ค่าคอมมิชชัน OTA 100%",
+    "en": "ETHOS, open the zero-commission direct flights, rail, lodging, and multi-leg itinerary engine.",
+    "pt": "ETHOS, abra o motor de reservas diretas de voos, trens, hospedagem e itinerários sem comissão OTA.",
+    "es": "ETHOS, abre el motor de reservas directas de vuelos, trenes, alojamiento e itinerarios sin comisión OTA.",
+    "fr": "ETHOS, ouvre le moteur de réservation directe de vols, trains, hébergements et itinéraires sans commission OTA.",
+    "de": "ETHOS, öffne die provisionsfreie Direktbuchungs-Engine für Flüge, Bahn, Unterkünfte und Mehrstrecken-Reisepläne."
+  },
+  "frontend_ebnf": "(* Zero-Commission Direct Flights, Rail, Lodging & Multi-Leg Itinerary Engine — HIL <= 64 KB *) ETHOS_Voyage_User_Frontend = [ \"SEARCH_OR_BUNDLE:Direct_Flight|Intercity_Rail|Coastal_Eco_Lodge|Multi_Leg_Itinerary|OTA_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_SETTLEMENT:100%_Direct_Carrier_Or_Host_Payout_In_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-TRANSIT(Local_Bus)|ETHOS-MAP(Vector_Nav)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-OTA Direct Carrier/Host Settlement & Cryptographic Itinerary Pass Emitter *) ETHOS_Voyage_Core_Backend = GenesisAttributionHeader_VY , DirectCarrierAndHostSettler , MultiLegItineraryPassEmitter ; GenesisAttributionHeader_VY = [ \"MODULE:ETHOS-VOYAGE|ANCHOR:0xVOYAGE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-TICKET+ETHOS-ESCROW+ETHOS-TRANSIT+ETHOS-MAP|OTA_COMMISSION:0.00%\" ] ; DirectCarrierAndHostSettler = [ \"BOOKING_INPUT:Leg_ID+Travelers_Or_Nights+Parity_GBP\" ] < \"->\" > [ \"ROUTE_100%:Direct_To_Airline_Rail_Or_Family_Host_Anchor|Platform_Cut:£0.00\" ] ! ; MultiLegItineraryPassEmitter = [ \"CONFIRMED_ITINERARY\" ] < \"=>\" > [ \"EMIT_PASS:Unified_ETHOS-SCAN_Boarding_&_CheckIn_QR_With_Accessibility_Tags\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission direct flights, rail, lodging, and multi-leg itinerary engine.",
+      "steps": [
+        "Filter direct flights from U-Tapao (UTP), Eastern Line trains from Ban Phlu Ta Luang, or step-free family eco-lodges, or add legs to a unified multi-leg itinerary.",
+        "100% of your fare goes directly to the carrier or host across all 160+ world currencies with 0.00% OTA commission."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, list a direct carrier route or step-free homestay on ETHOS-VOYAGE.",
+      "steps": [
+        "Click '+ Add Direct Carrier / Host Listing', enter route or lodging details, step-free accessibility notes, and parity rate.",
+        "Eliminates 15%–25% OTA booking markups permanently."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional tourism cooperative or island ferry & homestay booking portal on Arweave.",
+      "steps": [
+        "Local transit connections delegate cleanly to ETHOS-TRANSIT (0xTRANSIT) and community dining to ETHOS-TABLE (0xTABLE).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 0.00% OTA commission and 100% carrier/host payout invariants on EBNF-VOYAGE-125.",
+      "steps": [
+        "DirectCarrierAndHostSettler enforces zero middleman markup and routes 100% of parity settlement directly to the provider.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "direct_voyage",
+    "legs": [
+      {
+        "id": "VYG-SAT-001",
+        "mode": "FLIGHT",
+        "mode_label": "✈️ Direct Regional Flight (0% OTA Markup)",
+        "title": { "native": "เที่ยวบินตรง อู่ตะเภา (UTP) -> เชียงใหม่ (CNX) พร้อมบริการรถเข็นขึ้นเครื่องฟรี", "en": "Direct Flight: U-Tapao Rayong-Pattaya (UTP) -> Chiang Mai (CNX) + Level Jetbridge" },
+        "provider": "Siam Regional Air Direct Desk",
+        "schedule_info": "Daily 10:15 UTP -> 11:40 CNX • Includes 20kg Bag & Free Mobility Aid Hold",
+        "base_gbp": 48.0,
+        "step_free": true,
+        "easy_read": "Direct Flight U-Tapao to Chiang Mai: £48.00 GBP (4,800 $ETHOS). Includes 20kg bag and free wheelchair boarding."
+      },
+      {
+        "id": "VYG-SAT-002",
+        "mode": "RAIL",
+        "mode_label": "🚆 Eastern Line Scenic & Express Rail",
+        "title": { "native": "รถไฟสายตะวันออก บ้านพลูตาหลวง -> กรุงเทพฯ (หัวลำโพง) ตู้โดยสารทางลาดรถเข็น", "en": "Eastern Line Rail: Ban Phlu Ta Luang Station -> Bangkok Hua Lamphong (Accessible Coach)" },
+        "provider": "Eastern Seaboard Community Rail Ticketing",
+        "schedule_info": "06:45 Ban Phlu Ta Luang -> 10:55 Bangkok • Wide-Door Wheelchair Bay",
+        "base_gbp": 4.0,
+        "step_free": true,
+        "easy_read": "Train from Ban Phlu Ta Luang to Bangkok: £4.00 GBP (400 $ETHOS). Wide doors and wheelchair space."
+      },
+      {
+        "id": "VYG-SAT-003",
+        "mode": "LODGING",
+        "mode_label": "🏡 Direct Family Eco-Lodge & Orchard Stay",
+        "title": { "native": "บ้านพักสวนเกษตรอินทรีย์บางเสร่ (ห้องพักชั้นเดียวทางลาดรถเข็น 100% • อาหารเช้าออร์แกนิก)", "en": "Bang Saray Organic Orchard Ground-Floor Eco-Villa (100% Step-Free + Farm Breakfast)" },
+        "provider": "Baan Suan Bang Saray Family Hosts (Direct)",
+        "schedule_info": "Per Night • Zero-Step Roll-In Shower, Solar AC & Orchard Breakfast Included",
+        "base_gbp": 25.0,
+        "step_free": true,
+        "easy_read": "Bang Saray Eco-Villa: £25.00 GBP (2,500 $ETHOS) per night. Ground floor, roll-in shower, breakfast included, zero OTA fees."
+      }
+    ]
+  }
+}

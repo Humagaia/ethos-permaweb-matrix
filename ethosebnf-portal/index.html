@@ -787,6 +787,9 @@ return [
       if (ui.app_type === "direct_voyage") {
         return renderDirectVoyageApp(s);
       }
+      if (ui.app_type === "community_dining") {
+        return renderCommunityDiningApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1061,6 +1064,10 @@ return [
       }
       if (ui.app_type === "direct_voyage") {
         initDirectVoyageApp(s);
+        return;
+      }
+      if (ui.app_type === "community_dining") {
+        initCommunityDiningApp(s);
         return;
       }
       var items = ui.items || [];
@@ -8803,16 +8810,278 @@ b.classList.toggle("active", state[key]);
 renderLegs();
 });
 }
-bindToggle("btn-vyg-wheelchair", "wheelchair");
-bindToggle("btn-vyg-blind", "blind");
-bindToggle("btn-vyg-deaf", "deaf");
-bindToggle("btn-vyg-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderLegs);
-var unitsIn = document.getElementById("vyg-units-input");
-if (unitsIn) unitsIn.addEventListener("input", renderLegs);
-var modeSel = document.getElementById("vyg-mode-filter");
-if (modeSel) modeSel.addEventListener("change", renderLegs);
-renderLegs();
+      bindToggle("btn-vyg-wheelchair", "wheelchair");
+      bindToggle("btn-vyg-blind", "blind");
+      bindToggle("btn-vyg-deaf", "deaf");
+      bindToggle("btn-vyg-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderLegs);
+      var unitsIn = document.getElementById("vyg-units-input");
+      if (unitsIn) unitsIn.addEventListener("input", renderLegs);
+      var modeSel = document.getElementById("vyg-mode-filter");
+      if (modeSel) modeSel.addEventListener("change", renderLegs);
+
+      renderLegs();
+    }
+
+    function renderCommunityDiningApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="tbl-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-VOUCHER-036" class="btn-small">🎟 105% Food Vouchers</a>');
+      h.push('<a href="#/script/EBNF-PARCEL-129" class="btn-small">🛵 ETHOS-PARCEL Courier</a>');
+      h.push('<span class="badge-num" style="margin:0;">🍲 ETHOS-TABLE • 0.00% App Commission • 100% Kitchen Payout</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-tbl-toggle-new">+ List Kitchen / Community Table</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#b45309 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">🍲 Zero-Commission Community Dining &amp; Direct Kitchen Ordering</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Book step-free farm tables or order direct from neighborhood kitchens across all 160+ world currencies—<strong>0.00% delivery/booking app commission</strong>, <strong>100% direct cook payout</strong>, and full <strong>105% ETHOS-VOUCHER</strong> food support.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-tbl-wheelchair">♿ Step-Free Tables &amp; Restrooms Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-tbl-blind">👁️ Blind: High-Contrast + Speak Menu</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-tbl-deaf">👂 Deaf: Visual Table &amp; Order Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-tbl-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="tbl-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="tbl-display-ccy"><strong>Dining Currency (All 160+ Currencies):</strong></label><select id="tbl-display-ccy" class="form-select" style="margin:0.3rem 0 0;"></select></div>');
+      h.push('<div><label for="tbl-diners-input"><strong>Diners / Meal Portions:</strong></label><input type="number" id="tbl-diners-input" class="form-input" style="margin:0.3rem 0 0;" value="2" min="1" max="30" /></div>');
+      h.push('<div><label for="tbl-voucher-mode"><strong>Payment Method:</strong></label><select id="tbl-voucher-mode" class="form-select" style="margin:0.3rem 0 0;"><option value="DIRECT" selected>Direct $ETHOS / Parity Cash (100% Cook)</option><option value="VOUCHER_105">🎟 105% Food Voucher (+5% Cook Bonus)</option></select></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="tbl-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ List Home Kitchen, Farm Table or Community Canteen (£0.00 App Cut)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Meal / Table Title (English):</strong></label><input type="text" id="tbl-new-title-en" class="form-input" placeholder="e.g. Bang Saray Garden Herb Noodle & Fruit Set" /></div>');
+      h.push('<div><label><strong>Meal / Table Title (Native):</strong></label><input type="text" id="tbl-new-title-nat" class="form-input" placeholder="e.g. ชุดก๋วยเตี๋ยวสมุนไพรและผลไม้สวนบางเสร่" /></div>');
+      h.push('<div><label><strong>Kitchen / Cook Name:</strong></label><input type="text" id="tbl-new-cook" class="form-input" value="Phlu Ta Luang Neighborhood Kitchen" /></div>');
+      h.push('<div><label><strong>Allergen &amp; Dietary Tags:</strong></label><input type="text" id="tbl-new-diet" class="form-input" value="Halal & Plant-Based Options • Nut-Free • 105% Voucher Ready" /></div>');
+      h.push('<div><label><strong>Price Per Person (in selected currency):</strong></label><input type="text" inputmode="decimal" id="tbl-new-amt" class="form-input" value="110" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-tbl-create">🍲 Publish Direct Kitchen Table</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="tbl-cards-grid" class="grid"></div>');
+      h.push('<pre id="tbl-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initCommunityDiningApp(s) {
+      var ui = s.ui_schema || {};
+      var gbpTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+        ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+        GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+        HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+        JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+        KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+        LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+        MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+        MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+        PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+        RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+        SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+        SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+        TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+        VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+        YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+      };
+      var ccyNames = null;
+      try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+
+      var ccySel = document.getElementById("tbl-display-ccy");
+      if (ccySel) {
+        var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "THB";
+        ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+          var nm = (ccyNames && ccyNames.of(code)) || code;
+          var sel = code === defaultCcy ? " selected" : "";
+          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '</option>';
+        }).join("");
+      }
+
+      var tables = (ui.tables || []).map(function(t) { return Object.assign({}, t); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakDining(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("tbl-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 COMMUNITY DINING & KITCHEN ORDER NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderTables() {
+        var rootEl = document.getElementById("tbl-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var activeCcy = (ccySel && ccySel.value) || "THB";
+        var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+        var diners = Math.max(1, Number((document.getElementById("tbl-diners-input") || {}).value || 1));
+        var vMode = (document.getElementById("tbl-voucher-mode") || {}).value || "DIRECT";
+        var shown = tables.filter(function(t) {
+if (state.wheelchair && !t.step_free) return false;
+return true;
+});
+var box = document.getElementById("tbl-cards-grid");
+if (!box) return;
+box.innerHTML = "";
+shown.forEach(function(t) {
+var gbpMeal = Number(t.meal_gbp || 0);
+var localUnit = Math.round(gbpMeal * gbpMult * 100) / 100;
+var localTot = Math.round(gbpMeal * diners * gbpMult * 100) / 100;
+var ethosTot = Math.round(gbpMeal * diners * 100);
+var cookEthos = vMode === "VOUCHER_105" ? Math.round(ethosTot * 1.05) : ethosTot;
+var card = document.createElement("div");
+card.className = "script-card";
+var badge = document.createElement("div");
+badge.className = "badge-num";
+badge.textContent = (t.kind_label || "") + " • 0.00% App Cut";
+card.appendChild(badge);
+var titleEl = document.createElement("h3");
+titleEl.innerHTML = biText(t.title, true);
+card.appendChild(titleEl);
+var metaEl = document.createElement("p");
+metaEl.style.cssText = "font-size:0.85rem;color:var(--muted);margin:0.2rem 0;";
+metaEl.textContent = "Kitchen: " + t.cook + " | " + t.dietary_info + " | 📍 " + t.hub + (t.step_free ? " • ♿ Step-Free" : "");
+card.appendChild(metaEl);
+if (state.easy && t.easy_read) {
+var easyEl = document.createElement("p");
+easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+easyEl.textContent = t.easy_read;
+card.appendChild(easyEl);
+}
+var hiBox = document.createElement("div");
+hiBox.className = "highlight-box";
+hiBox.style.margin = "0.5rem 0";
+hiBox.textContent = "Per Person: " + localUnit.toLocaleString() + " " + activeCcy + " | Total (" + diners + "x): " + localTot.toLocaleString() + " " + activeCcy + " (Kitchen Receives: " + cookEthos.toLocaleString() + " $ETHOS)";
+card.appendChild(hiBox);
+var btnRow = document.createElement("div");
+btnRow.className = "cta-row";
+var bookBtn = document.createElement("button");
+bookBtn.type = "button";
+bookBtn.className = "btn btn-accent";
+bookBtn.textContent = "🍲 Reserve Table / Order Direct (" + diners + "x)";
+bookBtn.addEventListener("click", function() {
+var out = document.getElementById("tbl-receipt-out");
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-TABLE ZERO-COMMISSION DINING & KITCHEN RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Kitchen / Table: " + t.id + " — " + (t.title.en || t.id),
+"Location & Accessibility: " + t.hub,
+"Portions / Seats: " + diners + " Diner(s)",
+"Guest Paid: " + localTot.toLocaleString() + " " + activeCcy + " (" + ethosTot.toLocaleString() + " $ETHOS)",
+"100% Direct Cook Payout: " + cookEthos.toLocaleString() + " $ETHOS -> " + t.cook + (vMode === "VOUCHER_105" ? " (Includes +5% Subsistence Uplift Bonus)" : ""),
+"Delivery / Booking App Commission: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = "Direct dining reservation confirmed for " + diners + " at " + t.cook + " with zero app commission.";
+showBanner(msg);
+if (state.blind) speakDining(msg);
+});
+btnRow.appendChild(bookBtn);
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Menu";
+spkBtn.addEventListener("click", function() {
+var msg = (t.title.en || t.id) + ". Dietary info: " + t.dietary_info + ". Price " + localUnit + " " + activeCcy + " per person with zero app fees.";
+showBanner(msg);
+speakDining(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-tbl-toggle-new");
+var newPanel = document.getElementById("tbl-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-tbl-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var tEn = document.getElementById("tbl-new-title-en").value.trim() || "Neighborhood Farm Kitchen Meal";
+var tNat = document.getElementById("tbl-new-title-nat").value.trim();
+var cookTxt = document.getElementById("tbl-new-cook").value.trim() || "Local Family Kitchen";
+var dietTxt = document.getElementById("tbl-new-diet").value.trim() || "Halal & Plant-Based Options";
+var activeCcy = (ccySel && ccySel.value) || "THB";
+var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+var rawLocal = parseLocaleNumber(document.getElementById("tbl-new-amt").value) || 110;
+var gbpEq = rawLocal / gbpMult;
+tables.unshift({
+id: "TBL-LIVE-" + (100 + tables.length + 1),
+kind: "COMMUNITY_KITCHEN",
+kind_label: "🍲 Zero-Commission Direct Kitchen",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+cook: cookTxt,
+dietary_info: dietTxt,
+hub: "Phlu Ta Luang Community Hub (Step-Free)",
+meal_gbp: gbpEq,
+step_free: true,
+easy_read: "New Kitchen Table: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + "). 100% goes to the cook."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Direct zero-commission kitchen table published: " + tEn;
+showBanner(msg);
+if (state.blind) speakDining(msg);
+renderTables();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderTables();
+});
+}
+bindToggle("btn-tbl-wheelchair", "wheelchair");
+bindToggle("btn-tbl-blind", "blind");
+bindToggle("btn-tbl-deaf", "deaf");
+bindToggle("btn-tbl-easy", "easy");
+if (ccySel) ccySel.addEventListener("change", renderTables);
+var dinersIn = document.getElementById("tbl-diners-input");
+if (dinersIn) dinersIn.addEventListener("input", renderTables);
+var vModeSel = document.getElementById("tbl-voucher-mode");
+if (vModeSel) vModeSel.addEventListener("change", renderTables);
+renderTables();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

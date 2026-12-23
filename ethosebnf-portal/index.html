@@ -677,7 +677,7 @@ return [
 ''
 ].join("");
 }
-      var ui = s.ui_schema;
+      var ui = s.ui_schema || {};
       if (ui.app_type === "universal_search") {
         return renderUniversalSearchApp(s);
       }

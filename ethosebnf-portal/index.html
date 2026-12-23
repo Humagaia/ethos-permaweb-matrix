@@ -921,7 +921,7 @@ return [
     function initLiveApp(scriptId) {
       var s = ALL_SCRIPTS.find(function(item) { return item.id === scriptId; });
       if (!s || !s.ui_schema) return;
-      var ui = s.ui_schema;
+      var ui = s.ui_schema || {};
       if (ui.app_type === "universal_search") {
         initUniversalSearchApp(s);
         return;

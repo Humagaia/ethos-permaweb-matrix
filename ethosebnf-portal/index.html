@@ -6675,34 +6675,7 @@ javascript
           return true;
         });
 
-        var box = document.getElementById("sgn-envelopes-grid");
-        if (!box) return;
-        box.innerHTML = shown.map(function(e) {
-          var realIdx = envelopes.indexOf(e);
-          var gbpVal = Number(e.amount_gbp || 0);
-          var localVal = Math.round(gbpVal * gbpMult * 100) / 100;
-          var ethosVal = Math.round(gbpVal * 100);
-          var isComplete = Number(e.signed_count || 0) >= Number(e.required_count || 2);
-
-          var lines = new Array();
-          lines.push('<div class="script-card"' + (isComplete ? ' style="border:2px solid var(--primary);"' : '') + '>');
-          lines.push('' + escapeHtml(e.kind_label) + ' • ' + e.signed_count + '/' + e.required_count + ' Signed');
-lines.push('' + biText(e.title, true) + '');
-lines.push('Status: ' + escapeHtml(e.signers_status) + ' | 📍 ' + escapeHtml(e.hub) + (e.step_free ? ' • ♿ Step-Free' : '') + '');
-if (state.easy && e.easy_read) {
-lines.push('' + escapeHtml(e.easy_read) + '');
-} else {
-lines.push('Plain-Language Terms: ' + escapeHtml(e.summary_plain) + '');
-}
-lines.push('Linked Escrow (' + escapeHtml(e.escrow_ref) + '): ' + localVal.toLocaleString() + ' ' + escapeHtml(activeCcy) + ' (' + ethosVal.toLocaleString() + ' $ETHOS) • Envelope Fee: £0.00');
-lines.push('');
-if (!isComplete) {
-lines.push('✍️ Co-Sign With Hardware Enclave');
-}
-lines.push('🔊 Speak Terms');
-lines.push('');
-return lines.join("");
-}).join("");
+var realIdx = envelopes.indexOf
 box.querySelectorAll("[data-sgn-speak]").forEach(function(btn) {
 btn.addEventListener("click", function() {
 var e = envelopes[Number(btn.getAttribute("data-sgn-speak"))];

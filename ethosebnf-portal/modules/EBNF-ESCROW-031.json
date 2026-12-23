@@ -4,13 +4,13 @@
   "anchor": "0xESCROW",
   "name": "ETHOS-ESCROW",
   "category_id": "CAT-G",
-  "dependency_tier": "Tier 2 - Conditional Holding",
+  "dependency_tier": "Tier 2 - Self-Executing Non-Custodial Conditional Holding Container",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
   "latest_version": "1.1.0",
   "primary_language": "th",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Self-executing non-custodial escrow holding container bound to QR handover scans, multi-stage milestones, dual enclave signatures, or auto-refund time-locks with 0.00% escrow fees.",
+  "summary": "Self-executing non-custodial escrow holding container bound to QR handover scans, multi-stage milestones, dual enclave signatures, or auto-refund time-locks with 0.00% escrow fees across all 160+ world currencies.",
   "native_language_triggers": {
     "th": "ETHOS เปิดตู้พักเงิน Escrow ไร้ค่าธรรมเนียม",
     "en": "ETHOS, open the zero-fee non-custodial escrow container."
@@ -52,18 +52,6 @@
         "hub": "Phlu Ta Luang Community Center (Step-Free)",
         "step_free": true,
         "easy_read": "Milestone Escrow: £600 GBP total (50% paid for materials, £300 GBP held until finished ramp passes inspection)."
-      },
-      {
-        "id": "ESC-SAT-003",
-        "catalyst": "TIMELOCK_INSPECTION",
-        "catalyst_label": "48h Inspection Window Auto-Release",
-        "title": { "native": "จัดส่งล็อตน้ำผึ้งป่าออร์แกนิก 20 กก.", "en": "20 kg Organic Wildflower Honey Bulk Lot (48h Inspection Auto-Release)" },
-        "parties": "Buyer: Bang Saray Cafe -> Producer: Chon Buri Apiary",
-        "amount_gbp": 100.0,
-        "status": "IN_INSPECTION_WINDOW",
-        "hub": "Bang Saray Coastal Road (Step-Free Drop)",
-        "step_free": true,
-        "easy_read": "Inspection Escrow: £100 GBP (10,000 $ETHOS). Releases automatically after 48 hours."
       }
     ]
   }

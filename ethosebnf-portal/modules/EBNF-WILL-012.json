@@ -1,1 +1,83 @@
-
+{
+  "id": "EBNF-WILL-012",
+  "module_num": 12,
+  "anchor": "0xWILL",
+  "name": "ETHOS-WILL",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 1 - Automated Cryptographic Inheritance, Inactivity Switch & Creator Royalty Succession Vault",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Automated cryptographic inheritance, enclave heartbeat inactivity switch (ETHOS-CHRONOS), and perpetual Section 4.7 creator royalty succession vault across all 160+ world currencies at £0.01 parity. Eliminates probate delays and estate percentage skims with 0.00% ETHOS fee, enforces dual-guardian anti-premature-trigger guards, delegates land deeds to ETHOS-HABITAT, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดตู้พินัยกรรมดิจิทัลและระบบส่งต่อค่าลิขสิทธิ์อัตโนมัติตามกำหนดเวลาโดยไม่มีค่าธรรมเนียม",
+    "en": "ETHOS, open the automated cryptographic inheritance, inactivity switch, and creator royalty succession vault.",
+    "pt": "ETHOS, abra o cofre automatizado de herança criptográfica, interruptor de inatividade e sucessão de royalties.",
+    "es": "ETHOS, abre la bóveda automatizada de herencia criptográfica, interruptor de inactividad y sucesión de regalías.",
+    "fr": "ETHOS, ouvre le coffre automatisé d'héritage cryptographique, interrupteur d'inactivité et succession de redevances.",
+    "de": "ETHOS, öffne den automatisierten kryptografischen Erb-, Inaktivitätsschalter- und Lizenzgebühren-Nachfolgetresor."
+  },
+  "frontend_ebnf": "(* Automated Cryptographic Inheritance, Inactivity Switch & Royalty Succession — HIL <= 64 KB *) ETHOS_Will_User_Frontend = [ \"SUCCESSION_VAULT:Heir_Anchors_&_100%_Split|Inactivity_Window(180d|365d|730d)|One_Tap_Heartbeat_Reset|FEE:0.00%\" ] < \"<-\" > [ \"ROYALTY_&_PARITY:Section_4.7_Creator_Royalty_Succession+All_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-NOTARY(Seal)|ETHOS-SIGN(Witnesses)|ETHOS-HABITAT(Deeds)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Enclave Heartbeat Timer, Anti-Premature Witness Guard & Atomic Heir Disburser *) ETHOS_Will_Core_Backend = GenesisAttributionHeader_WL , HeartbeatInactivityGovernor , SuccessionRoyaltyAndVaultDisburser ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WILL|ANCHOR:0xWILL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-WALLET+ETHOS-CHRONOS+ETHOS-NOTARY+ETHOS-SIGN+ETHOS-HABITAT|FEE:0.00%\" ] ; HeartbeatInactivityGovernor = [ \"OWNER_HEARTBEAT_OR_WINDOW:Last_Enclave_CheckIn+Inactivity_Days+Witness_Quorum\" ] < \"->\" > [ \"VERIFY_LIVENESS:Reset_Timer_On_Owner_Tap_&_Block_Premature_Claims\" ] ! ; SuccessionRoyaltyAndVaultDisburser = [ \"VERIFIED_INACTIVITY_ELAPSED+Witness_Sign(0xSIGN)\" ] < \"=>\" > [ \"EXECUTE_SUCCESSION:Transfer_100%_Vault_&_Section_4.7_Royalty_Streams_To_Heir_Anchors|FEE:£0.00\" ] -> [ \"Heir_&_Commons_Anchors\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the automated cryptographic inheritance, inactivity switch, and creator royalty succession vault.",
+      "steps": [
+        "Review your designated heirs, check your active inactivity timer, or tap 'Confirm Enclave Heartbeat' to reset your check-in clock immediately.",
+        "If the inactivity window elapses and witness signatures confirm, 100% of vault assets and ongoing Section 4.7 creator royalties route directly to your heirs with 0.00% fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, create a cryptographic inheritance plan with an inactivity switch on ETHOS-WILL.",
+      "steps": [
+        "Enter the plan title, designate heir .ethos handles and split percentages, set your inactivity window (180, 365, or 730 days), and seal.",
+        "Eliminates probate court freezes and lawyer percentage fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a family or open-source guild succession vault on Arweave.",
+      "steps": [
+        "Land tenure records delegate cleanly to ETHOS-HABITAT (0xHABITAT) while co-witnesses sign via ETHOS-SIGN (0xSIGN).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify anti-premature-trigger and 0.00% succession fee invariants on EBNF-WILL-012.",
+      "steps": [
+        "HeartbeatInactivityGovernor resets immediately upon any owner enclave interaction and blocks third-party overrides.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "inheritance_will",
+    "plans": [
+      {
+        "id": "WIL-SAT-001",
+        "plan_kind": "FAMILY_VAULT",
+        "kind_label": "👨‍👩‍👧 Family Savings & Home Habitat Succession",
+        "title": { "native": "พินัยกรรมดิจิทัลครอบครัว: บัญชีออมทรัพย์โซลาร์และโฉนดบ้านพลูตาหลวง", "en": "Family Vault & Phlu Ta Luang Homestead Succession Plan" },
+        "beneficiaries": "60% Spouse (mai.ethos) • 40% Children Education Vault (kids-sat.ethos)",
+        "timer_status": "HEARTBEAT ACTIVE • 362 Days Remaining on 365-Day Window",
+        "amount_gbp": 2500.0,
+        "hub": "Phlu Ta Luang Family Notary Kiosk (Step-Free)",
+        "step_free": true,
+        "easy_read": "Family Inheritance Plan: £2,500 GBP (250,000 $ETHOS) goes 60% to spouse and 40% to children with £0.00 fee."
+      },
+      {
+        "id": "WIL-SAT-002",
+        "plan_kind": "CREATOR_ROYALTY",
+        "kind_label": "📜 Section 4.7 Perpetual Creator Royalty Succession",
+        "title": { "native": "ส่งต่อค่าลิขสิทธิ์สคริปต์ EBNF 10% ถาวรให้ครอบครัวและกองทุนเรียนรู้ชุมชน", "en": "Perpetual Section 4.7 Script Royalty & Open Literacy Endowment Succession" },
+        "beneficiaries": "80% Family Heirs (fox-family.ethos) • 20% Sattahip Open Literacy Commons",
+        "timer_status": "HEARTBEAT ACTIVE • 728 Days Remaining on 730-Day Window",
+        "amount_gbp": 1200.0,
+        "hub": "Sattahip Open Literacy & Permaweb Hub (Step-Free)",
+        "step_free": true,
+        "easy_read": "Creator Royalty Will: Passes ongoing 10% script royalties to family heirs and local literacy school with zero legal fees."
+      }
+    ]
+  }
+}

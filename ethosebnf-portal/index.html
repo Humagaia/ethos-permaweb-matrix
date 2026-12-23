@@ -778,6 +778,9 @@ return [
       if (ui.app_type === "zk_anonymous_survey") {
         return renderZkAnonymousSurveyApp(s);
       }
+      if (ui.app_type === "governance_vote") {
+        return renderGovernanceVoteApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1040,6 +1043,10 @@ return [
       }
       if (ui.app_type === "zk_anonymous_survey") {
         initZkAnonymousSurveyApp(s);
+        return;
+      }
+      if (ui.app_type === "governance_vote") {
+        initGovernanceVoteApp(s);
         return;
       }
       var items = ui.items || [];
@@ -7898,11 +7905,284 @@ b.classList.toggle("active", state[key]);
 renderSurveys();
 });
 }
-bindToggle("btn-srv-wheelchair", "wheelchair");
-bindToggle("btn-srv-blind", "blind");
-bindToggle("btn-srv-deaf", "deaf");
-bindToggle("btn-srv-easy", "easy");
-renderSurveys();
+      bindToggle("btn-srv-wheelchair", "wheelchair");
+      bindToggle("btn-srv-blind", "blind");
+      bindToggle("btn-srv-deaf", "deaf");
+      bindToggle("btn-srv-easy", "easy");
+
+      renderSurveys();
+    }
+
+    function renderGovernanceVoteApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="vot-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-SURVEY-094" class="btn-small">📊 ETHOS-SURVEY</a>');
+      h.push('<a href="#/script/EBNF-CONCILIUM-160" class="btn-small">🛡 ETHOS-CONCILIUM Firewall</a>');
+      h.push('<span class="badge-num" style="margin:0;">🗳 ETHOS-VOTE • 1 Human = 1 Vote • Concilium Firewalled</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-vot-toggle-new">+ Propose Governance Ballot</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#065f46 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">🗳 One-Human-One-Ballot Governance Polls (Concilium Firewalled)</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Cast equal <strong>one-human-one-vote</strong> ballots on community commons budgets and local co-op operations—plutocratic token-weighted voting is banned, and every proposal is checked against the <strong>ETHOS-CONCILIUM</strong> constitutional firewall at <strong>0.00% fee</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-vot-wheelchair">♿ Step-Free Assembly Hubs Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-vot-blind">👁️ Blind: High-Contrast + Speak Ballot</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-vot-deaf">👂 Deaf: Visual Ballot Receipt Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-vot-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="vot-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="vot-voter-id"><strong>Verified Human Voter Anchor (1 Ballot Per Human):</strong></label><input type="text" id="vot-voter-id" class="form-input" style="margin:0.3rem 0 0;" value="human-sattahip-01.ethos" /></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="vot-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Propose Community Governance Ballot (£0.00 Fee)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Proposal Title (English):</strong></label><input type="text" id="vot-new-title-en" class="form-input" placeholder="e.g. Install Covered Wheelchair Charging Bay at Market" /></div>');
+      h.push('<div><label><strong>Proposal Title (Native):</strong></label><input type="text" id="vot-new-title-nat" class="form-input" placeholder="e.g. ติดตั้งจุดชาร์จรถเข็นไฟฟ้ามีหลังคาที่ตลาดชุมชน" /></div>');
+      h.push('<div><label><strong>Choice 1:</strong></label><input type="text" id="vot-new-opt1" class="form-input" value="Approve Proposal" /></div>');
+      h.push('<div><label><strong>Choice 2:</strong></label><input type="text" id="vot-new-opt2" class="form-input" value="Revise & Re-Submit" /></div>');
+      h.push('<div><label><strong>Choice 3:</strong></label><input type="text" id="vot-new-opt3" class="form-input" value="Abstain" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-vot-create">🗳 Run Concilium Check &amp; Publish Ballot</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="vot-ballots-grid" class="grid"></div>');
+      h.push('<pre id="vot-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initGovernanceVoteApp(s) {
+      var ui = s.ui_schema || {};
+      var ballots = (ui.ballots || []).map(function(b) {
+        return Object.assign({}, b, {
+          options: Array.isArray(b.options) && b.options.length ? b.options.slice() : new Array("Approve", "Reject", "Abstain"),
+          tallies: Array.isArray(b.tallies) && b.tallies.length ? b.tallies.slice() : new Array(42, 6, 4)
+        });
+      });
+      var castRecord = {};
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakVote(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("vot-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 GOVERNANCE BALLOT & CONCILIUM NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderBallots() {
+        var rootEl = document.getElementById("vot-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var shown = ballots.filter(function(b) {
+          if (state.wheelchair && !b.step_free) return false;
+          return true;
+        });
+
+        var box = document.getElementById("vot-ballots-grid");
+        if (!box) return;
+        box.innerHTML = "";
+        shown.forEach(function(b) {
+          var totalBallots = b.tallies.reduce(function(acc, n) { return acc + Number(n || 0); }, 0) || 1;
+
+          var card = document.createElement("div");
+          card.className = "script-card";
+
+          var badge = document.createElement("div");
+          badge.className = "badge-num";
+          badge.textContent = (b.kind_label || "") + " • " + totalBallots + " Human Ballots • £0.00";
+          card.appendChild(badge);
+
+          var titleEl = document.createElement("h3");
+          titleEl.innerHTML = biText(b.title, true);
+          card.appendChild(titleEl);
+
+          var metaEl = document.createElement("p");
+          metaEl.style.cssText = "font-size:0.84rem;color:var(--muted);margin:0.2rem 0;";
+          metaEl.textContent = "🛡 " + b.firewall_status + " | 📍 " + b.hub + (b.step_free ? " • ♿ Step-Free" : "");
+          card.appendChild(metaEl);
+
+          if (state.easy && b.easy_read) {
+            var easyEl = document.createElement("p");
+            easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+            easyEl.textContent = b.easy_read;
+            card.appendChild(easyEl);
+          }
+
+          var tallyBox = document.createElement("div");
+          tallyBox.className = "highlight-box";
+          tallyBox.style.margin = "0.5rem 0";
+
+          b.options.forEach(function(optLabel, optIdx) {
+            var cnt = Number(b.tallies[optIdx] || 0);
+            var pct = Math.round((cnt / totalBallots) * 100);
+            var row = document.createElement("div");
+            row.style.margin = "0.3rem 0";
+
+            var lbl = document.createElement("div");
+            lbl.style.fontSize = "0.86rem";
+            lbl.textContent = optLabel + ": " + pct + "% (" + cnt + " human votes)";
+            row.appendChild(lbl);
+
+            var barWrap = document.createElement("div");
+            barWrap.style.cssText = "background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-top:2px;";
+            var barFill = document.createElement("div");
+            barFill.style.cssText = "background:var(--primary);height:100%;width:" + pct + "%;";
+            barWrap.appendChild(barFill);
+            row.appendChild(barWrap);
+
+            tallyBox.appendChild(row);
+          });
+          card.appendChild(tallyBox);
+
+          var btnRow = document.createElement("div");
+          btnRow.className = "cta-row";
+
+          b.options.forEach(function(optLabel, optIdx) {
+            var voteBtn = document.createElement("button");
+            voteBtn.type = "button";
+            voteBtn.className = "btn btn-accent";
+            voteBtn.textContent = "🗳 Vote: " + optLabel;
+            voteBtn.addEventListener("click", function() {
+              var voterId = (((document.getElementById("vot-voter-id") || {}).value) || "human-voter-01.ethos").trim().toLowerCase();
+              var ballotKey = b.id + "::" + voterId;
+              var out = document.getElementById("vot-receipt-out");
+
+              if (castRecord[ballotKey]) {
+                var dupMsg = "One-Human-One-Vote Guard: " + voterId + " already cast a ballot on " + b.id + ".";
+                if (out) {
+                  out.style.display = "block";
+                  out.textContent = "🛡️ ETHOS-VOTE PLUTOCRACY & DUPLICATE BALLOT GUARD\n" + dupMsg + "\nWeighting Rule: Strictly 1 Human = 1 Vote (Wallet balance ignored)";
+}
+showBanner(dupMsg);
+if (state.blind) speakVote(dupMsg);
+return;
+}
+castRecord[ballotKey] = optLabel;
+b.tallies[optIdx] = Number(b.tallies[optIdx] || 0) + 1;
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-VOTE ONE-HUMAN-ONE-BALLOT GOVERNANCE RECEIPT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Ballot ID: " + b.id + " — " + (b.title.en || b.id),
+"Verified Human Voter: " + voterId + " (Ballot Weight: 1.00 — Non-Plutocratic)",
+"Recorded Choice: " + optLabel,
+"Concilium Constitutional Check: " + b.firewall_status,
+"Ballot & Governance Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var okMsg = "Human ballot recorded for " + optLabel + " on " + (b.title.en || b.id);
+showBanner(okMsg);
+if (state.blind) speakVote(okMsg);
+renderBallots();
+});
+btnRow.appendChild(voteBtn);
+});
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Ballot";
+spkBtn.addEventListener("click", function() {
+var summary = b.options.map(function(o, idx) {
+var pct = Math.round((Number(b.tallies[idx] || 0) / totalBallots) * 100);
+return o + ": " + pct + " percent";
+}).join(", ");
+var msg = (b.title.en || b.id) + ". Total human votes: " + totalBallots + ". Results: " + summary;
+showBanner(msg);
+speakVote(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-vot-toggle-new");
+var newPanel = document.getElementById("vot-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-vot-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var tEn = document.getElementById("vot-new-title-en").value.trim() || "Community Commons Governance Proposal";
+var tNat = document.getElementById("vot-new-title-nat").value.trim();
+var lowerCheck = tEn.toLowerCase();
+if (lowerCheck.indexOf("fee") !== -1 && lowerCheck.indexOf("add") !== -1 || lowerCheck.indexOf("supply") !== -1 || lowerCheck.indexOf("peg") !== -1) {
+var blockMsg = "CONCILIUM FIREWALL BLOCKED: Proposals cannot alter £0.01 parity, 1B supply cap, or 0.00% protocol fees.";
+var out = document.getElementById("vot-receipt-out");
+if (out) { out.style.display = "block"; out.textContent = "🛑 " + blockMsg; }
+showBanner(blockMsg);
+if (state.blind) speakVote(blockMsg);
+return;
+}
+var o1 = document.getElementById("vot-new-opt1").value.trim() || "Approve Proposal";
+var o2 = document.getElementById("vot-new-opt2").value.trim() || "Revise & Re-Submit";
+var o3 = document.getElementById("vot-new-opt3").value.trim() || "Abstain";
+ballots.unshift({
+id: "VOT-LIVE-" + (100 + ballots.length + 1),
+kind: "COMMUNITY_POLL",
+kind_label: "🗳 Community Governance Ballot (1 Human = 1 Vote)",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+firewall_status: "CONCILIUM FIREWALL: PASSED (Advisory Local Commons Proposal)",
+options: new Array(o1, o2, o3),
+tallies: new Array(1, 0, 0),
+hub: "Phlu Ta Luang Community Assembly Hall (Step-Free)",
+step_free: true,
+easy_read: "Community Vote: " + tEn + ". 1 person = 1 vote."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Governance ballot passed Concilium check and published: " + tEn;
+showBanner(msg);
+if (state.blind) speakVote(msg);
+renderBallots();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderBallots();
+});
+}
+bindToggle("btn-vot-wheelchair", "wheelchair");
+bindToggle("btn-vot-blind", "blind");
+bindToggle("btn-vot-deaf", "deaf");
+bindToggle("btn-vot-easy", "easy");
+renderBallots();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

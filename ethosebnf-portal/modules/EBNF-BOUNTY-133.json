@@ -1,0 +1,92 @@
+{
+  "id": "EBNF-BOUNTY-133",
+  "module_num": 133,
+  "anchor": "0xBOUNTY",
+  "name": "ETHOS-BOUNTY",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 7 - Zero-Commission Open-Source Code, Security Audit & Civic Problem-Solving Bounties",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission open-source code, security audit, localization, and civic problem-solving bounty pool across all 160+ world currencies at £0.01 parity. Locks rewards in ETHOS-ESCROW with 0.00% platform skim, routes 100% of payouts directly to verified solvers upon PR/audit hash review, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission open-source code, security audit, and civic problem-solving bounty pool.",
+    "cy": "ETHOS, agorwch y gronfa wobrwyo cod ffynhonnell agored, archwilio diogelwch a datrys problemau dinesig heb gomisiwn.",
+    "th": "ETHOS เปิดกองทุนรางวัลพัฒนาโค้ดโอเพนซอร์ส ตรวจสอบความปลอดภัย และแก้ปัญหาชุมชน ไร้ค่าคอมมิชชัน 100%",
+    "fr": "ETHOS, ouvre le fonds de primes open-source, d'audit de sécurité et de résolution civique sans commission.",
+    "de": "ETHOS, öffne den provisionsfreien Open-Source-, Sicherheitsaudit- und Bürger-Bounty-Pool.",
+    "es": "ETHOS, abre el fondo de recompensas de código abierto, auditoría de seguridad y resolución cívica sin comisiones."
+  },
+  "frontend_ebnf": "(* Zero-Commission Open-Source & Civic Problem-Solving Bounty Pool — HIL <= 64 KB *) ETHOS_Bounty_User_Frontend = [ \"BOUNTY_POOL:Fund_Bounty|Submit_PR_Or_Audit_SHA256|Verify_&_Release_100%|SKIM:0.00%\" ] < \"<-\" > [ \"PARITY_REWARD:All_160+_Currencies_At_£0.01_Parity+ETHOS-NOTARY_Proof_Hash\" ] , [ \"LINKS_&_A11Y:ETHOS-PORTFOLIO(Solver_Profile)|ETHOS-NOTARY(Proof_Seal)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Escrow-Backed Bounty Pool & Deterministic Solver Payout Disburser *) ETHOS_Bounty_Core_Backend = GenesisAttributionHeader_BN , BountyEscrowPoolLocker , SolverProofAndPayoutDisburser ; GenesisAttributionHeader_BN = [ \"MODULE:ETHOS-BOUNTY|ANCHOR:0xBOUNTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-PORTFOLIO+ETHOS-MATH|SKIM:0.00%\" ] ; BountyEscrowPoolLocker = [ \"BOUNTY_SPEC:Repo_Or_Civic_Goal+Acceptance_Criteria+Reward_GBP\" ] < \"->\" > [ \"LOCK_REWARD:Hold_100%_Reward_In_ETHOS-ESCROW|Listing_Fee:£0.00\" ] ! ; SolverProofAndPayoutDisburser = [ \"VERIFIED_SUBMISSION_HASH(0xNOTARY)\" ] < \"=>\" > [ \"RELEASE_100%:Disburse_100%_Bounty_To_Solver_Anchor|Platform_Cut:£0.00\" ] -> [ \"Solver_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission open-source code, security audit, and civic problem-solving bounty pool.",
+      "steps": [
+        "Inspect active open-source, security audit, or civic research bounties, convert rewards into any of the 160+ world currencies, and submit a verifiable solution hash.",
+        "Sponsors review the submitted PR or SHA-256 audit proof and release 100% of the reward directly to the solver with 0.00% platform skim."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, fund a zero-commission open-source or civic research bounty on ETHOS-BOUNTY.",
+      "steps": [
+        "Click '+ Fund Zero-Commission Bounty', enter the objective, acceptance criteria, and reward amount in any world currency.",
+        "100% of the reward goes to the solver—zero 15%–25% bounty-platform middleman fees."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a university open-science, civic-tech, or FOSS collective bounty board on Arweave.",
+      "steps": [
+        "Completed bounties automatically credit the solver's ETHOS-PORTFOLIO (0xPORTFOLIO) record.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% solver payout and zero-skim invariants on EBNF-BOUNTY-133.",
+      "steps": [
+        "SolverProofAndPayoutDisburser forbids deducting platform commissions from escrowed bounty pools.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "bounty_pool",
+    "bounties": [
+      {
+        "id": "BNT-UK-001",
+        "kind": "SECURITY_AUDIT",
+        "kind_label": "🛡 Formal Security & 64 KB Bounds Fuzz-Test",
+        "title": { "en": "Deterministic 64 KB AST Stack Boundary & Zero-Recursion Fuzz Suite for ETHOS-IVM", "cy": "Archwiliad Diogelwch Terfyn Stac 64 KB AST ar gyfer ETHOS-IVM" },
+        "sponsor": "ETHOS Open-Source Security Commons (London, UK)",
+        "criteria": "Provide reproducible test vectors + SHA-256 audit report proving zero stack overflow above 65,536 bytes.",
+        "reward_gbp": 500.0,
+        "step_free": true,
+        "easy_read": "Security Testing Bounty: £500.00 GBP (50,000 $ETHOS). Test the 64 KB code limit and submit your report. 100% paid to solver."
+      },
+      {
+        "id": "BNT-UK-002",
+        "kind": "ACCESSIBILITY_DEV",
+        "kind_label": "♿ Assistive Tech & Screen-Reader Pack",
+        "title": { "en": "Offline Welsh, Gaelic & British Sign Language (BSL) Gloss Tooltip Pack for Civic Hubs", "cy": "Pecyn Cymorth Darllenydd Sgrin Cymraeg, Gaeleg ac Iaith Arwyddion Prydain (BSL)" },
+        "sponsor": "Cardiff & Highlands Accessibility Guild (UK)",
+        "criteria": "Zero-dependency JSON gloss dictionary + ARIA live-region audio cues tested with NVDA & VoiceOver.",
+        "reward_gbp": 250.0,
+        "step_free": true,
+        "easy_read": "Accessibility Bounty: £250.00 GBP (25,000 $ETHOS). Build offline screen-reader and sign-language tooltips. £0.00 fee."
+      },
+      {
+        "id": "BNT-UK-003",
+        "kind": "CIVIC_SCIENCE",
+        "kind_label": "🌊 Open Civic Environmental Hardware",
+        "title": { "en": "Open-Hardware LoRaWAN River Nitrate & Dissolved-Oxygen Sensor Firmware (MIT / Commons)", "cy": "Cadarnwedd Synhwyrydd Ansawdd Dŵr Afon Agored LoRaWAN" },
+        "sponsor": "Thames & Severn Citizen River Watch (UK)",
+        "criteria": "Low-power firmware emitting signed JSON readings directly to ETHOS-NOTARY without proprietary cloud hubs.",
+        "reward_gbp": 350.0,
+        "step_free": true,
+        "easy_read": "River Sensor Coding Bounty: £350.00 GBP (35,000 $ETHOS). Write open firmware for river water-quality sensors."
+      }
+    ]
+  }
+}

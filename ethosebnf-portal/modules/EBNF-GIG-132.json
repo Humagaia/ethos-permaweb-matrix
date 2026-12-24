@@ -1,0 +1,92 @@
+{
+  "id": "EBNF-GIG-132",
+  "module_num": 132,
+  "anchor": "0xGIG",
+  "name": "ETHOS-GIG",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 7 - Zero-Commission Local & Remote Gig, Skilled Trade & Task Marketplace",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission local and remote gig, skilled trade, and task marketplace across all 160+ world currencies at £0.01 parity. Delivers 100% direct worker payout with 0.00% platform skim and zero bidding-credit tolls, links to ETHOS-ESCROW for milestone locks, delegates open-source bounties to ETHOS-BOUNTY, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission local and remote gig marketplace with 100% direct worker payout.",
+    "cy": "ETHOS, agorwch y farchnad gigiau lleol ac o bell heb gomisiwn gyda 100% o'r tâl yn mynd yn uniongyrchol i'r gweithiwr.",
+    "th": "ETHOS เปิดตลาดงานอิสระและงานช่างฝีมือไร้ค่าคอมมิชชัน ผู้ทำงานรับค่าจ้างเต็ม 100%",
+    "fr": "ETHOS, ouvre la place de marché de missions locales et à distance sans commission avec 100% versé au travailleur.",
+    "de": "ETHOS, öffne den provisionsfreien lokalen und digitalen Auftragsmarkt mit 100% direkter Auszahlung an Arbeitende.",
+    "es": "ETHOS, abre el mercado de trabajos locales y remotos sin comisiones con pago directo del 100% al trabajador."
+  },
+  "frontend_ebnf": "(* Zero-Commission Local & Remote Gig Marketplace — HIL <= 64 KB *) ETHOS_Gig_User_Frontend = [ \"GIG_BOARD:Post_Or_Accept_Gig|Local_Trade|Remote_Digital|Bidding_Tolls:£0.00|WORKER_PAYOUT:100%\" ] < \"<-\" > [ \"PARITY_ESCROW:All_160+_Currencies_At_£0.01_Parity+Optional_ETHOS-ESCROW_Lock\" ] , [ \"LINKS_&_A11Y:ETHOS-BOUNTY(Open_Source)|ETHOS-PORTFOLIO(Credentials)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Direct Worker Settlement & Anti-Bidding-Toll Enforcer *) ETHOS_Gig_Core_Backend = GenesisAttributionHeader_GG , ZeroSkimGigMatcher , DirectWorkerEscrowDisburser ; GenesisAttributionHeader_GG = [ \"MODULE:ETHOS-GIG|ANCHOR:0xGIG|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-BOUNTY+ETHOS-PORTFOLIO+ETHOS-MATH|SKIM:0.00%\" ] ; ZeroSkimGigMatcher = [ \"GIG_LISTING:Category+Location_Or_Remote+Agreed_Parity_GBP\" ] < \"->\" > [ \"PUBLISH_FREE:Zero_Connects_Tax_&_Zero_Sponsored_Ranking\" ] ! ; DirectWorkerEscrowDisburser = [ \"COMPLETION_CONFIRMED\" ] < \"=>\" > [ \"PAY_100%:Transfer_100%_Agreed_Fee_To_Worker_Anchor|Platform_Cut:£0.00\" ] -> [ \"Worker_Anchor\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission local and remote gig marketplace with 100% direct worker payout.",
+      "steps": [
+        "Browse local skilled trades or remote digital tasks, convert rates into any of the 160+ world currencies, and accept or hire directly with 0.00% platform fee.",
+        "Workers never pay bidding credits ('connects') and keep 100% of every pound or $ETHOS earned."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, post a zero-commission gig or skilled trade request on ETHOS-GIG.",
+      "steps": [
+        "Click '+ Post Zero-Commission Gig', enter the task title, location or remote status, and fixed parity budget.",
+        "Optional milestone protection locks funds in ETHOS-ESCROW at £0.00 fee."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a town guild, cooperative labor exchange, or remote freelancer board on Arweave.",
+      "steps": [
+        "Verified work histories link directly to ETHOS-PORTFOLIO (0xPORTFOLIO) without platform lock-in.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% worker payout and zero-connects-tax invariants on EBNF-GIG-132.",
+      "steps": [
+        "ZeroSkimGigMatcher forbids charging workers to apply for gigs or deducting percentage commissions.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "gig_marketplace",
+    "gigs": [
+      {
+        "id": "GIG-UK-001",
+        "kind": "LOCAL_TRADE",
+        "kind_label": "🪚 Local Skilled Trade (Step-Free Site)",
+        "title": { "en": "Install Cedar Step-Free Garden Threshold Ramp & Handrail (Bristol BS3)", "cy": "Gosod Ramp Gardd Pren Cedr a Chanllaw Di-Grisiau (Bryste BS3)" },
+        "client": "Southville Community Hall Trust (Bristol, UK)",
+        "location_info": "Bristol BS3 • Ground-Level Courtyard Access • Materials Provided",
+        "budget_gbp": 180.0,
+        "step_free": true,
+        "easy_read": "Carpentry Job in Bristol: Build a wooden wheelchair ramp. Pays £180.00 GBP (18,000 $ETHOS) with £0.00 app fee."
+      },
+      {
+        "id": "GIG-UK-002",
+        "kind": "REMOTE_DIGITAL",
+        "kind_label": "💻 Remote Digital & Localization",
+        "title": { "en": "Proofread & Localize Open-Source Solar Microgrid Manual (English -> Welsh & French)", "cy": "Prawfddarllen a Lleoleiddio Llawlyfr Microgrid Solar Ffynhonnell Agored" },
+        "client": "Pennine Energy Co-op (Manchester, UK)",
+        "location_info": "100% Remote • Asynchronous Delivery • Creative Commons Attribution",
+        "budget_gbp": 120.0,
+        "step_free": true,
+        "easy_read": "Remote Translation Job: Translate a solar guide from home. Pays £120.00 GBP (12,000 $ETHOS) with £0.00 fee."
+      },
+      {
+        "id": "GIG-UK-003",
+        "kind": "TECHNICAL_FIELD",
+        "kind_label": "⚡ Certified Electrical & Solar Inspection",
+        "title": { "en": "Commissioning & Safety Test for 5kWh LiFePO4 Community Battery Bank (Leeds LS6)", "cy": "Profi Diogelwch Banc Batri Cymunedol 5kWh LiFePO4 (Leeds LS6)" },
+        "client": "Hyde Park Neighbourhood Hub (Leeds, UK)",
+        "location_info": "Leeds LS6 • Ground-Floor Plant Room (Step-Free Bay)",
+        "budget_gbp": 150.0,
+        "step_free": true,
+        "easy_read": "Electrical Safety Check in Leeds: Test a 5kWh solar battery bank. Pays £150.00 GBP (15,000 $ETHOS) directly to you."
+      }
+    ]
+  }
+}

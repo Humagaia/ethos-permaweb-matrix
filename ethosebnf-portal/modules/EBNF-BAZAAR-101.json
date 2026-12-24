@@ -3,175 +3,87 @@
   "module_num": 101,
   "anchor": "0xBAZAAR",
   "name": "ETHOS-BAZAAR",
-  "category_id": "CAT-F",
-  "dependency_tier": "Tier 6 • P2P Bazaar, Side Live Stream, Category Scanner, Volumetric Postage & Sensory Cadence",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Commission Peer-to-Peer Neighborhood Bazaar, Barter Swap & Community Freecycle",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.4.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-fee peer-to-peer classifieds, used goods, direct barter, tool lending, and reverse 'Wanted' board featuring an uncategorized live side-streaming feed (thumbnail + short description) linked directly to a categorized directory dropdown, distinct color highlights and audio cadences differentiating 'Wanted' vs. 'For Sale' items for blind and deaf users, and Local/Regional/International volumetric postage.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดตลาดนัดชุมชน P2P พร้อมฟีดรายการล่าสุดด้านข้าง หมวดหมู่สินค้า ค่าจัดส่งตามน้ำหนักและขนาด และระบบเสียง/สีแยกประกาศซื้อขายกับประกาศตามหา",
-    "en": "ETHOS, open the peer-to-peer bazaar with uncategorized live side stream, category dropdown, volumetric postage, and distinct Wanted vs. For Sale colors and sound cadences.",
-    "pt": "ETHOS, abra o bazar P2P com fluxo lateral ao vivo, filtro de categorias, frete volumétrico e cores e cadências sonoras distintas.",
-    "es": "ETHOS, abre el bazar P2P con transmisión lateral en vivo, categorías, envío volumétrico y colores y cadencias sonoras distintas.",
-    "fr": "ETHOS, ouvre le bazar P2P avec flux latéral en direct, catégories, affranchissement volumétrique et codes couleurs/sonores distincts.",
-    "de": "ETHOS, öffne den P2P-Basar mit unstrukturiertem Live-Seitenstream, Kategorien, Volumengewicht-Porto und unterscheidbaren Farben/Klangmustern."
+  "plain_english_purpose": "ETHOS-BAZAAR is a neighborhood peer-to-peer marketplace where local neighbors, makers, and households can buy, sell, swap, or give away second-hand and handmade goods with zero listing fees and zero selling commissions. Instead of paying 10% to 15% to big online marketplaces or dealing with fake listing scams, 100% of every sale goes straight to the local seller.",
+  "plain_english_how_it_works": "1. Zero Listing & Selling Fees: Anyone can list household items, tools, furniture, clothes, or handmade crafts for £0.00 listing fee and £0.00 final-value fee. 2. Direct Item-for-Item Barter & Partial-Cash Swap: Lets neighbors offer a direct item swap (or an item plus a small $ETHOS top-up) alongside standard parity purchases. 3. Free Community Give-Away / Freecycle (£0.00): Includes a one-tap option for neighbors giving away working furniture, baby gear, books, or surplus tools completely free to local households. 4. Safe Handover & Warranty Transfer: Connects second-hand electronics and mobility gear to ETHOS-WARRANTY and ETHOS-SCAN so buyers verify serial authenticity and inherit remaining warranty coverage free of charge.",
+  "plain_english_how_to_use": "1. Open the live bazaar screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the voice trigger aloud). 2. Pick your preferred world currency from the dropdown and filter by step-free collection points or free community give-aways if needed. 3. Click 'Buy Direct', 'Lock in Safe Escrow', 'Propose Barter Swap', or 'Claim Free Give-Away' on any item (or click '+ List Item in Bazaar' to post your own item for free). 4. Confirm pickup with a quick QR scan (ETHOS-SCAN) or dispatch an independent neighbor courier (ETHOS-PARCEL) so 100% of the payment reaches the seller.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Runs the marketplace rules without middleman fees or network congestion.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Sends 100% of direct payments straight to the seller.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds funds safely until the buyer confirms pickup or delivery."
+    ],
+    "links_to": [
+      "ETHOS-PARCEL (EBNF-PARCEL-129) — Connects buyers and sellers with local e-bike or cargo-trike couriers (100% courier payout).",
+      "ETHOS-WARRANTY (EBNF-WARRANTY-100) — Transfers remaining product warranties to second-hand buyers at £0.00 fee.",
+      "ETHOS-SCAN (EBNF-SCAN-052) — Verifies item serial hashes and confirms in-person handover via QR scan."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-COMPARE (EBNF-COMPARE-099), and ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110) link into ETHOS-BAZAAR when shoppers search for local second-hand or peer-to-peer goods."
+    ]
   },
-  "frontend_ebnf": "(* P2P Bazaar: Uncategorized Side Stream + Category Dropdown + Sensory Cadences + Volumetric Postage — HIL <= 64 KB *) ETHOS_Bazaar_User_Frontend = [ \"DUAL_DISCOVERY:Uncategorized_Side_Live_Stream(Thumbnail+Short_Desc)<->Category_Dropdown_Scanner\" ] < \"<-\" > [ \"SENSORY_DIFFERENTIATION:Distinct_Color_Badge_&_Audio_Cadence_For_WANTED(ISO)_vs_FOR_SALE_Items\" ] , [ \"FULFILLMENT_&_POSTAGE:Local|Regional|International+Pickup_Or_Paid_Delivery(Weight_&_LxWxH_cm)\" ] ;",
-  "backend_ebnf": "(* Live Side-Stream Relay, Categorized Indexer, Sensory Cadence & Volumetric Postage Engine *) ETHOS_Bazaar_Core_Backend = GenesisAttributionHeader_BZ , DualStreamAndCategoryIndexer , SensoryColorAndCadenceDispatcher , VolumetricPostageAndDeliveryEscrow ; GenesisAttributionHeader_BZ = [ \"MODULE:ETHOS-BAZAAR|ANCHOR:0xBAZAAR|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-VERACITY+ETHOS-MATH+ETHOS-PSYCHE|PLATFORM_CUT:0.00%\" ] ; DualStreamAndCategoryIndexer = [ \"NEW_POSTING:Thumbnail+Short_Desc+Category_Tag+Type(FOR_SALE|WANTED_ISO|BARTER|BORROW|FREE)\" ] < \"->\" > [ \"RELAY_BOTH:Append_To_Uncategorized_Side_Stream_AND_Index_In_Category_Selector\" ] ; SensoryColorAndCadenceDispatcher = [ \"ITEM_TYPE:WANTED_ISO_vs_FOR_SALE\" ] < \"=>\" > [ \"DEAF_VISUAL:Distinct_Color_Frame(Amber_Violet_Wanted_vs_Emerald_For_Sale)+Icon\" ] , [ \"BLIND_AUDIO:Distinct_Pitch_&_Cadence_Tone_Pattern_Before_Voice_Readout\" ] ; VolumetricPostageAndDeliveryEscrow = [ \"SCOPE(Local|Regional|International)+Method(Pickup|Delivery)+Weight_kg+LxWxH_cm\" ] < \"<-\" > [ \"COMPUTE_POSTAGE:Chargeable_kg=max(Weight_kg,(L*W*H)/5000)*Scope_Rate(0_If_Pickup)\" ] ;",
+  "summary": "Zero-commission peer-to-peer neighborhood bazaar across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports direct purchases, item-for-item barter swaps, £0.00 community give-aways (freecycle), transferable ETHOS-WARRANTY serial verification, 100% direct seller payout, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission peer-to-peer neighborhood bazaar for buying, swapping, and free community give-aways.",
+    "cy": "ETHOS, agorwch y basâr cymdogaeth cymar-wrth-gymar heb gomisiwn ar gyfer prynu, cyfnewid a rhoddion cymunedol am ddim.",
+    "th": "ETHOS เปิดตลาดนัดชุมชนซื้อขาย แลกเปลี่ยน และแบ่งปันของใช้ฟรี ไร้ค่าธรรมเนียม 100%",
+    "fr": "ETHOS, ouvre le bazar de quartier pair-à-pair sans commission pour acheter, troquer et donner gratuitement.",
+    "de": "ETHOS, öffne den gebührenfreien Nachbarschafts-Basar zum Kaufen, Tauschen und kostenlosen Verschenken.",
+    "es": "ETHOS, abre el bazar vecinal entre pares sin comisiones para comprar, intercambiar y regalar artículos gratis."
+  },
+  "frontend_ebnf": "(* Zero-Commission Peer-to-Peer Neighborhood Bazaar, Barter Swap & Community Freecycle — HIL <= 64 KB *) ETHOS_Bazaar_User_Frontend = [ \"BAZAAR_ACTION:Buy_Direct|Escrow_Hold|Barter_Swap|Community_Freecycle_£0|COMMISSION:0.00%\" ] < \"<-\" > [ \"PARITY_&_WARRANTY:All_160+_Currencies_At_£0.01_Parity+ETHOS-WARRANTY_Transfer+0xSCAN_Handover\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Courier)|ETHOS-ESCROW(Safe_Hold)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Peer-to-Peer Bazaar, Barter Matcher & Warranty Transfer Router *) ETHOS_Bazaar_Core_Backend = GenesisAttributionHeader_BZ , BazaarListingAndBarterRouter , ZeroSkimHandoverSettler ; GenesisAttributionHeader_BZ = [ \"MODULE:ETHOS-BAZAAR|ANCHOR:0xBAZAAR|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-WARRANTY+ETHOS-PARCEL|FEE:0.00%\" ] ; BazaarListingAndBarterRouter = [ \"ITEM_ID+Mode(SALE|BARTER|FREECYCLE)+Parity_GBP\" ] < \"->\" > [ \"MATCH_PEER:Enforce_£0.00_Listing_&_Final_Value_Fee\" ] ! ; ZeroSkimHandoverSettler = [ \"CONFIRMED_HANDOVER(0xSCAN)\" ] < \"=>\" > [ \"SETTLE_100%:Transfer_100%_To_Seller_&_Rebind_0xWARRANTY|Commission:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the peer-to-peer bazaar with uncategorized live side stream, category dropdown, volumetric postage, and distinct Wanted vs. For Sale colors and sound cadences.",
+      "voice_command": "ETHOS, open the zero-commission peer-to-peer neighborhood bazaar for buying, swapping, and free community give-aways.",
       "steps": [
-        "Scan new postings chronologically in the uncategorized Live Side Stream (showing thumbnail and short summary) or select a specific category from the dropdown to compare similar items.",
-        "For Sale items display in Emerald Green with an ascending two-note cadence; Wanted (ISO) requests display in Royal Purple/Amber with a distinctive three-pulse cadence so blind and deaf users distinguish them immediately."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, publish a new For Sale or Wanted posting into both the side live stream and category index.",
-      "steps": [
-        "Click '+ Post Listing / Wanted Request', pick a category, enter weight and box dimensions, and publish.",
-        "Your post relays immediately to the uncategorized side stream and registers under its category for structured scanning."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional P2P bazaar with sensory color/sound cadences and volumetric postage.",
-      "steps": [
-        "Zero listing or final-value fees; 100% of item price goes to the seller and 100% of postage goes to the courier.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify distinct Wanted vs. For Sale color and sound cadence rules on EBNF-BAZAAR-101.",
-      "steps": [
-        "SensoryColorAndCadenceDispatcher guarantees unmistakable visual contrast and acoustic cadence separation.",
-        "All accessibility preferences execute locally in browser RAM with zero PII."
+        "Browse neighborhood items, filter by step-free collection points or free community give-aways, and buy directly, lock in escrow, or propose a barter swap.",
+        "100% of every sale goes straight to the local seller with 0.00% platform commission."
       ]
     }
   },
   "ui_schema": {
     "app_type": "p2p_bazaar",
-    "local_currency": "THB",
-    "categories": [
-      "Bicycles & Mobility",
-      "Power Tools & Hardware",
-      "Home & Garden",
-      "Accessibility & Care Aids",
-      "Electronics & Solar"
-    ],
-    "postage_rates_thb": {
-      "local": { "label": "Local (Sattahip & Chon Buri)", "base_thb": 25, "per_kg_thb": 10, "pickup_allowed": true },
-      "regional": { "label": "Regional (Thailand Domestic)", "base_thb": 45, "per_kg_thb": 18, "pickup_allowed": true },
-      "international": { "label": "International (Tracked Air / Parcel)", "base_thb": 380, "per_kg_thb": 140, "pickup_allowed": false }
-    },
-    "listings": [
+    "items": [
       {
-        "id": "BZR-SAT-001",
-        "deal_type": "FOR_SALE",
-        "category": "Bicycles & Mobility",
-        "condition": "Like New • 0xVERACITY Verified",
-        "title": { "native": "จักรยานแม่บ้านญี่ปุ่นตะกร้าหน้า พร้อมปั่น", "en": "Japanese City Step-Through Bicycle with Front Basket" },
-        "short_desc": "Clean 3-speed step-through city bike with basket; Phlu Ta Luang Market pickup or Local/Regional delivery.",
-        "description": { "native": "สภาพดีมาก ยางใหม่ เกียร์ลื่น เหมาะสำหรับปั่นไปตลาดพลูตาหลวง นัดรับหรือจัดส่งในพื้นที่/ภูมิภาคได้", "en": "Clean step-through frame, fresh tires, smooth 3-speed hub—available for step-free market pickup or Local/Regional courier delivery." },
-        "thumb_url": "https://unsplash.com",
-        "zone": "Phlu Ta Luang Market Entrance (Step-Free Hub)",
-        "price_thb": 1540,
-        "weight_kg": 14.5,
-        "length_cm": 165,
-        "width_cm": 60,
-        "height_cm": 95,
-        "scopes_supported": ["local", "regional"],
-        "barter_want": "Accepts binding counter-offers or swap for electric rice cooker",
-        "step_free_handover": true,
-        "trust_trades": 19,
-        "easy_read": "🧠 FOR SALE: Used city bicycle (14.5 kg). ฿1,540 THB (3,500 $ETHOS). Free pickup or Local/Regional delivery."
+        "id": "BAZ-UK-001",
+        "mode": "SALE_OR_BARTER",
+        "mode_label": "🔄 Sale or Barter Swap • Warranty Verified",
+        "title": { "en": "Bosch 18V Brushless Cordless Combi Drill + 2 Batteries & Charger (14-Month Warranty)", "cy": "Dril Combi Di-frwsh 18V Bosch + 2 Fatri a Gwefrydd (Gwarant 14 Mis)" },
+        "seller": "Dave Jenkins, Cardiff CF11 (dave-tools.ethos)",
+        "details": "0xWARRANTY Verified (#WRN-UK-218) • Open to Barter Swap for Garden Strimmer • Step-Free Porch Pickup",
+        "price_gbp": 55.0,
+        "step_free": true,
+        "easy_read": "Cordless Drill: £55.00 GBP (5,500 $ETHOS) or swap for a garden strimmer. Includes 14-month warranty and flat porch pickup."
       },
       {
-        "id": "BZR-SAT-004",
-        "deal_type": "WANTED_ISO",
-        "category": "Accessibility & Care Aids",
-        "condition": "WANTED (ISO) • Buyer Request",
-        "title": { "native": "ตามหา: เก้าอี้อาบน้ำผู้สูงอายุหรือทางลาดพกพาสำหรับรถเข็น", "en": "WANTED: Portable Wheelchair Threshold Ramp or Shower Chair" },
-        "short_desc": "Phlu Ta Luang family seeking sturdy portable wheelchair ramp; paying up to ฿660 THB + postage.",
-        "description": { "native": "ครอบครัวในพลูตาหลวงต้องการซื้อต่อหรือแลกเปลี่ยนทางลาดพกพามือสองสภาพดี รับเองหรือส่งพัสดุได้", "en": "Local Phlu Ta Luang family looking to buy or barter for a sturdy portable wheelchair ramp—pickup or Regional/International parcel accepted." },
-        "thumb_url": "https://unsplash.com",
-        "zone": "Phlu Ta Luang / Sattahip Corridor",
-        "price_thb": 660,
-        "weight_kg": 4.5,
-        "length_cm": 75,
-        "width_cm": 40,
-        "height_cm": 12,
-        "scopes_supported": ["local", "regional", "international"],
-        "barter_want": "Offering up to ฿660 THB (1,500 $ETHOS) + postage covered",
-        "step_free_handover": true,
-        "trust_trades": 27,
-        "easy_read": "🧠 WANTED REQUEST: Neighbor needs a wheelchair ramp (4.5 kg). Offering ฿660 THB + delivery postage."
+        "id": "BAZ-UK-002",
+        "mode": "COMMUNITY_FREECYCLE",
+        "mode_label": "🎁 Free Community Give-Away (£0.00 Freecycle)",
+        "title": { "en": "Solid Oak Foldable Baby Highchair & Washable Cushion (Clean & Sturdy — Free to Local Family)", "cy": "Cadair Uchel Babi Derw Plygadwy a Chlustog Golchadwy (Am Ddim i Deulu Lleol)" },
+        "seller": "Hannah Patel, Bristol BS7 (hannah-bs7.ethos)",
+        "details": "£0.00 Free Give-Away • Smoke-Free Home • Step-Free Ground-Floor Hallway Collection",
+        "price_gbp": 0.0,
+        "step_free": true,
+        "easy_read": "Free Baby Highchair: £0.00 (Completely Free). Clean oak chair ready for ground-floor collection in Bristol."
       },
       {
-        "id": "BZR-SAT-002",
-        "deal_type": "FOR_SALE",
-        "category": "Power Tools & Hardware",
-        "condition": "Good Working Order • Serial Checked",
-        "title": { "native": "ชุดเครื่องมือช่างไม้และสว่านไร้สาย 18V", "en": "18V Cordless Drill & Woodworking Hand-Tool Kit" },
-        "short_desc": "18V cordless drill with 2 batteries & hand tools; ships Local, Regional, or Worldwide.",
-        "description": { "native": "สว่านไร้สายพร้อมแบต 2 ก้อนและกล่องเครื่องมือ ขายราคาแบ่งปันหรือแลกผลผลิตเกษตรอินทรีย์ ส่งได้ทั่วโลก", "en": "Includes two 18V batteries, charger, and hand planes—ships Local, Regional, or International by weight & box size." },
-        "thumb_url": "https://unsplash.com",
-        "zone": "Sattahip Central Pier / Co-op Hub",
-        "price_thb": 1100,
-        "weight_kg": 3.8,
-        "length_cm": 38,
-        "width_cm": 28,
-        "height_cm": 14,
-        "scopes_supported": ["local", "regional", "international"],
-        "barter_want": "Direct barter: 15 kg organic rice or 4 kg honey",
-        "step_free_handover": true,
-"trust_trades": 34,
-"easy_read": "🧠 FOR SALE: Cordless drill kit (3.8 kg). ฿1,100 THB (2,500 $ETHOS). Pickup or Local/Regional/Worldwide shipping."
-},
-{
-"id": "BZR-SAT-006",
-"deal_type": "WANTED_ISO",
-"category": "Electronics & Solar",
-"condition": "WANTED (ISO) • Buyer Request",
-"title": { "native": "ตามหา: แผงโซลาร์เซลล์ 100W–200W หรืออินเวอร์เตอร์มือสอง", "en": "WANTED: 100W–200W Monocrystalline Solar Panel or Pure Sine Inverter" },
-"short_desc": "Looking for working 12V solar panel or inverter for backyard shed; Local pickup or Regional courier.",
-"description": { "native": "ต้องการแผงโซลาร์เซลล์มือสองสภาพใช้งานได้สำหรับโรงเรือนเกษตร รับเองในสัตหีบหรือส่งพัสดุภูมิภาค", "en": "Seeking a clean, tested 100W–200W solar panel or 12V inverter for a garden shed—Local pickup or Regional delivery.", "pt": "Procuro painel solar 100W–200W usado em bom estado." },
-"thumb_url": "unsplash.com",
-"zone": "Sattahip / Bang Saray",
-"price_thb": 1320,
-"weight_kg": 8.2,
-"length_cm": 105,
-"width_cm": 54,
-"height_cm": 5,
-"scopes_supported": ["local", "regional"],
-"barter_want": "Paying up to ฿1,320 THB (3,000 $ETHOS) + regional postage",
-"step_free_handover": true,
-"trust_trades": 22,
-"easy_read": "🧠 WANTED REQUEST: Neighbor wants a 100W–200W solar panel (8.2 kg). Paying up to ฿1,320 THB."
-},
-{
-"id": "BZR-SAT-003",
-"deal_type": "TOOL_BORROW",
-"category": "Home & Garden",
-"condition": "Community Tool Library • 100% Refundable Deposit",
-"title": { "native": "เครื่องฉีดน้ำแรงดันสูงและบันไดอลูมิเนียม (ยืมใช้ในชุมชน)", "en": "High-Pressure Washer & Folding Ladder (3-Day Neighbor Borrow)" },
-"short_desc": "Free 3-day neighbor borrow; ฿440 deposit auto-refunds 100% upon QR return scan.",
-"description": { "native": "แบ่งปันให้เพื่อนบ้านยืมทำความสะอาดบ้านหรือหลังคาโซลาร์ มัดจำคืนเต็ม 100% เมื่อสแกน QR ส่งคืน", "en": "Borrow for up to 3 days; 100% of escrow deposit auto-refunds on return. Local pickup or local van drop-off." },
-"thumb_url": "unsplash.com",
-"zone": "Phlu Ta Luang Community Solar Hub",
-"price_thb": 440,
-"weight_kg": 11.2,
-"length_cm": 90,
-"width_cm": 45,
-"height_cm": 25,
-"scopes_supported": ["local"],
-"barter_want": "100% Refundable Escrow Deposit (฿0 Rental Fee)",
-"step_free_handover": true,
-"trust_trades": 41,
-"easy_read": "🧠 BORROW FREE: Washer & ladder for 3 days. Pay ฿440 deposit now, get all ฿440 back when returned!"
-}
-]
-}
+        "id": "BAZ-UK-003",
+        "mode": "SALE_OR_BARTER",
+        "mode_label": "🧺 Handmade Local Craft • 100% Maker Payout",
+        "title": { "en": "Hand-Woven Somerset Willow Shopping & Wheelchair Frame Basket (Weatherproofed)", "cy": "Basged Siopa a Ffrâm Cadair Olwyn Helyg Gwlad yr Haf wedi'i Gwehyddu â Llaw" },
+        "seller": "Levels Willow Craft Guild, Taunton (somerset-willow.ethos)",
+        "details": "Includes Quick-Release Wheelchair & Bike Handlebar Straps • Step-Free Workshop or E-Bike Courier",
+        "price_gbp": 32.0,
+        "step_free": true,
+        "easy_read": "Hand-Woven Willow Basket: £32.00 GBP (3,200 $ETHOS). Fits wheelchairs and bicycles. 100% paid directly to the basket maker."
+      }
+    ]
+  }
 }

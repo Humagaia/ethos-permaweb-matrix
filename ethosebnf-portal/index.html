@@ -59,167 +59,280 @@
     footer { background: var(--surface); border-top: 2px solid var(--border); padding: 1.5rem 1rem; font-size: 0.9rem; color: var(--muted); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.75rem; }
     .footer-links a { color: var(--primary); font-weight: 600; text-decoration: none; }
-    /* === AQUARIAN ETHOS STOREFRONT DESIGN SYSTEM (Clean, Healthy, Translucent Sea-Glass & Botanical Mint) === */
+    /* === WEB2 RETAIL STOREFRONT LAYOUT + AQUARIAN ETHOS PALETTE === */
     body.storefront-mode {
-      background: radial-gradient(circle at 12% 0%, #e0f7f4 0%, #f0fdfa 38%, #f4fbf9 75%, #eef6f8 100%);
+      background: #f6fbfa;
       color: #0b2530;
     }
     body.storefront-mode header, body.storefront-mode footer { display: none; }
-    body.storefront-mode main.container { max-width: 100%; padding: 0 0 3.5rem; }
+    body.storefront-mode main.container { max-width: 100%; padding: 0 0 4rem; }
     .sf-shell { min-height: 100vh; }
-    .sf-main, .sf-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.35rem; }
+
+    /* 1. Sticky Crisp White Web2 Storefront Header Bar */
     .sf-topbar {
-      background: rgba(8, 36, 48, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: #ecfeff;
-      padding: 0.65rem 1.4rem;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #0b2530;
+      padding: 0.75rem 2rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 0.86rem;
-      border-bottom: 1px solid rgba(45, 212, 191, 0.35);
-      box-shadow: 0 4px 20px rgba(6, 40, 52, 0.14);
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #d1fae5;
+      box-shadow: 0 2px 14px rgba(6, 44, 58, 0.05);
     }
     .sf-topbar .btn-small {
-      background: rgba(15, 118, 110, 0.28);
-      color: #ccfbf1;
-      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
       border-radius: 999px;
-      padding: 0.4rem 0.9rem;
-      transition: all 0.2s ease;
+      padding: 0.42rem 0.95rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
     }
     .sf-topbar .btn-small:hover {
       background: #0d9488;
       color: #ffffff;
-      border-color: #5eead4;
-      transform: translateY(-1px);
+      border-color: #0d9488;
     }
     .sf-topbar .badge-num {
-      background: rgba(20, 184, 166, 0.2);
-      color: #5eead4;
-      border: 1px solid rgba(94, 234, 212, 0.4);
-      padding: 0.32rem 0.85rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 0.34rem 0.9rem;
       border-radius: 999px;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      letter-spacing: 0.03em;
     }
+
+    /* 2. Framed Modern Web2 Editorial Hero Banner */
     .sf-hero {
-      background: linear-gradient(125deg, #062c3a 0%, #0b4f60 42%, #0d9488 85%, #14b8a6 100%) !important;
+      max-width: 1340px;
+      margin: 1.5rem auto 1.75rem;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #062c3a 0%, #0b4f60 48%, #0d9488 100%) !important;
       color: #ffffff;
-      padding: 2.6rem 1.5rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 2px solid rgba(94, 234, 212, 0.45);
-      box-shadow: 0 12px 34px rgba(6, 44, 58, 0.16);
+      padding: 2.5rem 2.75rem;
+      box-shadow: 0 16px 38px rgba(6, 44, 58, 0.12);
       position: relative;
       overflow: hidden;
     }
-    .sf-hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
-    .sf-hero h1 { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.015em; text-shadow: 0 2px 10px rgba(4, 28, 38, 0.28); }
-    .sf-hero p { color: #e0f2fe !important; font-size: 1.02rem; line-height: 1.65; }
+    .sf-hero-inner {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .sf-hero h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+      line-height: 1.18;
+    }
+    .sf-hero p {
+      color: #e0f2fe !important;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .sf-hero-inner > .cta-row {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(204, 251, 241, 0.3);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-top: 0 !important;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
     .sf-pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      border: 1px solid rgba(204, 251, 241, 0.45);
-      padding: 0.44rem 0.95rem;
-      border-radius: 999px;
+      border: 1px solid rgba(204, 251, 241, 0.42);
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
-    .sf-pill:hover {
-      background: rgba(255, 255, 255, 0.26);
-      border-color: #ffffff;
-      transform: translateY(-1px);
-    }
+    .sf-pill:hover { background: rgba(255, 255, 255, 0.28); border-color: #ffffff; }
     .sf-pill.active {
-      background: #ecfdf5;
+      background: #ffffff;
       color: #064e3b;
-      border-color: #6ee7b7;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       font-weight: 800;
     }
-    body.storefront-mode .card,
+
+    /* 3. Two-Column Web2 Storefront Grid: Sticky Left Filter Sidebar + Right Product Catalog */
+    .sf-main, .sf-wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .sf-main {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    /* Visual banner spans full width above sidebar + grid */
+    .sf-main > [id$="visual-banner"] {
+      grid-column: 1 / -1;
+      margin-bottom: 0 !important;
+    }
+    /* First filter/currency card docks cleanly as sticky left Web2 sidebar */
+    .sf-main > .card:first-of-type {
+      position: sticky;
+      top: 4.6rem;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 18px;
+      padding: 1.35rem !important;
+      box-shadow: 0 6px 22px rgba(6, 44, 58, 0.05);
+    }
+    .sf-main > .card:first-of-type .grid {
+      grid-template-columns: 1fr !important;
+      gap: 0.85rem;
+    }
+    /* All subsequent panels, grids, and receipts sit in the right catalog column */
+    .sf-main > *:not([id$="visual-banner"]):not(.card:first-of-type) {
+      grid-column: 2;
+    }
+
+    /* 4. Spacious Web2 Retail Product & Listing Cards */
+    body.storefront-mode .grid,
+    .sf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1.35rem;
+    }
     body.storefront-mode .script-card,
     .sf-prod-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(13, 148, 136, 0.22);
-      border-radius: 16px;
-      box-shadow: 0 8px 26px rgba(8, 51, 68, 0.06);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     body.storefront-mode .script-card:hover,
     .sf-prod-card:hover {
-      transform: translateY(-2px);
-      border-color: #0d9488;
-      box-shadow: 0 14px 32px rgba(13, 148, 136, 0.13);
+      transform: translateY(-3px);
+      border-color: #14b8a6;
+      box-shadow: 0 14px 30px rgba(13, 148, 136, 0.11);
+    }
+    body.storefront-mode .script-card h3 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: #0b2530;
+      margin: 0.35rem 0 0.5rem;
     }
     body.storefront-mode .badge-num {
       color: #0f766e;
-      background: #ccfbf1;
-      padding: 0.24rem 0.65rem;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
       display: inline-block;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
     body.storefront-mode .highlight-box {
-      background: linear-gradient(90deg, #f0fdfa 0%, #ecfeff 100%);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-left: 4px solid #0d9488;
-      border-radius: 0 12px 12px 0;
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       color: #0b2530;
+    }
+    body.storefront-mode .script-card .cta-row {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      gap: 0.55rem;
     }
     body.storefront-mode .btn-accent {
       background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       color: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
-      transition: all 0.2s ease;
+      border-radius: 12px;
+      padding: 0.68rem 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24);
+      transition: all 0.18s ease;
     }
     body.storefront-mode .btn-accent:hover {
-      filter: brightness(1.07);
+      filter: brightness(1.06);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.34);
     }
     body.storefront-mode .btn-outline {
+      background: #ffffff;
       color: #0f766e;
-      border: 2px solid #0d9488;
-      border-radius: 10px;
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 0.62rem 1rem;
     }
     body.storefront-mode .btn-outline:hover {
-      background: #0d9488;
-      color: #ffffff;
+      background: #f0fdfa;
+      border-color: #0d9488;
+      color: #0b2530;
     }
     body.storefront-mode select.form-select,
     body.storefront-mode input.form-input {
-      border: 1.5px solid rgba(13, 148, 136, 0.35);
-      border-radius: 10px;
-      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.92rem;
     }
     body.storefront-mode select.form-select:focus,
     body.storefront-mode input.form-input:focus {
       outline: none;
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+      background: #ffffff;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
     }
+
+    /* Responsive Collapse for Tablets & Phones */
+    @media (max-width: 920px) {
+      .sf-hero { margin: 0.75rem; padding: 1.65rem 1.35rem; }
+      .sf-hero-inner { grid-template-columns: 1fr; }
+      .sf-main { grid-template-columns: 1fr; }
+      .sf-main > .card:first-of-type { position: static; }
+      .sf-main > *:not([id$="visual-banner"]):not(.card:first-of-type) { grid-column: 1; }
+    }
+
     body.high-contrast.storefront-mode,
     body.high-contrast.storefront-mode .card,
     body.high-contrast.storefront-mode .script-card,
-    body.high-contrast.storefront-mode .sf-prod-card {
+    body.high-contrast.storefront-mode .sf-prod-card,
+    body.high-contrast.storefront-mode .sf-topbar {
       background: #000000 !important;
       color: #ffffff !important;
       border-color: #ffffff !important;
     }
-    .sf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.2rem; }
-    .sf-prod-card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .sf-prod-banner { height: 110px; display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; color: #ffffff; font-weight: 800; font-size: 1.05rem; }
-    .sf-prod-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .sf-prod-card { overflow: hidden; padding: 0; }
+    .sf-prod-banner { height: 125px; display: flex; align-items: center; justify-content: space-between; padding: 0.95rem 1.15rem; color: #ffffff; font-weight: 800; font-size: 1.05rem; }
+    .sf-prod-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .sf-bilingual-sub { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; padding-left: 0.55rem; border-left: 3px solid var(--accent); }
     .sf-bilingual-sub[dir="rtl"] { padding-left: 0; padding-right: 0.55rem; border-left: none; border-right: 3px solid var(--accent); text-align: right; }
-    .sf-drawer { position: fixed; top: 0; right: 0; width: 380px; max-width: 94vw; height: 100vh; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(14px); border-left: 2px solid rgba(13, 148, 136, 0.35); box-shadow: -8px 0 28px rgba(6, 44, 58, 0.18); z-index: 999; padding: 1.25rem; overflow-y: auto; display: none; }
+    .sf-drawer { position: fixed; top: 0; right: 0; width: 390px; max-width: 94vw; height: 100vh; background: #ffffff; border-left: 1px solid #d1fae5; box-shadow: -10px 0 32px rgba(6, 44, 58, 0.16); z-index: 999; padding: 1.4rem; overflow-y: auto; display: none; }
     .sf-drawer.open { display: block; }
     @media print { .a11y-bar, nav, .cta-row, .search-box { display: none !important; } }
   </style>

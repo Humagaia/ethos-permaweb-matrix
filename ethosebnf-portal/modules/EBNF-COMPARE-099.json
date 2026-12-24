@@ -3,109 +3,92 @@
   "module_num": 99,
   "anchor": "0xCOMPARE",
   "name": "ETHOS-COMPARE",
-  "category_id": "CAT-F",
-  "dependency_tier": "Tier 6 • Zero-Ad Unit-Price & Barcode Comparison Engine (Depends on ETHOS-STORE, ETHOS-SCAN & ETHOS-MATH)",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Un-Sponsored Price, Verified Quality & Bulk-Buy Comparator With Local Alerts",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-ad, real-time unit-price (per kg, per 100g, per liter) and barcode/QR price comparison engine across nearby ETHOS-STORE shops. Eliminates paid top-of-page affiliate rankings, exposes shrinkflation automatically via ETHOS-MATH unit normalization, and includes step-free shop pickup filters, spoken price readouts, visual alerts, and Easy-Read mode.",
-  "native_language_triggers": {
-    "th": "ETHOS เปรียบเทียบราคาต่อหน่วยและสแกนบาร์โค้ดข้ามร้านค้าใกล้บ้านโดยไม่มีโฆษณา",
-    "en": "ETHOS, compare real-time unit prices and barcodes across nearby shops with zero paid ads.",
-    "pt": "ETHOS, compare preços por unidade e códigos de barras em lojas próximas sem anúncios pagos.",
-    "es": "ETHOS, compara precios por unidad y códigos de barras en tiendas cercanas sin anuncios pagados.",
-    "fr": "ETHOS, compare les prix à l'unité et codes-barres des boutiques proches sans publicité.",
-    "de": "ETHOS, vergleiche Grundpreise und Barcodes in Geschäften vor Ort ohne bezahlte Werbung."
+  "plain_english_purpose": "ETHOS-COMPARE is an honest, un-sponsored price and verified-quality comparison tool that lines up products side-by-side from local shops, cooperatives, and peer sellers. Unlike commercial comparison sites that accept paid sponsored-placement fees or fake star ratings, ETHOS-COMPARE lets shoppers rank options via a dropdown by Lowest True Price, Highest Verified Quality (derived from notarized ingredients, certifications, warranty length, and zero-dispute escrow history), or Best Price-to-Quality Value at £0.00 fee.",
+  "plain_english_how_it_works": "1. Price & Verified Quality Ranking Dropdown: Lets shoppers sort side-by-side offers by Lowest True Price, Highest Verified Quality & Purity, or Best Price-to-Quality Value—never by paid ad placement. 2. Cross-Module Quality & Ingredient Audit: Calculates an objective quality score from notarized ingredients and purity certificates (ETHOS-NOTARY & ETHOS-SCAN), warranty duration (ETHOS-WARRANTY), and real dispute-free order history (ETHOS-ESCROW & ETHOS-DISPUTE). 3. Unit-Cost Normalization & Group Bulk-Buy Savings: Calculates exact cost per kg, litre, or kWh across pack sizes and links to ETHOS-COOP for neighborhood bulk discounts. 4. Price-Drop & Stock-Back Local Alert: Lets shoppers set a target price or restock alert locally in browser RAM without tracking cookies.",
+  "plain_english_how_to_use": "1. Open the live comparison screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the currency dropdown and choose your priority from the 'Sort & Prioritize By' dropdown (Lowest True Price, Highest Verified Quality & Ingredients, or Best Price-to-Quality Value). 3. Inspect each item's normalized unit price, notarized ingredient/material quality criteria, warranty length, and step-free pickup access. 4. Click 'Buy From Best Match' to settle 100% directly with that seller at 0.00% fee (or join a group bulk-buy via ETHOS-COOP).",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces neutral, un-manipulated ranking rules with zero ad-network interference.",
+      "ETHOS-INVENTORY (EBNF-INVENTORY-098) — Pulls live, verified stock counts from local shops and cooperatives.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-WARRANTY (EBNF-WARRANTY-100) — Supplies notarized ingredient lists, lab purity certificates, and warranty duration to calculate objective quality scores.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-DISPUTE (EBNF-DISPUTE-032) — Verifies real dispute-free order completion rates."
+    ],
+    "links_to": [
+      "ETHOS-COOP (EBNF-COOP-102) — Lets shoppers combine orders with neighbors when bulk-buy savings are available.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Completes direct 100% payout checkout with the chosen seller."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), and ETHOS-BAZAAR (EBNF-BAZAAR-101) link into ETHOS-COMPARE whenever a shopper taps Compare Prices & Quality on any product."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Ad Unit-Price & Barcode Comparison Across Nearby Stores — HIL <= 64 KB *) ETHOS_Compare_User_Frontend = [ \"SCAN_OR_TYPE:Scan_Barcode_QR(0xSCAN)_Or_Enter_Grocery_Item\" ] < \"<-\" > [ \"NORMALIZE_UNIT:ETHOS-MATH_Computes_Exact_Price_Per_Kg_Or_Liter|PAID_ADS:0.00%\" ] , [ \"ACCESSIBILITY:Step_Free_Shop_Filter(♿)|Speak_Lowest_Price(👁️)|Visual_Deal_Alert(👂)|Easy_Read(🧠)\" ] < \"=>\" > [ \"DIRECT_BUY:Jump_To_Lowest_Unit_Price_Storefront_At_£0.01_Parity\" ] ;",
-  "backend_ebnf": "(* Multi-Store Unit-Price Normalizer & Anti-Sponsored Ranking Engine *) ETHOS_Compare_Core_Backend = GenesisAttributionHeader_CP , BarcodeAndTagCatalogJoiner , DeterministicUnitPriceNormalizer , ZeroSponsoredRankEnforcer ; GenesisAttributionHeader_CP = [ \"MODULE:ETHOS-COMPARE|ANCHOR:0xCOMPARE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE(EBNF-STORE-2929)+ETHOS-SCAN+ETHOS-MATH|AFFILIATE_ADS:BANNED\" ] ; BarcodeAndTagCatalogJoiner = [ \"QUERY:GTIN_Barcode_Or_Normalized_Product_Tag+Neighborhood_Radius\" ] < \"<-\" > [ \"FETCH:Active_0xSTORE_Offers_With_Live_ETHOS-INVENTORY_Stock>0\" ] ; DeterministicUnitPriceNormalizer = [ \"OFFER_PRICE+Net_Weight_Or_Volume_Grams_ML\" ] < \"->\" > [ \"COMPUTE:Exact_Unit_Cost_Per_1000g_Or_1000ml(ETHOS-MATH)\" ] ; ZeroSponsoredRankEnforcer = [ \"NORMALIZED_OFFERS[]\" ] < \"=>\" > [ \"SORT:Lowest_Unit_Price_First_And_Block_Paid_Top_Placement\" ] ! ;",
+  "summary": "Un-sponsored side-by-side price, verified quality (notarized ingredients, lab certificates, warranty duration, and dispute-free escrow history), normalized unit-cost, and bulk-buy comparator across all 160+ world currencies at £0.01 = 1 $ETHOS parity.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the un-sponsored price and verified-quality comparator with ingredient audit, unit-cost normalization, and bulk-buy savings.",
+    "cy": "ETHOS, agorwch y cymharydd pris a hansawdd wedi'i wirio heb noddi gydag archwiliad cynhwysion a chost uned.",
+    "th": "ETHOS เปิดระบบเปรียบเทียบราคาและคุณภาพที่ตรวจสอบได้จริงจากส่วนผสม ใบรับรอง และการรับประกัน แบบไม่มีโฆษณาแฝง",
+    "fr": "ETHOS, ouvre le comparateur non sponsorisé de prix et de qualité vérifiée avec audit des ingrédients et coût unitaire.",
+    "de": "ETHOS, öffne den ungesponserten Preis- und Qualitäts-Vergleich mit Inhaltsstoffprüfung und Grundpreisberechnung.",
+    "es": "ETHOS, abre el comparador sin patrocinio de precio y calidad verificada con auditoría de ingredientes y coste unitario."
+  },
+  "frontend_ebnf": "(* Un-Sponsored Price, Verified Quality & Bulk-Buy Comparator — HIL <= 64 KB *) ETHOS_Compare_User_Frontend = [ \"COMPARE_SORT_DROPDOWN:Lowest_True_Price|Highest_Verified_Quality|Best_Price_To_Quality_Value|AD_BOOST:0.00%\" ] < \"<-\" > [ \"QUALITY_&_PARITY_AUDIT:Notarized_Ingredients(0xNOTARY)+Warranty(0xWARRANTY)+Dispute_Free_Rate(0xESCROW)+All_160+_Currencies\" ] , [ \"LINKS_&_A11Y:ETHOS-COOP(Bulk_Buy)|ETHOS-ASSET-FLOW(Direct_Pay)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Neutral Price & Cross-Module Quality Scorer, Unit Normalizer & Price-Drop Watcher *) ETHOS_Compare_Core_Backend = GenesisAttributionHeader_CP , CrossModuleQualityAndPriceScorer , LocalPriceDropAlertEngine ; GenesisAttributionHeader_CP = [ \"MODULE:ETHOS-COMPARE|ANCHOR:0xCOMPARE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-INVENTORY+ETHOS-NOTARY+ETHOS-WARRANTY+ETHOS-ESCROW+ETHOS-COOP|AD_FEE:0.00%\" ] ; CrossModuleQualityAndPriceScorer = [ \"OFFER_LIST+Notarized_Ingredients+Warranty_Months+Dispute_Free_Pct+Sort_Mode\" ] < \"->\" > [ \"RANK_OBJECTIVE:Sort_By_Price_Quality_Or_Value_Ratio_Without_Paid_Boosts\" ] ! ; LocalPriceDropAlertEngine = [ \"TARGET_PARITY_GBP+Item_ID\" ] < \"=>\" > [ \"WATCH_IN_RAM:Notify_Locally_On_Price_Drop_Or_Restock_Without_Cookies|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, compare real-time unit prices and barcodes across nearby shops with zero paid ads.",
+      "voice_command": "ETHOS, open the un-sponsored price and verified-quality comparator with ingredient audit, unit-cost normalization, and bulk-buy savings.",
       "steps": [
-        "Type a product name or barcode (such as organic honey, jasmine rice, or sourdough) to sort nearby verified shops strictly by lowest unit price per kg or liter.",
-        "Use the accessibility toggles to filter for wheelchair/step-free shop entrances, speak the cheapest offer aloud, or switch to Easy-Read cards."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, include my shop's net weight and unit measurements for ETHOS-COMPARE indexing.",
-      "steps": [
-        "Adding package weight or volume (e.g., 500g, 1kg, 1L) in EBNF-STORE-2929 automatically lists your honest unit prices in ETHOS-COMPARE.",
-        "Zero listing or cost-per-click fees are ever charged."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, replace paid price-comparison affiliate sites with transparent unit math.",
-      "steps": [
-        "ETHOS-COMPARE exposes shrinkflation automatically by normalizing every package to 1 kg or 1 liter.",
-        "Customers click straight through to the winning shop's storefront."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify zero-sponsored-ranking invariants on EBNF-COMPARE-099.",
-      "steps": [
-        "ZeroSponsoredRankEnforcer triggers a (!) halt against any paid placement or affiliate commission boost.",
-        "Section 4.7 creator attribution remains permanently locked."
+        "Use the 'Sort & Prioritize By' dropdown to rank offers by Lowest True Price, Highest Verified Quality & Purity, or Best Price-to-Quality Value.",
+        "Every quality score is computed transparently from notarized ingredients, lab certificates, warranty length, and real escrow dispute-free history."
       ]
     }
   },
   "ui_schema": {
     "app_type": "price_comparator",
-    "local_currency": "THB",
-    "offers": [
+    "comparisons": [
       {
-        "id": "CMP-001",
-        "product_group": "Organic Raw Honey",
-        "title": { "native": "น้ำผึ้งป่าออร์แกนิก ชลบุรี (ขวด 500 กรัม)", "en": "Chon Buri Wildflower Raw Honey (500g Jar)" },
-        "shop_name": "ETHOS Sovereign Market (Phlu Ta Luang)",
-        "distance_km": 0.6,
-        "pack_price_thb": 110,
-        "net_grams": 500,
-        "unit_label": "kg",
+        "id": "CMP-UK-001",
+        "category": "RENEWABLE_STORAGE",
+        "title": { "en": "LiFePO4 5.12kWh Home Solar Battery Bank (Normalized Per kWh Storage)", "cy": "Banc Batri Solar Cartref LiFePO4 5.12kWh (Wedi'i Normaleiddio fesul kWh)" },
+        "seller": "Bristol Renewable Hardware Co-op",
+        "quality_score": 98,
+        "quality_criteria": "Quality 98/100: Grade-A Prismatic LiFePO4 Cells (6,000 Cycles • 0xNOTARY Lab Sheet) • 10-Yr 0xWARRANTY • 100% Dispute-Free (0xESCROW)",
+        "unit_norm": "£132.81 / kWh (5.12kWh Pack) • Bulk 5-Unit Co-op Price: £119.50 / kWh",
+        "hub": "Bristol BS3 Step-Free Depot (14 Units In Stock)",
+        "price_gbp": 680.0,
         "step_free": true,
-        "target_module": "EBNF-STORE-2929",
-        "easy_read": "🧠 Best Value: ฿110 for 500g (฿220 per 1 kg). Closest shop (0.6 km). Flat wheelchair entrance."
+        "easy_read": "5.12kWh Solar Battery: £680.00 GBP (68,000 $ETHOS), Quality 98/100 (Grade-A cells, 10-year warranty, zero disputes)."
       },
       {
-        "id": "CMP-002",
-        "product_group": "Organic Raw Honey",
-        "title": { "native": "น้ำผึ้งดอกลำไยแท้ (ขวด 350 กรัม)", "en": "Pure Longan Blossom Honey (350g Jar)" },
-        "shop_name": "Sattahip Harbor Co-op Store",
-        "distance_km": 1.9,
-        "pack_price_thb": 88,
-        "net_grams": 350,
-        "unit_label": "kg",
+        "id": "CMP-UK-002",
+        "category": "PANTRY_STAPLES",
+        "title": { "en": "Organic Stoneground Wholemeal Bread Flour — 16kg Co-op Sack vs 1.5kg Retail Bag", "cy": "Blawd Bara Gwenith Cyflawn Organig — Sach Cydweithredol 16kg yn erbyn Bag 1.5kg" },
+        "seller": "Cotswold Heritage Grain Mill Direct",
+        "quality_score": 96,
+        "quality_criteria": "Quality 96/100: 100% Single-Origin UK Organic Heritage Wheat • Zero Bleaching Agents or Improvers (0xNOTARY) • Milled Within 48h",
+        "unit_norm": "£1.15 / kg (16kg Sack) vs £1.90 / kg (Retail Bag) • Saves 39% • 0xINVENTORY Verified",
+        "hub": "Stroud Mill & Local E-Bike Hub (Step-Free Pickup)",
+        "price_gbp": 18.4,
         "step_free": true,
-        "target_module": "EBNF-STORE-2929",
-        "easy_read": "🧠 Smaller Jar: ฿88 for 350g (฿251.43 per 1 kg). 1.9 km away. Step-free entrance."
+        "easy_read": "Organic Wholemeal Flour (16kg Sack): £18.40 GBP (1,840 $ETHOS), Quality 96/100 (100% pure organic wheat, zero additives)."
       },
       {
-        "id": "CMP-003",
-        "product_group": "Jasmine Rice",
-        "title": { "native": "ข้าวหอมมะลิอินทรีย์ 100% (ถุง 5 กก.)", "en": "100% Organic Hom Mali Jasmine Rice (5 kg Bag)" },
-        "shop_name": "Phlu Ta Luang Farmers' Direct Co-op",
-        "distance_km": 0.8,
-        "pack_price_thb": 165,
-        "net_grams": 5000,
-        "unit_label": "kg",
+        "id": "CMP-UK-003",
+        "category": "HOUSEHOLD_ENERGY",
+        "title": { "en": "Eco-Friendly Concentrated Laundry Liquid — 5L Refill Jerrycan (Normalized Per Wash)", "cy": "Hylif Golchi Dillad Crynodedig Eco — Jeri-can Ail-lenwi 5L (fesul Golchiad)" },
+        "seller": "Manchester Zero-Waste Refill Co-op",
+        "quality_score": 94,
+        "quality_criteria": "Quality 94/100: 100% Plant-Derived Surfactants • Zero Optical Brighteners, Phosphates or Synthetic Fragrance (0xNOTARY) • Allergy-Safe",
+        "unit_norm": "£0.09 / Wash (166 Washes in 5L) • £2.98 / Litre • Hypoallergenic Refill",
+        "hub": "Manchester M14 Refill Hub (Step-Free + Bottle Return)",
+        "price_gbp": 14.9,
         "step_free": true,
-        "target_module": "EBNF-STORE-2929",
-        "easy_read": "🧠 Best Rice Price: ฿165 for 5 kg (฿33 per 1 kg). 0.8 km away. Ramp entrance."
-      },
-      {
-        "id": "CMP-004",
-        "product_group": "Jasmine Rice",
-        "title": { "native": "ข้าวหอมมะลิคัดพิเศษ (ถุง 2 กก.)", "en": "Select Jasmine Rice (2 kg Pack)" },
-        "shop_name": "Bang Saray Coastal Grocer",
-        "distance_km": 4.1,
-        "pack_price_thb": 76,
-        "net_grams": 2000,
-        "unit_label": "kg",
-        "step_free": false,
-        "target_module": "EBNF-STORE-2929",
-        "easy_read": "🧠 2 kg Pack: ฿76 (฿38 per 1 kg). 4.1 km away. Note: 1 entrance step."
+        "easy_read": "5L Eco Laundry Refill: £14.90 GBP (1,490 $ETHOS), Quality 94/100 (plant-based, allergy-safe, zero harsh chemicals)."
       }
     ]
   }

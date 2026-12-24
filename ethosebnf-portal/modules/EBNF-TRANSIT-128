@@ -1,0 +1,92 @@
+{
+  "id": "EBNF-TRANSIT-128",
+  "module_num": 128,
+  "anchor": "0xTRANSIT",
+  "name": "ETHOS-TRANSIT",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Local Bus, Songthaew, EV Shuttle & Micro-Mobility Pass",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission local bus, songthaew, electric community shuttle, and neighborhood micro-mobility ticketing engine across all 160+ world currencies at £0.01 parity. Delivers 100% direct driver/cooperative payout with 0.00% transit app fee, delegates intercity flights/rail to ETHOS-VOYAGE and vector maps to ETHOS-MAP, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบตั๋วรถสองแถว รถเมล์ไฟฟ้าชุมชน และรถรับส่งท้องถิ่น ไร้ค่าธรรมเนียมแอป 100%",
+    "en": "ETHOS, open the zero-commission local bus, songthaew, EV shuttle, and micro-mobility transit pass engine.",
+    "pt": "ETHOS, abra o sistema sem comissões de passes para ônibus locais, vans comunitárias e mobilidade urbana.",
+    "es": "ETHOS, abre el sistema sin comisiones de pases para autobuses locales, lanzaderas eléctricas y micromovilidad.",
+    "fr": "ETHOS, ouvre le système sans commission de titres de transport locaux, navettes électriques et micromobilité.",
+    "de": "ETHOS, öffne das provisionsfreie Nahverkehrs-, Elektro-Shuttle- und Mikromobilitäts-Ticketsystem."
+  },
+  "frontend_ebnf": "(* Zero-Commission Local Bus, Songthaew & EV Shuttle Pass — HIL <= 64 KB *) ETHOS_Transit_User_Frontend = [ \"TRANSIT_PASS:Single_Ride|All_Day_Hop_Pass|Low_Floor_EV_Shuttle|APP_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_BOARDING:100%_Direct_Driver_Or_Coop_Payout_In_160+_Currencies+ETHOS-SCAN_QR\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Stop_Nav)|ETHOS-VOYAGE(Intercity)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Local Transit Pass Minter & Direct Driver/Co-op Disburser *) ETHOS_Transit_Core_Backend = GenesisAttributionHeader_TR , DirectTransitFareSettler , LowFloorAccessibilityRouter ; GenesisAttributionHeader_TR = [ \"MODULE:ETHOS-TRANSIT|ANCHOR:0xTRANSIT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SCAN+ETHOS-MAP+ETHOS-VOYAGE+ETHOS-MATH|APP_FEE:0.00%\" ] ; DirectTransitFareSettler = [ \"ROUTE_ID+Riders_Count+Pass_Type+Parity_GBP\" ] < \"->\" > [ \"DISBURSE_100%:Route_100%_Fare_To_Driver_Or_Transit_Coop_Anchor|Platform_Cut:£0.00\" ] ! ; LowFloorAccessibilityRouter = [ \"MOBILITY_&_SENSORY_PREFS\" ] < \"=>\" > [ \"SURFACE_ROUTES:Low_Floor_Wheelchair_Ramp_&_Audio_Visual_Stop_Alerts\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission local bus, songthaew, EV shuttle, and micro-mobility transit pass engine.",
+      "steps": [
+        "Pick a local songthaew line, low-floor EV community shuttle, or coastal feeder bus, select your riders in any world currency, and issue an instant QR boarding pass.",
+        "100% of every fare goes directly to the driver or local transit cooperative with 0.00% app fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, publish a local shuttle or songthaew route on ETHOS-TRANSIT.",
+      "steps": [
+        "Click '+ Add Local Transit Route', enter the stops, frequency, low-floor ramp status, and flat fare in any world currency.",
+        "Zero payment-terminal rental fees and zero percentage skims."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a village feeder shuttle, island electric tuk-tuk, or campus bus pass on Arweave.",
+      "steps": [
+        "Walking directions to stops delegate cleanly to ETHOS-MAP (0xMAP) and intercity trains/flights to ETHOS-VOYAGE (0xVOYAGE).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% driver payout and zero-commission invariants on EBNF-TRANSIT-128.",
+      "steps": [
+        "DirectTransitFareSettler routes 100% of every local fare directly to the operator without middleman deductions.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "local_transit",
+    "routes": [
+      {
+        "id": "TRN-SAT-001",
+        "mode": "EV_SHUTTLE",
+        "mode_label": "🚐 Low-Floor Electric Community Shuttle (Line E1)",
+        "title": { "native": "รถชัทเทิลบัสไฟฟ้าชานต่ำ สาย E1: ตลาดพลูตาหลวง <-> สถานีรถไฟ <-> รพ.สัตหีบ", "en": "Line E1 Low-Floor EV Shuttle: Phlu Ta Luang Market <-> Rail Station <-> Sattahip Hospital" },
+        "operator": "Sattahip Electric Transit Cooperative",
+        "schedule_info": "Every 15 mins (06:00–21:00) • Hydraulic Wheelchair Ramp + Audio/Visual Stop Display",
+        "fare_gbp": 0.45,
+        "step_free": true,
+        "easy_read": "Electric Shuttle E1: £0.45 GBP (45 $ETHOS / 20 THB). Runs every 15 minutes with flat wheelchair ramp."
+      },
+      {
+        "id": "TRN-SAT-002",
+        "mode": "SONGTHAEW",
+        "mode_label": "🛻 Coastal Blue Songthaew Feeder (Route S4)",
+        "title": { "native": "รถสองแถวสาย S4: ตลาดพลูตาหลวง <-> หาดบางเสร่ <-> ท่าเรือสัตหีบ", "en": "Route S4 Blue Songthaew: Phlu Ta Luang Market <-> Bang Saray Beach <-> Sattahip Pier" },
+        "operator": "Sattahip–Bang Saray Songthaew Drivers Association",
+        "schedule_info": "Every 10 mins (05:30–20:30) • Direct Driver QR Scan on Boarding",
+        "fare_gbp": 0.45,
+        "step_free": false,
+        "easy_read": "Blue Songthaew S4: £0.45 GBP (45 $ETHOS / 20 THB) to Bang Saray Beach and Sattahip Pier. 100% goes to driver."
+      },
+      {
+        "id": "TRN-SAT-003",
+        "mode": "AIRPORT_LINK",
+        "mode_label": "🚌 U-Tapao Airport (UTP) Step-Free Feeder Bus",
+        "title": { "native": "รถบัสรับส่งสนามบินอู่ตะเภา (UTP) <-> พลูตาหลวง <-> บ้านฉาง (ทางลาดรถเข็น)", "en": "U-Tapao Airport (UTP) Direct Feeder Bus: UTP Terminal <-> Phlu Ta Luang <-> Ban Chang" },
+        "operator": "Eastern Seaboard Airport Commuter Co-op",
+        "schedule_info": "Every 30 mins (06:00–22:00) • Level Wheelchair Lift & Luggage Rack",
+        "fare_gbp": 1.15,
+        "step_free": true,
+        "easy_read": "Airport Bus to U-Tapao (UTP): £1.15 GBP (115 $ETHOS / 50 THB). Has wheelchair lift and luggage space."
+      }
+    ]
+  }
+}

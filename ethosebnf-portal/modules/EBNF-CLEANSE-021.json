@@ -3,58 +3,46 @@
   "module_num": 21,
   "anchor": "0xCLEANSE",
   "name": "ETHOS-CLEANSE",
-  "category_id": "CAT-N",
-  "dependency_tier": "Tier 1 • Silicon Anti-Fraud Circuit Breaker (Depends on ETHOS-GRAPH, ETHOS-PERTURBATION & ETHOS-VAULT)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 - Input Sanitizer, Prompt-Injection Shield, EXIF/GPS Photo Scrubber & QR Pre-Scanner",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier1_security",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Silicon-layer provenance-graph anti-fraud and parasitic asset seizure protocol. Audits causal trails from ETHOS-GRAPH and Tier B HSM attestations to detect spoofed sensors, diverted grants, or off-parity skimming, triggering an immediate (!) fracture freeze and 100% programmatic clawback into the 50/50 Planetary Macro-Reserves while shielding legitimate citizens.",
+  "plain_english_purpose": "ETHOS-CLEANSE is a safety shield that scans every script, message, photo, or link before it runs on your device to strip out hidden viruses, tracking cookies, private GPS photo tags, and sneaky prompt-injection traps. It ensures that nobody can slip hidden instructions or data-stealing code into an app, listing, or document you open.",
+  "plain_english_how_it_works": "1. Strips Hidden Tracking & Malware Scripts: Automatically removes invisible web trackers, external spyware links, and unauthorized code before a screen or file is shown to you. 2. Blocks Prompt-Injection & Fake System Alerts: Detects and neutralizes fake pop-ups or hidden text inside images and documents that try to trick your device or AI assistant into overriding your security settings. 3. Attachment & QR Link Pre-Scan Warning: Scans any QR code (ETHOS-SCAN) or shared link before opening it, warning you in plain English if it points to an external tracking site. 4. Strips Hidden EXIF / GPS Metadata & Logs Blocked Threats: Scrubs private GPS coordinates from uploaded photos before posting to ETHOS-BAZAAR or ETHOS-CLASSIFIED and displays a plain-English summary of anything blocked.",
+  "plain_english_how_to_use": "1. Automatic Always-On Protection: ETHOS-CLEANSE runs silently in the background every time you open a shop, message, photo upload, or script on ETHOS at £0.00 cost. 2. Open the Live Safety Sandbox: To test or inspect it manually, click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 3. Run a Manual Sanitization Check: Paste or type any text, URL, or trigger command and click 'Execute Bounded 64 KB IVM Check' to confirm it passes all safety, metadata-scrubbing, and cleanliness gates.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces the 64 KB memory boundary and non-recursive execution rules.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Guarantees that user safety and privacy override any external instruction."
+    ],
+    "links_to": [
+      "ETHOS-ERASER (EBNF-ERASER-2930) — Permanently wipes any quarantined or unwanted temporary data from local memory.",
+      "ETHOS-SCAN (EBNF-SCAN-052) — Pre-screens scanned QR codes and barcodes before opening them."
+    ],
+    "linked_by": [
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006), ETHOS-FORM (EBNF-FORM-093), ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110), and every user-facing input screen in ETHOS passes incoming text, uploads, and scripts through ETHOS-CLEANSE first."
+    ]
+  },
+  "summary": "Deterministic input sanitizer, anti-prompt-injection shield, EXIF/GPS photo metadata scrubber, and QR/link pre-scanner. Enforces bounded 64 KB non-recursive execution, strips tracking scripts and hidden camera coordinates in local browser RAM with 0.00% fee, and emits a plain-English threat quarantine summary.",
   "native_language_triggers": {
-    "en": "ETHOS, verify provenance audit shield and confirm active anti-fraud circuit breakers.",
-    "th": "ETHOS ตรวจสอบเกราะป้องกันการทุจริตและยืนยันการทำงานของระบบตัดวงจรอัตโนมัติ",
-    "es": "ETHOS, verifica el escudo de auditoría de procedencia y confirma los disyuntores antifraude.",
-    "pt": "ETHOS, verifique o escudo de auditoria de proveniência e confirme os disjuntores antifraude.",
-    "fr": "ETHOS, vérifie le bouclier d'audit de provenance et confirme les disjoncteurs anti-fraude.",
-    "de": "ETHOS, überprüfe den Herkunfts-Auditschutzschild und bestätige aktive Anti-Betrugs-Schutzschalter."
+    "en": "ETHOS, open the input sanitizer, prompt-injection shield, photo GPS scrubber, and QR pre-scanner.",
+    "cy": "ETHOS, agorwch y glanhawr mewnbwn, tarian chwistrellu-annog, sgrwbiwr GPS lluniau a rhag-sganiwr QR.",
+    "th": "ETHOS เปิดระบบกรองความปลอดภัย ป้องกันโค้ดแอบแฝง ลบพิกัด GPS จากรูปภาพ และตรวจสอบลิงก์ QR ล่วงหน้า",
+    "fr": "ETHOS, ouvre le nettoyeur d'entrées, le bouclier anti-injection, l'effaceur GPS photo et le pré-scanner QR.",
+    "de": "ETHOS, öffne den Eingabebereiniger, Prompt-Injection-Schutz, Foto-GPS-Löscher und QR-Vorscanner.",
+    "es": "ETHOS, abre el sanitizador de entradas, escudo anti-inyección, limpiador GPS de fotos y pre-escáner QR."
   },
-  "frontend_ebnf": "(* Public Anti-Fraud Audit Log & Instant Citizen/Merchant Violation Reporting — HIL <= 64 KB *) ETHOS_Cleanse_User_Frontend = [ \"TRIGGER:Automated_Graph_Anomaly_OR_Tx-Gated_Parity_Skim_Report(0xTRUST)\" ] < \"->\" > [ \"SILICON_ENFORCEMENT:Instant_Freeze(!)_&_100%_Clawback_To_Macro_Reserves\" ] , [ \"TRANSPARENCY:Immutable_Audit_Trail_Pinned_On_Arweave_Zero_Human_Bribes\" ] < \"<-\" > [ \"PROTECTION:Legitimate_Users_Shielded_By_ETHOS-AUTH_Zero_Freeze_Rule\" ] ;",
-  "backend_ebnf": "(* Provenance-Graph Anomaly Seizure, ! Circuit Breaker, Citizen Immunity Guard & Permanent Blacklist *) ETHOS_Cleanse_Core_Backend = GenesisAttributionHeader_CL , ProvenanceAndTelemetryAuditGate , AntiFalsePositiveCitizenGuard , FractureCircuitBreakerFreeze , ProgrammaticClawbackAndBlacklist ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLEANSE|ANCHOR:0xCLEANSE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"INPUTS:ETHOS-GRAPH_Subtrees+ETHOS-PERTURBATION_Hardware_Attestation|BRIBE_OVERRIDE:NONE\" ] ; ProvenanceAndTelemetryAuditGate = [ \"INSPECT:Earmarked_Grant_Destination_Mask|Tier_B_HSM_Telemetry|Parity_Swap_Log\" ] < \"<-\" > [ \"VERIFY:Cryptographic_Compliance_With_Container_Invariants\" ] ; AntiFalsePositiveCitizenGuard = [ \"CHECK_ORIGIN:Require_Cryptographic_HSM_Break_OR_Verified_0xTRUST_Tx_Proof\" ] < \"=>\" > [ \"IF_POLITICAL_OR_ARBITRARY_FLAG_WITHOUT_PROOF:Reject_And_Protect_Citizen_Wallet\" ] ! ; FractureCircuitBreakerFreeze = [ \"ON_VERIFIED_VIOLATION:Diverted_Grant|Emulated_Sensor|Off_Parity_Skim|Parasitic_Drain\" ] < \"=>\" > [ \"FIRE_BREAKER:Isolate_Node_Sector_&_Freeze_Target_Container_Sub_Millisecond\" ] ! ; ProgrammaticClawbackAndBlacklist = [ \"SEIZED_TOKENS:100%_Of_Diverted_Or_Parasitic_$ETHOS\" ] < \"->\" > [ \"RE-ROUTE:Parent_Macro_Reserve(0xDISENFRANCHISE_OR_0xHUMAGAIA_50_50_Split)\" ] , [ \"BAN_RECORD:Permanent_Blacklist_Of_SHA256_Anchor_&_Enclave_Key_On_Arweave\" ] < \"->\" > [ \"IMMUTABLE_AUDIT_LEDGER\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_coercion": "AntiFalsePositiveCitizenGuard bars arbitrary, political, or corporate flag requests—a (!) circuit breaker can fire strictly upon deterministic cryptographic proof of HSM tampering, grant diversion, or verified 0xTRUST parity violation.",
-    "anti_injection": "ProvenanceAndTelemetryAuditGate rejects software sensor emulators and forged grant destination masks before funds can exit an earmarked container.",
-    "anti_manipulation": "ProgrammaticClawbackAndBlacklist seizes 100% of parasitic or skimmed $ETHOS and recycles it directly into the 50/50 Planetary Macro-Reserves with zero human committee discretion.",
-    "anti_extinction": "Acts as a deterministic immune system protecting the 1B $ETHOS supply and liquidity buffers against corporate sybil attacks or grant-farming drain loops."
-  },
+  "frontend_ebnf": "(* Deterministic Input Sanitizer, Photo EXIF/GPS Scrubber & QR Pre-Scanner — HIL <= 64 KB *) ETHOS_Cleanse_User_Frontend = [ \"CLEANSE_ACTION:Sanitize_Text_Or_AST|Scrub_Photo_EXIF_GPS|PreScan_QR_Link|Quarantine_Log|FEE:0.00%\" ] < \"<-\" > [ \"SAFETY_REPORT:Plain_English_Threat_Summary+Zero_Trackers+64KB_Bounds_Verified\" ] , [ \"LINKS_&_A11Y:ETHOS-ERASER(Wipe)|ETHOS-SCAN(QR_Guard)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Non-Recursive Prompt-Injection Neutralizer, EXIF Scrubber & Quarantine Logger *) ETHOS_Cleanse_Core_Backend = GenesisAttributionHeader_CLN , PromptAndScriptSanitizer , ExifScrubberAndQuarantineLogger ; GenesisAttributionHeader_CLN = [ \"MODULE:ETHOS-CLEANSE|ANCHOR:0xCLEANSE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-ERASER+ETHOS-SCAN|FEE:0.00%\" ] ; PromptAndScriptSanitizer = [ \"RAW_INPUT_STREAM+Image_Or_Link\" ] < \"->\" > [ \"NEUTRALIZE_INJECTION:Strip_System_UI_Spoofs_Trackers_&_Over_64KB_Payloads\" ] ! ; ExifScrubberAndQuarantineLogger = [ \"MEDIA_OR_LINK_ARTIFACT\" ] < \"=>\" > [ \"SCRUB_EXIF_&_LOG:Remove_GPS_Serials_In_RAM_&_Emit_Plain_English_Log|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, verify provenance audit shield and confirm active anti-fraud circuit breakers.",
+      "voice_command": "ETHOS, open the input sanitizer, prompt-injection shield, photo GPS scrubber, and QR pre-scanner.",
       "steps": [
-        "ETHOS-CLEANSE monitors causal provenance graphs and hardware sensor signatures continuously in the background.",
-        "If a merchant short-changes 1:1 cash parity, a customer can submit a transaction-gated report via ETHOS-TRUST to trigger automated enforcement."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, bind my earmarked grant container to 0xCLEANSE destination verification.",
-      "steps": [
-        "Parametric grant containers (such as 0xMEDICINE-CURE or 0xINFRA-ACCESS) lock funds to verified equipment and lab suppliers.",
-        "Any attempt to divert earmarked funds to unauthorized accounts triggers immediate clawback."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, verify 1:1 parity compliance badge on my cloned merchant storefront.",
-      "steps": [
-        "Merchants honoring exact £0.01 parity earn protocol rebates and 105% voucher redemption privileges.",
-        "Off-parity skimming revokes merchant badges automatically via ETHOS-CLEANSE."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, audit pre-mainnet citizen immunity invariants for EBNF-CLEANSE-021.",
-      "steps": [
-        "Pre-mainnet staging verifies that legitimate user wallets remain 100% unfreezable while verified exploits trigger instant clawback.",
-        "At Phase II mainnet cutover, EBNF-CLEANSE-021 seals permanently on Arweave."
+        "ETHOS-CLEANSE runs automatically on every upload, QR scan, and script load to scrub hidden GPS coordinates and block tracking scripts.",
+        "Use 'Execute Bounded 64 KB IVM Check' in the live sandbox to test any input string or trigger command manually."
       ]
     }
   }

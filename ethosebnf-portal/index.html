@@ -795,6 +795,9 @@ return [
       if (ui.app_type === "parcel_dispatch") {
         return renderParcelDispatchApp(s);
       }
+      if (ui.app_type === "cross_border_trade") {
+        return renderCrossBorderTradeApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1159,6 +1162,10 @@ return [
       }
       if (ui.app_type === "parcel_dispatch") {
         initParcelDispatchApp(s);
+        return;
+      }
+      if (ui.app_type === "cross_border_trade") {
+        initCrossBorderTradeApp(s);
         return;
       }
       var items = ui.items || [];
@@ -9683,14 +9690,351 @@ b.classList.toggle("active", state[key]);
 renderCouriers();
 });
 }
-bindToggle("btn-prc-wheelchair", "wheelchair");
-bindToggle("btn-prc-blind", "blind");
-bindToggle("btn-prc-deaf", "deaf");
-bindToggle("btn-prc-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderCouriers);
-var dropsIn = document.getElementById("prc-drops-input");
-if (dropsIn) dropsIn.addEventListener("input", renderCouriers);
-renderCouriers();
+      bindToggle("btn-prc-wheelchair", "wheelchair");
+      bindToggle("btn-prc-blind", "blind");
+      bindToggle("btn-prc-deaf", "deaf");
+      bindToggle("btn-prc-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderCouriers);
+      var dropsIn = document.getElementById("prc-drops-input");
+      if (dropsIn) dropsIn.addEventListener("input", renderCouriers);
+
+      renderCouriers();
+    }
+
+    function renderCrossBorderTradeApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="trd-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-PARCEL-129" class="btn-small">📦 ETHOS-PARCEL</a>');
+      h.push('<a href="#/app/EBNF-SCAN-052" class="btn-small">📷 ETHOS-SCAN Waybill</a>');
+      h.push('<span class="badge-num" style="margin:0;">🌍 ETHOS-TRADE • Global HS Lookup • 0.00% Brokerage Fee</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-trd-toggle-new">+ New Cross-Border Manifest</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0f766e 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">🌍 Zero-Brokerage Cross-Border Trade &amp; Global Multilingual HS-Code Lookup</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Type any product name in any language to find its universal <strong>WCO 6-digit HS code &amp; ranked alternatives</strong>, calculate statutory duty &amp; VAT across all <strong>160+ world currencies</strong> at £0.01 parity, and issue CN23 trade manifests with <strong>£0.00 brokerage fee</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-trd-wheelchair">♿ Step-Free Freight &amp; Customs Hubs Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trd-blind">👁️ Blind: High-Contrast + Speak Manifest</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trd-deaf">👂 Deaf: Visual Clearance &amp; HS Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trd-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="trd-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="border:2px solid #0369a1;background:#f0f9ff;margin-bottom:1rem;">');
+      h.push('<h2>🔎 Global Multilingual Product Name → WCO HS Code &amp; Alternatives Finder</h2>');
+      h.push('<p style="font-size:0.86rem;color:var(--muted);margin-bottom:0.5rem;">Type any product in English, Thai, French, Spanish, German, Portuguese, Arabic, Chinese, or Japanese (e.g. <em>solar controller, battery, honey, coat, bicycle, sensor, tea, ceramic, book</em>):</p>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="trd-hs-query"><strong>Product Name / Description (Any Language):</strong></label><input type="text" id="trd-hs-query" class="form-input" style="margin:0.3rem 0 0;" value="solar" placeholder="Type product name in any language..." /></div>');
+      h.push('<div><label for="trd-display-ccy"><strong>Settlement Currency (All 160+ Currencies):</strong></label><select id="trd-display-ccy" class="form-select" style="margin:0.3rem 0 0;"></select></div>');
+      h.push('</div>');
+      h.push('<div id="trd-hs-results" class="grid" style="margin-top:0.75rem;"></div>');
+      h.push('</div>');
+
+      h.push('<div id="trd-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Create Zero-Brokerage Cross-Border Trade Manifest (£0.00 Fee)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Product Title (English):</strong></label><input type="text" id="trd-new-title-en" class="form-input" value="MPPT Solar Charge Controller Units" /></div>');
+      h.push('<div><label><strong>Product Title (Native):</strong></label><input type="text" id="trd-new-title-nat" class="form-input" placeholder="Optional native language label" /></div>');
+      h.push('<div><label><strong>Selected WCO HS Code:</strong></label><input type="text" id="trd-new-hs" class="form-input" value="HS 8504.40" /></div>');
+      h.push('<div><label><strong>Origin → Destination Corridor:</strong></label><input type="text" id="trd-new-corr" class="form-input" value="United Kingdom (Bristol) -> European Union (Rotterdam)" /></div>');
+      h.push('<div><label><strong>Declared Value (in selected currency):</strong></label><input type="text" inputmode="decimal" id="trd-new-amt" class="form-input" value="400" /></div>');
+      h.push('<div><label><strong>Statutory Duty % / Import VAT %:</strong></label><div style="display:flex;gap:0.4rem;"><input type="number" id="trd-new-duty" class="form-input" value="0" min="0" max="100" step="0.5" /><input type="number" id="trd-new-vat" class="form-input" value="20" min="0" max="50" step="0.5" /></div></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-trd-create">🌍 Issue Zero-Brokerage Trade Manifest</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="trd-shipments-grid" class="grid"></div>');
+      h.push('<pre id="trd-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initCrossBorderTradeApp(s) {
+      var ui = s.ui_schema || {};
+      var hsCatalog = [
+        { hs: "HS 8504.40", title: "Static Converters, MPPT Solar Charge Controllers & Power Inverters", typ_duty: 0.0, keywords: "solar inverter controller charger mppt power supply convertisseur wechselrichter inversor โซลาร์ อินเวอร์เตอร์ แปลงไฟ 逆变器" },
+        { hs: "HS 8541.43", title: "Photovoltaic Solar Cells Assembled in Modules or Panels", typ_duty: 0.0, keywords: "solar panel module photovoltaic cell panneau solaire solarmodul panel solar แผงโซลาร์เซลล์ 太阳能板" },
+        { hs: "HS 8507.60", title: "Lithium-Ion Rechargeable Electric Accumulators & Battery Packs", typ_duty: 2.7, keywords: "battery lithium lifepo4 accumulator power bank batterie akumulator bateria แบตเตอรี่ ลิเธียม 电池" },
+        { hs: "HS 8507.20", title: "Lead-Acid Electric Accumulators (Alternative Battery Chemistry)", typ_duty: 3.7, keywords: "battery lead acid accumulator deep cycle batterie แบตเตอรี่ตะกั่วกรด 铅酸电池" },
+        { hs: "HS 0409.00", title: "Natural Honey (Raw, Wildflower, Blossom & Comb Honey)", typ_duty: 17.3, keywords: "honey wildflower blossom raw miel honig น้ำผึ้ง 蜂蜜 はちみつ عسل" },
+        { hs: "HS 1521.90", title: "Beeswax & Other Insect Waxes (Alternative Apiary Product)", typ_duty: 0.0, keywords: "beeswax wax apiary honey cire wachs cera ขี้ผึ้ง 蜂蜡" },
+        { hs: "HS 6201.40", title: "Overcoats, Raincoats & Wind-Jackets of Man-Made or Waxed Fabrics", typ_duty: 12.0, keywords: "coat jacket raincoat waterproof waxed cotton manteau mantel abrigo เสื้อโค้ท เสื้อกันฝน 外套" },
+        { hs: "HS 6201.30", title: "Overcoats & Anoraks of Cotton (Alternative Woven Outerwear)", typ_duty: 12.0, keywords: "coat cotton overcoat parka jacket manteau mantel abrigo เสื้อโค้ทผ้าฝ้าย 棉外套" },
+        { hs: "HS 6101.20", title: "Knitted or Crocheted Cotton Coats & Cardigans (Alternative Knitwear)", typ_duty: 12.0, keywords: "coat knit sweater cardigan cotton wool pull strick เสื้อกันหนาวถัก 针织外套" },
+        { hs: "HS 8711.60", title: "Electric Bicycles, E-Bikes & Electric Cargo Tricycles", typ_duty: 6.0, keywords: "bicycle ebike electric bike trike tricycle mobility velo fahrrad bicicleta จักรยานไฟฟ้า สามล้อไฟฟ้า 电动自行车" },
+        { hs: "HS 8713.90", title: "Motorised Wheelchairs & Invalid Carriages (0% Assistive Duty)", typ_duty: 0.0, keywords: "wheelchair mobility scooter assistive disability fauteuil rollstuhl silla รถเข็นไฟฟ้า 轮椅" },
+        { hs: "HS 9027.89", title: "Optical Water-Quality, Soil & Environmental Analysis Sensors", typ_duty: 0.0, keywords: "sensor water quality optical lab instrument testing capteur sensor เซ็นเซอร์ตรวจน้ำ 传感器" },
+        { hs: "HS 6912.00", title: "Ceramic Tableware, Stoneware Mugs & Pottery Kitchenware", typ_duty: 5.0, keywords: "ceramic pottery mug plate bowl stoneware ceramique keramik ceramica เซรามิก เครื่องปั้นดินเผา 陶瓷" },
+        { hs: "HS 0902.30", title: "Black Tea, Herbal & Fermented Loose-Leaf Tea (Packs <= 3 kg)", typ_duty: 0.0, keywords: "tea black green herbal leaf the tee te ชา ใบชา 茶叶 茶" },
+        { hs: "HS 4901.99", title: "Printed Books, Educational Manuals & Literacy Guides (0% Duty)", typ_duty: 0.0, keywords: "book manual guide printed literacy livre buch libro หนังสือ คู่มือ 书籍" }
+      ];
+
+      var gbpTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+};
+var ccyNames = null;
+try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+var ccySel = document.getElementById("trd-display-ccy");
+if (ccySel) {
+var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "GBP";
+ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+var nm = (ccyNames && ccyNames.of(code)) || code;
+var sel = code === defaultCcy ? " selected" : "";
+return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '';
+}).join("");
+}
+var shipments = (ui.shipments || []).map(function(sh) { return Object.assign({}, sh); });
+var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+function speakTrade(txt) {
+if (!("speechSynthesis" in window)) return;
+window.speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(txt);
+u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+u.rate = 0.95;
+window.speechSynthesis.speak(u);
+}
+function showBanner(msg) {
+var b = document.getElementById("trd-visual-banner");
+if (!b) return;
+if (state.deaf && msg) {
+b.style.display = "block";
+b.textContent = "👂 CROSS-BORDER TRADE & HS-CODE NOTICE: " + msg;
+} else {
+b.style.display = "none";
+}
+}
+function renderHsMatches() {
+var qRaw = (((document.getElementById("trd-hs-query") || {}).value) || "").trim().toLowerCase();
+var resBox = document.getElementById("trd-hs-results");
+if (!resBox) return;
+resBox.innerHTML = "";
+var tokens = qRaw.split(/\s+/).filter(Boolean);
+var scored = hsCatalog.map(function(item) {
+var hay = (item.hs + " " + item.title + " " + item.keywords).toLowerCase();
+var score = 0;
+if (!tokens.length) score = 1;
+tokens.forEach(function(tk) {
+if (hay.indexOf(tk) !== -1) score += 10;
+else if (tk.length >= 4 && hay.indexOf(tk.slice(0, 4)) !== -1) score += 4;
+});
+return { item: item, score: score };
+}).filter(function(x) { return x.score > 0; }).sort(function(a, b) { return b.score - a.score; });
+var topMatches = scored.length ? scored.slice(0, 3) : hsCatalog.slice(0, 3).map(function(it) { return { item: it, score: 1 }; });
+var hasExact = scored.length > 0 && scored[0].score >= 10;
+topMatches.forEach(function(entry, idx) {
+var it = entry.item;
+var card = document.createElement("div");
+card.className = "script-card";
+card.style.background = "#ffffff";
+if (idx === 0 && hasExact) card.style.border = "2px solid var(--primary)";
+var badge = document.createElement("div");
+badge.className = "badge-num";
+badge.textContent = (idx === 0 && hasExact ? "✅ Primary Match • " : "🔄 Alternative Heading • ") + it.hs + " • Typical MFN Duty: " + it.typ_duty + "%";
+card.appendChild(badge);
+var titleEl = document.createElement("h3");
+titleEl.style.fontSize = "0.98rem";
+titleEl.textContent = it.title;
+card.appendChild(titleEl);
+var useBtn = document.createElement("button");
+useBtn.type = "button";
+useBtn.className = idx === 0 ? "btn btn-accent" : "btn btn-outline";
+useBtn.style.marginTop = "0.45rem";
+useBtn.textContent = "Use " + it.hs + " (" + it.typ_duty + "% Duty) in Manifest";
+useBtn.addEventListener("click", function() {
+var panel = document.getElementById("trd-new-panel");
+if (panel) panel.style.display = "block";
+var hsIn = document.getElementById("trd-new-hs");
+if (hsIn) hsIn.value = it.hs;
+var dutyIn = document.getElementById("trd-new-duty");
+if (dutyIn) dutyIn.value = String(it.typ_duty);
+var tEnIn = document.getElementById("trd-new-title-en");
+if (tEnIn) tEnIn.value = it.title;
+var msg = "Selected " + it.hs + " (" + it.title + ") with " + it.typ_duty + "% typical duty.";
+showBanner(msg);
+if (state.blind) speakTrade(msg);
+});
+card.appendChild(useBtn);
+resBox.appendChild(card);
+});
+}
+function renderShipments() {
+var rootEl = document.getElementById("trd-a11y-root");
+if (rootEl) {
+rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+}
+var activeCcy = (ccySel && ccySel.value) || "GBP";
+var gbpMult = Number(gbpTable[activeCcy] || 1.0);
+var shown = shipments.filter(function(sh) {
+if (state.wheelchair && !sh.step_free) return false;
+return true;
+});
+var box = document.getElementById("trd-shipments-grid");
+if (!box) return;
+box.innerHTML = "";
+shown.forEach(function(sh) {
+var gbpVal = Number(sh.declared_gbp || 0);
+var dutyPct = Number(sh.duty_pct || 0);
+var vatPct = Number(sh.vat_pct || 0);
+var gbpDuty = gbpVal * (dutyPct / 100);
+var gbpVat = (gbpVal + gbpDuty) * (vatPct / 100);
+var localVal = Math.round(gbpVal * gbpMult * 100) / 100;
+var localDuty = Math.round(gbpDuty * gbpMult * 100) / 100;
+var localVat = Math.round(gbpVat * gbpMult * 100) / 100;
+var ethosVal = Math.round(gbpVal * 100);
+var card = document.createElement("div");
+card.className = "script-card";
+var badge = document.createElement("div");
+badge.className = "badge-num";
+badge.textContent = sh.id + " • " + sh.hs_code + " • £0.00 Brokerage Fee";
+card.appendChild(badge);
+var titleEl = document.createElement("h3");
+titleEl.innerHTML = biText(sh.title, true);
+card.appendChild(titleEl);
+var metaEl = document.createElement("p");
+metaEl.style.cssText = "font-size:0.85rem;color:var(--muted);margin:0.2rem 0;";
+metaEl.textContent = "Corridor: " + sh.corridor + " | Parties: " + sh.parties + " | 📍 " + sh.hub + (sh.step_free ? " • ♿ Step-Free" : "");
+card.appendChild(metaEl);
+if (state.easy && sh.easy_read) {
+var easyEl = document.createElement("p");
+easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+easyEl.textContent = sh.easy_read;
+card.appendChild(easyEl);
+}
+var hiBox = document.createElement("div");
+hiBox.className = "highlight-box";
+hiBox.style.margin = "0.5rem 0";
+hiBox.textContent = "Declared: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS) | Statutory Duty (" + dutyPct + "%): " + localDuty.toLocaleString() + " " + activeCcy + " | Import VAT (" + vatPct + "%): " + localVat.toLocaleString() + " " + activeCcy + " | Courier Brokerage Fee: £0.00";
+card.appendChild(hiBox);
+var btnRow = document.createElement("div");
+btnRow.className = "cta-row";
+var emitBtn = document.createElement("button");
+emitBtn.type = "button";
+emitBtn.className = "btn btn-accent";
+emitBtn.textContent = "📜 Issue CN23 Trade Manifest & Waybill QR";
+emitBtn.addEventListener("click", function() {
+var out = document.getElementById("trd-receipt-out");
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-TRADE ZERO-BROKERAGE CROSS-BORDER MANIFEST (CN23 / COMMERCIAL)",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Manifest ID: " + sh.id + " | WCO Tariff Code: " + sh.hs_code,
+"Trade Corridor: " + sh.corridor,
+"Consignor / Consignee: " + sh.parties,
+"Declared Customs Value: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
+"Statutory Duty (" + dutyPct + "%): " + localDuty.toLocaleString() + " " + activeCcy + " | Import VAT/GST (" + vatPct + "%): " + localVat.toLocaleString() + " " + activeCcy,
+"Courier Customs-Advancement / Brokerage Surcharge: £0.00 (0.00%)",
+"Waybill Scan URI: ETHOS://TRADE/" + sh.id + "/CN23-" + Math.floor(100000 + Math.random() * 900000),
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = "Cross-border CN23 trade manifest issued for " + (sh.title.en || sh.id) + " with zero brokerage fee.";
+showBanner(msg);
+if (state.blind) speakTrade(msg);
+});
+btnRow.appendChild(emitBtn);
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Manifest";
+spkBtn.addEventListener("click", function() {
+var msg = (sh.title.en || sh.id) + ". " + sh.hs_code + ". Corridor: " + sh.corridor + ". Declared value " + localVal + " " + activeCcy + " with zero brokerage fees.";
+showBanner(msg);
+speakTrade(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-trd-toggle-new");
+var newPanel = document.getElementById("trd-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-trd-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var tEn = document.getElementById("trd-new-title-en").value.trim() || "Cross-Border Cooperative Goods";
+var tNat = document.getElementById("trd-new-title-nat").value.trim();
+var hsTxt = document.getElementById("trd-new-hs").value.trim() || "HS 8504.40";
+var corrTxt = document.getElementById("trd-new-corr").value.trim() || "United Kingdom -> International Destination";
+var dutyVal = Math.max(0, Number(document.getElementById("trd-new-duty").value || 0));
+var vatVal = Math.max(0, Number(document.getElementById("trd-new-vat").value || 0));
+var activeCcy = (ccySel && ccySel.value) || "GBP";
+var gbpMult = Number(gbpTable[activeCcy] || 1.0);
+var rawLocal = parseLocaleNumber(document.getElementById("trd-new-amt").value) || 400;
+var gbpEq = rawLocal / gbpMult;
+shipments.unshift({
+id: "TRD-LIVE-" + (100 + shipments.length + 1),
+corridor: corrTxt,
+hs_code: hsTxt,
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+parties: "Direct Peer-to-Peer Exporter -> Consignee",
+declared_gbp: gbpEq,
+duty_pct: dutyVal,
+vat_pct: vatVal,
+hub: "Step-Free International Freight Hub",
+step_free: true,
+easy_read: "New Cross-Border Trade: " + tEn + " (" + hsTxt + "), " + rawLocal.toLocaleString() + " " + activeCcy + ", £0.00 broker fee."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Zero-brokerage trade manifest created for " + tEn;
+showBanner(msg);
+if (state.blind) speakTrade(msg);
+renderShipments();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderShipments();
+});
+}
+bindToggle("btn-trd-wheelchair", "wheelchair");
+bindToggle("btn-trd-blind", "blind");
+bindToggle("btn-trd-deaf", "deaf");
+bindToggle("btn-trd-easy", "easy");
+if (ccySel) ccySel.addEventListener("change", renderShipments);
+var hsIn = document.getElementById("trd-hs-query");
+if (hsIn) hsIn.addEventListener("input", renderHsMatches);
+renderHsMatches();
+renderShipments();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

@@ -1,0 +1,98 @@
+{
+  "id": "EBNF-TRADE-130",
+  "module_num": 130,
+  "anchor": "0xTRADE",
+  "name": "ETHOS-TRADE",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Brokerage Cross-Border Trade, Global Multilingual HS-Code Lookup & Parity Manifests",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-brokerage cross-border peer-to-peer trade engine with global multilingual product-to-HS-code lookup (with ranked alternative HS headings), statutory duty and VAT parity calculation across all 160+ world currencies at £0.01 parity, and cryptographic CN23/commercial trade manifests bound to ETHOS-ESCROW and ETHOS-SCAN with 0.00% platform or brokerage fee.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-brokerage cross-border trade engine with global multilingual HS-code lookup and duty parity calculator.",
+    "th": "ETHOS เปิดระบบการค้าข้ามพรมแดนไร้ค่าธรรมเนียมนายหน้า พร้อมระบบค้นหารหัสพิกัดศุลกากร HS Code ทุกภาษา",
+    "fr": "ETHOS, ouvre le moteur de commerce transfrontalier sans courtage avec recherche multilingue de codes SH.",
+    "de": "ETHOS, öffne die maklerfreie grenzüberschreitende Handels-Engine mit mehrsprachiger HS-Code-Suche.",
+    "es": "ETHOS, abre el motor de comercio transfronterizo sin corretaje con búsqueda multilingüe de códigos SA.",
+    "pt": "ETHOS, abra o motor de comércio transfronteiriço sem corretagem com busca multilíngue de códigos SH."
+  },
+  "frontend_ebnf": "(* Zero-Brokerage Cross-Border Trade & Global Multilingual HS-Code Lookup — HIL <= 64 KB *) ETHOS_Trade_User_Frontend = [ \"LOOKUP_OR_DECLARE:Multilingual_Product_To_WCO_HS_Code+Ranked_Alternatives|Any_Origin_Destination|BROKER_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_MANIFEST:All_160+_Currencies_At_£0.01_Parity+Statutory_Duty_&_VAT+ETHOS-SCAN_Waybill\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Freight)|ETHOS-ESCROW(Trade_Lock)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Global Multilingual HS-Code Matcher, Statutory Duty Calculator & Trade Manifest Emitter *) ETHOS_Trade_Core_Backend = GenesisAttributionHeader_TRD , MultilingualHsCodeResolver , ZeroBrokerageTradeManifestEmitter ; GenesisAttributionHeader_TRD = [ \"MODULE:ETHOS-TRADE|ANCHOR:0xTRADE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-PARCEL+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-MATH|FEE:0.00%\" ] ; MultilingualHsCodeResolver = [ \"PRODUCT_QUERY(Any_Language)\" ] < \"->\" > [ \"MATCH_WCO_HS:Return_Primary_6_Digit_HS_Code_&_Ranked_Alternatives_In_Local_RAM\" ] ! ; ZeroBrokerageTradeManifestEmitter = [ \"TRADE_DECLARATION:Origin+Destination+HS_Code+Declared_GBP+Duty_Pct+Vat_Pct\" ] < \"=>\" > [ \"EMIT_MANIFEST:CN23_Commercial_Invoice_&_ETHOS-SCAN_QR|Brokerage_Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-brokerage cross-border trade engine with global multilingual HS-code lookup and duty parity calculator.",
+      "steps": [
+        "Type any product name in any language to find its universal WCO HS code and ranked alternatives, then calculate statutory duty and VAT across any of the 160+ world currencies.",
+        "Eliminates courier customs-advancement brokerage fees with 0.00% ETHOS declaration fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, generate a cross-border trade manifest with HS-code lookup on ETHOS-TRADE.",
+      "steps": [
+        "Click '+ Create Cross-Border Trade Manifest', type your product name to auto-fill its HS code, select origin and destination, and seal.",
+        "Pairs directly with ETHOS-ESCROW (0xESCROW) and ETHOS-PARCEL (0xPARCEL)."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional artisan or cooperative cross-border export desk on Arweave.",
+      "steps": [
+        "Supports every WCO member country and all 160+ ISO 4217 currencies at £0.01 parity.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero brokerage markup and local RAM HS-lookup invariants on EBNF-TRADE-130.",
+      "steps": [
+        "MultilingualHsCodeResolver runs 100% locally in browser RAM without paid tariff API subscriptions.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "cross_border_trade",
+    "shipments": [
+      {
+        "id": "TRD-UK-001",
+        "corridor": "United Kingdom (Bristol / Portsmouth) -> European Union (Rotterdam)",
+        "hs_code": "HS 8504.40",
+        "title": { "en": "UK-Built MPPT Solar Charge Controllers (10-Unit Co-op Export)", "cy": "Rheolyddion Gwefru Solar MPPT wedi'u Gwneud yn y DU" },
+        "parties": "Bristol Renewable Hardware Co-op (UK) -> Rotterdam Community Microgrid (NL)",
+        "declared_gbp": 400.0,
+        "duty_pct": 0.0,
+        "vat_pct": 21.0,
+        "hub": "Portsmouth International Freight Hub (Step-Free Customs Desk)",
+        "step_free": true,
+        "easy_read": "UK to EU Trade: £400.00 GBP solar controllers (HS 8504.40). 0% origin duty, £84.00 import VAT, £0.00 broker fee."
+      },
+      {
+        "id": "TRD-UK-002",
+        "corridor": "United Kingdom (Manchester) -> Canada (Halifax)",
+        "hs_code": "HS 6201.40",
+        "title": { "en": "Lancashire Organic Waxed Cotton All-Weather Coats (Artisan Export)", "cy": "Cotiau Cotwm Cwyr Organig Swydd Gaerhirfryn" },
+        "parties": "Pennine Cooperative Textile Mill, Manchester (UK) -> Nova Scotia Outdoor Co-op (CA)",
+        "declared_gbp": 320.0,
+        "duty_pct": 0.0,
+        "vat_pct": 15.0,
+        "hub": "Manchester Cargo Commons (Step-Free Accessibility Bay)",
+        "step_free": true,
+        "easy_read": "UK to Canada Trade: £320.00 GBP waxed cotton coats (HS 6201.40). 0% origin tariff, £48.00 tax, £0.00 broker fee."
+      },
+      {
+        "id": "TRD-UK-003",
+        "corridor": "Switzerland (Zurich) -> United Kingdom (London Heathrow)",
+        "hs_code": "HS 9027.89",
+        "title": { "en": "Precision Optical Water-Quality Sensors (Community River Lab Import)", "cy": "Synwyryddion Profi Ansawdd Dŵr Optegol Manwl" },
+        "parties": "Alpine Open-Science Instruments (CH) -> Thames Valley Water Watch (UK)",
+        "declared_gbp": 600.0,
+        "duty_pct": 2.0,
+        "vat_pct": 20.0,
+        "hub": "Heathrow Community Freight & Inspection Hub (Step-Free)",
+        "step_free": true,
+        "easy_read": "Switzerland to UK Trade: £600.00 GBP water sensors (HS 9027.89). £12.00 statutory duty + £122.40 UK VAT, £0.00 courier fee."
+      }
+    ]
+  }
+}

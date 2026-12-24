@@ -1,0 +1,98 @@
+{
+  "id": "EBNF-CUSTOMS-130",
+  "module_num": 130,
+  "anchor": "0xCUSTOMS",
+  "name": "ETHOS-CUSTOMS",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Transparent Cross-Border Manifests, HS-Code Duty Calculator & Zero-Fee Declarations",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Transparent cross-border customs manifest, HS-code duty and VAT calculator, and zero-markup export/import declaration generator across all 160+ world currencies at £0.01 parity. Eliminates arbitrary courier brokerage handling surcharges with 0.00% declaration fee, binds manifests to ETHOS-SCAN waybills and ETHOS-NOTARY timestamps, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the transparent cross-border customs manifest and HS-code duty calculator with zero brokerage fees.",
+    "cy": "ETHOS, agorwch y maniffest tollau trawsffiniol tryloyw a chyfrifiannell ddyletswydd cod HS heb ffioedd broceriaeth.",
+    "gd": "ETHOS, fosgail am manifest cleachdaidhean thar-chrìochan follaiseach agus àireamhair dleasdanas còd HS gun chìsean.",
+    "fr": "ETHOS, ouvre le manifeste douanier transfrontalier transparent et calculateur de droits HS sans frais de courtage.",
+    "de": "ETHOS, öffne das transparente grenzüberschreitende Zollmanifest und den HS-Code-Zollrechner ohne Maklergebühren.",
+    "es": "ETHOS, abre el manifiesto aduanero transfronterizo transparente y calculadora de aranceles HS sin comisiones."
+  },
+  "frontend_ebnf": "(* Transparent Cross-Border Manifest & HS-Code Duty Calculator — HIL <= 64 KB *) ETHOS_Customs_User_Frontend = [ \"DECLARE_OR_CALCULATE:HS_Code+Origin_Destination_Corridor+Declared_Parity_Value+Duty_&_VAT|BROKER_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_MANIFEST:All_160+_Currencies_At_£0.01_Parity+ETHOS-SCAN_Waybill_QR+0xNOTARY_Hash\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Freight)|ETHOS-ESCROW(Trade_Lock)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Deterministic HS-Code Duty/VAT Calculator & Zero-Markup Customs Manifest Emitter *) ETHOS_Customs_Core_Backend = GenesisAttributionHeader_CS , HsCodeDutyParityCalculator , CustomsManifestAndWaybillEmitter ; GenesisAttributionHeader_CS = [ \"MODULE:ETHOS-CUSTOMS|ANCHOR:0xCUSTOMS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-PARCEL+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-ESCROW+ETHOS-MATH|FEE:0.00%\" ] ; HsCodeDutyParityCalculator = [ \"ITEM_HS_CODE+Declared_GBP+Duty_Pct+Vat_Pct\" ] < \"->\" > [ \"COMPUTE_EXACT:Calculate_Statutory_Duty_&_VAT_Without_Courier_Advancement_Markup\" ] ! ; CustomsManifestAndWaybillEmitter = [ \"VERIFIED_DECLARATION\" ] < \"=>\" > [ \"EMIT_MANIFEST:CN23_Commercial_Invoice_&_ETHOS-SCAN_QR|Brokerage_Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the transparent cross-border customs manifest and HS-code duty calculator with zero brokerage fees.",
+      "steps": [
+        "Select a UK export or import corridor, inspect the exact statutory duty and VAT in GBP or any of the 160+ world currencies, and generate a CN23 customs manifest.",
+        "Eliminates the £12–£35 courier customs-advancement handling fees with 0.00% ETHOS declaration fee."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, generate a cross-border HS-code customs declaration on ETHOS-CUSTOMS.",
+      "steps": [
+        "Click '+ Create Cross-Border Declaration', enter the item description, 8-digit HS code, corridor, declared value, and duty rate.",
+        "Outputs a cryptographic CN23 manifest ready for ETHOS-SCAN and ETHOS-NOTARY."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a regional artisan export cooperative or cross-border trade desk on Arweave.",
+      "steps": [
+        "Pairs directly with ETHOS-ESCROW (0xESCROW) for milestone export settlements and ETHOS-PARCEL (0xPARCEL) for freight pickup.",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify zero courier advancement fee and statutory duty transparency invariants on EBNF-CUSTOMS-130.",
+      "steps": [
+        "HsCodeDutyParityCalculator forbids adding arbitrary brokerage surcharges onto statutory customs assessments.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "customs_manifest",
+    "declarations": [
+      {
+        "id": "CST-UK-001",
+        "corridor": "United Kingdom (Portsmouth / Dover) -> European Union (Rotterdam)",
+        "hs_code": "HS 8504.40.90",
+        "title": { "en": "UK-Built MPPT Solar Charge Controllers (10-Unit Co-op Export Batch)", "cy": "Rheolyddion Gwefru Solar MPPT wedi'u Gwneud yn y DU (Allforio 10 Uned)" },
+        "exporter": "Bristol & South West Renewable Hardware Co-op (UK)",
+        "declared_gbp": 400.0,
+        "duty_pct": 0.0,
+        "vat_pct": 21.0,
+        "hub": "Portsmouth International Freight Depot (Step-Free Customs Desk)",
+        "step_free": true,
+        "easy_read": "UK to EU Export: £400.00 GBP solar controllers. 0% tariff under UK-EU origin rules, £84.00 import VAT, £0.00 broker fee."
+      },
+      {
+        "id": "CST-UK-002",
+        "corridor": "United Kingdom (Manchester) -> Canada (Halifax)",
+        "hs_code": "HS 6201.40.10",
+        "title": { "en": "Lancashire Organic Waxed Cotton All-Weather Coats (Small-Batch Artisan Parcel)", "cy": "Cotiau Cotwm Cwyr Organig Swydd Gaerhirfryn (Allforio Crefftwyr)" },
+        "exporter": "Pennine Cooperative Textile Mill, Manchester (UK)",
+        "declared_gbp": 320.0,
+        "duty_pct": 0.0,
+        "vat_pct": 15.0,
+        "hub": "Manchester Airport Cargo Commons (Step-Free Accessibility Bay)",
+        "step_free": true,
+        "easy_read": "UK to Canada Export: £320.00 GBP waxed cotton coats. 0% UK-Canada origin duty, £48.00 regional tax, £0.00 broker fee."
+      },
+      {
+        "id": "CST-UK-003",
+        "corridor": "Switzerland (Zurich) -> United Kingdom (London Heathrow)",
+        "hs_code": "HS 9027.89.90",
+        "title": { "en": "Precision Optical Water-Quality Testing Sensors (Community Lab Import)", "cy": "Synwyryddion Profi Ansawdd Dŵr Optegol Manwl (Mewnforio Labordy Cymunedol)" },
+        "exporter": "Alpine Open-Science Instruments -> Thames Valley Water Watch (UK)",
+        "declared_gbp": 600.0,
+        "duty_pct": 2.0,
+        "vat_pct": 20.0,
+        "hub": "Heathrow Community Freight & Inspection Hub (Step-Free)",
+        "step_free": true,
+        "easy_read": "Switzerland to UK Import: £600.00 GBP water sensors. £12.00 statutory duty + £122.40 UK VAT, £0.00 courier handling fee."
+      }
+    ]
+  }
+}

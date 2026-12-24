@@ -650,6 +650,14 @@ return [
         '<div class="highlight-box"><strong>' + escapeHtml(tLabel("spoken_hint")) + '</strong><br><code style="font-size:0.98rem;">' + escapeHtml(activeTrigger) + '</code></div>',
         '<h3>Multilingual Native-Language Triggers (Voice, Text, or Optical Scan)</h3>',
         '<ul>' + allTriggerRows + '</ul>',
+        s.plain_english_links ? (
+          '<div class="highlight-box" style="margin-top:0.9rem;background:#f8fafc;border-left:4px solid #0f766e;">' +
+          '<strong>Dependencies &amp; Cross-Module Links:</strong>' +
+          (Array.isArray(s.plain_english_links.depends_on) && s.plain_english_links.depends_on.length ? '<div style="margin-top:0.4rem;"><strong>Depends On (Needs to Work):</strong><ul>' + s.plain_english_links.depends_on.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join("") + '</ul></div>' : '') +
+          (Array.isArray(s.plain_english_links.links_to) && s.plain_english_links.links_to.length ? '<div style="margin-top:0.4rem;"><strong>Links Out To:</strong><ul>' + s.plain_english_links.links_to.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join("") + '</ul></div>' : '') +
+          (Array.isArray(s.plain_english_links.linked_by) && s.plain_english_links.linked_by.length ? '<div style="margin-top:0.4rem;"><strong>Modules That Link Into It:</strong><ul>' + s.plain_english_links.linked_by.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join("") + '</ul></div>' : '') +
+          '</div>'
+        ) : '',
         '</div>',
         '<div class="card">',
         '<div class="warn-box"><strong>' + (isLiveMainnet ? 'MAINNET LIVE CODE + AMENDMENT LEDGER:' : 'PRE-MAINNET CONSOLIDATED CODE:') + '</strong> ' + (isLiveMainnet ? 'ETHOS is live—all community amendments, feature descriptions, amended code blocks, and uploader attributions are displayed below.' : 'Until ETHOS mainnet cutover is live, only the latest consolidated code (after all amendments) is shown below.') + '</div>',

@@ -789,6 +789,9 @@ return [
       if (ui.app_type === "community_dining") {
         return renderCommunityDiningApp(s);
       }
+      if (ui.app_type === "local_transit") {
+        return renderLocalTransitApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1145,6 +1148,10 @@ return [
       }
       if (ui.app_type === "community_dining") {
         initCommunityDiningApp(s);
+        return;
+      }
+      if (ui.app_type === "local_transit") {
+        initLocalTransitApp(s);
         return;
       }
       var items = ui.items || [];
@@ -9149,16 +9156,277 @@ b.classList.toggle("active", state[key]);
 renderTables();
 });
 }
-bindToggle("btn-tbl-wheelchair", "wheelchair");
-bindToggle("btn-tbl-blind", "blind");
-bindToggle("btn-tbl-deaf", "deaf");
-bindToggle("btn-tbl-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderTables);
-var dinersIn = document.getElementById("tbl-diners-input");
-if (dinersIn) dinersIn.addEventListener("input", renderTables);
-var vModeSel = document.getElementById("tbl-voucher-mode");
-if (vModeSel) vModeSel.addEventListener("change", renderTables);
-renderTables();
+      bindToggle("btn-tbl-wheelchair", "wheelchair");
+      bindToggle("btn-tbl-blind", "blind");
+      bindToggle("btn-tbl-deaf", "deaf");
+      bindToggle("btn-tbl-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderTables);
+      var dinersIn = document.getElementById("tbl-diners-input");
+      if (dinersIn) dinersIn.addEventListener("input", renderTables);
+      var vModeSel = document.getElementById("tbl-voucher-mode");
+      if (vModeSel) vModeSel.addEventListener("change", renderTables);
+
+      renderTables();
+    }
+
+    function renderLocalTransitApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="trn-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-MAP-127" class="btn-small">🗺 ETHOS-MAP Stop Nav</a>');
+      h.push('<a href="#/app/EBNF-VOYAGE-125" class="btn-small">✈️ ETHOS-VOYAGE</a>');
+      h.push('<span class="badge-num" style="margin:0;">🚌 ETHOS-TRANSIT • 0.00% App Fee • 100% Driver/Co-op Payout</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-trn-toggle-new">+ Add Local Transit Route</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 55%,#0284c7 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">🚌 Zero-Commission Local Bus, Songthaew &amp; EV Shuttle Passes</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Board local songthaews, low-floor EV shuttles, and airport feeder buses across all 160+ world currencies—<strong>0.00% transit app fee</strong> and <strong>100% direct driver or transit co-op payout</strong>.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-trn-wheelchair">♿ Low-Floor Wheelchair Ramp Vehicles Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trn-blind">👁️ Blind: High-Contrast + Speak Route</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trn-deaf">👂 Deaf: Visual Stop &amp; Boarding Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-trn-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="trn-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="trn-display-ccy"><strong>Transit Fare Currency (All 160+ Currencies):</strong></label><select id="trn-display-ccy" class="form-select" style="margin:0.3rem 0 0;"></select></div>');
+      h.push('<div><label for="trn-riders-input"><strong>Riders / Pass Quantity:</strong></label><input type="number" id="trn-riders-input" class="form-input" style="margin:0.3rem 0 0;" value="1" min="1" max="20" /></div>');
+      h.push('<div><label for="trn-pass-type"><strong>Pass Type:</strong></label><select id="trn-pass-type" class="form-select" style="margin:0.3rem 0 0;"><option value="SINGLE" selected>Single Ride QR Pass (1x)</option><option value="DAY_PASS">Unlimited All-Day Hop Pass (2.5x)</option></select></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="trn-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Publish Local Shuttle or Songthaew Route (£0.00 App Cut)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Route Title (English):</strong></label><input type="text" id="trn-new-title-en" class="form-input" placeholder="e.g. Line E2 Solar Minibus: Bang Saray <-> Sattahip Market" /></div>');
+      h.push('<div><label><strong>Route Title (Native):</strong></label><input type="text" id="trn-new-title-nat" class="form-input" placeholder="e.g. รถมินิบัสโซลาร์สาย E2: บางเสร่ <-> ตลาดสัตหีบ" /></div>');
+      h.push('<div><label><strong>Driver / Transit Co-op:</strong></label><input type="text" id="trn-new-op" class="form-input" value="Sattahip Community Transit Co-op" /></div>');
+      h.push('<div><label><strong>Schedule &amp; Ramp Access:</strong></label><input type="text" id="trn-new-sched" class="form-input" value="Every 20 mins • Low-Floor Wheelchair Ramp + Visual Stop Screen" /></div>');
+      h.push('<div><label><strong>Single-Ride Fare (in selected currency):</strong></label><input type="text" inputmode="decimal" id="trn-new-amt" class="form-input" value="20" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-trn-create">🚌 Publish Zero-Commission Transit Route</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="trn-routes-grid" class="grid"></div>');
+      h.push('<pre id="trn-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initLocalTransitApp(s) {
+      var ui = s.ui_schema || {};
+      var gbpTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+        ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+        GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+        HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+        JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+        KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+        LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+        MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+        MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+        PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+        RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+        SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+        SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+        TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+        VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+        YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+      };
+      var ccyNames = null;
+      try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+
+      var ccySel = document.getElementById("trn-display-ccy");
+      if (ccySel) {
+        var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "THB";
+        ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+          var nm = (ccyNames && ccyNames.of(code)) || code;
+          var sel = code === defaultCcy ? " selected" : "";
+          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '</option>';
+        }).join("");
+      }
+
+      var routes = (ui.routes || []).map(function(r) { return Object.assign({}, r); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakTransit(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("trn-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 TRANSIT BOARDING & NEXT-STOP NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderRoutes() {
+        var rootEl = document.getElementById("trn-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var activeCcy = (ccySel && ccySel.value) || "THB";
+        var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+        var riders = Math.max(1, Number((document.getElementById("trn-riders-input") || {}).value || 1));
+        var passMode = (document.getElementById("trn-pass-type") || {}).value || "SINGLE";
+        var mult = passMode === "DAY_PASS" ? 2.5 : 1.0;
+
+        var shown = routes.filter(function(r) {
+          if (state.wheelchair && !r.step_free) return false;
+return true;
+});
+var box = document.getElementById("trn-routes-grid");
+if (!box) return;
+box.innerHTML = "";
+shown.forEach(function(r) {
+var gbpBase = Number(r.fare_gbp || 0) * mult;
+var localUnit = Math.round(gbpBase * gbpMult * 100) / 100;
+var localTot = Math.round(gbpBase * riders * gbpMult * 100) / 100;
+var ethosTot = Math.round(gbpBase * riders * 100);
+var card = document.createElement("div");
+card.className = "script-card";
+var badge = document.createElement("div");
+badge.className = "badge-num";
+badge.textContent = (r.mode_label || "") + " • 0.00% App Fee";
+card.appendChild(badge);
+var titleEl = document.createElement("h3");
+titleEl.innerHTML = biText(r.title, true);
+card.appendChild(titleEl);
+var metaEl = document.createElement("p");
+metaEl.style.cssText = "font-size:0.85rem;color:var(--muted);margin:0.2rem 0;";
+metaEl.textContent = "Operator: " + r.operator + " | " + r.schedule_info + (r.step_free ? " • ♿ Low-Floor Ramp" : " • Standard Step Entry");
+card.appendChild(metaEl);
+if (state.easy && r.easy_read) {
+var easyEl = document.createElement("p");
+easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+easyEl.textContent = r.easy_read;
+card.appendChild(easyEl);
+}
+var hiBox = document.createElement("div");
+hiBox.className = "highlight-box";
+hiBox.style.margin = "0.5rem 0";
+hiBox.textContent = "Pass Fare: " + localUnit.toLocaleString() + " " + activeCcy + " | Total (" + riders + "x): " + localTot.toLocaleString() + " " + activeCcy + " (" + ethosTot.toLocaleString() + " $ETHOS) • 100% To Driver/Co-op";
+card.appendChild(hiBox);
+var btnRow = document.createElement("div");
+btnRow.className = "cta-row";
+var passBtn = document.createElement("button");
+passBtn.type = "button";
+passBtn.className = "btn btn-accent";
+passBtn.textContent = "🚌 Issue Boarding QR (" + riders + "x)";
+passBtn.addEventListener("click", function() {
+var out = document.getElementById("trn-receipt-out");
+if (out) {
+out.style.display = "block";
+out.textContent = [
+"✅ ETHOS-TRANSIT ZERO-COMMISSION QR BOARDING PASS",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Route: " + r.id + " — " + (r.title.en || r.id),
+"Pass Type: " + (passMode === "DAY_PASS" ? "Unlimited All-Day Hop Pass" : "Single Ride QR Pass") + " (" + riders + " Rider(s))",
+"Boarding Scan URI: ETHOS://TRANSIT/" + r.id + "/RIDE-" + Math.floor(100000 + Math.random() * 900000),
+"100% Direct Driver/Co-op Payout: " + localTot.toLocaleString() + " " + activeCcy + " (" + ethosTot.toLocaleString() + " $ETHOS) -> " + r.operator,
+"Transit App Commission: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = "Transit QR boarding pass issued for " + (r.title.en || r.id) + " with 100% driver payout.";
+showBanner(msg);
+if (state.blind) speakTransit(msg);
+});
+btnRow.appendChild(passBtn);
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Route";
+spkBtn.addEventListener("click", function() {
+var msg = (r.title.en || r.id) + ". " + r.schedule_info + ". Fare " + localUnit + " " + activeCcy + " with zero app fees.";
+showBanner(msg);
+speakTransit(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-trn-toggle-new");
+var newPanel = document.getElementById("trn-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-trn-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var tEn = document.getElementById("trn-new-title-en").value.trim() || "Neighborhood Electric Shuttle Line";
+var tNat = document.getElementById("trn-new-title-nat").value.trim();
+var opTxt = document.getElementById("trn-new-op").value.trim() || "Local Transit Co-op";
+var schedTxt = document.getElementById("trn-new-sched").value.trim() || "Every 20 mins • Low-Floor Ramp";
+var activeCcy = (ccySel && ccySel.value) || "THB";
+var gbpMult = Number(gbpTable[activeCcy] || 44.0);
+var rawLocal = parseLocaleNumber(document.getElementById("trn-new-amt").value) || 20;
+var gbpEq = rawLocal / gbpMult;
+routes.unshift({
+id: "TRN-LIVE-" + (100 + routes.length + 1),
+mode: "EV_SHUTTLE",
+mode_label: "🚐 Low-Floor Electric Community Shuttle",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+operator: opTxt,
+schedule_info: schedTxt,
+fare_gbp: gbpEq,
+step_free: true,
+easy_read: "New Transit Route: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + "). 100% goes to driver."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Zero-commission transit route published: " + tEn;
+showBanner(msg);
+if (state.blind) speakTransit(msg);
+renderRoutes();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderRoutes();
+});
+}
+bindToggle("btn-trn-wheelchair", "wheelchair");
+bindToggle("btn-trn-blind", "blind");
+bindToggle("btn-trn-deaf", "deaf");
+bindToggle("btn-trn-easy", "easy");
+if (ccySel) ccySel.addEventListener("change", renderRoutes);
+var ridersIn = document.getElementById("trn-riders-input");
+if (ridersIn) ridersIn.addEventListener("input", renderRoutes);
+var passSel = document.getElementById("trn-pass-type");
+if (passSel) passSel.addEventListener("change", renderRoutes);
+renderRoutes();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

@@ -1,0 +1,92 @@
+{
+  "id": "EBNF-PARCEL-129",
+  "module_num": 129,
+  "anchor": "0xPARCEL",
+  "name": "ETHOS-PARCEL",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Independent Courier, Local Freight & Waybill QR Dispatch",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.1.0",
+  "primary_language": "th",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "summary": "Zero-commission independent parcel, agricultural freight, and bicycle/EV courier dispatch across all 160+ world currencies at £0.01 parity. Routes 100% of delivery fees directly to couriers with 0.00% platform skim, binds pickup/drop-off to ETHOS-SCAN waybill QRs, delegates cross-border manifests to ETHOS-CUSTOMS, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "th": "ETHOS เปิดระบบเรียกรถส่งพัสดุและขนส่งสินค้าชุมชน ไรเดอร์รับค่าส่งเต็ม 100% ไร้ค่าคอมมิชชันแอป",
+    "en": "ETHOS, open the zero-commission independent parcel, local freight, and courier dispatch engine.",
+    "pt": "ETHOS, abra o despacho sem comissões de encomendas locais, frete agrícola e entregadores independentes.",
+    "es": "ETHOS, abre el despacho sin comisiones de paquetería local, carga agrícola y mensajeros independientes.",
+    "fr": "ETHOS, ouvre l'expédition sans commission de colis locaux, fret agricole et coursiers indépendants.",
+    "de": "ETHOS, öffne den provisionsfreien Paket-, Lokalfracht- und Kurier-Versand."
+  },
+  "frontend_ebnf": "(* Zero-Commission Independent Courier & Local Freight Dispatch — HIL <= 64 KB *) ETHOS_Parcel_User_Frontend = [ \"DISPATCH_OR_ACCEPT:Bicycle_Courier|EV_Cargo_Trike|Pickup_Freight|APP_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_WAYBILL:100%_Direct_Courier_Payout_In_160+_Currencies+ETHOS-SCAN_Handover_QR\" ] , [ \"LINKS_&_A11Y:ETHOS-SCAN(Waybill_QR)|ETHOS-CUSTOMS(Cross_Border)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Courier Payout Router & Cryptographic Waybill QR Emitter *) ETHOS_Parcel_Core_Backend = GenesisAttributionHeader_PR , DirectCourierFeeRouter , WaybillHandoverQrEmitter ; GenesisAttributionHeader_PR = [ \"MODULE:ETHOS-PARCEL|ANCHOR:0xPARCEL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SCAN+ETHOS-ESCROW+ETHOS-TABLE+ETHOS-CUSTOMS|APP_FEE:0.00%\" ] ; DirectCourierFeeRouter = [ \"DELIVERY_JOB:Route_Distance_Km+Vehicle_Class+Courier_Anchor+Parity_GBP\" ] < \"->\" > [ \"DISBURSE_100%:Route_100%_Delivery_Fee_To_Courier_Anchor|Platform_Cut:£0.00\" ] ! ; WaybillHandoverQrEmitter = [ \"DISPATCH_CONFIRMED\" ] < \"=>\" > [ \"EMIT_WAYBILL:Cryptographic_Pickup_&_Doorstep_Dropoff_QR_With_Accessibility_Note\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission independent parcel, local freight, and courier dispatch engine.",
+      "steps": [
+        "Choose a bicycle courier, electric cargo trike, or farm pickup truck, enter your distance in any world currency, and issue a waybill QR.",
+        "100% of every delivery fee goes straight to the independent courier with 0.00% app commission."
+      ]
+    },
+    "how_to_create": {
+      "voice_command": "ETHOS, post a parcel delivery or courier availability route on ETHOS-PARCEL.",
+      "steps": [
+        "Click '+ Post Parcel / Courier Route', enter pickup/drop-off points, vehicle class, and per-delivery parity fee.",
+        "Eliminates 25%–35% gig-delivery platform skims permanently."
+      ]
+    },
+    "how_to_clone": {
+      "voice_command": "ETHOS, deploy a village farm-crate courier or island cargo boat dispatch board on Arweave.",
+      "steps": [
+        "Cross-border shipments delegate cleanly to ETHOS-CUSTOMS (0xCUSTOMS) and QR handovers to ETHOS-SCAN (0xSCAN).",
+        "Section 4.7 creator attribution remains permanently preserved."
+      ]
+    },
+    "how_to_amend": {
+      "voice_command": "ETHOS, verify 100% courier payout and zero-commission invariants on EBNF-PARCEL-129.",
+      "steps": [
+        "DirectCourierFeeRouter blocks any percentage deduction from courier delivery earnings.",
+        "All accessibility modes execute locally in browser RAM."
+      ]
+    }
+  },
+  "ui_schema": {
+    "app_type": "parcel_dispatch",
+    "couriers": [
+      {
+        "id": "PRC-SAT-001",
+        "vehicle": "EV_TRIKE",
+        "vehicle_label": "🛺 Electric Cargo Trike (Up to 250 kg)",
+        "title": { "native": "รถสามล้อไฟฟ้าขนส่งผลผลิตและพัสดุชุมชน: พลูตาหลวง <-> ตลาดสัตหีบ (ส่งถึงหน้าประตูทางลาด)", "en": "Electric Cargo Trike Express: Phlu Ta Luang Farms <-> Sattahip Market (Step-Free Doorstep Drop)" },
+        "courier_name": "Somchai EV Cargo Collective (#04)",
+        "eta_info": "Pickup in 15 mins • Insulated Produce Box + Gentle Doorstep Hand-Carry",
+        "base_gbp": 1.15,
+        "step_free": true,
+        "easy_read": "Electric Cargo Trike Delivery: £1.15 GBP (115 $ETHOS / 50 THB). Carries heavy boxes right to your door with 100% paid to rider."
+      },
+      {
+        "id": "PRC-SAT-002",
+        "vehicle": "BICYCLE_EBIKE",
+        "vehicle_label": "🚲 E-Bike Hot Meal & Pharmacy Courier (Within 6 km)",
+        "title": { "native": "ไรเดอร์จักรยานไฟฟ้าส่งอาหารร้อนและยาชุมชน บางเสร่–พลูตาหลวง (ค่าส่ง 100% ถึงไรเดอร์)", "en": "E-Bike Neighborhood Hot Meal & Pharmacy Courier: Bang Saray & Phlu Ta Luang (0% App Cut)" },
+        "courier_name": "Niran Neighborhood E-Bike Riders",
+        "eta_info": "Pickup in 10 mins • Thermal Bag + Visual Arrival Alert for Deaf Recipients",
+        "base_gbp": 0.70,
+        "step_free": true,
+        "easy_read": "E-Bike Meal & Medicine Courier: £0.70 GBP (70 $ETHOS / 30 THB). Fast local delivery with 0% app fee."
+      },
+      {
+        "id": "PRC-SAT-003",
+        "vehicle": "PICKUP_FREIGHT",
+        "vehicle_label": "🛻 Cooperative Pickup Truck Freight (Up to 1,000 kg)",
+        "title": { "native": "รถกระบะขนส่งแผงโซลาร์ แบตเตอรี่ และวัสดุก่อสร้าง: สัตหีบ <-> บ้านฉาง <-> ระยอง", "en": "Cooperative Pickup Freight: Solar Panels, Batteries & Timber (Sattahip <-> Ban Chang <-> Rayong)" },
+        "courier_name": "Eastern Seaboard Farmer & Builder Freight Co-op",
+        "eta_info": "Same-Day Window • Hydraulic Tailgate Lift + ETHOS-ESCROW Waybill QR",
+        "base_gbp": 4.50,
+        "step_free": true,
+        "easy_read": "Pickup Truck Freight: £4.50 GBP (450 $ETHOS / 198 THB). Tailgate lift for heavy solar gear and crates."
+      }
+    ]
+  }
+}

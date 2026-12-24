@@ -10221,15 +10221,18 @@ btnRow.className = "cta-row";
 
             g.applicants.forEach(function(cand) {
               var candRow = document.createElement("div");
-              candRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding:0.35rem 0;border-top:1px solid #bfdbfe;font-size:0.84rem;";
-              var candTxt = document.createElement("span");
-              candTxt.textContent = cand.handle + " — " + cand.creds;
-              candRow.appendChild(candTxt);
+              candRow.style.cssText = "padding:0.5rem 0;border-top:1px solid #bfdbfe;font-size:0.84rem;";
+
+              var topLine = document.createElement("div");
+              topLine.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;";
+              var candTitle = document.createElement("strong");
+              candTitle.textContent = cand.handle + " • Guaranteed Start: " + cand.start_date;
+              topLine.appendChild(candTitle);
 
               var pickBtn = document.createElement("button");
               pickBtn.type = "button";
               pickBtn.className = "btn btn-accent";
-              pickBtn.style.cssText = "padding:0.25rem 0.6rem;font-size:0.8rem;";
+              pickBtn.style.cssText = "padding:0.25rem 0.65rem;font-size:0.8rem;";
               pickBtn.textContent = "✅ Select & Co-Sign";
               pickBtn.addEventListener("click", function() {
                 g.status = "ACCEPTED_IN_ESCROW";
@@ -10243,47 +10246,129 @@ btnRow.className = "cta-row";
                     "Gig ID: " + g.id + " — " + (g.title.en || g.id),
                     "Party A (Advertiser / Client): " + g.client,
                     "Party B (Selected Practitioner): " + cand.handle,
-                    "Verified ETHOS-PORTFOLIO Credentials: " + cand.creds,
+                    "Guaranteed Earliest Start Date: " + cand.start_date,
+                    "Insurance & License Proof (0xNOTARY / 0xPORTFOLIO): " + cand.creds,
+                    "Applicant Approach Note: " + cand.approach_note,
                     "100% Direct Worker Payout Locked: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
                     "Other Applications Closed Automatically: " + (g.applicants.length - 1) + " non-selected candidate(s) notified",
                     "Platform Service Fee / Bidding Toll: £0.00 (0.00%)",
                     "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
                   ].join("\n");
                 }
-                var msg = "Advertiser selected " + cand.handle + " from " + g.applicants.length + " applicants and locked escrow with zero fee.";
+                var msg = "Advertiser selected " + cand.handle + " (start: " + cand.start_date + ") and locked escrow with zero fee.";
                 showBanner(msg);
                 if (state.blind) speakGig(msg);
                 renderGigs();
               });
-              candRow.appendChild(pickBtn);
+              topLine.appendChild(pickBtn);
+              candRow.appendChild(topLine);
+
+              var credLine = document.createElement("div");
+              credLine.style.cssText = "color:#1e3a8a;margin-top:0.2rem;";
+              credLine.textContent = "🛡 Insurance & License Proof: " + cand.creds;
+              candRow.appendChild(credLine);
+
+              var noteLine = document.createElement("div");
+              noteLine.style.cssText = "color:#334155;margin-top:0.15rem;";
+              noteLine.textContent = "📝 Approach Note: " + cand.approach_note;
+              candRow.appendChild(noteLine);
+
               listWrap.appendChild(candRow);
             });
             card.appendChild(listWrap);
           } else if (isAccepted && g.selected_worker) {
             var winBox = document.createElement("div");
-            winBox.style.cssText = "background:#ecfdf5;border:1.5px solid #059669;border-radius:8px;padding:0.5rem 0.75rem;margin:0.45rem 0;font-size:0.84rem;font-weight:700;color:#065f46;";
-            winBox.textContent = "🤝 Bilateral Contract Active With: " + g.selected_worker.handle + " (" + g.selected_worker.creds + ")";
+            winBox.style.cssText = "background:#ecfdf5;border:1.5px solid #059669;border-radius:8px;padding:0.55rem 0.75rem;margin:0.45rem 0;font-size:0.84rem;color:#065f46;";
+            winBox.textContent = "🤝 Bilateral Contract Active With: " + g.selected_worker.handle + " | Start: " + g.selected_worker.start_date + " | Proof: " + g.selected_worker.creds;
             card.appendChild(winBox);
           }
 
           if (!isAccepted) {
-            var appBtn = document.createElement("button");
-            appBtn.type = "button";
-            appBtn.className = "btn btn-accent";
-            appBtn.textContent = "🙋 Apply With Portfolio Credentials (" + g.applicants.length + " Applied)";
-            appBtn.addEventListener("click", function() {
-              var defNum = g.applicants.length + 1;
-              var wHandle = window.prompt("Enter your worker .ethos handle:", "practitioner-0" + defNum + ".ethos");
-              if (!wHandle || !wHandle.trim()) return;
-              var wCreds = window.prompt("Enter verified ETHOS-PORTFOLIO accreditation / license:", "ETHOS-Accredited Practitioner #" + defNum + " • Public Liability Insured • Verified Local Pro");
+            var applyDrawer = document.createElement("div");
+            applyDrawer.style.cssText = "display:none;background:#f8fafc;border:1.5px solid #94a3b8;border-radius:8px;padding:0.65rem 0.8rem;margin:0.5rem 0;width:100%;";
+
+            var defNum = g.applicants.length + 1;
+
+            var hLbl = document.createElement("label");
+            hLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+            hLbl.textContent = "Worker .ethos Handle:";
+            applyDrawer.appendChild(hLbl);
+            var hInp = document.createElement("input");
+            hInp.type = "text";
+            hInp.className = "form-input";
+            hInp.style.margin = "0.2rem 0 0.45rem";
+            hInp.value = "practitioner-0" + defNum + ".ethos";
+            applyDrawer.appendChild(hInp);
+
+            var sLbl = document.createElement("label");
+            sLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+            sLbl.textContent = "Guaranteed Earliest Start Date:";
+            applyDrawer.appendChild(sLbl);
+            var sSel = document.createElement("select");
+            sSel.className = "form-select";
+            sSel.style.margin = "0.2rem 0 0.45rem";
+            new Array(
+              "Immediate (Within 24 Hours)",
+              "Within 3 Working Days",
+              "Next Monday (09:00 Local Time)",
+              "Within 7 Days (Materials & Site Survey Included)",
+              "Flexible — Scheduled With Advertiser"
+            ).forEach(function(optTxt) {
+              var opt = document.createElement("option");
+              opt.value = optTxt;
+              opt.textContent = optTxt;
+              sSel.appendChild(opt);
+            });
+            applyDrawer.appendChild(sSel);
+
+            var cLbl = document.createElement("label");
+            cLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+            cLbl.textContent = "Insurance & License Proof (ETHOS-PORTFOLIO / 0xNOTARY Hash):";
+            applyDrawer.appendChild(cLbl);
+            var cInp = document.createElement("input");
+            cInp.type = "text";
+            cInp.className = "form-input";
+            cInp.style.margin = "0.2rem 0 0.45rem";
+            cInp.value = "ETHOS-Accredited Pro #" + defNum + " • £5M Public Liability Policy (0xNOTARY Verified) • 38 Completed Escrow Jobs";
+            applyDrawer.appendChild(cInp);
+
+            var nLbl = document.createElement("label");
+            nLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+            nLbl.textContent = "Approach Note for Advertiser:";
+            applyDrawer.appendChild(nLbl);
+            var nInp = document.createElement("input");
+            nInp.type = "text";
+            nInp.className = "form-input";
+            nInp.style.margin = "0.2rem 0 0.55rem";
+            nInp.value = "Full tools and safety gear ready; will complete site check, photos, and handover test on schedule.";
+            applyDrawer.appendChild(nInp);
+
+            var subAppBtn = document.createElement("button");
+            subAppBtn.type = "button";
+            subAppBtn.className = "btn btn-accent";
+            subAppBtn.textContent = "✅ Submit Application Dossier to Advertiser";
+            subAppBtn.addEventListener("click", function() {
+              var wHandle = (hInp.value || "").trim() || ("practitioner-0" + defNum + ".ethos");
               g.applicants.push({
-                handle: wHandle.trim(),
-                creds: (wCreds && wCreds.trim()) || "ETHOS-PORTFOLIO Verified Practitioner"
+                handle: wHandle,
+                start_date: sSel.value || "Immediate (Within 24 Hours)",
+                creds: (cInp.value || "").trim() || "ETHOS-PORTFOLIO Verified Practitioner",
+                approach_note: (nInp.value || "").trim() || "Ready to execute per specification."
               });
-              var msg = "Candidate " + wHandle.trim() + " added to applicant list (" + g.applicants.length + " total) for advertiser selection.";
+              var msg = "Application submitted by " + wHandle + " (Earliest start: " + sSel.value + ") for advertiser review.";
               showBanner(msg);
               if (state.blind) speakGig(msg);
               renderGigs();
+            });
+            applyDrawer.appendChild(subAppBtn);
+            card.appendChild(applyDrawer);
+
+            var appBtn = document.createElement("button");
+            appBtn.type = "button";
+            appBtn.className = "btn btn-accent";
+            appBtn.textContent = "🙋 Apply With Credentials & Start Date (" + g.applicants.length + " Applied)";
+            appBtn.addEventListener("click", function() {
+              applyDrawer.style.display = applyDrawer.style.display === "none" ? "block" : "none";
             });
             btnRow.appendChild(appBtn);
           }

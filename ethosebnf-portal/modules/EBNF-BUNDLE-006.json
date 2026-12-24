@@ -3,51 +3,46 @@
   "module_num": 6,
   "anchor": "0xBUNDLE",
   "name": "ETHOS-BUNDLE",
-  "category_id": "CAT-M",
-  "dependency_tier": "Tier 1 • ANS-104 Data-Item Bundler & Surge/Solar Throttler (Depends on ETHOS-SEARCH Tag Schema)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 - Permanent 64 KB Arweave App Packager, Offline Air-Gap Exporter & Lineage Snapshotter",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "High-throughput transaction batcher and ANS-104 data-item bundler enabling millions of daily micro-transactions, search index tags, smart-meter pulses, and SHA-256 identity hashes to commit onto Arweave v2.9+ without base-layer mempool congestion—featuring dynamic surge up-regulation (^) and solar node battery throttling (v).",
-  "native_language_triggers": {
-    "en": "ETHOS, pack and dispatch ANS-104 data bundle with solar power saver and surge balancing.",
-    "th": "ETHOS รวมชุดข้อมูล ANS-104 และส่งขึ้นเครือข่ายพร้อมระบบประหยัดพลังงานแสงอาทิตย์",
-    "es": "ETHOS, empaqueta y envía el lote de datos ANS-104 con ahorro solar y equilibrio de carga.",
-    "pt": "ETHOS, empacote e envie o lote de dados ANS-104 com economia solar e balanceamento de carga.",
-    "fr": "ETHOS, regroupe et envoie le lot ANS-104 avec économie solaire et équilibrage de charge.",
-    "de": "ETHOS, bündle und sende das ANS-104-Datenpaket mit Solarstromsparmodus und Lastausgleich."
+  "plain_english_purpose": "ETHOS-BUNDLE is the permanent backup and sharing packager that saves any ETHOS app, shop, or community tool as a single self-contained file on permanent storage (Arweave). It guarantees that nobody—not a tech giant, not a hosting company, and not a government censor—can ever shut down or delete a shop or tool once it has been saved.",
+  "plain_english_how_it_works": "1. All-in-One Self-Contained Package: Bundles the screen layout, the behind-the-scenes rules, and the language translations into one compact package under 64 KB so it runs anywhere without outside servers. 2. Permanent Creator Credit (Section 4.7): Locks the original author's signature into the bundle so that even if someone copies or improves the app later, the original creator always receives automatic credit and royalties. 3. Offline USB & QR Air-Gap Export: Lets communities export any bundled ETHOS shop or clinic tool onto a USB stick or printable QR sheet so remote areas can run it completely offline. 4. Automatic Lineage Version Tree & One-Click Shop Snapshot: Links every updated bundle back to its parent version via ETHOS-LINEAGE and lets any shopkeeper back up their entire catalog and accessibility settings in one tap.",
+  "plain_english_how_to_use": "1. Open the live bundle sandbox by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Enter or review the trigger command and click 'Execute Bounded 64 KB IVM Check' to verify that the front-end and back-end scripts fit safely within the 64 KB size limit. 3. To package your own improved app or shop snapshot, click 'Amend & Upload Improved Version'—ETHOS-BUNDLE automatically stamps your Section 4.7 attribution, calculates the SHA-256 fingerprint, and prepares it for permanent Arweave or offline USB storage.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces the 64 KB maximum size limit and checks that the bundled rules contain no unsafe loops.",
+      "ETHOS-GENESIS (EBNF-GENESIS-004) — Provides the permanent Section 4.7 creator royalty rules stamped onto every bundle."
+    ],
+    "links_to": [
+      "ETHOS-LINEAGE (EBNF-LINEAGE-019) — Tracks parent-to-child version history whenever a bundle is improved or remixed.",
+      "ETHOS-STORE (EBNF-STORE-2929) & ETHOS-ECOM (EBNF-ECOM-2927) — Uses ETHOS-BUNDLE when a merchant clones a .com store onto permanent storage."
+    ],
+    "linked_by": [
+      "ETHOS-DNS (EBNF-DNS-007), ETHOS-LINK (EBNF-LINK-008), and every single module in the ETHOS repository relies on ETHOS-BUNDLE to package, verify, and permanently store its front-end and back-end definitions."
+    ]
   },
-  "frontend_ebnf": "(* Silent Background Transaction Batching & Solar Power Saver — HIL <= 64 KB *) ETHOS_Bundle_User_Frontend = [ \"USER_ACTION:Payment|Receipt|Handle_Claim|Sensor_Log|Message_Sent\" ] < \"->\" > [ \"BACKGROUND_PACKER:Instant_Receipt_Confirmed|Zero_Wait|Zero_Gas_Fee|Solar_Throttled:TRUE\" ] ;",
-  "backend_ebnf": "(* ANS-104 Data-Item Bundler, Deduplication Queue & Dynamic Solar/Surge Throttler *) ETHOS_Bundle_Core_Backend = GenesisAttributionHeader_BN , ANS104DataItemPacker , DynamicSurgeAndSolarThrottle , HyperBEAMAndMultiMirrorDispatcher ; GenesisAttributionHeader_BN = [ \"MODULE:ETHOS-BUNDLE|ANCHOR:0xBUNDLE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"FORMAT:Arweave_v2.9+_ANS104_Standard|STACK_LIMIT:64KB|MEMPOOL_WARS:ELIMINATED\" ] ; ANS104DataItemPacker = [ \"INGEST:Signed_Micro_Tx|Search_Index_Tags|Identity_Hashes|Telemetry_Logs\" ] < \"->\" > [ \"CONTAINER:[Nested_EBNF_Data_Items]|DEDUP:Idempotent_FIFO_Queue_Check\" ] ; DynamicSurgeAndSolarThrottle = [ \"LOAD_CHECK:Congestion_State_S=max(0,Vf-Ti)_&_Solar_Battery_Level\" ] < \"=>\" > [ \"IF_HIGH_SURGE:Scale_Parallel_ANS104_Bundlers\" ] ^ , [ \"IF_SOLAR_NODE_LOW_BATTERY:Batch_Compress_To_Conserve_Power\" ] v ; HyperBEAMAndMultiMirrorDispatcher = [ \"PACKED_ANS104_BUNDLE\" ] < \"->\" > [ \"ROUTE:HyperBEAM_&_AR.IO_Nodes+Backup_IPFS_Pin|GUARANTEE:Permanent_Arweave_Block_Pin\" ] ;",
+  "summary": "Self-contained 64 KB Arweave permaweb application packager, offline USB/QR air-gap exporter, and one-click shop snapshotter. Preserves Section 4.7 creator royalties permanently, binds version history to ETHOS-LINEAGE, enforces SHA-256 integrity hashes, and executes with 0.00% packaging fee.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the permanent 64 KB application packager, offline air-gap exporter, and one-click shop snapshotter.",
+    "cy": "ETHOS, agorwch y pecynnwr cymwysiadau parhaol 64 KB, allforiwr all-lein ac offeryn ciplun siop un-clic.",
+    "th": "ETHOS เปิดระบบแพ็กเกจแอปถาวรขนาดไม่เกิน 64 KB สำหรับบันทึกถาวร ส่งออกออฟไลน์ และสำรองหน้าร้านในคลิกเดียว",
+    "fr": "ETHOS, ouvre l'empaqueteur d'applications permanent de 64 Ko, l'exportateur hors ligne et la sauvegarde de boutique en un clic.",
+    "de": "ETHOS, öffne den permanenten 64-KB-Anwendungspacker, Offline-Exporteur und Ein-Klick-Shop-Snapshot.",
+    "es": "ETHOS, abre el empaquetador permanente de aplicaciones de 64 KB, exportador sin conexión y copia de tienda en un clic."
+  },
+  "frontend_ebnf": "(* Permanent 64 KB Arweave App Packager, Offline Air-Gap Exporter & Shop Snapshotter — HIL <= 64 KB *) ETHOS_Bundle_User_Frontend = [ \"BUNDLE_ACTION:Package_64KB_AST|Offline_USB_QR_Export|One_Click_Shop_Snapshot|FEE:0.00%\" ] < \"<-\" > [ \"INTEGRITY_&_LINEAGE:SHA256_Digest+Section_4_7_Attribution+ETHOS-LINEAGE_Parent_Link\" ] , [ \"LINKS_&_A11Y:ETHOS-IVM(64KB_Gate)|ETHOS-STORE(Shop_Clone)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Bounded 64 KB Bundle Verifier, Lineage Binder & Offline Air-Gap Serializer *) ETHOS_Bundle_Core_Backend = GenesisAttributionHeader_BD , Bounded64KbBundleSerializer , LineageAndAirGapEmitter ; GenesisAttributionHeader_BD = [ \"MODULE:ETHOS-BUNDLE|ANCHOR:0xBUNDLE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-GENESIS+ETHOS-LINEAGE+ETHOS-STORE|FEE:0.00%\" ] ; Bounded64KbBundleSerializer = [ \"FRONT_EBNF+BACK_EBNF+LOCALES+UI_SCHEMA\" ] < \"->\" > [ \"VERIFY_BOUNDS:Reject_If_Total_Bytes > 65536_&_Stamp_Section_4_7_Header\" ] ! ; LineageAndAirGapEmitter = [ \"VALIDATED_64KB_BUNDLE+Parent_Hash\" ] < \"=>\" > [ \"EMIT_PERMAWEB_&_AIRGAP:Output_Arweave_Manifest_&_Offline_USB_QR_Archive|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, pack and dispatch ANS-104 data bundle with solar power saver and surge balancing.",
+      "voice_command": "ETHOS, open the permanent 64 KB application packager, offline air-gap exporter, and one-click shop snapshotter.",
       "steps": [
-        "ETHOS-BUNDLE works silently in the background whenever you complete a checkout, claim a .ethos name, or publish a script.",
-        "Your receipt is confirmed instantaneously on-device while transactions bundle cleanly onto Arweave with zero gas fees."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, package my new module manifest as an ANS-104 bundle.",
-      "steps": [
-        "Exported module JSON payloads automatically include standardized App-Name, Script-ID, and Section 4.7 creator tags.",
-        "ETHOS-BUNDLE deduplicates entries idempotently before pinning."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, bundle my cloned storefront catalog and receipts for Arweave pinning.",
-      "steps": [
-        "Cloned storefronts export clean, self-contained ANS-104 payloads ready for one-command upload.",
-        "If running on a rural solar node, ETHOS-BUNDLE automatically compresses batches when battery reserves dip."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify ANS-104 tag schema compatibility on EBNF-BUNDLE-006.",
-      "steps": [
-        "All bundled items adhere strictly to Arweave v2.9+ ANS-104 specifications and 64 KB stack bounds.",
-        "This ensures instant indexing by ETHOS-SEARCH across global gateways."
+        "Click 'Execute Bounded 64 KB IVM Check' to verify that any module's front-end and back-end grammars fit inside the 64 KB safety boundary.",
+        "Use 'Amend & Upload Improved Version' to bundle updated modules or shop snapshots with automatic SHA-256 verification and Section 4.7 attribution."
       ]
     }
   }

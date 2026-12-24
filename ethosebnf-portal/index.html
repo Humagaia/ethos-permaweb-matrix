@@ -801,6 +801,9 @@ return [
       if (ui.app_type === "gig_marketplace") {
         return renderGigMarketplaceApp(s);
       }
+      if (ui.app_type === "bounty_pool") {
+        return renderBountyPoolApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -10446,14 +10449,385 @@ b.classList.toggle("active", state[key]);
 renderGigs();
 });
 }
-bindToggle("btn-gig-wheelchair", "wheelchair");
-bindToggle("btn-gig-blind", "blind");
-bindToggle("btn-gig-deaf", "deaf");
-bindToggle("btn-gig-easy", "easy");
-if (ccySel) ccySel.addEventListener("change", renderGigs);
-var kindSel = document.getElementById("gig-kind-filter");
-if (kindSel) kindSel.addEventListener("change", renderGigs);
-renderGigs();
+      bindToggle("btn-gig-wheelchair", "wheelchair");
+      bindToggle("btn-gig-blind", "blind");
+      bindToggle("btn-gig-deaf", "deaf");
+      bindToggle("btn-gig-easy", "easy");
+
+      if (ccySel) ccySel.addEventListener("change", renderGigs);
+      var kindSel = document.getElementById("gig-kind-filter");
+      if (kindSel) kindSel.addEventListener("change", renderGigs);
+
+      renderGigs();
+    }
+
+    function renderBountyPoolApp(s) {
+      var h = new Array();
+      h.push('<div class="sf-shell" id="bnt-a11y-root">');
+      h.push('<div class="sf-topbar">');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<a href="#/script/' + encodeURIComponent(s.id) + '" class="btn-small">← Module Spec</a>');
+      h.push('<a href="#/app/EBNF-NOTARY-053" class="btn-small">📜 ETHOS-NOTARY Proof Seal</a>');
+      h.push('<a href="#/script/EBNF-PORTFOLIO-134" class="btn-small">🏅 ETHOS-PORTFOLIO</a>');
+      h.push('<span class="badge-num" style="margin:0;">🎯 ETHOS-BOUNTY • 0.00% Platform Skim • 100% Solver Payout</span>');
+      h.push('</div>');
+      h.push('<div class="cta-row" style="margin:0;">');
+      h.push('<button type="button" class="btn-small" style="background:var(--primary);color:#fff;" id="btn-bnt-toggle-new">+ Fund Zero-Commission Bounty</button>');
+      h.push('</div></div>');
+
+      h.push('<div class="sf-hero" style="background:linear-gradient(135deg,#0f172a 0%,#312e81 55%,#065f46 100%);">');
+      h.push('<div class="sf-hero-inner">');
+      h.push('<h1 style="color:#ffffff;margin-bottom:0.35rem;">🎯 Zero-Commission Open-Source Code, Security Audit &amp; Civic Bounty Pool</h1>');
+      h.push('<p style="color:#e2e8f0;max-width:860px;">Fund or solve open-source security audits, accessibility packs, and civic hardware bounties across all 160+ world currencies—<strong>0.00% platform cut</strong>, <strong>100% direct solver payout</strong>, and verifiable <strong>ETHOS-NOTARY</strong> solution hashes.</p>');
+      h.push('<div class="cta-row" style="margin-top:0.65rem;gap:0.4rem;">');
+      h.push('<button type="button" class="sf-pill" id="btn-bnt-wheelchair">♿ Remote &amp; Assistive-Tech Friendly Bounties Only</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-bnt-blind">👁️ Blind: High-Contrast + Speak Bounty</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-bnt-deaf">👂 Deaf: Visual Submission &amp; Payout Banner</button>');
+      h.push('<button type="button" class="sf-pill" id="btn-bnt-easy">🧠 Easy-Read Simple Mode</button>');
+      h.push('</div></div></div>');
+
+      h.push('<div class="sf-main">');
+      h.push('<div id="bnt-visual-banner" style="display:none;background:#fef08a;color:#0f172a;border:3px solid #0f172a;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;font-weight:700;" role="status" aria-live="polite"></div>');
+
+      h.push('<div class="card" style="padding:0.95rem 1.2rem;background:#f8fafc;margin-bottom:1rem;">');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0;align-items:end;">');
+      h.push('<div><label for="bnt-display-ccy"><strong>Bounty Reward Currency (All 160+ Currencies):</strong></label><select id="bnt-display-ccy" class="form-select" style="margin:0.3rem 0 0;"></select></div>');
+      h.push('<div><label for="bnt-kind-filter"><strong>Filter Bounty Domain:</strong></label><select id="bnt-kind-filter" class="form-select" style="margin:0.3rem 0 0;"><option value="ALL" selected>All Open-Source &amp; Civic Bounties</option><option value="SECURITY_AUDIT">🛡 Formal Security &amp; Fuzz Audits</option><option value="ACCESSIBILITY_DEV">♿ Assistive Tech &amp; Screen-Reader</option><option value="CIVIC_SCIENCE">🌊 Civic Environmental Hardware</option></select></div>');
+      h.push('</div></div>');
+
+      h.push('<div id="bnt-new-panel" class="card" style="display:none;border:2px solid var(--primary);margin-bottom:1rem;">');
+      h.push('<h2>➕ Fund Zero-Commission Open-Source or Civic Bounty (£0.00 Fee)</h2>');
+      h.push('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">');
+      h.push('<div><label><strong>Bounty Domain:</strong></label><select id="bnt-new-kind" class="form-select"><option value="SECURITY_AUDIT" selected>🛡 Formal Security &amp; Fuzz Audit</option><option value="ACCESSIBILITY_DEV">♿ Assistive Tech &amp; Screen-Reader</option><option value="CIVIC_SCIENCE">🌊 Civic Environmental Hardware</option></select></div>');
+      h.push('<div><label><strong>Bounty Title (English):</strong></label><input type="text" id="bnt-new-title-en" class="form-input" placeholder="e.g. Offline Braille & Screen-Reader Audio Cue Pack" /></div>');
+      h.push('<div><label><strong>Bounty Title (Second Language):</strong></label><input type="text" id="bnt-new-title-nat" class="form-input" placeholder="Optional second-language title" /></div>');
+      h.push('<div><label><strong>Sponsor / Maintainer Group:</strong></label><input type="text" id="bnt-new-sponsor" class="form-input" value="UK Open Commons Maintainers Guild" /></div>');
+      h.push('<div><label><strong>Acceptance Criteria:</strong></label><input type="text" id="bnt-new-crit" class="form-input" value="Reproducible test suite + SHA-256 commit digest under MIT/Commons license." /></div>');
+      h.push('<div><label><strong>100% Solver Reward (in selected currency):</strong></label><input type="text" inputmode="decimal" id="bnt-new-amt" class="form-input" value="300" /></div>');
+      h.push('</div>');
+      h.push('<div class="cta-row"><button type="button" class="btn btn-accent" id="btn-bnt-create">🎯 Lock Bounty Reward in Escrow (£0.00 Fee)</button></div>');
+      h.push('</div>');
+
+      h.push('<div id="bnt-cards-grid" class="grid"></div>');
+      h.push('<pre id="bnt-receipt-out" class="ebnf-code" style="display:none;margin-top:1.1rem;"></pre>');
+      h.push('</div></div>');
+      return h.join("");
+    }
+
+    function initBountyPoolApp(s) {
+      var ui = s.ui_schema || {};
+      var gbpTable = {
+        AED: 4.66, AFN: 88.5, ALL: 118.0, AMD: 492.0, ANG: 2.28, AOA: 1160.0, ARS: 1290.0, AUD: 1.96,
+        AWG: 2.28, AZN: 2.16, BAM: 2.31, BBD: 2.54, BDT: 152.0, BGN: 2.31, BHD: 0.478, BIF: 3720.0,
+        BMD: 1.27, BND: 1.71, BOB: 8.78, BRL: 7.35, BSD: 1.27, BTN: 107.0, BWP: 17.3, BYN: 4.15,
+        BZD: 2.54, CAD: 1.77, CDF: 3610.0, CHF: 1.12, CLP: 1230.0, CNY: 9.18, COP: 5520.0, CRC: 648.0,
+        CUP: 30.5, CVE: 130.0, CZK: 29.8, DJF: 226.0, DKK: 8.81, DOP: 76.5, DZD: 170.0, EGP: 62.8,
+        ERN: 19.1, ETB: 158.0, EUR: 1.18, FJD: 2.86, FKP: 1.0, GBP: 1.0, GEL: 3.46, GHS: 19.8,
+        GIP: 1.0, GMD: 90.5, GNF: 10950.0, GTQ: 9.82, GYD: 266.0, HKD: 9.88, HNL: 32.1, HTG: 167.0,
+        HUF: 482.0, IDR: 20150.0, ILS: 4.65, INR: 107.0, IQD: 1665.0, IRR: 53400.0, ISK: 176.0,
+        JMD: 199.0, JOD: 0.901, JPY: 195.0, KES: 164.0, KGS: 110.0, KHR: 5150.0, KMF: 581.0,
+        KRW: 1775.0, KWD: 0.391, KYD: 1.06, KZT: 632.0, LAK: 27800.0, LBP: 113800.0, LKR: 372.0,
+        LRD: 245.0, LSL: 22.8, LYD: 6.18, MAD: 12.6, MDL: 22.8, MGA: 5890.0, MKD: 72.6, MMK: 2670.0,
+        MNT: 4330.0, MOP: 10.18, MRU: 50.5, MUR: 58.9, MVR: 19.6, MWK: 2200.0, MXN: 25.8, MYR: 5.65,
+        MZN: 81.2, NAD: 22.8, NGN: 2060.0, NIO: 46.8, NOK: 14.0, NPR: 171.0, NZD: 2.15, OMR: 0.489,
+        PAB: 1.27, PEN: 4.78, PGK: 5.08, PHP: 74.2, PKR: 353.0, PLN: 5.12, PYG: 9920.0, QAR: 4.62,
+        RON: 5.87, RSD: 138.0, RUB: 126.0, RWF: 1740.0, SAR: 4.76, SBD: 10.7, SCR: 17.8, SDG: 763.0,
+        SEK: 13.7, SGD: 1.71, SHP: 1.0, SLE: 28.8, SOS: 725.0, SRD: 44.8, SSP: 4650.0, STN: 28.9,
+        SYP: 16500.0, SZL: 22.8, THB: 44.0, TJS: 13.8, TMT: 4.45, TND: 3.98, TOP: 2.98, TRY: 44.2,
+        TTD: 8.62, TWD: 41.2, TZS: 3340.0, UAH: 52.6, UGX: 4680.0, USD: 1.27, UYU: 54.2, UZS: 16300.0,
+        VES: 62.5, VND: 32200.0, VUV: 152.0, WST: 3.52, XAF: 774.0, XCD: 3.43, XOF: 774.0, XPF: 141.0,
+        YER: 318.0, ZAR: 22.8, ZMW: 34.6, ZWG: 32.8
+      };
+      var ccyNames = null;
+      try { if (typeof Intl !== "undefined" && Intl.DisplayNames) ccyNames = new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) {}
+
+      var ccySel = document.getElementById("bnt-display-ccy");
+      if (ccySel) {
+        var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "GBP";
+        ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+          var nm = (ccyNames && ccyNames.of(code)) || code;
+          var sel = code === defaultCcy ? " selected" : "";
+          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '</option>';
+        }).join("");
+      }
+
+      var bounties = (ui.bounties || []).map(function(b) { return Object.assign({}, b); });
+      var state = { wheelchair: false, blind: false, deaf: false, easy: false };
+
+      function speakBounty(txt) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = TRAVELER_OVERRIDE_LANG || CURRENT_LANG || "en-GB";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function showBanner(msg) {
+        var b = document.getElementById("bnt-visual-banner");
+        if (!b) return;
+        if (state.deaf && msg) {
+          b.style.display = "block";
+          b.textContent = "👂 BOUNTY SUBMISSION & PAYOUT NOTICE: " + msg;
+        } else {
+          b.style.display = "none";
+        }
+      }
+
+      function renderBounties() {
+        var rootEl = document.getElementById("bnt-a11y-root");
+        if (rootEl) {
+          rootEl.style.fontSize = (state.blind || state.easy) ? "1.08rem" : "";
+          rootEl.style.filter = state.blind ? "contrast(1.18)" : "";
+        }
+
+        var activeCcy = (ccySel && ccySel.value) || "GBP";
+        var gbpMult = Number(gbpTable[activeCcy] || 1.0);
+        var kindFilter = (document.getElementById("bnt-kind-filter") || {}).value || "ALL";
+var shown = bounties.filter(function(b) {
+if (kindFilter !== "ALL" && b.kind !== kindFilter) return false;
+if (state.wheelchair && !b.step_free) return false;
+return true;
+});
+var box = document.getElementById("bnt-cards-grid");
+if (!box) return;
+box.innerHTML = "";
+shown.forEach(function(b) {
+var gbpVal = Number(b.reward_gbp || 0);
+var localVal = Math.round(gbpVal * gbpMult * 100) / 100;
+var ethosVal = Math.round(gbpVal * 100);
+var isPaid = b.status === "SOLVED_AND_PAID";
+if (!Array.isArray(b.submissions)) b.submissions = new Array();
+var card = document.createElement("div");
+card.className = "script-card";
+if (isPaid) card.style.border = "2px solid var(--primary)";
+var badge = document.createElement("div");
+badge.className = "badge-num";
+badge.textContent = (b.kind_label || "") + " • 0.00% Platform Skim" + (isPaid ? " • BOUNTY PAID OUT" : "");
+card.appendChild(badge);
+var titleEl = document.createElement("h3");
+titleEl.innerHTML = biText(b.title, true);
+card.appendChild(titleEl);
+var metaEl = document.createElement("p");
+metaEl.style.cssText = "font-size:0.85rem;color:var(--muted);margin:0.2rem 0;";
+metaEl.textContent = "Sponsor: " + b.sponsor + " | Acceptance Criteria: " + b.criteria;
+card.appendChild(metaEl);
+if (state.easy && b.easy_read) {
+var easyEl = document.createElement("p");
+easyEl.style.cssText = "background:#fef9c3;padding:0.45rem 0.65rem;border-radius:6px;font-weight:700;";
+easyEl.textContent = b.easy_read;
+card.appendChild(easyEl);
+}
+var hiBox = document.createElement("div");
+hiBox.className = "highlight-box";
+hiBox.style.margin = "0.5rem 0";
+hiBox.textContent = "100% Escrowed Solver Reward: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS) • Platform Cut: £0.00";
+card.appendChild(hiBox);
+if (b.submissions.length > 0) {
+var listWrap = document.createElement("div");
+listWrap.style.cssText = isPaid
+? "background:#ecfdf5;border:1.5px solid #059669;border-radius:8px;padding:0.6rem 0.75rem;margin:0.45rem 0;"
+: "background:#eff6ff;border:1.5px solid #2563eb;border-radius:8px;padding:0.6rem 0.75rem;margin:0.45rem 0;";
+var listHdr = document.createElement("div");
+listHdr.style.cssText = "font-size:0.84rem;font-weight:700;color:" + (isPaid ? "#065f46" : "#1e3a8a") + ";margin-bottom:0.35rem;";
+listHdr.textContent = isPaid
+? ("🏆 Bounty Awarded to " + (b.winner && b.winner.handle) + " — All Other Submissions Closed & Notified:")
+: ("📦 Submitted Solution Proofs (" + b.submissions.length + ") — Sponsor Reviews & Releases 100%:");
+listWrap.appendChild(listHdr);
+b.submissions.forEach(function(sub) {
+var isWin = isPaid && b.winner && b.winner.handle === sub.handle;
+var subRow = document.createElement("div");
+subRow.style.cssText = "padding:0.45rem 0;border-top:1px solid " + (isPaid ? "#a7f3d0" : "#bfdbfe") + ";font-size:0.84rem;" + (isPaid && !isWin ? "opacity:0.78;" : "");
+var topLine = document.createElement("div");
+topLine.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;";
+var subTitle = document.createElement("strong");
+subTitle.textContent = sub.handle + " • Proof Hash: " + sub.proof_hash;
+topLine.appendChild(subTitle);
+if (!isPaid) {
+var payBtn = document.createElement("button");
+payBtn.type = "button";
+payBtn.className = "btn btn-accent";
+payBtn.style.cssText = "padding:0.25rem 0.65rem;font-size:0.8rem;";
+payBtn.textContent = "✅ Verify Proof & Release 100%";
+payBtn.addEventListener("click", function() {
+b.status = "SOLVED_AND_PAID";
+b.winner = sub;
+var out = document.getElementById("bnt-receipt-out");
+if (out) {
+out.style.display = "block";
+var closedList = b.submissions.filter(function(x) { return x.handle !== sub.handle; }).map(function(x) { return x.handle; }).join(", ") || "None";
+out.textContent = [
+"✅ ETHOS-BOUNTY VERIFIED SOLUTION & 100% ESCROW DISBURSEMENT",
+"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+"Bounty ID: " + b.id + " — " + (b.title.en || b.id),
+"Sponsor: " + b.sponsor,
+"Verified Solver: " + sub.handle,
+"Notarized Solution Proof (0xNOTARY): " + sub.proof_hash,
+"Solution Notes: " + sub.notes,
+"100% Direct Solver Payout: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
+"Other Contributors Notified (Bounty Closed): " + closedList,
+"Platform Skim / Bounty Fee: £0.00 (0.00%)",
+"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+].join("\n");
+}
+var msg = "Bounty proof verified for " + sub.handle + ". 100% reward released with zero fee.";
+showBanner(msg);
+if (state.blind) speakBounty(msg);
+renderBounties();
+});
+topLine.appendChild(payBtn);
+} else {
+var stBadge = document.createElement("span");
+stBadge.className = "badge-num";
+stBadge.style.margin = "0";
+stBadge.textContent = isWin ? "🏆 VERIFIED & 100% PAID" : "🔔 INFORMED: BOUNTY AWARDED";
+topLine.appendChild(stBadge);
+}
+subRow.appendChild(topLine);
+var noteLine = document.createElement("div");
+noteLine.style.cssText = "color:#334155;margin-top:0.2rem;";
+noteLine.textContent = "📝 Deliverable Summary: " + sub.notes;
+subRow.appendChild(noteLine);
+listWrap.appendChild(subRow);
+});
+card.appendChild(listWrap);
+}
+var btnRow = document.createElement("div");
+btnRow.className = "cta-row";
+if (!isPaid) {
+var subDrawer = document.createElement("div");
+subDrawer.style.cssText = "display:none;background:#f8fafc;border:1.5px solid #94a3b8;border-radius:8px;padding:0.65rem 0.8rem;margin:0.5rem 0;width:100%;";
+var defNum = b.submissions.length + 1;
+var hLbl = document.createElement("label");
+hLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+hLbl.textContent = "Solver .ethos Handle:";
+subDrawer.appendChild(hLbl);
+var hInp = document.createElement("input");
+hInp.type = "text";
+hInp.className = "form-input";
+hInp.style.margin = "0.2rem 0 0.45rem";
+hInp.value = "solver-0" + defNum + ".ethos";
+subDrawer.appendChild(hInp);
+var pLbl = document.createElement("label");
+pLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+pLbl.textContent = "PR / Commit / 0xNOTARY SHA-256 Proof Hash:";
+subDrawer.appendChild(pLbl);
+var pInp = document.createElement("input");
+pInp.type = "text";
+pInp.className = "form-input";
+pInp.style.margin = "0.2rem 0 0.45rem";
+pInp.value = "0xNOTARY-SHA256-PR-" + (1000 + defNum);
+subDrawer.appendChild(pInp);
+var nLbl = document.createElement("label");
+nLbl.style.cssText = "font-size:0.82rem;font-weight:700;display:block;";
+nLbl.textContent = "Solution Summary & Verification Steps:";
+subDrawer.appendChild(nLbl);
+var nInp = document.createElement("input");
+nInp.type = "text";
+nInp.className = "form-input";
+nInp.style.margin = "0.2rem 0 0.55rem";
+nInp.value = "All unit tests passing; 64 KB linear stack invariant verified with zero external dependencies.";
+subDrawer.appendChild(nInp);
+var sendSubBtn = document.createElement("button");
+sendSubBtn.type = "button";
+sendSubBtn.className = "btn btn-accent";
+sendSubBtn.textContent = "🚀 Submit Solution Proof to Sponsor";
+sendSubBtn.addEventListener("click", function() {
+var sHandle = (hInp.value || "").trim() || ("solver-0" + defNum + ".ethos");
+b.submissions.push({
+handle: sHandle,
+proof_hash: (pInp.value || "").trim() || "0xNOTARY-PROOF-HASH",
+notes: (nInp.value || "").trim() || "Solution submitted per acceptance criteria."
+});
+var msg = "Solution proof submitted by " + sHandle + " for sponsor verification.";
+showBanner(msg);
+if (state.blind) speakBounty(msg);
+renderBounties();
+});
+subDrawer.appendChild(sendSubBtn);
+card.appendChild(subDrawer);
+var subBtn = document.createElement("button");
+subBtn.type = "button";
+subBtn.className = "btn btn-accent";
+subBtn.textContent = "🚀 Submit Solution Proof (" + b.submissions.length + " Submitted)";
+subBtn.addEventListener("click", function() {
+subDrawer.style.display = subDrawer.style.display === "none" ? "block" : "none";
+});
+btnRow.appendChild(subBtn);
+}
+var spkBtn = document.createElement("button");
+spkBtn.type = "button";
+spkBtn.className = "btn btn-outline";
+spkBtn.textContent = "🔊 Speak Bounty";
+spkBtn.addEventListener("click", function() {
+var msg = (b.title.en || b.id) + ". Sponsor: " + b.sponsor + ". Reward " + localVal + " " + activeCcy + " with zero platform skim.";
+showBanner(msg);
+speakBounty(msg);
+});
+btnRow.appendChild(spkBtn);
+card.appendChild(btnRow);
+box.appendChild(card);
+});
+}
+var toggleNew = document.getElementById("btn-bnt-toggle-new");
+var newPanel = document.getElementById("bnt-new-panel");
+if (toggleNew && newPanel) {
+toggleNew.addEventListener("click", function() {
+newPanel.style.display = newPanel.style.display === "none" ? "block" : "none";
+});
+}
+var createBtn = document.getElementById("btn-bnt-create");
+if (createBtn) {
+createBtn.addEventListener("click", function() {
+var kCode = document.getElementById("bnt-new-kind").value || "SECURITY_AUDIT";
+var kLabels = {
+SECURITY_AUDIT: "🛡 Formal Security & 64 KB Bounds Fuzz-Test",
+ACCESSIBILITY_DEV: "♿ Assistive Tech & Screen-Reader Pack",
+CIVIC_SCIENCE: "🌊 Open Civic Environmental Hardware"
+};
+var tEn = document.getElementById("bnt-new-title-en").value.trim() || "Open-Source Security & Accessibility Bounty";
+var tNat = document.getElementById("bnt-new-title-nat").value.trim();
+var spnTxt = document.getElementById("bnt-new-sponsor").value.trim() || "UK Open Commons Guild";
+var critTxt = document.getElementById("bnt-new-crit").value.trim() || "Reproducible test suite + SHA-256 commit digest.";
+var activeCcy = (ccySel && ccySel.value) || "GBP";
+var gbpMult = Number(gbpTable[activeCcy] || 1.0);
+var rawLocal = parseLocaleNumber(document.getElementById("bnt-new-amt").value) || 300;
+var gbpEq = rawLocal / gbpMult;
+bounties.unshift({
+id: "BNT-LIVE-" + (100 + bounties.length + 1),
+kind: kCode,
+kind_label: kLabels[kCode] || "🎯 Open-Source Bounty",
+title: tNat ? { en: tEn, native: tNat } : { en: tEn },
+sponsor: spnTxt,
+criteria: critTxt,
+reward_gbp: gbpEq,
+step_free: true,
+easy_read: "New Bounty: " + tEn + " (" + rawLocal.toLocaleString() + " " + activeCcy + "). 100% paid to solver."
+});
+if (newPanel) newPanel.style.display = "none";
+var msg = "Zero-commission bounty funded and locked in escrow: " + tEn;
+showBanner(msg);
+if (state.blind) speakBounty(msg);
+renderBounties();
+});
+}
+function bindToggle(id, key) {
+var b = document.getElementById(id);
+if (!b) return;
+b.addEventListener("click", function() {
+state[key] = !state[key];
+b.classList.toggle("active", state[key]);
+renderBounties();
+});
+}
+bindToggle("btn-bnt-wheelchair", "wheelchair");
+bindToggle("btn-bnt-blind", "blind");
+bindToggle("btn-bnt-deaf", "deaf");
+bindToggle("btn-bnt-easy", "easy");
+if (ccySel) ccySel.addEventListener("change", renderBounties);
+var kindSel = document.getElementById("bnt-kind-filter");
+if (kindSel) kindSel.addEventListener("change", renderBounties);
+renderBounties();
 }
 function renderContributePage(queryStr) {
       var amendId = "";

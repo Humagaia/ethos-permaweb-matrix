@@ -10544,11 +10544,15 @@ renderGigs();
       var ccySel = document.getElementById("bnt-display-ccy");
       if (ccySel) {
         var defaultCcy = (ACTIVE_STORE_CURRENCY && ACTIVE_STORE_CURRENCY.code) || "GBP";
-        ccySel.innerHTML = Object.keys(gbpTable).sort().map(function(code) {
+        ccySel.innerHTML = "";
+        Object.keys(gbpTable).sort().forEach(function(code) {
+          var opt = document.createElement("option");
+          opt.value = code;
           var nm = (ccyNames && ccyNames.of(code)) || code;
-          var sel = code === defaultCcy ? " selected" : "";
-          return '<option value="' + escapeHtml(code) + '"' + sel + '>' + escapeHtml(nm + " (" + code + ")") + '</option>';
-        }).join("");
+          opt.textContent = nm + " (" + code + ")";
+          if (code === defaultCcy) opt.selected = true;
+          ccySel.appendChild(opt);
+        });
       }
 
       var bounties = (ui.bounties || []).map(function(b) { return Object.assign({}, b); });

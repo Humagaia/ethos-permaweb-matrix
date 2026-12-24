@@ -4,99 +4,84 @@
   "anchor": "0xCLASSIFIED",
   "name": "ETHOS-CLASSIFIED",
   "category_id": "CAT-D",
-  "dependency_tier": "Tier 6 • Free Hyper-Local Neighborhood Bulletin, Swaps, Lost & Found & Zone-Private Notices",
+  "dependency_tier": "Tier 6 - Zero-Fee Community Noticeboard, Auto-Expiring Classifieds & Mutual Aid Alerts",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Free hyper-local neighborhood bulletin board for mutual-aid swaps, curbside giveaways, Lost & Found, car-pools, and zone-private community notices. Enforces coarse geohash privacy, auto-expiring TTLs, zero ad spam, direct encrypted ETHOS-CHAT replies, delegation to ETHOS-BAZAAR/GIG/ALERT, and full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดกระดานข่าวชุมชนฟรี สำหรับแบ่งปันสิ่งของ แลกเปลี่ยน ของหายได้คืน และประกาศในละแวกบ้าน",
-    "en": "ETHOS, open the free hyper-local neighborhood bulletin board for swaps, giveaways, Lost & Found, and zone-private notices.",
-    "pt": "ETHOS, abra o mural comunitário gratuito para trocas, doações, achados e perdidos e avisos locais.",
-    "es": "ETHOS, abre el tablón vecinal gratuito para intercambios, donaciones, objetos perdidos y avisos locales.",
-    "fr": "ETHOS, ouvre le panneau d'annonces de quartier gratuit pour trocs, dons, objets trouvés et avis locaux.",
-    "de": "ETHOS, öffne das kostenlose Nachbarschafts-Schwarze-Brett für Tausch, Verschenken, Fundbüro und lokale Hinweise."
+  "plain_english_purpose": "ETHOS-CLASSIFIED is a zero-fee community noticeboard and local classifieds exchange where neighbors can post wanted ads, lost-and-found notices, spare rooms, local events, and tool-sharing offers without paying listing fees or seeing targeted ads. Unlike commercial classified websites that sell user browsing data or charge to bump listings to the top, every post is shown honestly in chronological or distance order at £0.00 cost.",
+  "plain_english_how_it_works": "1. Zero Listing or Boost Fees: Posting any local classified notice—whether offering a spare room, searching for a lost pet, or advertising a community workshop—costs £0.00 with zero paid search-ranking boosts. 2. Automatic Expiry & Auto-Archive Timer: Lets posters pick a clean expiry window (7 Days, 14 Days, or 30 Days) so resolved notices automatically archive themselves instead of cluttering the board. 3. Urgent Lost & Found / Mutual Aid Alert Flag: Highlights time-sensitive neighborhood notices at the top of the local board with a visual alert banner for Deaf and hard-of-hearing neighbors. 4. One-Tap Upgrade to Escrow or Gig Contract: Lets two neighbors who connect through a classified ad convert their agreement straight into a protected ETHOS-ESCROW payment or ETHOS-GIG contract with 0.00% fee.",
+  "plain_english_how_to_use": "1. Open the live classifieds board by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown and filter notices by Wanted / Help Needed, Lost & Found, Shared Housing / Workshop Space, or Urgent Mutual Aid. 3. Click 'Reply Safely' or 'Upgrade to Escrow / Gig' on any notice to connect with the poster without exposing your private phone number publicly. 4. Click '+ Post Zero-Fee Classified', choose an expiry window (7, 14, or 30 days), and publish immediately at £0.00 cost.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Runs the noticeboard rules without tracking cookies or ad networks.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies real community members and blocks spam bots without harvesting personal data."
+    ],
+    "links_to": [
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Protects deposits or item payments agreed between two neighbors.",
+      "ETHOS-GIG (EBNF-GIG-132) — Converts Help Wanted classifieds into bilateral zero-commission gig contracts.",
+      "ETHOS-BAZAAR (EBNF-BAZAAR-101) — Connects For Sale / Swap notices directly to peer-to-peer checkout."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932) and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) link into ETHOS-CLASSIFIED when neighbors search for local announcements, lost-and-found notices, or community requests."
+    ]
   },
-  "frontend_ebnf": "(* Free Hyper-Local Neighborhood Bulletin, Swaps, Lost & Found & Zone-Private Notices — HIL <= 64 KB *) ETHOS_Classified_User_Frontend = [ \"BOARDS:Free_Giveaway|Skill_Item_Swap|Lost_&_Found|Community_Notices|Carpool_Share|FEES:0.00%\" ] < \"<-\" > [ \"PRIVACY_&_TTL:Coarse_Geohash_Zone+Auto_Expire_TTL(7d|14d|30d)+Zero_Phone_Scrape\" ] , [ \"REPLY_&_ACCESSIBILITY:Encrypted_ETHOS-CHAT_Reply+Step_Free_Meetup(♿)+Speak_Board(👁️)+Visual_Banner(👂)+Easy_Read(🧠)\" ] ;",
-  "backend_ebnf": "(* Zone-Private Geohash Bulletin Relayer, TTL Expirer & Anti-Spam Guard *) ETHOS_Classified_Core_Backend = GenesisAttributionHeader_CL , ZonePrivateBulletinIndexer , EncryptedNeighborReplyRouter ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLASSIFIED|ANCHOR:0xCLASSIFIED|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-CHAT+ETHOS-MAP+ETHOS-RELAY+ETHOS-CHRONOS|FEES:0.00%|COMMERCIAL_ADS:BANNED\" ] ; ZonePrivateBulletinIndexer = [ \"POST_INPUT:Board_Tag+Bilingual_Notice+Coarse_Zone+Expiry_Days\" ] < \"->\" > [ \"RELAY_MESH:Pin_To_Neighborhood_ETHOS-RELAY_&_Auto_Archive_At_TTL\" ] ; EncryptedNeighborReplyRouter = [ \"NEIGHBOR_TAP_REPLY:Sender_Anchor+Post_ID\" ] < \"=>\" > [ \"OPEN_CHANNEL:Direct_Encrypted_ETHOS-CHAT_Without_Exposing_Phone_Or_Address\" ] ;",
+  "summary": "Zero-fee community noticeboard and local classifieds exchange across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features chronological ad-free listings, 7/14/30-day auto-expiry timers, urgent Lost & Found / Mutual Aid visual alerts, one-tap upgrade to ETHOS-ESCROW or ETHOS-GIG contracts, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee community noticeboard and local classifieds exchange with auto-expiring posts and mutual aid alerts.",
+    "cy": "ETHOS, agorwch y bwrdd hysbysiadau cymunedol heb ffioedd gyda physt sy'n dod i ben yn awtomatig a rhybuddion cymorth.",
+    "th": "ETHOS เปิดกระดานประกาศชุมชนและลงประกาศฟรี ไร้โฆษณา ตั้งวันหมดอายุอัตโนมัติ และแจ้งเตือนของหายหรือขอความช่วยเหลือเร่งด่วน",
+    "fr": "ETHOS, ouvre le panneau d'annonces communautaires sans frais avec expiration automatique et alertes d'entraide.",
+    "de": "ETHOS, öffne das gebührenfreie Nachbarschafts-Schwarze-Brett mit automatischem Ablauf und Nachbarschaftshilfe-Warnungen.",
+    "es": "ETHOS, abre el tablón comunitario de anuncios clasificados sin comisiones con caducidad automática y alertas de ayuda mutua."
+  },
+  "frontend_ebnf": "(* Zero-Fee Community Noticeboard, Auto-Expiring Classifieds & Mutual Aid Alerts — HIL <= 64 KB *) ETHOS_Classified_User_Frontend = [ \"CLASSIFIED_ACTION:Post_Zero_Fee_Notice|Auto_Expiry(7d|14d|30d)|Urgent_Mutual_Aid_Flag|Upgrade_To_Escrow_Or_Gig|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_PRIVACY:All_160+_Currencies_At_£0.01_Parity+Zero_Ad_Trackers+Enclave_Reply\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Deposit)|ETHOS-GIG(Help_Wanted)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Chronological Anti-Spam Noticeboard, Auto-Archiver & Escrow/Gig Bridge *) ETHOS_Classified_Core_Backend = GenesisAttributionHeader_CL , ChronologicalNoticeAndExpiryEngine , EscrowAndGigUpgradeRouter ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLASSIFIED|ANCHOR:0xCLASSIFIED|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-ESCROW+ETHOS-GIG+ETHOS-BAZAAR|FEE:0.00%\" ] ; ChronologicalNoticeAndExpiryEngine = [ \"NOTICE_ID+Category+Expiry_Days+Urgent_Flag\" ] < \"->\" > [ \"INDEX_CHRONOLOGICAL:Ban_Paid_Boosts_&_Auto_Archive_At_Expiry\" ] ! ; EscrowAndGigUpgradeRouter = [ \"NEIGHBOR_MATCH_CONFIRMED\" ] < \"=>\" > [ \"BRIDGE_CONTRACT:Launch_0xESCROW_Or_0xGIG_With_Zero_Fee|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the free hyper-local neighborhood bulletin board for swaps, giveaways, Lost & Found, and zone-private notices.",
+      "voice_command": "ETHOS, open the zero-fee community noticeboard and local classifieds exchange with auto-expiring posts and mutual aid alerts.",
       "steps": [
-        "Filter neighborhood notices across Free Giveaways, Swaps, Lost & Found, Community Skill-Shares, and Carpools—zero ads or listing fees.",
-        "Post a new notice in seconds; your home address and phone number stay hidden behind coarse neighborhood zones and encrypted ETHOS-CHAT replies."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, post a free giveaway, swap, or Lost & Found notice on ETHOS-CLASSIFIED.",
-      "steps": [
-        "Click '+ Post Free Bulletin Notice', choose your board category and auto-expiry window, and publish directly to your neighborhood mesh.",
-        "Works offline over local village ETHOS-RELAY nodes."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a zero-ad neighborhood bulletin board for our village or housing co-op.",
-      "steps": [
-        "Replaces ad-tracked social neighborhood groups with chronological, zone-private community notices.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify zero-PII phone/address protection and TTL expiry rules on EBNF-CLASSIFIED-110.",
-      "steps": [
-        "ZonePrivateBulletinIndexer strips exact street coordinates and auto-archives expired listings via ETHOS-CHRONOS.",
-        "All accessibility modes execute locally in browser RAM."
+        "Filter local notices by category, urgent mutual aid alerts, or step-free locations, and reply safely without exposing private contact details.",
+        "Post new notices for £0.00 with an automatic 7, 14, or 30-day expiry timer."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "neighborhood_classifieds",
+    "app_type": "classified_board",
     "notices": [
       {
-        "id": "CLS-SAT-001",
-        "board": "LOST_FOUND",
-        "board_label": "🔍 Lost & Found",
-        "title": { "native": "พบพวงกุญแจพร้อมรีโมทรถยนต์และบัตรห้องสมุด บริเวณหน้าตลาดพลูตาหลวง", "en": "FOUND: Keyring With Car Remote & Library Card Near Phlu Ta Luang Market" },
-        "body": { "native": "เก็บได้เมื่อเช้าเวลา 08:15 น. ฝากไว้ที่จุดบริการชุมชนหน้าตลาดพลูตาหลวง (ทางลาดรถเข็นเข้าถึงได้) ติดต่อรับคืนได้ฟรี", "en": "Found this morning at 08:15 near the Phlu Ta Luang Market entrance—held safely at the step-free Community Info Desk for free pickup." },
-        "zone": "Phlu Ta Luang Market Entrance",
-        "expires_in": "Expires in 13 days",
+        "id": "CLS-UK-001",
+        "category": "URGENT_MUTUAL_AID",
+        "badge_label": "🚨 Urgent Lost & Found / Mutual Aid • Auto-Expires in 7 Days",
+        "title": { "en": "Found: Set of Yale House Keys & Green Mobility Fob Near Cardiff Central Station Ramp", "cy": "Wedi Dod o Hyd Iddynt: Set o Allweddi Tŷ Yale a Ffob Symudedd Gwyrdd Ger Ramp Gorsaf Caerdydd" },
+        "poster": "gareth-cf10.ethos (Cardiff City Centre)",
+        "details": "Held safely at Cardiff Central Step-Free Assistance Desk • Reply via ETHOS-IDENTITY to verify keyring tag • £0.00 Reward Needed",
+        "amount_gbp": 0.0,
         "step_free": true,
-        "easy_read": "🧠 FOUND ITEM: Keys found near Phlu Ta Luang Market. Pick up free at the Community Info Desk (flat wheelchair access)."
+        "easy_read": "Found Keys in Cardiff: House keys with a green mobility fob found near the station ramp. Held safely at the step-free help desk."
       },
       {
-        "id": "CLS-SAT-002",
-        "board": "SWAP",
-        "board_label": "🔄 Mutual-Aid & Skill Swap",
-        "title": { "native": "แลกเปลี่ยนทักษะ: สอนซ่อมแผงโซลาร์เบื้องต้น แลกกับผักสวนครัวหรือผลไม้", "en": "SKILL SWAP: Basic Solar Panel & Battery Troubleshooting in Exchange for Garden Produce" },
-        "body": { "native": "ช่างไฟฟ้าเกษียณในสัตหีบ ยินดีช่วยตรวจเช็กระบบโซลาร์ 12V/24V ให้เพื่อนบ้าน แลกกับผลไม้หรือผักสวนครัวตามฤดูกาล", "en": "Retired Sattahip electrician happy to check neighbors' 12V/24V home solar setups in exchange for fresh backyard fruit or vegetables." },
-        "zone": "Sattahip Central / Phlu Ta Luang Corridor",
-        "expires_in": "Expires in 28 days",
+        "id": "CLS-UK-002",
+        "category": "SHARED_SPACE",
+        "badge_label": "🏡 Step-Free Workshop & Studio Share • Auto-Expires in 30 Days",
+        "title": { "en": "Ground-Floor Woodwork & Electronics Maker Bench Available 3 Days/Week (Bristol BS5)", "cy": "Mainc Gwaith Coed ac Electroneg Llawr Gwaelod Ar Gael 3 Diwrnod yr Wythnos (Bryste BS5)" },
+        "poster": "easton-makers.ethos (Bristol BS5)",
+        "details": "Level Entry + Wide Doors + Accessible Washroom • Upgradeable directly to ETHOS-ESCROW monthly share • £0.00 Listing Fee",
+        "amount_gbp": 45.0,
         "step_free": true,
-        "easy_read": "🧠 SKILL SWAP: Retired electrician checks home solar systems in swap for fresh garden fruit or vegetables."
+        "easy_read": "Shared Workshop Bench in Bristol: £45.00 GBP (4,500 $ETHOS) per week for 3 days. Ground floor with wide wheelchair doors."
       },
       {
-        "id": "CLS-SAT-003",
-        "board": "GIVEAWAY",
-        "board_label": "🎁 Free Curbside Giveaway",
-        "title": { "native": "แจกฟรี: หนังสือเรียนภาษาอังกฤษ-ไทย และนิทานเด็ก 2 กล่องใหญ่", "en": "FREE GIVEAWAY: 2 Boxes of Bilingual English-Thai Storybooks & Study Guides" },
-        "body": { "native": "สภาพสะอาดเรียบร้อย เหมาะสำหรับเด็กประถมและศูนย์การเรียนรู้ชุมชน รับได้ฟรีที่ศูนย์โซลาร์ชุมชนพลูตาหลวง", "en": "Clean, gently used children's storybooks and bilingual workbooks—free for families or community learning rooms at Phlu Ta Luang Solar Hub." },
-        "zone": "Phlu Ta Luang Community Solar Hub",
-        "expires_in": "Expires in 6 days",
+        "id": "CLS-UK-003",
+        "category": "HELP_WANTED",
+        "badge_label": "🙋 Community Help Wanted • Upgradeable to ETHOS-GIG",
+        "title": { "en": "Seeking Volunteer or Local Handyperson to Assemble 4 Raised Wheelchair Planters (Leeds LS6)", "cy": "Chwilio am Wirfoddolwr neu Grefftwr Lleol i Gydosod 4 Blwch Planhigion Cadair Olwyn" },
+        "poster": "hyde-park-garden.ethos (Leeds LS6)",
+        "details": "Timber & Screws Supplied • Flat Paved Garden • One-Tap Upgrade to ETHOS-GIG Bilateral Contract • Auto-Expires in 14 Days",
+        "amount_gbp": 60.0,
         "step_free": true,
-        "easy_read": "🧠 FREE BOOKS: 2 boxes of children's English & Thai books free at Phlu Ta Luang Solar Hub. Flat ramp entrance."
-      },
-      {
-        "id": "CLS-SAT-004",
-        "board": "CARPOOL",
-        "board_label": "🚐 Neighborhood Carpool & Errand Share",
-        "title": { "native": "รถกระบะมีหลังคาไปตัวเมืองชลบุรีทุกวันพุธเช้า (ว่าง 3 ที่นั่ง • ใส่รถเข็นพับได้)", "en": "Covered Pickup Ride-Share to Chon Buri Town Every Wednesday 07:30 (3 Seats + Folding Wheelchair Space)" },
-        "body": { "native": "เดินทางไปโรงพยาบาลและตลาดชลบุรีทุกวันพุธ 07:30 น. กลับ 13:00 น. แบ่งปันเพื่อนบ้านเดินทางฟรีหรือช่วยค่าน้ำมันตามสะดวก", "en": "Heading to Chon Buri Hospital & central market every Wednesday at 07:30, returning 13:00—space for 3 neighbors plus a folding wheelchair." },
-        "zone": "Phlu Ta Luang Highway 331 Junction",
-        "expires_in": "Expires in 14 days",
-        "step_free": true,
-        "easy_read": "🧠 FREE CARPOOL: Wednesday 7:30 AM ride to Chon Buri Hospital & Market. 3 seats + space for folding wheelchair."
+        "easy_read": "Garden Help Wanted in Leeds: Assemble 4 raised wheelchair planters. £60.00 GBP (6,000 $ETHOS) or community volunteer."
       }
     ]
   }

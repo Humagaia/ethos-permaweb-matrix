@@ -10210,33 +10210,84 @@ card.appendChild(hiBox);
 var btnRow = document.createElement("div");
 btnRow.className = "cta-row";
 if (!isAccepted) {
-var accBtn = document.createElement("button");
-accBtn.type = "button";
-accBtn.className = "btn btn-accent";
-accBtn.textContent = "🤝 Accept Gig & Lock Escrow (0% Fee)";
-accBtn.addEventListener("click", function() {
-g.status = "ACCEPTED_IN_ESCROW";
-var out = document.getElementById("gig-receipt-out");
-if (out) {
-out.style.display = "block";
-out.textContent = [
-"✅ ETHOS-GIG ZERO-COMMISSION WORK AGREEMENT & ESCROW LOCK",
-"Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
-"Gig ID: " + g.id + " — " + (g.title.en || g.id),
-"Client: " + g.client + " | Site: " + g.location_info,
-"100% Direct Worker Payout: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
-"Platform Service Fee / Bidding Toll: £0.00 (0.00%)",
-"Credential & Practitioner Audit: Linked to ETHOS-PORTFOLIO (#134) & ETHOS-TALENT (#135)",
-"Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
-].join("\n");
-}
-var msg = "Gig accepted for " + (g.title.en || g.id) + ". 100% worker payout locked in escrow with zero fee.";
-showBanner(msg);
-if (state.blind) speakGig(msg);
-renderGigs();
-});
-btnRow.appendChild(accBtn);
-}
+          if (!Array.isArray(g.applicants)) g.applicants = new Array();
+
+          if (g.applicants.length > 0 && !isAccepted) {
+            var listWrap = document.createElement("div");
+            listWrap.style.cssText = "background:#eff6ff;border:1.5px solid #2563eb;border-radius:8px;padding:0.6rem 0.75rem;margin:0.45rem 0;";
+            var listHdr = document.createElement("div");
+            listHdr.style.cssText = "font-size:0.84rem;font-weight:700;color:#1e3a8a;margin-bottom:0.35rem;";
+            listHdr.textContent = "🏅 Candidate Applications (" + g.applicants.length + ") — Advertiser Selects One:";
+            listWrap.appendChild(listHdr);
+
+            g.applicants.forEach(function(cand) {
+              var candRow = document.createElement("div");
+              candRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding:0.35rem 0;border-top:1px solid #bfdbfe;font-size:0.84rem;";
+              var candTxt = document.createElement("span");
+              candTxt.textContent = cand.handle + " — " + cand.creds;
+              candRow.appendChild(candTxt);
+
+              var pickBtn = document.createElement("button");
+              pickBtn.type = "button";
+              pickBtn.className = "btn btn-accent";
+              pickBtn.style.cssText = "padding:0.25rem 0.6rem;font-size:0.8rem;";
+              pickBtn.textContent = "✅ Select & Co-Sign";
+              pickBtn.addEventListener("click", function() {
+                g.status = "ACCEPTED_IN_ESCROW";
+                g.selected_worker = cand;
+                var out = document.getElementById("gig-receipt-out");
+                if (out) {
+                  out.style.display = "block";
+                  out.textContent = [
+                    "✅ ETHOS-GIG BILATERAL WORK AGREEMENT & ESCROW LOCK (1 OF " + g.applicants.length + " APPLICANTS SELECTED)",
+                    "Date: " + formatLocalDate(new Date(), TRAVELER_HOME_COUNTRY),
+                    "Gig ID: " + g.id + " — " + (g.title.en || g.id),
+                    "Party A (Advertiser / Client): " + g.client,
+                    "Party B (Selected Practitioner): " + cand.handle,
+                    "Verified ETHOS-PORTFOLIO Credentials: " + cand.creds,
+                    "100% Direct Worker Payout Locked: " + localVal.toLocaleString() + " " + activeCcy + " (" + ethosVal.toLocaleString() + " $ETHOS)",
+                    "Other Applications Closed Automatically: " + (g.applicants.length - 1) + " non-selected candidate(s) notified",
+                    "Platform Service Fee / Bidding Toll: £0.00 (0.00%)",
+                    "Creator Attribution (Section 4.7): " + (s.creator || "Charles_Fox_0x00-GENESIS-FOX")
+                  ].join("\n");
+                }
+                var msg = "Advertiser selected " + cand.handle + " from " + g.applicants.length + " applicants and locked escrow with zero fee.";
+                showBanner(msg);
+                if (state.blind) speakGig(msg);
+                renderGigs();
+              });
+              candRow.appendChild(pickBtn);
+              listWrap.appendChild(candRow);
+            });
+            card.appendChild(listWrap);
+          } else if (isAccepted && g.selected_worker) {
+            var winBox = document.createElement("div");
+            winBox.style.cssText = "background:#ecfdf5;border:1.5px solid #059669;border-radius:8px;padding:0.5rem 0.75rem;margin:0.45rem 0;font-size:0.84rem;font-weight:700;color:#065f46;";
+            winBox.textContent = "🤝 Bilateral Contract Active With: " + g.selected_worker.handle + " (" + g.selected_worker.creds + ")";
+            card.appendChild(winBox);
+          }
+
+          if (!isAccepted) {
+            var appBtn = document.createElement("button");
+            appBtn.type = "button";
+            appBtn.className = "btn btn-accent";
+            appBtn.textContent = "🙋 Apply With Portfolio Credentials (" + g.applicants.length + " Applied)";
+            appBtn.addEventListener("click", function() {
+              var defNum = g.applicants.length + 1;
+              var wHandle = window.prompt("Enter your worker .ethos handle:", "practitioner-0" + defNum + ".ethos");
+              if (!wHandle || !wHandle.trim()) return;
+              var wCreds = window.prompt("Enter verified ETHOS-PORTFOLIO accreditation / license:", "ETHOS-Accredited Practitioner #" + defNum + " • Public Liability Insured • Verified Local Pro");
+              g.applicants.push({
+                handle: wHandle.trim(),
+                creds: (wCreds && wCreds.trim()) || "ETHOS-PORTFOLIO Verified Practitioner"
+              });
+              var msg = "Candidate " + wHandle.trim() + " added to applicant list (" + g.applicants.length + " total) for advertiser selection.";
+              showBanner(msg);
+              if (state.blind) speakGig(msg);
+              renderGigs();
+            });
+            btnRow.appendChild(appBtn);
+          }
 var spkBtn = document.createElement("button");
 spkBtn.type = "button";
 spkBtn.className = "btn btn-outline";

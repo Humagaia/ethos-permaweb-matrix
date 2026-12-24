@@ -12,6 +12,20 @@
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
   "plain_english_purpose": "ETHOS-ASSET-FLOW is the direct, instant payment engine that moves money from a buyer to a seller with zero card fees or middleman cuts. Instead of losing 2% to 4% to credit card companies or payment apps, 100% of the amount goes straight to the person, local shop, or cooperative you are paying.",
   "plain_english_how_it_works": "1. Fixed Value Conversion: Automatically converts your local currency (such as British Pounds, Thai Baht, Euros, or US Dollars) into $ETHOS at a fixed rate where £0.01 = 1 $ETHOS. 2. Instant Direct Settlement: Sends 100% of the payment straight to the seller's account address with a timestamped receipt. 3. Scheduled & Recurring Transfers: Lets households set up automatic monthly rent or utility payments that stop the instant they tap cancel. 4. Offline Cash-Voucher Top-Ups: Generates a shop barcode so local corner shops can accept physical cash and load digital credits onto a customer's phone without a bank account. 5. Multi-Recipient Split Checkout: Splits one combined order automatically between the grower, maker, and delivery courier in a single tap.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Runs the underlying payment rules safely.",
+      "ETHOS-WALLET (EBNF-WALLET-011) — Holds the sender's and receiver's balances.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies the sender and receiver accounts."
+    ],
+    "links_to": [
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Stamps every payment receipt with an unchangeable time and date.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) — Records the payment automatically in the shop's or household's accounting book."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-BAZAAR (EBNF-BAZAAR-101), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-TABLE (EBNF-TABLE-126), ETHOS-GIG (EBNF-GIG-132), and almost every shopping, dining, travel, and work module uses ETHOS-ASSET-FLOW at checkout to complete payments."
+    ]
+  },
   "summary": "Direct zero-fee peer-to-peer payment engine across all 160+ world currencies at £0.01 = 1 $ETHOS fixed parity. Supports instant single-recipient settlement, one-tap cancellable recurring transfers, offline cash-voucher shop top-up barcodes, multi-recipient split checkout, and full sensory & mobility accessibility.",
   "native_language_triggers": {
     "en": "ETHOS, open the direct zero-fee payment engine with split checkout, recurring transfers, and cash-voucher top-ups.",

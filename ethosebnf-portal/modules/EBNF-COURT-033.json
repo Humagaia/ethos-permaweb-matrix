@@ -3,87 +3,75 @@
   "module_num": 33,
   "anchor": "0xCOURT",
   "name": "ETHOS-COURT",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 2 - Encrypted Multi-Party Commercial Mediation & Dual-Consent Arbitration Chamber",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 4 - Zero-Fee Community Peer Arbitration Panel, Domain-Matched Jurors & Escrow Ruling Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Encrypted peer-to-peer commercial mediation and multi-party arbitration chamber with dual-consent neutral mediator selection, encrypted evidence dossiers, and atomic ETHOS-ESCROW settlement execution across all 160+ world currencies at £0.01 parity. Enforces 0.00% ETHOS platform fee, delegates objective sensor/deadline math to ETHOS-DISPUTE and video hearings to ETHOS-MEET, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดห้องไกล่เกลี่ยข้อพิพาทเชิงพาณิชย์แบบเข้ารหัส เลือกผู้ไกล่เกลี่ยที่ทั้งสองฝ่ายยินยอมพร้อมกัน",
-    "en": "ETHOS, open the encrypted peer-to-peer mediation and dual-consent arbitration chamber.",
-    "pt": "ETHOS, abra a câmara criptografada de mediação comercial P2P e arbitragem por consentimento mútuo.",
-    "es": "ETHOS, abre la cámara cifrada de mediación comercial P2P y arbitraje por consentimiento mutuo.",
-    "fr": "ETHOS, ouvre la chambre chiffrée de médiation commerciale P2P et d'arbitrage par consentement mutuel.",
-    "de": "ETHOS, öffne die verschlüsselte P2P-Wirtschaftsmediations- und Schiedskammer mit beidseitiger Zustimmung."
+  "plain_english_purpose": "ETHOS-COURT is a fast, fair, community-run peer arbitration panel that resolves unresolved buyer-seller or worker-client disputes when two people cannot settle things on their own. Instead of paying hundreds of pounds in legal fees or waiting months for a corporate platform to freeze an account without explanation, a randomly chosen panel of verified peers reviews the timestamped evidence and releases the locked ETHOS-ESCROW funds fairly at £0.00 court fee.",
+  "plain_english_how_it_works": "1. 48-Hour Guided Mediation Check (ETHOS-DISPUTE): Confirms both sides first had 48 hours to exchange a guided settlement offer in ETHOS-DISPUTE so simple misunderstandings resolve quickly without a formal panel. 2. Impartial & Domain-Matched Peer Jurors: Selects an odd-numbered panel of verified, conflict-free peers—including at least one specialist with verified ETHOS-PORTFOLIO credentials for technical trades. 3. Timestamped Evidence-Only Review: Jurors inspect only verified ETHOS-NOTARY hashes, signed agreements, and ETHOS-SCAN delivery records. 4. Instant Escrow Execution & Anonymized Precedents: Once the majority rules (full refund, full release, or fair split), ETHOS-ESCROW executes the payout at 0.00% fee and publishes an anonymized plain-English summary.",
+  "plain_english_how_to_use": "1. Open the live peer arbitration screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all disputed escrow amounts convert automatically at £0.01 = 1 $ETHOS. 3. Inspect both parties' notarized evidence hashes, mediation logs, and specialist juror notes (or attach new 0xNOTARY evidence). 4. Assigned jurors cast their ruling (Release 100% to Seller/Worker, Refund 100% to Buyer, or Proportional Split) to disburse the locked ETHOS-ESCROW funds immediately at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces strict juror randomization and deterministic payout execution.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds the disputed funds frozen until the ruling is issued, then disburses them automatically.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies that jurors are real, independent people with no conflict of interest.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies the timestamps and authenticity of submitted evidence."
+    ],
+    "links_to": [
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Delivers the ruled refund or payout directly to the winning party's wallet.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Supplies domain-matched specialist jurors and records resolved outcomes."
+    ],
+    "linked_by": [
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) and ETHOS-ESCROW (EBNF-ESCROW-031) escalate unresolved cases directly into ETHOS-COURT when mediation does not reach an agreement."
+    ]
   },
-  "frontend_ebnf": "(* Encrypted Multi-Party Commercial Mediation & Dual-Consent Arbitration — HIL <= 64 KB *) ETHOS_Court_User_Frontend = [ \"CHAMBER_WORKFLOW:Dual_Consent_Mediator_Pick|Encrypted_Evidence_Dossier|Binding_Escrow_Split|ETHOS_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_SETTLEMENT:All_160+_World_Currencies_At_£0.01_Parity+Optional_Flat_Mediator_Split\" ] , [ \"LINKS_&_A11Y:Video_Room(ETHOS-MEET)+Captions(ETHOS-CAPTION)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Dual-Consent Mediator Gate, Encrypted Dossier & Atomic Escrow Ruling Settler *) ETHOS_Court_Core_Backend = GenesisAttributionHeader_CT , DualConsentMediatorGate , BindingMediationEscrowSettler ; GenesisAttributionHeader_CT = [ \"MODULE:ETHOS-COURT|ANCHOR:0xCOURT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-MEET+ETHOS-CONCILIUM|ETHOS_CUT:0.00%\" ] ; DualConsentMediatorGate = [ \"MEDIATOR_SELECTION:Claimant_Sign(0xSIGN)+Respondent_Sign(0xSIGN)+Mediator_Anchor(0xTRUST)\" ] < \"->\" > [ \"UNLOCK_CHAMBER:Ban_Unilateral_Forum_Shopping_&_Protect_Concilium_Invariants\" ] ! ; BindingMediationEscrowSettler = [ \"DUAL_SIGNED_SETTLEMENT:Escrow_ID+Party_A_Share_%+Party_B_Share_%+Mediator_Flat_Fee\" ] < \"=>\" > [ \"DISBURSE_ATOMICALLY:Execute_Split_In_ETHOS-ESCROW|ETHOS_Platform_Fee:£0.00\" ] -> [ \"Party_A_&_Party_B_Anchors\" ] ;",
+  "summary": "Zero-fee community peer arbitration panel across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Requires prior 48-hour ETHOS-DISPUTE mediation, assigns impartial domain-matched peer jurors via ETHOS-PORTFOLIO, reviews 0xNOTARY evidence only, executes deterministic ETHOS-ESCROW rulings at 0.00% fee, and includes full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee community peer arbitration panel with domain-matched jurors and direct escrow rulings.",
+    "cy": "ETHOS, agorwch y panel cyflafareddu cymheiriaid cymunedol heb ffioedd gyda rheithwyr arbenigol a dyfarniadau escrow uniongyrchol.",
+    "th": "ETHOS เปิดคณะอนุญาโตตุลาการชุมชนไร้ค่าธรรมเนียม คัดเลือกผู้ตัดสินที่เป็นกลางและเชี่ยวชาญเฉพาะด้าน พร้อมตัดสินคืนหรือจ่ายเงินอัตโนมัติ",
+    "fr": "ETHOS, ouvre le panel d'arbitrage communautaire par les pairs sans frais avec jurés spécialisés et exécution directe.",
+    "de": "ETHOS, öffne das gebührenfreie Gemeinschafts-Schiedsgericht mit Fachjuroren und direkter Treuhand-Auszahlung.",
+    "es": "ETHOS, abre el panel comunitario de arbitraje entre pares sin comisiones con jurados especializados y fallo directo."
+  },
+  "frontend_ebnf": "(* Zero-Fee Peer Arbitration Panel, Domain-Matched Jurors & Escrow Ruling Engine — HIL <= 64 KB *) ETHOS_Court_User_Frontend = [ \"COURT_ACTION:Review_0xNOTARY_Evidence|Verify_48h_Mediation|Cast_Juror_Ruling(Release|Refund|Split)|COURT_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_PRECEDENT:All_160+_Currencies_At_£0.01_Parity+ETHOS-ESCROW_Execution+Anonymized_Precedent\" ] , [ \"LINKS_&_A11Y:ETHOS-DISPUTE(Mediation)|ETHOS-PORTFOLIO(Specialists)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Conflict-Free Specialist Juror Selector & Deterministic Escrow Ruling Executor *) ETHOS_Court_Core_Backend = GenesisAttributionHeader_CT , ConflictFreeJurorPanelSelector , DeterministicEscrowRulingExecutor ; GenesisAttributionHeader_CT = [ \"MODULE:ETHOS-COURT|ANCHOR:0xCOURT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-PORTFOLIO|FEE:0.00%\" ] ; ConflictFreeJurorPanelSelector = [ \"CASE_ID+Domain_Tag+Party_Anchors\" ] < \"->\" > [ \"DRAW_ODD_PANEL:Verify_48h_Mediation_Elapsed_&_Select_Impartial_Specialists\" ] ! ; DeterministicEscrowRulingExecutor = [ \"MAJORITY_RULING+Split_Weights\" ] < \"=>\" > [ \"DISBURSE_ESCROW:Execute_0xESCROW_Payout_&_Publish_Anonymized_Precedent|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the encrypted peer-to-peer mediation and dual-consent arbitration chamber.",
+      "voice_command": "ETHOS, open the zero-fee community peer arbitration panel with domain-matched jurors and direct escrow rulings.",
       "steps": [
-        "Both parties sign to approve a neutral 0xTRUST mediator from the directory—preventing biased corporate arbitration clauses.",
-        "Once both parties co-sign the mediated settlement split, ETHOS-ESCROW disburses funds immediately in any world currency with 0.00% platform fee."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, open a dual-consent commercial mediation docket on ETHOS-COURT.",
-      "steps": [
-        "Link your escrow ID, select a mutually agreed neutral mediator, attach notarized evidence hashes, and propose a fair settlement split.",
-        "Live video hearings launch directly via ETHOS-MEET with synchronized ETHOS-CAPTION subtitles."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional cooperative or trade guild mediation chamber on Arweave.",
-      "steps": [
-        "Eliminate predatory arbitration filing fees while keeping rulings strictly bounded by ETHOS-CONCILIUM invariants.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify dual-consent mediator lock and Concilium firewall invariants on EBNF-COURT-033.",
-      "steps": [
-        "DualConsentMediatorGate blocks any ruling unless both disputing parties signed the mediator appointment.",
-        "All accessibility modes execute locally in browser RAM."
+        "Inspect the 48-hour ETHOS-DISPUTE mediation log and both parties' timestamped ETHOS-NOTARY evidence hashes.",
+        "Once the impartial peer panel records its majority ruling, ETHOS-ESCROW releases the funds immediately at 0.00% fee."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "mediation_court",
-    "mediators": [
-      { "id": "MED-01", "name": "Sattahip Community Co-op Elders & Trade Panel", "specialty": "Local Commerce, Agriculture & Neighbor Disputes", "flat_fee_gbp": 0, "resolved_cases": 148, "step_free": true },
-      { "id": "MED-02", "name": "Chon Buri Licensed Civil & Construction Mediator (#08)", "specialty": "Custom Fabrication, Solar Engineering & Property Leases", "flat_fee_gbp": 15, "resolved_cases": 92, "step_free": true },
-      { "id": "MED-03", "name": "Eastern Seaboard Maritime & Cross-Border Trade Arbitrator", "specialty": "International Freight, Customs & Export Contracts", "flat_fee_gbp": 25, "resolved_cases": 64, "step_free": true }
-    ],
-    "dockets": [
+    "app_type": "peer_arbitration_court",
+    "cases": [
       {
-        "id": "CRT-SAT-001",
-        "mediator_id": "MED-02",
-        "title": { "native": "ข้อพิพาทงานต่อเติมหลังคาโซลาร์และทางลาดรถเข็น (ตกลงไกล่เกลี่ยร่วมกัน)", "en": "Custom Solar Canopy & Wheelchair Ramp Schedule Variance Mediation" },
-        "parties": "Client: Phlu Ta Luang Co-op <-> Contractor: 0xBUILDER_CHON_09",
-        "consent_status": "DUAL_CONSENT_SIGNED (Both Parties Approved Mediator)",
-        "escrow_ref": "ESC-SAT-002",
-        "amount_gbp": 300.0,
-        "proposed_claimant_pct": 30,
-        "hub": "Phlu Ta Luang Mediation Room (Step-Free Access)",
+        "id": "CRT-UK-001",
+        "domain": "RENEWABLE_HARDWARE",
+        "badge_label": "⚖️ 3-Juror Specialist Panel • 48h Mediation Completed • £0.00 Fee",
+        "title": { "en": "Escrow Case #CRT-UK-001: 3.2kW Solar Inverter Transit Enclosure Dent vs Functional Bench Test", "cy": "Achos Escrow #CRT-UK-001: Tolc Cludiant Gwrthdroydd Solar 3.2kW yn erbyn Prawf Gweithredol" },
+        "parties": "Buyer (cardiff-home.ethos) vs Seller (bristol-solar.ethos) • Specialist Juror: NICEIC/MCS Verified",
+        "evidence_summary": "0xNOTARY Photos show minor outer casing scratch from courier drop; 0xSCAN & bench telemetry confirm 100% electrical output. Precedent supports 15% cosmetic rebate to Buyer + 85% release to Seller.",
+        "escrow_gbp": 210.0,
         "step_free": true,
-        "easy_read": "Both sides agreed on a neutral mediator. £300 GBP held in escrow: proposed 30% (£90) refund to client and 70% (£210) to builder."
+        "easy_read": "Dispute Case 1: £210.00 GBP solar inverter has a small scratch on the outside box but works 100%. Jurors can split £31.50 back to buyer and £178.50 to seller."
       },
       {
-        "id": "CRT-SAT-002",
-        "mediator_id": "MED-01",
-        "title": { "native": "ข้อตกลงแบ่งปันค่าซ่อมรั้วสวนผลไม้ร่วมกัน (ไกล่เกลี่ยชุมชนฟรี)", "en": "Shared Orchard Boundary Fence & Irrigation Repair Cost Split" },
-        "parties": "Neighbor A: 0xFARMER_BANG_04 <-> Neighbor B: 0xORCHARD_SAT_11",
-        "consent_status": "DUAL_CONSENT_SIGNED (Community Panel Approved)",
-        "escrow_ref": "ESC-SAT-031",
-        "amount_gbp": 150.0,
-        "proposed_claimant_pct": 50,
-        "hub": "Bang Saray Community Hall (Step-Free)",
+        "id": "CRT-UK-002",
+        "domain": "SKILLED_CARPENTRY",
+        "badge_label": "🪚 Trade Specialist Panel • Bilateral Gig Contract #GIG-UK-001",
+        "title": { "en": "Escrow Case #CRT-UK-002: Cedar Wheelchair Ramp Gradient Compliance & Handrail Finishing", "cy": "Achos Escrow #CRT-UK-002: Cydymffurfiaeth Graddiant Ramp Cadair Olwyn Pren Cedr" },
+        "parties": "Client (southville-hall.ethos) vs Practitioner (claire-joinery.ethos) • Specialist Juror: City & Guilds Part M",
+        "evidence_summary": "0xNOTARY laser-level photo proves 1:12 UK Part M compliant slope and anti-slip grooves completed on time. Full 100% release to practitioner supported by evidence.",
+        "escrow_gbp": 180.0,
         "step_free": true,
-        "easy_read": "Free community mediation! £150 GBP split 50/50 (£75 each) to pay for shared garden fence repairs."
+        "easy_read": "Dispute Case 2: £180.00 GBP wheelchair ramp job. Laser-level photos prove the slope meets UK safety standards—supports 100% payout to carpenter."
       }
     ]
   }

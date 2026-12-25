@@ -1152,6 +1152,9 @@ return [
       if (ui.app_type === "bounty_pool") {
         return renderBountyPoolApp(s);
       }
+      if (ui.app_type === "peer_arbitration_court") {
+        return renderPeerArbitrationCourtApp(s);
+      }
       var theme = ui.theme || {};
       var isNonEnPrimary = (s.primary_language && s.primary_language !== "en");
       var showBi = isNonEnPrimary || Boolean(ui._force_bilingual);
@@ -1524,6 +1527,14 @@ return [
       }
       if (ui.app_type === "gig_marketplace") {
         initGigMarketplaceApp(s);
+        return;
+      }
+      if (ui.app_type === "bounty_pool") {
+        initBountyPoolApp(s);
+        return;
+      }
+      if (ui.app_type === "peer_arbitration_court") {
+        initPeerArbitrationCourtApp(s);
         return;
       }
       var items = ui.items || [];

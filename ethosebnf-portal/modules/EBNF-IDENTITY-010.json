@@ -3,58 +3,49 @@
   "module_num": 10,
   "anchor": "0xIDENTITY",
   "name": "ETHOS-IDENTITY",
-  "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 • Self-Sovereign ID (Depends on ETHOS-IVM & ETHOS-SEARCH)",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 1 - Self-Sovereign Digital Identity, Selective Proofs, Family Guardian Recovery & Accessibility Passport",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier1_identity",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Self-sovereign user identity registry and Zero-Knowledge Human Intent Signature controller. Eliminates 24-word seed phrases and centralized OAuth gatekeepers by binding anchors directly to local hardware secure enclaves paired with irreversible SHA-256 hashes (TASK-26), ensuring zero corporate login suspension and permanent 90% creator royalty signing.",
+  "plain_english_purpose": "ETHOS-IDENTITY is a self-owned digital identity card and privacy-preserving proof wallet that lets you prove you are a real, unique person—or prove your age, local residency, or trade license—without handing over your passport scan, home address, or phone number to every website you visit. Unlike corporate Sign-in-with-Google/Apple logins that track everything you do across the web and can lock you out overnight, your .ethos identity lives on your own device (£0.00 annual fee) and shares only the exact Yes/No proof needed for each task.",
+  "plain_english_how_it_works": "1. Self-Owned Keys & Selective Zero-Knowledge Proofs: Stores your cryptographic identity locally on your device at £0.00 annual rent, proving 1-person-1-vote uniqueness, age, residency, or trade licenses without revealing private ID numbers. 2. Disposable Per-Shop Alias Handles & Guest Kiosk Mode: Generates private per-shop sub-handles (such as shopper-492.alex.ethos) so stores cannot track you across the web, plus single-session guest identities on public library kiosks that auto-wipe via ETHOS-ERASER. 3. Social Family Guardian Recovery & Multi-Sig Co-op Accounts: Lets 2-of-3 trusted family guardians restore a lost phone without accessing your funds, and supports 2-of-3 committee co-signatures for cooperatives. 4. Accessibility Passport, Credential Wallet & Offline Emergency QR Card: Carries your accessibility/language needs across bookings, stores ETHOS-PORTFOLIO licenses, and prints a wallet-sized offline emergency ID card.",
+  "plain_english_how_to_use": "1. Open the live Identity Wallet screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Inspect or create your self-owned .ethos identity, set your Accessibility & Language Passport (Blind Voice, Deaf Visual, Step-Free, Easy-Read), and designate optional 2-of-3 family recovery guardians. 3. Click 'Generate Selective Proof' or 'Create Disposable Shop Alias' when checking out, voting in ETHOS-CONCILIUM, or applying on ETHOS-GIG—or print your offline emergency QR card at £0.00 cost.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes cryptographic proof verification locally within the 64 KB safety limit.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Protects user consent, accessibility preferences, and anti-surveillance rights.",
+      "ETHOS-VAULT (EBNF-VAULT-024) — Encrypts your master identity seed and guardian recovery shares safely."
+    ],
+    "links_to": [
+      "ETHOS-DNS (EBNF-DNS-007) & ETHOS-NAME (EBNF-NAME-013) — Binds your human-readable .ethos handle and disposable per-shop privacy aliases.",
+      "ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-NOTARY (EBNF-NOTARY-053) — Signs contracts, receipts, and verified credential attestations.",
+      "ETHOS-WILL (EBNF-WILL-012) — Coordinates trusted family recovery guardians and inheritance transfer rules.",
+      "ETHOS-ERASER (EBNF-ERASER-2930) — Wipes temporary guest/kiosk identities cleanly after use."
+    ],
+    "linked_by": [
+      "Almost every module in ETHOS—including ETHOS-WALLET (EBNF-WALLET-011), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-CONCILIUM (EBNF-CONCILIUM-160), ETHOS-GIG (EBNF-GIG-132), ETHOS-FORM (EBNF-FORM-093), ETHOS-COURT (EBNF-COURT-033), and ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134)—relies on ETHOS-IDENTITY for passwordless sign-in, anti-bot protection, and selective proof verification."
+    ]
+  },
+  "summary": "Self-sovereign digital identity and selective proof wallet at £0.00 annual fee. Supports 1-person-1-vote uniqueness, zero-knowledge age/residency/license proofs, disposable per-shop anti-tracking aliases, 2-of-3 family guardian recovery, multi-sig co-op accounts, global accessibility passports, offline emergency QR cards, and zero-trace guest kiosk sessions.",
   "native_language_triggers": {
-    "en": "ETHOS, create my self-sovereign hardware identity anchor with zero passwords or OAuth logins.",
-    "th": "ETHOS สร้างจุดยึดตัวตนอิสระบนชิปความปลอดภัยของอุปกรณ์โดยไม่ต้องใช้รหัสผ่าน",
-    "es": "ETHOS, crea mi ancla de identidad soberana en hardware sin contraseñas ni inicios OAuth.",
-    "pt": "ETHOS, crie minha âncora de identidade soberana em hardware sem senhas ou logins OAuth.",
-    "fr": "ETHOS, crée mon ancre d'identité souveraine matérielle sans mots de passe ni OAuth.",
-    "de": "ETHOS, erstelle meinen souveränen Hardware-Identitätsanker ohne Passwörter oder OAuth-Logins."
+    "en": "ETHOS, open the self-sovereign identity wallet, selective proof generator, family guardian recovery, and accessibility passport.",
+    "cy": "ETHOS, agorwch y waled hunaniaeth sofran, generadur prawf dethol, adferiad gwarcheidwaid teuluol a phasbort hygyrchedd.",
+    "th": "ETHOS เปิดกระเป๋าตัวตนดิจิทัลที่เจ้าของถือสิทธิ์เอง สร้างหลักฐานยืนยันแบบไม่เปิดเผยข้อมูลส่วนตัว ตั้งผู้กู้คืนฉุกเฉินในครอบครัว และบัตรผ่านการเข้าถึง",
+    "fr": "ETHOS, ouvre le portefeuille d'identité souveraine, le générateur de preuves sélectives, la récupération familiale et le passeport d'accessibilité.",
+    "de": "ETHOS, öffne die souveräne Identitäts-Wallet, den selektiven Nachweisgenerator, die Familien-Wiederherstellung und den Barrierefreiheits-Pass.",
+    "es": "ETHOS, abre la billetera de identidad soberana, el generador de pruebas selectivas, la recuperación familiar y el pasaporte de accesibilidad."
   },
-  "frontend_ebnf": "(* Zero-Seed-Phrase Account Creation & One-Tap/Voice Identity Sign-In — HIL \" > [ \"DEVICE_ACTION:Bind_Hardware_Security_Chip|Shred_Raw_ID_In_0ms\" ] , [ \"RESULT:Personal_Anchor_Created|Zero_Passwords_Or_Corporate_OAuth_Needed|Unfreezable:TRUE\" ] ;",
-  "backend_ebnf": "(* Self-Sovereign Anchor Registry, Bulk Key Entropy, Anti-OAuth Lock & Human Intent Signer *) ETHOS_Identity_Core_Backend = GenesisAttributionHeader_ID , HardwareEnclaveAnchorBinder , BulkChaoticKeyGenerator , ZeroKnowledgeHumanIntentSigner ; GenesisAttributionHeader_ID = [ \"MODULE:ETHOS-IDENTITY|ANCHOR:0xIDENTITY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"PRIVACY:Zero_Raw_PII_On_Chain|SEED_PHRASES:Eliminated|OAUTH_GATEKEEPERS:BANNED\" ] ; HardwareEnclaveAnchorBinder = [ \"ENCLAVE:Tier_A_Secure_Element_Public_Key+Argon2id_OPRF_SHA256_Hash_TASK26\" ] < \"->\" > [ \"PERMAWEB_RECORD:[User_Anchor]_Pinned_To_Arweave_v2.9+_&_Multi_Substrate_Mirrors\" ] ; BulkChaoticKeyGenerator = [ \"BATCH_MODE:Sovereign_Or_Enterprise_Mass_Ingress(Up_To_1,000,000_Keys)\" ] < \"->\" > [ \"ENTROPY:Local_Hardware_Noise+Chaos_Matrix|STREAM:Direct_To_Arweave_Zero_RAM_Bloat\" ] ^ ; ZeroKnowledgeHumanIntentSigner = [ \"INTENT_EVENT:Transaction|Script_Publish|Human-AI_Creative_Work\" ] < \"=>\" > [ \"ATTACH_PROOF:ZK_Human_Intent_Signature_Locking_90%_Creator_Royalty_&_Blocking_Bot_Spoof\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_coercion": "Bans centralized corporate OAuth logins and third-party identity providers; identity keys live exclusively inside the user's local hardware secure enclave so no corporation or state can lock a citizen out.",
-    "anti_injection": "Raw identity text is shredded in 0ms in local RAM after Argon2id + OPRF SHA-256 nullifier derivation (TASK-26), preventing PII injection or database leaks.",
-    "anti_manipulation": "ZeroKnowledgeHumanIntentSigner requires verified hardware enclave touch or vocal intent for every transaction and creative signature, blocking automated bot impersonation.",
-    "anti_extinction": "Content-addressed [User_Anchor] records mirror across Arweave and decentralized gateways with zero-knowledge device portability (Section 7.4)."
-  },
+  "frontend_ebnf": "(* Self-Sovereign Identity, Selective Proofs, Family Guardians & Accessibility Passport — HIL  [ \"SOVEREIGN_VAULT:Local_Device_Keys+A11Y_&_Language_Passport+0xPORTFOLIO_Credentials\" ] , [ \"LINKS_&_A11Y:ETHOS-DNS(Alias)|ETHOS-VAULT(Seed)|ETHOS-ERASER(Guest_Wipe)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Knowledge Selective Prover, Per-Shop Alias Isolator & Guardian Recovery Verifier *) ETHOS_Identity_Core_Backend = GenesisAttributionHeader_ID , SelectiveProofAndAliasIsolator , GuardianAndMultiSigVerifier ; GenesisAttributionHeader_ID = [ \"MODULE:ETHOS-IDENTITY|ANCHOR:0xIDENTITY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-VAULT+ETHOS-DNS+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-ERASER|FEE:0.00%\" ] ; SelectiveProofAndAliasIsolator = [ \"MASTER_ANCHOR+Proof_Predicate_Or_Shop_ID\" ] < \"->\" > [ \"EMIT_ISOLATED_PROOF:Prove_Uniqueness_Or_Credential_Without_Leaking_PII\" ] ! ; GuardianAndMultiSigVerifier = [ \"RECOVERY_OR_COOP_TX+Threshold_Signatures(2_Of_3)\" ] < \"=>\" > [ \"AUTHORIZE_SOVEREIGN:Restore_Device_Key_Or_Approve_Coop_Action_Without_Custody|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, create my self-sovereign hardware identity anchor with zero passwords or OAuth logins.",
+      "voice_command": "ETHOS, open the self-sovereign identity wallet, selective proof generator, family guardian recovery, and accessibility passport.",
       "steps": [
-        "Speak your onboarding phrase or enter basic details on any phone, tablet, or terminal; your device's hardware security chip generates your cryptographic anchor automatically.",
-        "Raw personal text is immediately wiped from memory—leaving zero passwords or 24-word seed phrases to lose."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, sign my new EBNF script with my Zero-Knowledge Human Intent Signature.",
-      "steps": [
-        "Whenever you create or amend a script, ETHOS-IDENTITY attaches your cryptographic enclave signature.",
-        "This proves human authorship and locks permanent Section 4.7 royalties to your anchor."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, bind my cloned storefront to my merchant ETHOS-IDENTITY anchor.",
-      "steps": [
-        "Your merchant anchor links directly to your storefront JSON without exposing your name or bank details on-chain.",
-        "Customers verify your shop's authenticity cryptographically at checkout."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, audit pre-mainnet enclave invariants for EBNF-IDENTITY-010.",
-      "steps": [
-        "Pre-mainnet staging verifies compatibility across Apple Secure Enclave, Android StrongBox, TPM 2.0, and RISC-V hardware roots.",
-        "At Phase II mainnet cutover, EBNF-IDENTITY-010 seals permanently as the global self-sovereign identity standard."
+        "Generate selective Yes/No proofs for age, local ward residency, or trade licenses without handing over passport scans or home addresses.",
+        "Create disposable per-shop privacy aliases, configure 2-of-3 family recovery guardians, or print an offline emergency QR card at £0.00 cost."
       ]
     }
   }

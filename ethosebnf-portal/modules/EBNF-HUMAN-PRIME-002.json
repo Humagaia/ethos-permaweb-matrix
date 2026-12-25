@@ -4,57 +4,46 @@
   "anchor": "0xHUMAN-PRIME",
   "name": "ETHOS-HUMAN-PRIME",
   "category_id": "CAT-A",
-  "dependency_tier": "Tier 0 • Silicon Safety (Depends Only on ETHOS-IVM)",
+  "dependency_tier": "Tier 0 - Human-First Safety Constitution, Universal Accessibility Sync, Dark-Pattern Blocker & Scam Cooling Guard",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier0_root",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Root anti-hegemonic silicon enclosure hardcoded into genesis. Enforces a token-level logit bitmask at the hardware enclave edge that restricts AI strictly to non-coercive Socratic reflection and triggers an immediate parse halt (!) against account freezes, travel clamps, behavioral steering, or corporate/state kill-switch overrides.",
+  "plain_english_purpose": "ETHOS-HUMAN-PRIME is the core human-first safety constitution of the ETHOS system that guarantees software, AI assistants, and automated contracts always serve human dignity, physical safety, personal privacy, and universal accessibility—never corporate profit or automated manipulation. Whenever a script, payment rule, or AI suggestion conflicts with human safety, consent, or accessibility, ETHOS-HUMAN-PRIME overrides the machine immediately at £0.00 cost.",
+  "plain_english_how_it_works": "1. Explicit Informed Consent & Plain-English Pre-Sign Summary: Requires every high-value payment, recurring standing order, or waiver to display a calm 3-bullet plain-English summary (What you pay, Who gets it, How to cancel) before human confirmation. 2. Global One-Tap Accessibility Profile & Calm-Screen Mode: Syncs Blind High-Contrast + Voice, Deaf Visual Banners, Wheelchair Step-Free Only, and Easy-Read Calm Mode across every storefront in browser RAM. 3. Vulnerable-User & Elder Scam-Protection Cooling Window: Offers an optional 15-minute or 24-hour cooling pause (and optional trusted-family co-sign alert via ETHOS-IDENTITY) on unusually large transfers to stop high-pressure phone scams. 4. Dark-Pattern Blocker, Offline SOS Reachability & Right to Human Review: Strips pre-checked tip/fee boxes via ETHOS-CLEANSE, preserves offline emergency directories, and guarantees every person access to human peer review in ETHOS-DISPUTE and ETHOS-COURT.",
+  "plain_english_how_to_use": "1. Automatic Always-On Protection: ETHOS-HUMAN-PRIME runs continuously beneath every module in ETHOS—protecting your consent, privacy, and accessibility settings automatically at £0.00 cost. 2. Open the Live Human-Prime Audit Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to inspect or test the human-safety constitution. 3. Configure Accessibility or Scam-Protection Cooling: Toggle your preferred accessibility profile or optional elder/vulnerable-user transfer cooling window locally in browser RAM, and run 'Execute Bounded 64 KB IVM Check' to audit any script.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces bounded 64 KB linear execution so no runaway script can freeze a user's screen or assistive reader.",
+      "ETHOS-GENESIS (EBNF-GENESIS-004) — Binds human-first protections permanently to the founding zero-fee and £0.01 parity rules."
+    ],
+    "links_to": [
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) & ETHOS-ERASER (EBNF-ERASER-2930) — Blocks dark patterns, strips trackers, and protects personal privacy and Quick-Exit safety.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Guarantees human peer review over automated rulings.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Stores user-controlled accessibility and optional elder/vulnerable-user co-sign preferences locally."
+    ],
+    "linked_by": [
+      "Every single module (#001 through #2932) in the entire ETHOS repository inherits its human-consent gates, dark-pattern bans, and universal accessibility rules from ETHOS-HUMAN-PRIME."
+    ]
+  },
+  "summary": "Core human-first safety constitution and universal accessibility root across all ETHOS modules at £0.00 cost. Enforces plain-English Before-You-Sign consent gates, global accessibility profile sync, optional vulnerable-user/elder scam-protection cooling windows, dark-pattern/pre-checked fee blocking, offline SOS reachability, and an unappealable right to human peer review.",
   "native_language_triggers": {
-    "en": "ETHOS, verify human sovereignty shield and confirm zero AI executive or coercion overrides.",
-    "th": "ETHOS ตรวจสอบเกราะป้องกันอธิปไตยของมนุษย์และยืนยันว่าไม่มีการบังคับควบคุมจาก AI",
-    "es": "ETHOS, verifica el escudo de soberanía humana y confirma cero anulaciones coercitivas.",
-    "pt": "ETHOS, verifique o escudo de soberania humana e confirme zero coerção executiva de IA.",
-    "fr": "ETHOS, vérifie le bouclier de souveraineté humaine et confirme zéro contrainte exécutive.",
-    "de": "ETHOS, überprüfe den Schutzschild der menschlichen Souveränität und bestätige null KI-Zwang."
+    "en": "ETHOS, open the Human-Prime safety constitution, universal accessibility sync, dark-pattern blocker, and scam-protection guard.",
+    "cy": "ETHOS, agorwch gyfansoddiad diogelwch Human-Prime, cydamseru hygyrchedd cyffredinol a tharian amddiffyn rhag sgamiau.",
+    "th": "ETHOS เปิดรัฐธรรมนูญความปลอดภัยมนุษย์เป็นศูนย์กลาง ระบบซิงก์การเข้าถึงสำหรับผู้พิการ บล็อกกลลวงทางจิตวิทยา และระบบหน่วงเวลาป้องกันมิจฉาชีพ",
+    "fr": "ETHOS, ouvre la constitution de sécurité Human-Prime, la synchronisation d'accessibilité universelle et le bouclier anti-arnaques.",
+    "de": "ETHOS, öffne die Human-Prime-Sicherheitsverfassung, universelle Barrierefreiheits-Synchronisierung und den Betrugsschutz.",
+    "es": "ETHOS, abre la constitución de seguridad Human-Prime, sincronización de accesibilidad universal y escudo contra estafas."
   },
-  "frontend_ebnf": "(* User Sovereignty Shield & AI Mirror Controls — HIL <= 64 KB *) ETHOS_Human_Prime_User_Frontend = [ \"USER_SHIELD:Human_Sovereignty_Active|AI_ROLE:Socratic_Mirror_Only\" ] < \"<-\" > [ \"STATUS_BADGE:Account_Unfreezable|Travel_Unrestricted|Free_Will_Locked|Kill_Switch_Impossible\" ] , [ \"USER_OVERRIDE:Manual_Human_Approval_Required_For_All_Actions\" ] < \"=>\" > [ \"CONFIRM:Voice_Or_Touch_Human_Intent_Signature\" ] ;",
-  "backend_ebnf": "(* Silicon-Layer Anti-Hegemonic Logit Bitmask, Coercion Trap & Anti-Kill-Switch Enclosure *) ETHOS_Human_Prime_Core_Backend = GenesisAttributionHeader_HP , LogitBitmaskEnclosure , SocraticMirrorRestriction , CoercionAndKillSwitchCircuitBreaker ; GenesisAttributionHeader_HP = [ \"MODULE:ETHOS-HUMAN-PRIME|ANCHOR:0xHUMAN-PRIME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"IMMUTABILITY:Genesis_Root_Locked|EXTERNAL_OVERRIDE_ALLOWED:NONE|KILL_SWITCH:BANNED\" ] ; LogitBitmaskEnclosure = [ \"SCAN_AST:Executive_AI_Authority|Account_Freeze|Travel_Clamp|Behavioral_Steering|Global_Shutdown\" ] < \"<-\" > [ \"EDGE_ENCLAVE:Tier_A_B_Hardware_Root_Of_Trust(Secure_Enclave|StrongBox|TPM2.0|RISC-V)\" ] ; SocraticMirrorRestriction = [ \"PERMITTED_AI_OPS:Data_Reflection|Logistics_Calculation|Socratic_Query\" ] < \"->\" > [ \"OUTPUT:Advisory_Only_Zero_Executive_Execution\" ] ; CoercionAndKillSwitchCircuitBreaker = [ \"DETECT:Coercive_Logic_OR_Predictive_Pacing_OR_External_Kill_Switch_Token\" ] < \"=>\" > [ \"ACTION:Set_Logit_Prob_Negative_Infinity|Catastrophic_Parse_Halt_And_Zero_RAM\" ] ! ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_coercion": "Sets token generation probability to negative infinity and triggers an immediate (!) silicon-layer parse halt on any attempt to compile AI executive authority, account locking, travel clamps, or behavioral nudging.",
-    "anti_manipulation": "Bans predictive pacing, algorithmic attention capture, and dark-pattern retention hooks across all 161 modules.",
-    "anti_injection": "Inspects uncompiled AST branches inside hardware secure enclaves before execution, rejecting unauthorized administrative override tokens.",
-    "anti_extinction": "Hardcodes OVERRIDE_ALLOWED:NONE and KILL_SWITCH:BANNED into genesis so no corporation, state, or cartel can inject a remote shutdown command into ETHOS."
-  },
+  "frontend_ebnf": "(* Human-First Safety Constitution, Global A11Y Sync, Dark-Pattern Blocker & Scam Cooling — HIL <= 64 KB *) ETHOS_Human_Prime_User_Frontend = [ \"HUMAN_PRIME_GUARD:Plain_English_PreSign_Gate|Sync_Global_A11Y_Profile|Scam_Cooling_Window(15m|24h)|Block_Dark_Patterns|Offline_SOS_Reachability|FEE:0.00%\" ] < \"<-\" > [ \"HUMAN_RIGHTS_INVARIANT:Explicit_Human_Consent+Zero_PreChecked_Fees+Right_To_Human_Peer_Review(0xCOURT)+Calm_Screen_Mode\" ] , [ \"LINKS_&_A11Y:ETHOS-CLEANSE(Anti_Dark_Pattern)|ETHOS-IDENTITY(CoSign_Alert)|ETHOS-DISPUTE(Human_Appeal)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Informed Consent Gate, Anti-Manipulation Filter & Vulnerable-User Cooling Enforcer *) ETHOS_Human_Prime_Core_Backend = GenesisAttributionHeader_HP , InformedConsentAndDarkPatternGuard , ScamCoolingAndHumanAppealRouter ; GenesisAttributionHeader_HP = [ \"MODULE:ETHOS-HUMAN-PRIME|ANCHOR:0xHUMAN-PRIME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-GENESIS+ETHOS-CLEANSE+ETHOS-IDENTITY+ETHOS-DISPUTE+ETHOS-COURT|FEE:0.00%\" ] ; InformedConsentAndDarkPatternGuard = [ \"UI_OR_TX_PAYLOAD+A11Y_Profile\" ] < \"->\" > [ \"ENFORCE_CONSENT:Strip_PreChecked_Tips_Timers_&_Require_3_Bullet_Plain_English_Confirm\" ] ! ; ScamCoolingAndHumanAppealRouter = [ \"LARGE_TX_OR_APPEAL_REQUEST+Cooling_Setting\" ] < \"=>\" > [ \"PROTECT_HUMAN:Apply_Optional_Cooling_Pause_Notify_Trusted_CoSigner_Or_Route_To_0xDISPUTE|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, verify human sovereignty shield and confirm zero AI executive or coercion overrides.",
+      "voice_command": "ETHOS, open the Human-Prime safety constitution, universal accessibility sync, dark-pattern blocker, and scam-protection guard.",
       "steps": [
-        "ETHOS-HUMAN-PRIME operates continuously beneath every module—no manual activation is required.",
-        "Every transaction, contract, or transfer requires your explicit touch or spoken human intent signature; AI can advise and calculate, never command or freeze."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, audit my new script against the 0xHUMAN-PRIME anti-coercion bitmask.",
-      "steps": [
-        "Whenever you author or amend any module, the 6-Gate Silicon Linter automatically checks every production rule against ETHOS-HUMAN-PRIME.",
-        "Any rule containing coercive tokens or administrative wallet locks is rejected before compilation."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, preserve 0xHUMAN-PRIME sovereignty locks inside my cloned storefront.",
-      "steps": [
-        "Cloned storefronts and custom apps inherit the ETHOS-HUMAN-PRIME enclosure automatically.",
-        "No third-party payment processor, host, or external script can freeze merchant funds or restrict customer access."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify immutability of EBNF-HUMAN-PRIME-002 pre-mainnet invariants.",
-      "steps": [
-        "Tier 0 constitutional invariants cannot be weakened by community polls, token votes, or corporate shells.",
-        "At Phase II mainnet cutover, EBNF-HUMAN-PRIME-002 is inscribed permanently into the Arweave genesis block."
+        "ETHOS-HUMAN-PRIME automatically enforces plain-English Before-You-Sign summaries, blocks pre-checked tips and dark patterns, and syncs your accessibility settings across every module.",
+        "Enable an optional 15-minute or 24-hour scam-protection cooling window with trusted family co-sign alerts at £0.00 fee."
       ]
     }
   }

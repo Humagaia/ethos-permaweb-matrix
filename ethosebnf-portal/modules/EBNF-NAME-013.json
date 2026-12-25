@@ -3,61 +3,50 @@
   "module_num": 13,
   "anchor": "0xNAME",
   "name": "ETHOS-NAME",
-  "category_id": "CAT-M",
-  "dependency_tier": "Tier 1 • Permanent .ethos Handle Registry (Depends on ETHOS-IDENTITY & ETHOS-SEARCH)",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 1 - Self-Sovereign Top-Level .ethos Venture Handles, Background Root Linking, Anti-Squatting & Isolated Accounting",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Human-readable decentralized naming and cryptographic anchor resolver across the ETHOS permaweb canopy. Maps intuitive handles (such as sattahip.market.ethos or marias.bakery.ethos) deterministically to ETHOS-IDENTITY anchors with zero annual renewal rent, zero squatting auctions, collision-free ETHOS-SEARCH index verification, and spoken voice resolution via ETHOS-VOICE.",
-  "native_language_triggers": {
-    "en": "ETHOS, claim my permanent .ethos handle or look up a verified recipient name.",
-    "th": "ETHOS จองชื่อ .ethos ถาวรของฉัน หรือค้นหาชื่อผู้รับที่ได้รับการยืนยัน",
-    "es": "ETHOS, reclama mi nombre permanente .ethos o busca un destinatario verificado.",
-    "pt": "ETHOS, registre meu nome permanente .ethos ou pesquise um destinatário verificado.",
-    "fr": "ETHOS, réserve mon nom permanent .ethos ou recherche un destinataire vérifié.",
-    "de": "ETHOS, sichere meinen dauerhaften .ethos-Namen oder suche einen verifizierten Empfänger."
+  "plain_english_purpose": "ETHOS-NAME is a self-owned human-alias, native-script handle, and multi-venture top-level .ethos name registry with £0.00 annual renewal rent. Entrepreneurs, gig workers, and serial website creators can register clean, customer-facing top-level .ethos names for every business they build (such as little-corner-bakery.ethos or owain-solar.ethos)—linked in the background to their root identity (owain.ethos) with isolated ETHOS-LEDGER accounting per shop—while an Active-Storefront Anti-Squatting Guard prevents empty name hoarding.",
+  "plain_english_how_it_works": "1. Clean Top-Level .ethos Shopfront Handles Linked in Background to Your Root Identity: A verified person (owain.ethos) can register clean top-level names like little-corner-bakery.ethos at £0.00 annual rent; customers see only little-corner-bakery.ethos while the cryptographic ownership link to owain.ethos sits quietly in the background. 2. Active-Storefront Anti-Squatting Guard (Zero Empty Parking or Ransom Resale): Every top-level venture .ethos name must bind to an active ETHOS-BUNDLE storefront, menu, or gig profile within 30 days (empty parked names return automatically to the public pool) and cannot be resold for speculative profit—transferring only with an active business via ETHOS-WILL at £0.00 fee. 3. Automatic Isolated Accounting & Wallet Partition Per Top-Level Handle: Each venture handle automatically provisions its own separate ETHOS-LEDGER double-entry tax book and ETHOS-WALLET receiving partition (plus optional role sub-aliases like kitchen.little-corner-bakery.ethos). 4. Native-Script Pairing, Voice Pronunciation, Disposable Privacy Aliases & Printable QR Badges: Supports Thai/Welsh/Arabic/CJK + Latin pairs, spoken phonetic spelling, disposable shopper aliases (ETHOS-ERASER), and printable QR badges (ETHOS-SCAN).",
+  "plain_english_how_to_use": "1. Open the live Name & Venture Handle Registry screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Claim your primary personal .ethos handle (e.g., owain.ethos) at £0.00 annual rent. 3. Click '+ Register Top-Level Venture .ethos Handle' (e.g., little-corner-bakery.ethos) and link your active ETHOS-BUNDLE storefront—automatically creating a clean public .ethos address backed by your root identity with its own isolated ETHOS-LEDGER tax book and ETHOS-WALLET partition at £0.00 fee. 4. Issue optional team role sub-aliases, disposable privacy aliases, or transfer an operating shop handle to a successor via ETHOS-WILL anytime.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic uniqueness checks, active-storefront anti-squatting rules, and bounded 64 KB execution.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies root human uniqueness and links background ownership of venture .ethos handles.",
+      "ETHOS-DNS (EBNF-DNS-007) — Resolves top-level personal and venture .ethos names across permaweb and offline local mesh networks."
+    ],
+    "links_to": [
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-WALLET (EBNF-WALLET-011) — Automatically provisions an isolated double-entry tax book and dedicated payment partition for every venture .ethos handle.",
+      "ETHOS-STORE (EBNF-STORE-2929) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Verifies active storefront binding (anti-squatting proof) for each top-level shop name.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-LINK (EBNF-LINK-008) — Generates QR name tags and unbreakable deep links for each venture.",
+      "ETHOS-WILL (EBNF-WILL-012) & ETHOS-ERASER (EBNF-ERASER-2930) — Handles operating-business handle transfers/inheritance and disposable privacy alias retirement."
+    ],
+    "linked_by": [
+      "ETHOS-DNS (EBNF-DNS-007), ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-GIG (EBNF-GIG-132), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) rely on ETHOS-NAME whenever a user claims, routes, accounts for, or transfers a top-level .ethos handle."
+    ]
   },
-  "frontend_ebnf": "(* Human-Readable Name Claiming & Voice/Text Recipient Lookup — HIL <= 64 KB *) ETHOS_Name_User_Frontend = [ \"USER_ACTION:Claim_Handle(e.g._Sattahip_Market.ethos)_OR_Speak_Recipient_Name\" ] < \"->\" > [ \"RESOLVE_ANCHOR:Match_To_Cryptographic_Public_Key|RENEWAL_FEE:0.00_Forever|SQUATTING:BANNED\" ] , [ \"DISPLAY_&_AUDIO:Confirm_Verified_Recipient_Name_Prior_To_Transfer\" ] < \"<-\" > [ \"ANTI_SPOOF:Visual_&_Spoken_Checksum_Badge\" ] ;",
-  "backend_ebnf": "(* Content-Addressed Handle Registry, Collision Guard & Voice Phonetic Resolver *) ETHOS_Name_Core_Backend = GenesisAttributionHeader_NM , UniqueHandleCollisionGuard , ImmutableAnchorBindingRecord , VoicePhoneticAliasResolver ; GenesisAttributionHeader_NM = [ \"MODULE:ETHOS-NAME|ANCHOR:0xNAME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:Arweave_v2.9+_ANS104|RENEWAL_FEE:0.00_Permanent_Registration|AUCTIONS:BANNED\" ] ; UniqueHandleCollisionGuard = [ \"REQUEST:Proposed_Handle.ethos\" ] < \"<-\" > [ \"QUERY_INDEX:ETHOS-SEARCH(EBNF-SEARCH-2932)_Global_Name_Tags\" ] , [ \"ON_DUPLICATE_OR_IMPERSONATION:Reject_Collision_And_Suggest_Available_Suffix\" ] < \"=>\" > [ \"ENFORCE:One_To_One_Handle_To_Anchor_Mapping\" ] ! ; ImmutableAnchorBindingRecord = [ \"VERIFIED_HANDLE:Handle.ethos+ETHOS-IDENTITY_Public_Key\" ] < \"->\" > [ \"PIN_BLOCK:Permanent_Arweave_Name_Record|UPDATE:Enclave_Signed_Only\" ] ; VoicePhoneticAliasResolver = [ \"SPOKEN_INPUT:Send_To_Sattahip_Market\" ] < \"<-\" > [ \"PARSE:EBNF-IVM-2026_Phonetic_Match_Against_Local_&_Global_Contacts\" ] , [ \"OUTPUT:Resolved_Anchor_Vector_For_ETHOS-ASSET-FLOW\" ] < \"->\" > [ \"CONFIRM_AUDIO:ETHOS-VOICE_Readback\" ] ;",
+  "summary": "Self-sovereign top-level .ethos handle registry at £0.00 annual renewal rent. Lets entrepreneurs and gig workers register clean top-level shopfront names (little-corner-bakery.ethos) linked in the background to their root identity (owain.ethos), each with isolated ETHOS-LEDGER accounting, while an Active-Storefront Anti-Squatting Guard reclaims empty parked names and bans speculative name scalping.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the .ethos handle registry to claim clean top-level shopfront names with isolated accounting and anti-squatting protection.",
+    "cy": "ETHOS, agorwch gofrestr enwau .ethos i hawlio enwau siopau lefel uchaf glân gyda chyfrifo ynysig ac amddiffyniad rhag sgwatio.",
+    "th": "ETHOS เปิดระบบลงทะเบียนชื่อร้านค้า .ethos ระดับบนสุดที่สะอาดตา เชื่อมโยงกับตัวตนหลักในเบื้องหลัง แยกสมุดบัญชีอิสระ และป้องกันการกว้านซื้อชื่อเก็งกำไร",
+    "fr": "ETHOS, ouvre le registre de noms .ethos pour enregistrer des noms de boutique de premier niveau avec comptabilité isolée et protection anti-squat.",
+    "de": "ETHOS, öffne das .ethos-Namensregister für saubere Top-Level-Shopnamen mit getrennter Buchhaltung und Anti-Squatting-Schutz.",
+    "es": "ETHOS, abre el registro de nombres .ethos para registrar nombres de tienda de nivel superior con contabilidad aislada y protección anti-acaparamiento."
+  },
+  "frontend_ebnf": "(* Self-Sovereign Top-Level .ethos Venture Handles, Background Root Link, Anti-Squat & Isolated Accounting — HIL <= 64 KB *) ETHOS_Name_User_Frontend = [ \"NAME_ACTION:Claim_Root_Handle|Register_Top_Level_Venture_Handle(shop.ethos)|Bind_Active_Storefront_0xBUNDLE|Isolated_SubLedger_0xLEDGER|Transfer_Operating_Venture|Disposable_Privacy_Alias|Print_Phonetic_QR|RENEWAL_FEE:0.00%\" ] < \"<-\" > [ \"ANTI_SQUAT_&_ISOLATION:Background_Root_Link+30d_Active_Storefront_Proof+Ban_Empty_Resale+Separate_0xWALLET_And_0xLEDGER\" ] , [ \"LINKS_&_A11Y:ETHOS-DNS(Resolve)|ETHOS-WILL(Business_Transfer)|ETHOS-SCAN(QR)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Active-Storefront Anti-Squat Guard, Background Root Alias Binder & Isolated Venture Partitioner *) ETHOS_Name_Core_Backend = GenesisAttributionHeader_NM , TopLevelVentureAndAntiSquatMinter , IsolatedLedgerAndTransferRouter ; GenesisAttributionHeader_NM = [ \"MODULE:ETHOS-NAME|ANCHOR:0xNAME|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-DNS+ETHOS-LEDGER+ETHOS-WALLET+ETHOS-STORE+ETHOS-BUNDLE+ETHOS-WILL|FEE:0.00%\" ] ; TopLevelVentureAndAntiSquatMinter = [ \"ROOT_0xIDENTITY+Desired_Top_Level_Handle+Active_0xBUNDLE_Hash\" ] < \"->\" > [ \"VERIFY_ACTIVE_USE_&_MINT:Bind_Clean_shop.ethos_To_Background_Root_With_Isolated_0xWALLET_&_0xLEDGER\" ] ! ; IsolatedLedgerAndTransferRouter = [ \"VENTURE_HANDLE+Operating_Business_Transfer_Or_Idle_Expiry\" ] < \"=>\" > [ \"RECLAIM_OR_TRANSFER:Reclaim_If_Empty_30d_Or_Transfer_Active_Shop_To_Successor|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, claim my permanent .ethos handle or look up a verified recipient name.",
+      "voice_command": "ETHOS, open the .ethos handle registry to claim clean top-level shopfront names with isolated accounting and anti-squatting protection.",
       "steps": [
-        "Enter or speak your desired .ethos handle (for example, sattahip.market.ethos) to check global availability through ETHOS-SEARCH.",
-        "Sign once with your hardware enclave; your handle binds permanently to your anchor on Arweave with zero annual renewal fees."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, bind my new module or community group to a human-readable .ethos name.",
-      "steps": [
-        "Any merchant storefront, cooperative, or module can claim a permanent .ethos alias.",
-        "Speak the handle aloud inside ETHOS-ASSET-FLOW or ETHOS-SEARCH to resolve it instantaneously."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, assign a permanent .ethos handle to my cloned .com storefront.",
-      "steps": [
-        "Replace annual .com registrar renewal bills with a permanent .ethos handle pinned on Arweave.",
-        "ETHOS-DNS resolves your .ethos handle directly to your cloned storefront JSON."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, update the target storefront pointer for my enclave-owned .ethos handle.",
-      "steps": [
-        "Only the originating hardware enclave signature can update where a .ethos handle points.",
-        "No external registrar or corporation can seize or expire your handle."
+        "Register clean top-level .ethos shopfront names (like little-corner-bakery.ethos) linked in the background to your root identity at £0.00 yearly renewal rent.",
+        "Each venture handle gets its own isolated ETHOS-LEDGER tax book and ETHOS-WALLET partition, while active-storefront rules reclaim empty parked names so squatters cannot hoard handles."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "name_registry",
-    "default_handles": [
-      { "handle": "genesis.ethos", "anchor": "0x00-GENESIS-FOX", "target_module": "EBNF-PORTAL-WEB-2026", "status": "Genesis Root Reserved" },
-      { "handle": "sattahip.market.ethos", "anchor": "0xTEST_SHOP_001", "target_module": "EBNF-STORE-2929", "status": "Verified Merchant" },
-      { "handle": "search.ethos", "anchor": "0xSEARCH", "target_module": "EBNF-SEARCH-2932", "status": "System Indexer" },
-      { "handle": "concilium.ethos", "anchor": "0xCONCILIUM", "target_module": "EBNF-CONCILIUM-160", "status": "Autonomous Core" }
-    ]
   }
 }

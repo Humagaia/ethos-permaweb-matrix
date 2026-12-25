@@ -3,51 +3,48 @@
   "module_num": 7,
   "anchor": "0xDNS",
   "name": "ETHOS-DNS",
-  "category_id": "CAT-M",
-  "dependency_tier": "Tier 1 • Decentralized .ethos Namespace Resolver & Multi-Gateway Failover (Depends on ETHOS-BUNDLE & ETHOS-NAME)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 - Sovereign .ethos Naming, Permanent Permaweb Resolver & Offline Mesh DNS",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Censorship-resistant permaweb gateway resolver and native .ethos namespace router (resolving genesis.ethos, search.ethos, sattahip.market.ethos, and merchant/citizen .ethos handles). Operates without centralized ICANN choke points or corporate registrar locks, failing over automatically across HyperBEAM, AR.IO gateways, LEO mesh transceivers, and local offline village caching servers.",
-  "native_language_triggers": {
-    "en": "ETHOS, resolve .ethos address and verify censorship-resistant multi-gateway failover.",
-    "th": "ETHOS แปลงชื่อที่อยู่ .ethos และตรวจสอบระบบสลับเกตเวย์อัตโนมัติที่ป้องกันการปิดกั้น",
-    "es": "ETHOS, resuelve la dirección .ethos y verifica la conmutación por error resistente a la censura.",
-    "pt": "ETHOS, resolva o endereço .ethos e verifique o failover resistente à censura.",
-    "fr": "ETHOS, résous l'adresse .ethos et vérifie le basculement résistant à la censure.",
-    "de": "ETHOS, löse die .ethos-Adresse auf und prüfe das zensurresistente Multi-Gateway-Failover."
+  "plain_english_purpose": "ETHOS-DNS is the human-readable naming and direct web-address directory that turns long, confusing cryptographic codes into simple, easy-to-remember names like bristol-bakery.ethos or owain-solar.ethos—owned permanently by you with zero annual renewal taxes. Unlike traditional .com or .co.uk domain registrars that charge yearly rent and can seize or expire your web address if you miss a renewal payment, a .ethos name links straight to your permanent ETHOS-BUNDLE storefront or profile forever at £0.00 recurring rent.",
+  "plain_english_how_it_works": "1. Simple Human-Readable Names (.ethos): Connects easy names for people, shops, and cooperatives directly to their permanent Arweave storage bundle (ETHOS-BUNDLE) and payment wallet (ETHOS-WALLET) with £0.00 yearly renewal rent. 2. Offline Local Mesh & LAN Name Resolution: Lets community hubs, village routers, and local offline devices resolve .ethos names directly over local Wi-Fi or mesh networks when the wider internet is down. 3. Printable & Spoken QR Name Cards (ETHOS-SCAN): Generates a high-contrast QR badge and phonetic voice spelling for any .ethos address so market stalls and blind or low-vision users can share and verify addresses effortlessly. 4. Free Sub-Names for Co-op Teams & Branches: Lets a cooperative issue free sub-addresses (such as kitchen.harbour-cafe.ethos) to departments or staff tip pools.",
+  "plain_english_how_to_use": "1. Open the live Name & Directory screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Type any .ethos handle (such as bristol-bakery.ethos) to verify its owner anchor, permanent ETHOS-BUNDLE hash, and active storefront link—or register a new name for £0.00 recurring rent. 3. Generate a printable QR badge or phonetic voice readout, or issue free sub-names for your cooperative team or staff tip pool.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic name lookup and prevents duplicate or spoofed registrations.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies the rightful human or cooperative owner of each .ethos name.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Supplies the permanent 64 KB storefront or app package that the .ethos name points to."
+    ],
+    "links_to": [
+      "ETHOS-NAME (EBNF-NAME-013) — Manages human-friendly alias registration and phonetic spelling rules.",
+      "ETHOS-LINK (EBNF-LINK-008) — Creates deep links that open specific products, gigs, or receipts inside a .ethos storefront.",
+      "ETHOS-SCAN (EBNF-SCAN-052) — Turns any .ethos address into an instant scannable QR badge."
+    ],
+    "linked_by": [
+      "ETHOS-WALLET (EBNF-WALLET-011), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-STORE (EBNF-STORE-2929), ETHOS-ECOM (EBNF-ECOM-2927), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) use ETHOS-DNS every time someone types or scans a .ethos name to pay or visit a shop."
+    ]
   },
-  "frontend_ebnf": "(* Instant Human-Readable Name & Voice Address Resolution — HIL <= 64 KB *) ETHOS_DNS_User_Frontend = [ \"USER_INPUT:Typed_URL_OR_Spoken_Name(e.g._genesis.ethos_or_Sattahip_Market.ethos)\" ] < \"->\" > [ \"OPEN_INTERFACE:Instant_Permaweb_Load|Zero_Censorship_Auto_Failover|Offline_Mesh_Ready:TRUE\" ] ;",
-  "backend_ebnf": "(* Decentralized .ethos Namespace Resolver, Anti-Censorship Failover & Offline Cache Router *) ETHOS_DNS_Core_Backend = GenesisAttributionHeader_DN , NativeEthosNamespaceLookup , MultiGatewayAndMeshFailover , OfflineCacheResolver ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DNS|ANCHOR:0xDNS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"NAMESPACE:.ethos_Root_Registry|BRIDGE:Web2_HTTP_&_ArNS_Compatible|ICANN_LOCK:NONE\" ] ; NativeEthosNamespaceLookup = [ \"REQUEST:Human_Readable_Handle.ethos_OR_Web2_CNAME_Bridge\" ] < \"<-\" > [ \"RESOLVE:Immutable_Arweave_TX_ID+Active_AO_Process_ID(Via_ETHOS-NAME_&_ETHOS-SEARCH)\" ] ; MultiGatewayAndMeshFailover = [ \"CHECK:Primary_HyperBEAM_Gateway_Reachable\" ] < \"=>\" > [ \"IF_BLOCKED_OR_CENSORED:Reroute_To_AR.IO_Mesh_OR_LEO_Geostationary_Transceiver\" ] ^ ; OfflineCacheResolver = [ \"IF_OFFLINE:Query_Local_Solar_Hub_Caching_Server(0xRELAY)\" ] < \"->\" > [ \"SERVE:Local_Verified_Permaweb_Snapshot_With_SHA256_Match\" ] ;",
+  "summary": "Sovereign human-readable .ethos naming and permanent permaweb resolver with £0.00 annual renewal rent. Supports offline local mesh/LAN resolution, printable and spoken QR name cards via ETHOS-SCAN, free cooperative sub-names, anti-spoof cryptographic owner verification, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the sovereign .ethos name resolver, offline mesh directory, and QR name-card generator.",
+    "cy": "ETHOS, agorwch y datrysydd enwau sofran .ethos, cyfeiriadur rhwyll all-lein a generadur cardiau enw QR.",
+    "th": "ETHOS เปิดระบบค้นหาชื่อโดเมนถาวร .ethos ที่ไม่มีค่าต่ออายุรายปี พร้อมรองรับเครือข่ายออฟไลน์และสร้างป้าย QR ประจำร้าน",
+    "fr": "ETHOS, ouvre le résolveur souverain de noms .ethos, l'annuaire local hors ligne et le générateur de cartes QR.",
+    "de": "ETHOS, öffne den souveränen .ethos-Namensauflöser, das Offline-Mesh-Verzeichnis und den QR-Visitenkarten-Generator.",
+    "es": "ETHOS, abre el resolutor soberano de nombres .ethos, directorio local sin conexión y generador de tarjetas QR."
+  },
+  "frontend_ebnf": "(* Sovereign .ethos Naming, Offline Mesh Resolver & QR Name-Card Generator — HIL <= 64 KB *) ETHOS_Dns_User_Frontend = [ \"DNS_ACTION:Resolve_Handle|Register_Zero_Rent_Name|Issue_Coop_SubName|Emit_QR_Name_Card|RENEWAL_FEE:0.00%\" ] < \"<-\" > [ \"VERIFIED_RECORD:0xIDENTITY_Owner+0xBUNDLE_Hash+Offline_LAN_Cache+Phonetic_Audio\" ] , [ \"LINKS_&_A11Y:ETHOS-NAME(Alias)|ETHOS-LINK(Deep_Link)|ETHOS-SCAN(QR_Badge)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Rent Sovereign Name Registry, Sub-Name Delegator & Offline Mesh Sync *) ETHOS_Dns_Core_Backend = GenesisAttributionHeader_DN , SovereignHandleAndSubNameRegistry , OfflineMeshAndQrResolver ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DNS|ANCHOR:0xDNS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-BUNDLE+ETHOS-NAME+ETHOS-LINK+ETHOS-SCAN|FEE:0.00%\" ] ; SovereignHandleAndSubNameRegistry = [ \"HANDLE_STR+Owner_0xIDENTITY+Bundle_Hash\" ] < \"->\" > [ \"BIND_PERMANENT:Lock_Zero_Renewal_Rent_&_Delegate_Free_SubNames\" ] ! ; OfflineMeshAndQrResolver = [ \"QUERY_HANDLE_OR_SUBNAME\" ] < \"=>\" > [ \"RESOLVE_LOCAL_OR_PERMAWEB:Return_Verified_Anchor_Bundle_&_QR_Payload|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, resolve .ethos address and verify censorship-resistant multi-gateway failover.",
+      "voice_command": "ETHOS, open the sovereign .ethos name resolver, offline mesh directory, and QR name-card generator.",
       "steps": [
-        "Type or speak any .ethos address (such as genesis.ethos or sattahip.market.ethos) into ETHOS-SEARCH or your browser.",
-        "ETHOS-DNS resolves the content-addressed Arweave transaction ID automatically—failing over across HyperBEAM, AR.IO, and local village caches if any ISP blocks a gateway."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, point my .ethos handle to my newly deployed EBNF module TX.",
-      "steps": [
-        "Once your module or storefront is pinned to Arweave, bind your .ethos handle via ETHOS-NAME.",
-        "ETHOS-DNS propagates the content-addressed pointer globally with zero registrar fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, bridge my legacy .com domain to Arweave via free CNAME and TXT records.",
-      "steps": [
-        "In your existing registrar's free DNS panel, set CNAME @ -> arweave.net and TXT _arweave -> [Your-TX-ID].",
-        "Customers visiting your old .com load your Arweave clone with zero server hosting bills until you retire the .com completely."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, update the resolved Arweave TX pointer for my enclave-owned .ethos address.",
-      "steps": [
-        "Only your originating hardware enclave signature can update the target TX ID of your .ethos handle.",
-        "All historical versions remain permanently accessible on Arweave."
+        "Look up any .ethos name or cooperative sub-name to verify its owner and permanent ETHOS-BUNDLE hash with £0.00 annual renewal rent.",
+        "Generate a printable high-contrast QR badge or spoken phonetic readout for market stalls and offline local mesh hubs."
       ]
     }
   }

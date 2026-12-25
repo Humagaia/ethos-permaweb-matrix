@@ -3,100 +3,83 @@
   "module_num": 113,
   "anchor": "0xDIRECTORY",
   "name": "ETHOS-DIRECTORY",
-  "category_id": "CAT-F",
-  "dependency_tier": "Tier 6 • Ad-Free Verified Business & Cash-Out Directory (Depends on ETHOS-TRUST, ETHOS-MAP & ETHOS-SEARCH)",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Un-Sponsored Local Business, Community Hub & Accessibility Directory",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Ad-free local and global business, clinic, tradesperson, and 1:1 Merchant-Anchor cash-out directory ranked strictly by real ETHOS-TRUST transaction proofs and proximity—eliminating Google Business / Yelp paid ad rankings, SEO extortion, and unverified astroturf reviews.",
-  "native_language_triggers": {
-    "th": "ETHOS ค้นหาร้านค้า ร้านอาหาร คลินิก ช่างฝีมือ และจุดแลกเงินสด 1:1 ใกล้ฉัน โดยไม่มีโฆษณา",
-    "en": "ETHOS, search verified local shops, clinics, tradespeople, and 1:1 cash-out points ranked by real trade proof.",
-    "pt": "ETHOS, pesquise lojas, clínicas, prestadores de serviço e pontos de saque 1:1 verificados sem anúncios.",
-    "es": "ETHOS, busca tiendas, clínicas, profesionales y puntos de retiro 1:1 verificados sin anuncios.",
-    "fr": "ETHOS, recherche des boutiques, cliniques, artisans et points de retrait 1:1 vérifiés sans publicité.",
-    "de": "ETHOS, suche verifizierte Läden, Kliniken, Handwerker und 1:1-Auszahlungspunkte ohne Werbung."
+  "plain_english_purpose": "ETHOS-DIRECTORY is a free, un-sponsored local business, cooperative, community hub, and public-service directory—like a modern, ad-free Yellow Pages owned by the community. Unlike commercial directory sites that hide real shops unless they pay monthly ad fees or sell customer phone numbers to lead-generation brokers, ETHOS-DIRECTORY lists every verified shop, repair café, clinic, and cooperative honestly by distance, category, and accessibility at £0.00 cost.",
+  "plain_english_how_it_works": "1. Zero Listing Fees & Zero Paid Top-Spot Ads: Local shops, tradespeople, libraries, and community hubs appear in honest proximity or alphabetical order—nobody can pay to push competitors off the page. 2. Live Open Right Now & Emergency After-Hours Filter: Lets people filter instantly for places open right now—including 24-hour pharmacies, emergency trades, and community warm-spaces—without calling closed numbers. 3. Community-Verified Hours & Accessibility Stamp (ETHOS-NOTARY): Allows local neighbors and wheelchair users to confirm that a venue's ramp, lift, hearing loop, or opening hours are accurate today. 4. Offline Printable & USB Pocket Guide (ETHOS-BUNDLE): Exports a clean, large-print or Easy-Read neighborhood directory sheet for community noticeboards or offline USB sticks.",
+  "plain_english_how_to_use": "1. Open the live directory screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Search by service, trade, or town, or toggle 'Open Now / Emergency After-Hours' and 'Step-Free Venues Only' to find accessible local places immediately. 3. Click 'Open Direct Storefront / Menu' or 'View Step-Free Directions' on any listing, or export an offline large-print pocket guide. 4. Click '+ Add Local Shop or Community Hub' to register a place for £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces neutral, ad-free ranking and bounded 64 KB execution.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies that listed shops and community hubs are real local entities.",
+      "ETHOS-MAP (EBNF-MAP-127) — Provides step-free routing, coordinates, and accessible transit stops."
+    ],
+    "links_to": [
+      "ETHOS-STORE (EBNF-STORE-2929) & ETHOS-DINE (EBNF-DINE-103) — Opens the business's zero-fee shop or dining menu in one tap.",
+      "ETHOS-TABLE (EBNF-TABLE-126) & ETHOS-STAY (EBNF-STAY-123) — Books tables or accessible rooms directly with zero broker markup.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Packages local neighborhood directories for offline USB or printable pocket guides."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-MAP (EBNF-MAP-127), and ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110) link into ETHOS-DIRECTORY whenever users look up local services, shops, or public hubs."
+    ]
   },
-  "frontend_ebnf": "(* Ad-Free Verified Business, Clinic & 1:1 Cash-Out Directory — HIL <= 64 KB *) ETHOS_Directory_User_Frontend = [ \"SEARCH_LOCAL:Filter_By_Trade(Market|Kitchen|Clinic|Repair|Stay|1:1_Cash_Out)+Zone\" ] < \"<-\" > [ \"RANK_PROOF:Sorted_By_ETHOS-TRUST_Verified_Transactions_&_Proximity|PAID_ADS:0.00%\" ] , [ \"DIRECT_LAUNCH:Open_Venue_Storefront_Menu_Or_Booking_Screen_In_One_Tap\" ] ;",
-  "backend_ebnf": "(* Transaction-Proof Business Indexer & Zero-Ad Ranking Engine *) ETHOS_Directory_Core_Backend = GenesisAttributionHeader_DR , VerifiedTradeEntityIndexer , TransactionGatedTrustRanker , MerchantCashOutNodeFilter ; GenesisAttributionHeader_DR = [ \"MODULE:ETHOS-DIRECTORY|ANCHOR:0xDIRECTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-TRUST+ETHOS-MAP+ETHOS-SEARCH|PAID_PLACEMENTS:BANNED\" ] ; VerifiedTradeEntityIndexer = [ \"ENTITY_RECORD:ETHOS-NAME_Handle+Category+Coarse_0xMAP_Zone+Target_Module\" ] < \"->\" > [ \"INDEX_TAGS:Bilingual_Keywords_Committed_Via_ETHOS-BUNDLE\" ] ; TransactionGatedTrustRanker = [ \"QUERY:Category+Neighborhood_Radius\" ] < \"<-\" > [ \"SORT:Verified_0xTRUST_Completed_Tx_Count_&_1:1_Parity_Compliance\" ] ! ; MerchantCashOutNodeFilter = [ \"FILTER_FLAG:1:1_Cash_Out_Active(ETHOS-ERASER)\" ] < \"=>\" > [ \"HIGHLIGHT:Verified_Cash_Swap_Shops_With_Zero_Off_Parity_Violations\" ] ;",
+  "summary": "Un-sponsored local business, cooperative, and community hub directory across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features zero paid ad rankings, live Open-Now & emergency after-hours filtering, ETHOS-NOTARY community-verified accessibility stamps, offline printable/USB pocket guides, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the un-sponsored local business and community directory with live opening status and verified step-free access.",
+    "cy": "ETHOS, agorwch y cyfeiriadur busnesau lleol a chanolfannau cymunedol heb noddi gyda statws agor byw a mynediad di-grisiau.",
+    "th": "ETHOS เปิดสมุดรายชื่อร้านค้าชุมชนและศูนย์บริการสาธารณะแบบไม่มีโฆษณา ตรวจสอบเวลาเปิดทำการจริงและทางลาดสำหรับรถเข็น",
+    "fr": "ETHOS, ouvre l'annuaire local non sponsorisé des commerces et lieux communautaires avec horaires vérifiés et accès sans marche.",
+    "de": "ETHOS, öffne das ungesponserte lokale Branchen- und Gemeinschaftsverzeichnis mit Live-Öffnungsstatus und barrierefreiem Zugang.",
+    "es": "ETHOS, abre el directorio local sin patrocinio de comercios y centros comunitarios con horario verificado y acceso sin escalones."
+  },
+  "frontend_ebnf": "(* Un-Sponsored Local Directory, Live Open-Now Filter & Offline Pocket Guide — HIL <= 64 KB *) ETHOS_Directory_User_Frontend = [ \"DIRECTORY_ACTION:Search_Local|Filter_Open_Now_Emergency|Verify_Access_Stamp|Export_Pocket_Guide|AD_FEE:0.00%\" ] < \"<-\" > [ \"NEUTRAL_LISTING:Zero_Paid_Rankings+ETHOS-NOTARY_Access_Stamp+Direct_Storefront_Links\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Directions)|ETHOS-STORE(Shop)|ETHOS-BUNDLE(Offline_Guide)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Ad-Free Proximity Indexer, Community Access Verifier & Offline Pocket-Guide Exporter *) ETHOS_Directory_Core_Backend = GenesisAttributionHeader_DR , NeutralProximityAndHoursIndexer , CommunityAccessAndPocketExporter ; GenesisAttributionHeader_DR = [ \"MODULE:ETHOS-DIRECTORY|ANCHOR:0xDIRECTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-MAP+ETHOS-STORE+ETHOS-DINE+ETHOS-BUNDLE|FEE:0.00%\" ] ; NeutralProximityAndHoursIndexer = [ \"VENUE_ID+Geo_Coordinates+Hours_Schedule\" ] < \"->\" > [ \"RANK_HONEST:Sort_By_Distance_&_Live_Open_Status_Without_Sponsored_Slots\" ] ! ; CommunityAccessAndPocketExporter = [ \"VERIFIED_VENUE_LIST+0xNOTARY_Access_Stamp\" ] < \"=>\" > [ \"EMIT_POCKET_GUIDE:Generate_Large_Print_&_Offline_USB_Directory_Bundle|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, search verified local shops, clinics, tradespeople, and 1:1 cash-out points ranked by real trade proof.",
+      "voice_command": "ETHOS, open the un-sponsored local business and community directory with live opening status and verified step-free access.",
       "steps": [
-        "Filter by category (Markets & Grocers, Kitchens & Cafés, 1:1 Cash-Out Shops, Stays & Property, Clinics & Repair) or type a neighborhood name.",
-        "Every listing is ranked strictly by verified completed transactions (0xTRUST) and proximity—never by paid ads."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, list my shop, clinic, or trade service in ETHOS-DIRECTORY for free.",
-      "steps": [
-        "Claim your permanent .ethos handle via ETHOS-NAME and publish your ETHOS-STORE or ETHOS-MENU module.",
-        "Your business appears automatically in ETHOS-DIRECTORY with zero listing fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, replace paid directory ads with real 0xTRUST transaction reputation.",
-      "steps": [
-        "Only customers with a settled cryptographic receipt can leave a review or trust rating.",
-        "This eliminates fake competitor reviews and paid directory extortion."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 1:1 cash-out node badge status on my ETHOS-DIRECTORY listing.",
-      "steps": [
-        "Shops honoring exact £0.01 parity swaps display the Verified 1:1 Cash-Out Node badge.",
-        "Section 4.7 creator attribution remains permanently locked."
+        "Filter local shops, pharmacies, repair cafés, and community hubs by Open Now status or verified step-free access—with zero paid ad rankings.",
+        "Open any venue's direct zero-fee storefront or export an offline large-print neighborhood pocket guide at £0.00 cost."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "business_directory",
-    "entries": [
+    "app_type": "community_directory",
+    "venues": [
       {
-        "id": "DIR-SAT-001",
-        "category": "Market & 1:1 Cash-Out",
-        "handle": "sattahip.market.ethos",
-        "name": { "native": "ตลาดชุมชนเอธอส สัตหีบ", "en": "ETHOS Sovereign Market & Goods" },
-        "zone": "Phlu Ta Luang, Sattahip, Chon Buri",
-        "cash_out_1_to_1": true,
-        "verified_tx": 318,
-        "parity_score": "100.0% Par",
-        "target_module": "EBNF-STORE-2929"
+        "id": "DIR-UK-001",
+        "category": "PHARMACY_HEALTH",
+        "badge_label": "🟢 Open Now (Until 22:00) • ♿ Community-Verified Step-Free & Hearing Loop",
+        "title": { "en": "St Mary's Cooperative Pharmacy & Late-Hours Health Advice Hub (Cardiff CF10)", "cy": "Fferyllfa Gydweithredol Santes Fair a Chanolfan Cyngor Iechyd Hwyr (Caerdydd CF10)" },
+        "anchor_handle": "stmarys-pharmacy.ethos • 0.3 km away • 0xNOTARY Access Verified Today",
+        "details": "Level Automatic Doors • Induction Hearing Loop • Large-Print & Easy-Read Prescription Labels • Direct ETHOS-STORE Pickup",
+        "step_free": true,
+        "easy_read": "St Mary's Late Pharmacy in Cardiff: Open until 10 PM tonight. Flat automatic doors, hearing loop, and large-print labels."
       },
       {
-        "id": "DIR-SAT-002",
-        "category": "Kitchen & Café",
-        "handle": "sattahipkitchen.ethos",
-        "name": { "native": "ครัวชายทะเลสัตหีบ", "en": "Sattahip Coastal Kitchen & Café" },
-        "zone": "Sattahip Beach Road, Chon Buri",
-        "cash_out_1_to_1": true,
-        "verified_tx": 142,
-        "parity_score": "100.0% Par",
-        "target_module": "EBNF-MENU-104"
+        "id": "DIR-UK-002",
+        "category": "REPAIR_LIBRARY",
+        "badge_label": "🟢 Open Now • 🔧 Community Repair Café & Tool Library • £0.00 Listing",
+        "title": { "en": "Southville Tool Library & Saturday Appliance Repair Café (Bristol BS3)", "cy": "Llyfrgell Offer Southville a Chaffi Trwsio Offer Dydd Sadwrn (Bryste BS3)" },
+        "anchor_handle": "southville-tools.ethos • 0.6 km away • 0xNOTARY Access Verified",
+        "details": "Ground-Floor Workshop • Wide 110cm Aisles • Accessible Washroom • Links Directly to ETHOS-INVENTORY & ETHOS-GIG",
+        "step_free": true,
+        "easy_read": "Bristol Tool Library & Repair Café: Borrow tools or fix broken household items with volunteer engineers. Ground-floor wheelchair access."
       },
       {
-        "id": "DIR-SAT-003",
-        "category": "Homestay & Hotel",
-        "handle": "bangsaraystay.ethos",
-        "name": { "native": "โรงแรมบูติกบางเสร่ ซีวิว", "en": "Bang Saray Seaview Boutique Hotel" },
-        "zone": "Bang Saray Promenade, Sattahip",
-        "cash_out_1_to_1": false,
-        "verified_tx": 215,
-        "parity_score": "100.0% Par",
-        "target_module": "EBNF-STAY-123"
-      },
-      {
-        "id": "DIR-SAT-004",
-        "category": "Property & Leases",
-        "handle": "sattahiphomes.ethos",
-        "name": { "native": "พอร์ทัลบ้านและร้านค้าให้เช่า สัตหีบ", "en": "Sattahip Direct Owner Homes & Shopfronts" },
-        "zone": "Phlu Ta Luang & Sattahip District",
-        "cash_out_1_to_1": false,
-        "verified_tx": 64,
-        "parity_score": "100.0% Par",
-        "target_module": "EBNF-PROPERTY-121"
+        "id": "DIR-UK-003",
+        "category": "FOOD_COOP",
+        "badge_label": "🟢 Open Now • 🥖 Zero-Waste Grocer & Suspended-Meal Hub",
+        "title": { "en": "Chorlton Wholefoods & Zero-Waste Refill Cooperative (Manchester M21)", "cy": "Cydweithfa Bwydydd Cyflawn ac Ail-lenwi Dim Gwastraff Chorlton (Manceinion M21)" },
+        "anchor_handle": "chorlton-wholefoods.ethos • 0.4 km away • 0xNOTARY Access Verified",
+        "details": "Step-Free Entrance • Low-Height Dispensers • Sensory-Quiet Hour Tue/Thu 10:00-11:00 • Direct ETHOS-STORE & E-Bike Delivery",
+        "step_free": true,
+        "easy_read": "Manchester Zero-Waste Refill Shop: Buy grains, oils, and eco soap with zero plastic waste. Flat entrance and quiet shopping hours."
       }
     ]
   }

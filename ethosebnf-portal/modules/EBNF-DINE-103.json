@@ -4,74 +4,85 @@
   "anchor": "0xDINE",
   "name": "ETHOS-DINE",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 • Zero-Commission Local Food Delivery & Takeaway (Depends on ETHOS-STORE, ETHOS-MENU, ETHOS-MAP & ETHOS-TRANSIT)",
+  "dependency_tier": "Tier 6 - Zero-Commission Community Dining, Non-Custodial Staff Tip Split & Allergen Shield",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-commission local restaurant delivery, takeaway ordering, and neighborhood kitchen dispatch engine eliminating 25%–35% aggregator commissions. Routes 100% of exact menu prices directly to the kitchen and 100% of transparent delivery fees directly to local Tier 26 couriers via atomic dual-split escrow.",
-  "native_language_triggers": {
-    "th": "ETHOS สั่งอาหารเดลิเวอรี่หรือรับกลับบ้านโดยตรงจากครัวใกล้บ้าน ไม่มีค่าคอมมิชชั่นแอป",
-    "en": "ETHOS, order takeaway or local delivery directly from nearby kitchens with zero app commission.",
-    "pt": "ETHOS, peça comida para entrega ou retirada diretamente de cozinhas locais com taxa zero.",
-    "es": "ETHOS, pide comida a domicilio o para llevar directamente de cocinas locales sin comisiones.",
-    "fr": "ETHOS, commande à emporter ou en livraison directe auprès des cuisines locales sans commission.",
-    "de": "ETHOS, bestelle Essen zum Mitnehmen oder zur Lieferung direkt bei lokalen Küchen ohne App-Gebühren."
+  "plain_english_purpose": "ETHOS-DINE is a zero-commission community dining and neighborhood kitchen ordering platform where diners pay local cooks directly—without losing 25% to 35% to delivery apps or dealing with predatory tablet tipping screens. Any optional tip defaults to £0.00 (zero guilt prompts) and routes 100% directly to the waiter/waitress and cooking staff's personal wallets at checkout without ever passing through the restaurant owner's books.",
+  "plain_english_how_it_works": "1. Zero Restaurant Commission (0.00% Kitchen Cut): Independent cafés, community kitchens, and pubs keep 100% of every food order. 2. Anti-Predatory Direct-to-Staff Tip Router (Bypasses Restaurant Books): Optional tips always default to £0.00 (never pre-selected or calculated on tax) and split atomically via ETHOS-ASSET-FLOW straight into the server's personal wallet (e.g. 60%) and the cooking staff's shift wallet (e.g. 40%)—never touching management accounts. 3. Pay-It-Forward Suspended Community Meal Token: Lets diners gift a hot meal onto a local café's suspended-meal board with £0.00 admin fee. 4. Group Bill Splitter & Allergen Cross-Contamination Shield: Splits bills equally or by dish at 0.00% card fee and stamps severe allergy alerts onto the kitchen ticket.",
+  "plain_english_how_to_use": "1. Open the live dining screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all meals, splits, and optional staff tips convert automatically at £0.01 = 1 $ETHOS. 3. Choose your dish, flag any severe allergens, and optionally add a Direct-to-Staff Tip (60% Server / 40% Cooking Staff) that bypasses the restaurant's books completely. 4. Click 'Order Direct' to settle 100% of the food price to the kitchen and 100% of any tip straight to staff wallets.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces atomic split settlement so tips bypass restaurant accounts completely.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Splits checkout in one tap between the kitchen, the server's personal wallet, and the cooking staff pool.",
+      "ETHOS-MENU (EBNF-MENU-104) — Supplies structured, multilingual, allergen-tagged menus for each kitchen."
+    ],
+    "links_to": [
+      "ETHOS-TABLE (EBNF-TABLE-126) — Reserves step-free dining tables and pre-orders meals for timed arrival.",
+      "ETHOS-PARCEL (EBNF-PARCEL-129) — Dispatches independent e-bike couriers (100% rider payout) for hot-meal home delivery.",
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) — Redeems community meal vouchers and Pay-It-Forward suspended meal tokens."
+    ],
+    "linked_by": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-SEARCH (EBNF-SEARCH-2932), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) link into ETHOS-DINE whenever diners search for nearby cafés, pubs, or zero-commission food delivery."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Commission Local Food Delivery & Takeaway Direct From Neighborhood Kitchens — HIL <= 64 KB *) ETHOS_Dine_User_Frontend = [ \"DISCOVER_LOCAL:Browse_Nearby_Kitchens_&_Street_Stalls_On_ETHOS-MAP\" ] < \"<-\" > [ \"DIRECT_ORDER:Order_Takeaway_Or_Delivery_At_Exact_Menu_Price(Zero_Markup)\" ] , [ \"FAIR_SPLIT:100%_Meal_Price_To_Kitchen|100%_Delivery_Fee_To_Local_Courier\" ] < \"=>\" > [ \"VOICE_ORDER:Speak_Order_In_Your_Language_Via_ETHOS-INTERPRET\" ] ;",
-  "backend_ebnf": "(* Direct Kitchen Order Router, Atomic Dual-Split Escrow & Courier Matcher *) ETHOS_Dine_Core_Backend = GenesisAttributionHeader_DN2 , GeospatialKitchenDiscoveryFeed , DualSplitEscrowOrderLock , PeerCourierDispatchCatalyst ; GenesisAttributionHeader_DN2 = [ \"MODULE:ETHOS-DINE|ANCHOR:0xDINE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-STORE+ETHOS-MENU+ETHOS-MAP+ETHOS-TRANSIT|APP_COMMISSION:0.00%\" ] ; GeospatialKitchenDiscoveryFeed = [ \"USER_COORDS:Local_Neighborhood_Radius(ETHOS-MAP_Device_Only_GPS)\" ] < \"<-\" > [ \"QUERY:Open_ETHOS-STORE_Food_Vendors_Ranked_By_Proximity_&_0xTRUST\" ] ; DualSplitEscrowOrderLock = [ \"ORDER_TOTAL:Meal_Amount+Transparent_Courier_Fee\" ] < \"->\" > [ \"LOCK_ESCROW:ETHOS-ESCROW_Partitioned_For_Kitchen_&_Courier_Anchors\" ] ; PeerCourierDispatchCatalyst = [ \"WHEN:Kitchen_Confirms_Prep_Ready\" ] < \"=>\" > [ \"DISPATCH:Broadcast_Pickup_To_Nearby_Tier26_ETHOS-TRANSIT_Couriers\" ] , [ \"ON_DROP_OFF_SCAN:Release_100%_Meal_To_Kitchen_&_100%_Fee_To_Courier\" ] -> [ \"Kitchen_&_Courier_Anchors\" ] ;",
+  "summary": "Zero-commission community dining platform across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features an anti-predatory Direct-to-Staff Tip Router (default £0.00, bypassing restaurant books straight to server and cooking staff wallets), Pay-It-Forward suspended meals, group bill splitting, and allergen shields.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission community dining platform with direct-to-staff tip routing that bypasses restaurant books.",
+    "cy": "ETHOS, agorwch y platfform bwyta cymunedol heb gomisiwn gyda chyfeirio tipiau yn uniongyrchol at staff.",
+    "th": "ETHOS เปิดแพลตฟอร์มสั่งอาหารไร้ค่าคอมมิชชัน พร้อมระบบส่งทิปตรงเข้ากระเป๋าพนักงานเสิร์ฟและแม่ครัวโดยไม่ผ่านบัญชีร้าน",
+    "fr": "ETHOS, ouvre la plateforme de restauration sans commission avec pourboires versés directement au personnel sans passer par la caisse du restaurant.",
+    "de": "ETHOS, öffne die gebührenfreie Gastronomieplattform mit direkter Trinkgeld-Aufteilung an Service- und Küchenpersonal.",
+    "es": "ETHOS, abre la plataforma de restauración sin comisiones con propinas directas al personal sin pasar por la caja del restaurante."
+  },
+  "frontend_ebnf": "(* Zero-Commission Dining & Non-Custodial Direct-to-Staff Tip Router — HIL <= 64 KB *) ETHOS_Dine_User_Frontend = [ \"DINE_ACTION:Order_Direct_100%|Direct_Staff_Tip(Default_£0|Server_&_Cook_Split)|Suspended_Meal|Group_Split|KITCHEN_CUT:0.00%\" ] < \"<-\" > [ \"NON_CUSTODIAL_SPLIT:Meal_100%_To_Kitchen+Tip_100%_Direct_To_Server_&_Cook_Wallets|Owner_Skim:0.00%\" ] , [ \"LINKS_&_A11Y:ETHOS-ASSET-FLOW(Atomic_Split)|ETHOS-TABLE(Seat)|ETHOS-PARCEL(Rider)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Atomic Multi-Wallet Meal & Non-Custodial Server/Kitchen Tip Router *) ETHOS_Dine_Core_Backend = GenesisAttributionHeader_DN , NonCustodialStaffTipSplitter , ZeroSkimKitchenAndSuspendedSettler ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DINE|ANCHOR:0xDINE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ASSET-FLOW+ETHOS-MENU+ETHOS-TABLE+ETHOS-PARCEL+ETHOS-VOUCHER|FEE:0.00%\" ] ; NonCustodialStaffTipSplitter = [ \"MEAL_PARITY+Optional_Tip_Parity+Server_Anchor+Cook_Pool_Anchor\" ] < \"->\" > [ \"BYPASS_HOUSE_BOOKS:Route_Meal_To_Kitchen_&_Route_Tip_60_40_Direct_To_Staff_Wallets\" ] ! ; ZeroSkimKitchenAndSuspendedSettler = [ \"ORDER_CONFIRMED\" ] < \"=>\" > [ \"DISBURSE_100%:Zero_Platform_Fee_&_Zero_Management_Tip_Skim|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, order takeaway or local delivery directly from nearby kitchens with zero app commission.",
+      "voice_command": "ETHOS, open the zero-commission community dining platform with direct-to-staff tip routing that bypasses restaurant books.",
       "steps": [
-        "Choose takeaway pickup (฿0 delivery fee) or direct neighborhood courier delivery at exact menu prices.",
-        "100% of your meal payment goes straight to the kitchen and 100% of the delivery fee goes straight to the local rider—zero middleman markups."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, enable direct takeaway and local rider dispatch on my restaurant menu.",
-      "steps": [
-        "Any ETHOS-MENU restaurant or street-food stall automatically connects to ETHOS-DINE.",
-        "Orders lock safely in ETHOS-ESCROW until pickup and drop-off QR scan."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, migrate our restaurant off high-commission delivery apps onto ETHOS-DINE.",
-      "steps": [
-        "Replace 30% delivery-app commissions with direct QR and link ordering.",
-        "Customers order in their own language and pay at exact £0.01 parity."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 100% kitchen and courier dual-split escrow rules on EBNF-DINE-103.",
-      "steps": [
-        "DualSplitEscrowOrderLock guarantees zero platform skimming on both meal and courier partitions.",
-        "Section 4.7 creator attribution remains permanently preserved."
+        "All tips default to £0.00 with zero pre-selected guilt prompts; if you choose to tip, 100% splits directly to the waiter/waitress and cooking staff wallets without passing through the restaurant's books.",
+        "100% of the meal price goes straight to the kitchen with 0.00% app commission."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "food_delivery",
-    "local_currency": "THB",
+    "app_type": "community_dining",
     "kitchens": [
       {
-        "id": "KIT-SAT-01",
-        "name": { "native": "ครัวชายทะเลสัตหีบ", "en": "Sattahip Coastal Kitchen", "pt": "Cozinha Costeira de Sattahip" },
-        "zone": "Sattahip Beach / Phlu Ta Luang (1.4 km)",
-        "menu_module": "EBNF-MENU-104",
-        "courier_fee_thb": 25,
-        "prep_mins": 15,
-        "trust_score": "100% Verified (142 Real Tx)"
+        "id": "DIN-UK-001",
+        "style": "COMMUNITY_CAFE",
+        "badge_label": "🍲 Community Café • Direct-to-Staff Tip Wallet (0% House Skim)",
+        "title": { "en": "Harbourside Community Kitchen — West Country Vegetable & Lentil Cawl + Sourdough", "cy": "Cegin Gymunedol Glan yr Harbwr — Cawl Llysiau a Chorbys y Gorllewin + Bara Surdoes" },
+        "kitchen": "Bristol Harbourside Co-op Café (Server: maya-server.ethos • Kitchen Crew: harbour-cooks.ethos)",
+        "details": "Prep: 12 mins • Optional Tip Default: £0.00 (60% Server / 40% Cooking Staff Direct) • Allergen Shield: Gluten & Nut-Free Station • Step-Free",
+        "price_gbp": 6.5,
+        "step_free": true,
+        "easy_read": "Hot Vegetable & Lentil Soup with Bread: £6.50 GBP (650 $ETHOS). Tip defaults to £0.00; any tip you add goes 60% to your server and 40% to the cooks directly."
       },
       {
-        "id": "KIT-PLU-02",
-        "name": { "native": "ส้มตำป้าศรี พลูตาหลวง", "en": "Auntie Sri's Papaya Salad & Grill", "pt": "Salada de Papaia e Grelhados da Tia Sri" },
-        "zone": "Phlu Ta Luang Market (0.8 km)",
-        "menu_module": "EBNF-MENU-104",
-        "courier_fee_thb": 20,
-        "prep_mins": 10,
-        "trust_score": "100% Verified (98 Real Tx)"
+        "id": "DIN-UK-002",
+        "style": "NEIGHBOURHOOD_PUB",
+        "badge_label": "🥧 Heritage Co-op Pub • Group Bill Split + Direct Staff Tip Router",
+        "title": { "en": "The Green Dragon Co-op Pub — Welsh Lamb & Leek Pie with Buttered Mash & Seasonal Greens", "cy": "Tafarn Gydweithredol y Ddraig Werdd — Pastai Cig Oen a Chennin Cymreig gyda Stwnsh" },
+        "kitchen": "Monmouthshire Community-Owned Pub (Server: tom-bar.ethos • Kitchen Crew: dragon-chefs.ethos)",
+        "details": "Prep: 18 mins • Group Bill Split • Tips Bypass Restaurant Books (60% Server / 40% Chefs) • Step-Free Garden Terrace",
+        "price_gbp": 12.0,
+        "step_free": true,
+        "easy_read": "Welsh Lamb & Leek Pie Dinner: £12.00 GBP (1,200 $ETHOS). Optional tips bypass the pub till and pay the server and chefs directly."
+      },
+      {
+        "id": "DIN-UK-003",
+        "style": "ZERO_SKIM_DELIVERY",
+        "badge_label": "🚲 Hot E-Bike Delivery • 100% Kitchen + 100% Rider + Direct Cook Tip",
+        "title": { "en": "Cardiff Spice & Herb Collective — Chickpea, Spinach & Roasted Squash Curry Box + Brown Rice", "cy": "Cydweithfa Sbeis a Pherlysiau Caerdydd — Bocs Cyri Gwygbys, Sbigoglys a Sboncen" },
+        "kitchen": "Riverside Women's Culinary Co-op (Kitchen Crew: riverside-cooks.ethos • Rider: cardiff-ebike.ethos)",
+        "details": "Prep: 15 mins • Dairy-Free & Nut-Free Kitchen • Direct Cook & Rider Appreciation Split (0% App or Owner Cut)",
+        "price_gbp": 8.5,
+        "step_free": true,
+        "easy_read": "Chickpea & Squash Curry Box: £8.50 GBP (850 $ETHOS). Delivered hot by local e-bike rider; optional tips go straight to the cooks and rider."
       }
     ]
   }

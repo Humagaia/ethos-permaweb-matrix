@@ -4,50 +4,48 @@
   "anchor": "0xGIG",
   "name": "ETHOS-GIG",
   "category_id": "CAT-E",
-  "dependency_tier": "Tier 7 - Zero-Commission Local & Remote Gig, Skilled Trade & Task Marketplace",
+  "dependency_tier": "Tier 7 - Zero-Commission Bilateral Skilled-Trade & Digital Work Marketplace With Multi-Applicant Credential Selection",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
+  "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-commission local and remote gig, skilled trade, and task marketplace across all 160+ world currencies at £0.01 parity. Delivers 100% direct worker payout with 0.00% platform skim and zero bidding-credit tolls, links to ETHOS-ESCROW for milestone locks, delegates open-source bounties to ETHOS-BOUNTY, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "en": "ETHOS, open the zero-commission local and remote gig marketplace with 100% direct worker payout.",
-    "cy": "ETHOS, agorwch y farchnad gigiau lleol ac o bell heb gomisiwn gyda 100% o'r tâl yn mynd yn uniongyrchol i'r gweithiwr.",
-    "th": "ETHOS เปิดตลาดงานอิสระและงานช่างฝีมือไร้ค่าคอมมิชชัน ผู้ทำงานรับค่าจ้างเต็ม 100%",
-    "fr": "ETHOS, ouvre la place de marché de missions locales et à distance sans commission avec 100% versé au travailleur.",
-    "de": "ETHOS, öffne den provisionsfreien lokalen und digitalen Auftragsmarkt mit 100% direkter Auszahlung an Arbeitende.",
-    "es": "ETHOS, abre el mercado de trabajos locales y remotos sin comisiones con pago directo del 100% al trabajador."
+  "plain_english_purpose": "ETHOS-GIG is a zero-commission skilled-trade, local service, and remote digital work marketplace where workers keep 100% of what clients pay—with zero platform service cuts, zero paid connects or bidding tolls, and bilateral credential approval before work starts. Multiple local or remote practitioners apply with verified credentials, the advertiser compares every applicant side-by-side and co-signs one winning bilateral contract, and 100% of the payout locks safely in ETHOS-ESCROW at £0.00 fee.",
+  "plain_english_how_it_works": "1. Zero Commissions & Zero Bidding Tolls (0.00% Fee): Workers never pay for connects or application credits, and 100% of the agreed fee goes straight to the selected worker or two-person co-op crew. 2. Multi-Applicant Credential Review & Bilateral Advertiser Co-Sign: Multiple workers apply with verified ETHOS-PORTFOLIO licenses, insurance hashes, guaranteed earliest start dates, milestone/counter-offer terms, and accessibility accommodation badges; the advertiser selects one candidate, closing other applications automatically. 3. Direct Materials Advance Split & Emergency Call-Out Radius: Separates supplier materials payouts from worker labor in one ETHOS-ESCROW lock so workers never fund parts out-of-pocket, and supports urgent same-day local call-outs via ETHOS-MAP. 4. Mutual Completion Sign-Off & Repeat-Hire Re-Booking: Mints a permanent ETHOS-PORTFOLIO completion stamp upon handover and lets clients re-hire trusted workers in one tap at 0.00% fee.",
+  "plain_english_how_to_use": "1. Open the live Gig Marketplace by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all payouts, materials splits, and milestone stages convert automatically at £0.01 = 1 $ETHOS. 3. Workers click 'Apply With Credentials & Start Date' to submit their .ethos handle, guaranteed start date, verified insurance/license proof, and approach note; advertisers inspect all candidates side-by-side and click 'Select & Co-Sign' on one winner to lock escrow. 4. Click '+ Post Zero-Commission Gig' to advertise a new local, emergency, or remote task at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-skim payout rules and bounded 64 KB execution.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Locks 100% of the agreed client payment upon bilateral co-signature and separates optional supplier materials advances.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) & ETHOS-NOTARY (EBNF-NOTARY-053) — Supplies verified trade licenses, insurance hashes, and past escrow completion records.",
+      "ETHOS-SIGN (EBNF-SIGN-054) — Records bilateral agreement signatures from both advertiser and selected practitioner before work commences."
+    ],
+    "links_to": [
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Delivers 100% of the payout (or two-person co-op crew split) directly to the worker's wallet.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Provides zero-fee guided mediation and specialist trade arbitration if a milestone issue arises.",
+      "ETHOS-MAP (EBNF-MAP-127) — Matches local proximity bands, emergency same-day radius, and step-free site access without exposing private addresses prematurely."
+    ],
+    "linked_by": [
+      "ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-TALENT (EBNF-TALENT-135), and ETHOS-SEARCH (EBNF-SEARCH-2932) link into ETHOS-GIG whenever clients post help-wanted tasks or workers browse zero-commission jobs."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Commission Local & Remote Gig Marketplace — HIL <= 64 KB *) ETHOS_Gig_User_Frontend = [ \"GIG_BOARD:Post_Or_Accept_Gig|Local_Trade|Remote_Digital|Bidding_Tolls:£0.00|WORKER_PAYOUT:100%\" ] < \"<-\" > [ \"PARITY_ESCROW:All_160+_Currencies_At_£0.01_Parity+Optional_ETHOS-ESCROW_Lock\" ] , [ \"LINKS_&_A11Y:ETHOS-BOUNTY(Open_Source)|ETHOS-PORTFOLIO(Credentials)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Skim Direct Worker Settlement & Anti-Bidding-Toll Enforcer *) ETHOS_Gig_Core_Backend = GenesisAttributionHeader_GG , ZeroSkimGigMatcher , DirectWorkerEscrowDisburser ; GenesisAttributionHeader_GG = [ \"MODULE:ETHOS-GIG|ANCHOR:0xGIG|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-BOUNTY+ETHOS-PORTFOLIO+ETHOS-MATH|SKIM:0.00%\" ] ; ZeroSkimGigMatcher = [ \"GIG_LISTING:Category+Location_Or_Remote+Agreed_Parity_GBP\" ] < \"->\" > [ \"PUBLISH_FREE:Zero_Connects_Tax_&_Zero_Sponsored_Ranking\" ] ! ; DirectWorkerEscrowDisburser = [ \"COMPLETION_CONFIRMED\" ] < \"=>\" > [ \"PAY_100%:Transfer_100%_Agreed_Fee_To_Worker_Anchor|Platform_Cut:£0.00\" ] -> [ \"Worker_Anchor\" ] ;",
+  "summary": "Zero-commission bilateral skilled-trade and remote digital work marketplace across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features multi-applicant credential review, bilateral advertiser co-signature, supplier+worker materials escrow splits, milestone proposals, emergency same-day radius matching, two-person crew splits, one-tap repeat re-booking, and automatic ETHOS-PORTFOLIO stamps.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission bilateral gig marketplace with multi-applicant credential review and direct escrow.",
+    "cy": "ETHOS, agorwch y farchnad gigiau dwyochrog heb gomisiwn gydag adolygiad cymwysterau ymgeiswyr ac escrow uniongyrchol.",
+    "th": "ETHOS เปิดตลาดงานฟรีแลนซ์และช่างฝีมือไร้ค่าคอมมิชชัน ตรวจสอบใบรับรองผู้สมัครก่อนเซ็นสัญญาร่วมกันและคุ้มครองเงินเต็ม 100%",
+    "fr": "ETHOS, ouvre la place de marché bilatérale sans commission avec examen des accréditations et séquestre direct.",
+    "de": "ETHOS, öffne den gebührenfreien bilateralen Gig-Marktplatz mit Qualifikationsprüfung und direkter Treuhandzahlung.",
+    "es": "ETHOS, abre el mercado bilateral de trabajos sin comisiones con revisión de credenciales y custodia directa."
+  },
+  "frontend_ebnf": "(* Zero-Commission Bilateral Gig Marketplace, Multi-Applicant Credential Review & Materials Split — HIL <= 64 KB *) ETHOS_Gig_User_Frontend = [ \"GIG_ACTION:Post_Gig|Apply_With_Credentials_&_Start_Date|Advertiser_Select_&_CoSign|Materials_Supplier_Split|Two_Person_Crew|Repeat_Hire_1Tap|SKIM:0.00%\" ] < \"<-\" > [ \"VERIFIED_DOSSIER:0xPORTFOLIO_Licenses+0xNOTARY_Insurance+Start_Date_Dropdown+A11Y_Badges+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Bilateral_Lock)|ETHOS-SIGN(CoSign)|ETHOS-MAP(Emergency_Radius)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Applicant Queue, Bilateral Co-Sign Gate, Materials Splitter & Portfolio Emitter *) ETHOS_Gig_Core_Backend = GenesisAttributionHeader_GG , MultiApplicantCredentialQueue , BilateralCoSignAndEscrowBinder ; GenesisAttributionHeader_GG = [ \"MODULE:ETHOS-GIG|ANCHOR:0xGIG|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-PORTFOLIO+ETHOS-NOTARY+ETHOS-SIGN+ETHOS-ASSET-FLOW+ETHOS-MAP|FEE:0.00%\" ] ; MultiApplicantCredentialQueue = [ \"GIG_ID+Applicant_Handle+Start_Date+0xPORTFOLIO_Proof+Crew_Split\" ] < \"->\" > [ \"APPEND_CANDIDATE:Verify_Credentials_&_Ban_Bidding_Connect_Fees\" ] ! ; BilateralCoSignAndEscrowBinder = [ \"ADVERTISER_COSIGN_WINNER\" ] < \"=>\" > [ \"LOCK_100%_&_CLOSE_OTHERS:Seal_0xSIGN_Contract_Lock_0xESCROW_&_Notify_Non_Selected|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-commission local and remote gig marketplace with 100% direct worker payout.",
+      "voice_command": "ETHOS, open the zero-commission bilateral gig marketplace with multi-applicant credential review and direct escrow.",
       "steps": [
-        "Browse local skilled trades or remote digital tasks, convert rates into any of the 160+ world currencies, and accept or hire directly with 0.00% platform fee.",
-        "Workers never pay bidding credits ('connects') and keep 100% of every pound or $ETHOS earned."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, post a zero-commission gig or skilled trade request on ETHOS-GIG.",
-      "steps": [
-        "Click '+ Post Zero-Commission Gig', enter the task title, location or remote status, and fixed parity budget.",
-        "Optional milestone protection locks funds in ETHOS-ESCROW at £0.00 fee."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a town guild, cooperative labor exchange, or remote freelancer board on Arweave.",
-      "steps": [
-        "Verified work histories link directly to ETHOS-PORTFOLIO (0xPORTFOLIO) without platform lock-in.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 100% worker payout and zero-connects-tax invariants on EBNF-GIG-132.",
-      "steps": [
-        "ZeroSkimGigMatcher forbids charging workers to apply for gigs or deducting percentage commissions.",
-        "All accessibility modes execute locally in browser RAM."
+        "Workers apply with verified ETHOS-PORTFOLIO credentials, guaranteed start dates, and approach notes with £0.00 bidding fees.",
+        "Advertisers compare every applicant side-by-side and co-sign one winning bilateral contract, locking 100% of the payout in ETHOS-ESCROW and automatically notifying non-selected applicants."
       ]
     }
   },
@@ -57,10 +55,10 @@
       {
         "id": "GIG-UK-001",
         "kind": "LOCAL_TRADE",
-        "kind_label": "🪚 Local Skilled Trade (Step-Free Site)",
-        "title": { "en": "Install Cedar Step-Free Garden Threshold Ramp & Handrail (Bristol BS3)", "cy": "Gosod Ramp Gardd Pren Cedr a Chanllaw Di-Grisiau (Bryste BS3)" },
-        "client": "Southville Community Hall Trust (Bristol, UK)",
-        "location_info": "Bristol BS3 • Ground-Level Courtyard Access • Materials Provided",
+        "kind_label": "🪚 Local Skilled Trade (Step-Free Site • Materials Split Ready)",
+        "title": { "en": "Install Cedar Wheelchair Ramp & Non-Slip Handrail at Southville Community Hall", "cy": "Gosod Ramp Cadair Olwyn Pren Cedr a Chanllaw Di-lithr yn Neuadd Gymunedol Southville" },
+        "client": "Southville Community Hub (southville-hall.ethos)",
+        "location_info": "Bristol BS3 (Step-Free Ground Access • 30% Timber Supplier + 70% Labor Escrow Split)",
         "budget_gbp": 180.0,
         "step_free": true,
         "easy_read": "Carpentry Job in Bristol: Build a wooden wheelchair ramp. Pays £180.00 GBP (18,000 $ETHOS) with £0.00 app fee."
@@ -68,24 +66,24 @@
       {
         "id": "GIG-UK-002",
         "kind": "REMOTE_DIGITAL",
-        "kind_label": "💻 Remote Digital & Localization",
-        "title": { "en": "Proofread & Localize Open-Source Solar Microgrid Manual (English -> Welsh & French)", "cy": "Prawfddarllen a Lleoleiddio Llawlyfr Microgrid Solar Ffynhonnell Agored" },
-        "client": "Pennine Energy Co-op (Manchester, UK)",
-        "location_info": "100% Remote • Asynchronous Delivery • Creative Commons Attribution",
-        "budget_gbp": 120.0,
+        "kind_label": "💻 Remote Digital & Localization (BSL & Easy-Read)",
+        "title": { "en": "Translate & Adapt 12-Page Co-op Housing Handbook into Welsh, French & Easy-Read Audio", "cy": "Cyfieithu ac Addasu Llawlyfr Tai Cydweithredol 12 Tudalen i'r Gymraeg, Ffrangeg a Sain Hawdd ei Ddarllen" },
+        "client": "Cardiff Mutual Housing Co-op (cardiff-housing.ethos)",
+        "location_info": "100% Remote / Screen-Reader & Assistive Tech Friendly • 50/50 Milestone Split",
+        "budget_gbp": 140.0,
         "step_free": true,
-        "easy_read": "Remote Translation Job: Translate a solar guide from home. Pays £120.00 GBP (12,000 $ETHOS) with £0.00 fee."
+        "easy_read": "Remote Translation Job: Translate a 12-page housing guide from home. Pays £140.00 GBP (14,000 $ETHOS) with £0.00 fee."
       },
       {
         "id": "GIG-UK-003",
         "kind": "TECHNICAL_FIELD",
-        "kind_label": "⚡ Certified Electrical & Solar Inspection",
-        "title": { "en": "Commissioning & Safety Test for 5kWh LiFePO4 Community Battery Bank (Leeds LS6)", "cy": "Profi Diogelwch Banc Batri Cymunedol 5kWh LiFePO4 (Leeds LS6)" },
-        "client": "Hyde Park Neighbourhood Hub (Leeds, UK)",
-        "location_info": "Leeds LS6 • Ground-Floor Plant Room (Step-Free Bay)",
-        "budget_gbp": 150.0,
+        "kind_label": "⚡ Accredited Technical & Emergency Same-Day Solar",
+        "title": { "en": "Commission & Safety-Certify 5kWh Off-Grid LiFePO4 Solar Battery Bank (Two-Person Crew Eligible)", "cy": "Comisiynu ac Ardystio Diogelwch Banc Batri Solar Oddi Ar Y Grid 5kWh LiFePO4" },
+        "client": "Exeter Renewable Community Microgrid (exeter-grid.ethos)",
+        "location_info": "Exeter EX4 (Ground-Floor Plant Room • Emergency Same-Day Radius • 0xPORTFOLIO MCS Required)",
+        "budget_gbp": 240.0,
         "step_free": true,
-        "easy_read": "Electrical Safety Check in Leeds: Test a 5kWh solar battery bank. Pays £150.00 GBP (15,000 $ETHOS) directly to you."
+        "easy_read": "Solar Battery Wiring Job in Exeter: Test and certify a home solar battery. Pays £240.00 GBP (24,000 $ETHOS) with £0.00 fee."
       }
     ]
   }

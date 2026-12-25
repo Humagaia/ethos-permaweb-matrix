@@ -3,98 +3,75 @@
   "module_num": 32,
   "anchor": "0xDISPUTE",
   "name": "ETHOS-DISPUTE",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 2 - Context-Free Parametric Breach Evaluator & Instant Escrow Restitution",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 4 - Zero-Fee Guided Peer Mediation Room, Partial-Refund Slider & Replacement Part Escrow",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Context-free parametric breach evaluator executing instant, zero-fee escrow restitution from objective evidence (missed ETHOS-CHRONOS deadlines, 0xVERACITY serial mismatches, weight/quantity shortfalls, and sensor damage) across all 160+ world currencies at £0.01 parity, delegating subjective mediation to ETHOS-COURT, and including full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบตัดสินข้อพิพาทอัตโนมัติตามหลักฐานจริง คืนเงินจาก Escrow ทันทีโดยไม่มีค่าธรรมเนียม",
-    "en": "ETHOS, open the zero-fee parametric dispute evaluator for instant evidence-backed escrow restitution.",
-    "pt": "ETHOS, abra o avaliador paramétrico de disputas sem taxas para restituição instantânea de custódia.",
-    "es": "ETHOS, abre el evaluador paramétrico de disputas sin comisiones para restitución instantánea de depósito.",
-    "fr": "ETHOS, ouvre l'évaluateur paramétrique de litiges sans frais pour restitution instantanée du séquestre.",
-    "de": "ETHOS, öffne den gebührenfreien parametrischen Streitbeileger für sofortige Treuhand-Rückerstattung."
+  "plain_english_purpose": "ETHOS-DISPUTE is a calm, zero-fee guided mediation room where a buyer and seller (or client and worker) can sort out a delivery hiccup, minor damage, or delayed milestone directly with each other before needing a peer jury. Instead of an automated corporate bot freezing accounts or taking the buyer's money without checking the facts, ETHOS-DISPUTE holds the ETHOS-ESCROW payment safely while both people exchange timestamped photos and propose a fair settlement—such as a partial discount, a replacement part, or an extra delivery day—at £0.00 fee.",
+  "plain_english_how_it_works": "1. Immediate Escrow Safety Pause (ETHOS-ESCROW): The moment either person flags a problem, the locked ETHOS-ESCROW funds pause safely so neither side can run off with the money or the goods while talking. 2. Interactive Partial-Refund & Repair-Credit Slider: Lets either person propose a clean percentage split (such as 15% cosmetic refund or 50% milestone adjustment) and immediately view the exact payout to both sides in their chosen world currency. 3. Send Replacement Part / Re-Do Milestone Option: Allows a seller or maker to dispatch a free replacement part via ETHOS-PARCEL while keeping escrow locked until the replacement arrives. 4. One-Click Escalation Packet to ETHOS-COURT: If no agreement is reached after 48 hours, bundles all timestamps, photos, and settlement offers into a clean case file for ETHOS-COURT's peer jury at £0.00 fee.",
+  "plain_english_how_to_use": "1. Open the live mediation room by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all disputed escrow amounts and proposed split offers convert automatically at £0.01 = 1 $ETHOS. 3. Review the timestamped 0xNOTARY photos and propose a Partial-Refund Split, a Free Replacement Part Shipment, or a 48-Hour Deadline Extension. 4. Once both sides accept, ETHOS-ESCROW releases the exact agreed amounts immediately at 0.00% fee (or escalates cleanly to ETHOS-COURT if unresolved after 48 hours).",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces fair settlement math and 48-hour mediation timers without platform fees.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Pauses and releases the exact agreed settlement split between buyer and seller.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Stamps every uploaded photo, message, and settlement offer with an unchangeable timestamp."
+    ],
+    "links_to": [
+      "ETHOS-COURT (EBNF-COURT-033) — Escalates unresolved disputes to an impartial peer jury panel after 48 hours.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Sends the agreed refund and payout splits directly to each person's wallet.",
+      "ETHOS-PARCEL (EBNF-PARCEL-129) & ETHOS-WARRANTY (EBNF-WARRANTY-100) — Coordinates return labels or free replacement parts."
+    ],
+    "linked_by": [
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-GIG (EBNF-GIG-132), ETHOS-STORE (EBNF-STORE-2929), ETHOS-BAZAAR (EBNF-BAZAAR-101), and ETHOS-CRAFT (EBNF-CRAFT-115) open ETHOS-DISPUTE whenever a buyer, client, or worker clicks Report Issue / Open Guided Mediation."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Fee Parametric Breach Evaluator & Instant Escrow Restitution — HIL <= 64 KB *) ETHOS_Dispute_User_Frontend = [ \"SUBMIT_OR_EVALUATE_CLAIM:Missed_Deadline|Serial_Mismatch|Quantity_Shortfall|Sensor_Damage|FEE:0.00%\" ] < \"<-\" > [ \"RESTITUTION_MATH:All_160+_World_Currencies_At_£0.01_Parity+Instant_Escrow_Split\" ] , [ \"DELEGATION_&_A11Y:Escalate_Subjective_To_ETHOS-COURT|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Deterministic Parametric Breach Evaluator & Escrow Restitution Dispatcher *) ETHOS_Dispute_Core_Backend = GenesisAttributionHeader_DP , ParametricEvidenceValidator , InstantRestitutionOrEscalationRouter ; GenesisAttributionHeader_DP = [ \"MODULE:ETHOS-DISPUTE|ANCHOR:0xDISPUTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-CHRONOS+ETHOS-VERACITY+ETHOS-COURT+ETHOS-CLEANSE|FEE:0.00%\" ] ; ParametricEvidenceValidator = [ \"CLAIM_INPUT:Escrow_ID+Objective_Proof(0xCHRONOS|0xVERACITY|0xORACLE)+Parity_Amount\" ] < \"->\" > [ \"EVALUATE:Compute_Deterministic_Refund_Ratio_Without_Human_Bias\" ] ! ; InstantRestitutionOrEscalationRouter = [ \"VERDICT_READY\" ] < \"=>\" > [ \"IF_OBJECTIVE_BREACH:Execute_Instant_Restitution_From_0xESCROW|IF_SUBJECTIVE:Route_To_0xCOURT\" ] -> [ \"Claimant_Anchor\" ] ;",
+  "summary": "Zero-fee guided peer mediation room across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features immediate ETHOS-ESCROW safety pauses, interactive partial-refund split proposals, free replacement-part / milestone re-do workflows, 0xNOTARY photo evidence, and one-click escalation packets to ETHOS-COURT after 48 hours.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee guided mediation room with partial-refund splits, replacement-part escrow, and peer court escalation.",
+    "cy": "ETHOS, agorwch yr ystafell gyfryngu dan arweiniad heb ffioedd gyda rhaniadau ad-daliad rhannol ac escrow rhan newydd.",
+    "th": "ETHOS เปิดห้องไกล่เกลี่ยข้อพิพาทไร้ค่าธรรมเนียม ปรับสัดส่วนคืนเงินบางส่วน ส่งอะไหล่ทดแทน หรือส่งต่อคณะอนุญาโตตุลาการชุมชน",
+    "fr": "ETHOS, ouvre la salle de médiation guidée sans frais avec partage de remboursement partiel et remplacement sous séquestre.",
+    "de": "ETHOS, öffne den gebührenfreien Mediationsraum mit Teilrückerstattungs-Aufteilung und Ersatzteil-Treuhand.",
+    "es": "ETHOS, abre la sala de mediación guiada sin comisiones con reembolsos parciales y envío de pieza de repuesto en custodia."
+  },
+  "frontend_ebnf": "(* Zero-Fee Guided Peer Mediation, Partial-Refund Slider & Replacement Part Escrow — HIL <= 64 KB *) ETHOS_Dispute_User_Frontend = [ \"DISPUTE_ACTION:Pause_Escrow|Propose_Partial_Split|Send_Replacement_Part|Extend_48h|Escalate_To_Court|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_EVIDENCE:All_160+_Currencies_At_£0.01_Parity+0xNOTARY_Photos+48h_Mediation_Timer\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Split_Release)|ETHOS-COURT(Jury_Packet)|ETHOS-PARCEL(Replacement)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Escrow Pause Guard, Bilateral Settlement Splitter & Court Escalation Bundler *) ETHOS_Dispute_Core_Backend = GenesisAttributionHeader_DS , BilateralSettlementAndReplacementEngine , CourtEscalationPacketBundler ; GenesisAttributionHeader_DS = [ \"MODULE:ETHOS-DISPUTE|ANCHOR:0xDISPUTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-COURT+ETHOS-ASSET-FLOW+ETHOS-PARCEL|FEE:0.00%\" ] ; BilateralSettlementAndReplacementEngine = [ \"DISPUTE_ID+Proposed_Refund_Pct+Or_Replacement_Waybill\" ] < \"->\" > [ \"VERIFY_BILATERAL_SIGN:Execute_Agreed_Split_Or_Hold_Until_Replacement_Delivered\" ] ! ; CourtEscalationPacketBundler = [ \"DISPUTE_ID+48h_Timer_Elapsed\" ] < \"=>\" > [ \"EMIT_COURT_PACKET:Seal_All_0xNOTARY_Evidence_&_Offers_For_0xCOURT|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-fee parametric dispute evaluator for instant evidence-backed escrow restitution.",
+      "voice_command": "ETHOS, open the zero-fee guided mediation room with partial-refund splits, replacement-part escrow, and peer court escalation.",
       "steps": [
-        "Select an active breach claim or file a new parametric claim backed by objective evidence such as missed delivery deadlines or serial mismatches.",
-        "ETHOS-DISPUTE computes the exact restitution payout in any world currency with 0.00% dispute fee, or escalates subjective cases to ETHOS-COURT."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, file a parametric escrow breach claim with objective proof.",
-      "steps": [
-        "Enter the escrow reference, choose the objective breach type, select your world currency, and execute instant restitution.",
-        "Eliminates multi-week chargeback delays and arbitrary platform dispute fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a deterministic trade-dispute and warranty restitution engine on Arweave.",
-      "steps": [
-        "Subjective disputes escalate cleanly to ETHOS-COURT (0xCOURT) while proven fraud flags ETHOS-CLEANSE (0xCLEANSE).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify zero-fee restitution and objective proof invariants on EBNF-DISPUTE-032.",
-      "steps": [
-        "ParametricEvidenceValidator enforces deterministic math on objective proofs and bans arbitrary fund holds.",
-        "All accessibility modes execute locally in browser RAM."
+        "Review timestamped 0xNOTARY photos and propose a partial refund split, a free replacement part shipment, or a 48-hour delivery extension.",
+        "If both sides agree, ETHOS-ESCROW executes the settlement immediately at 0.00% fee; if unresolved after 48 hours, export a clean case packet to ETHOS-COURT."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "parametric_dispute",
-    "claims": [
+    "app_type": "guided_mediation",
+    "disputes": [
       {
-        "id": "DSP-SAT-001",
-        "breach_type": "MISSED_DEADLINE",
-        "breach_label": "⏰ Missed Delivery Deadline (ETHOS-CHRONOS)",
-        "title": { "native": "ล่าช้าเกินกำหนด 72 ชม.: ชุดอะไหล่ปั๊มน้ำโซลาร์ (คืนเงิน 100%)", "en": "72h Delivery Deadline Missed: Solar Water Pump Spare Kit (100% Restitution)" },
-        "evidence": "0xCHRONOS Timestamp Elapsed + 0xPARCEL Scan = Unshipped",
-        "escrow_ref": "ESC-SAT-014",
-        "amount_gbp": 120.0,
-        "refund_pct": 100,
-        "status": "READY_FOR_INSTANT_REFUND",
-        "hub": "Phlu Ta Luang Community Hub (Step-Free)",
+        "id": "DSP-UK-001",
+        "kind": "REPLACEMENT_OR_SPLIT",
+        "badge_label": "🤝 Active 48h Guided Mediation • ETHOS-ESCROW Safely Paused",
+        "title": { "en": "Mediation #DSP-UK-001: Hand-Woven Willow Basket — Missing Quick-Release Wheelchair Strap in Parcel", "cy": "Cyfryngu #DSP-UK-001: Basged Helyg — Strap Cadair Olwyn Rhyddhau Cyflym ar Goll yn y Parsel" },
+        "parties": "Buyer (alex-bristol.ethos) <-> Maker (somerset-willow.ethos) • 34h Remaining in Guided Window",
+        "proposal_summary": "Maker Offer: Dispatch replacement leather wheelchair strap today via ETHOS-PARCEL (£0.00 cost to Buyer) OR grant immediate 20% partial refund (£6.40 GBP).",
+        "escrow_gbp": 32.0,
         "step_free": true,
-        "easy_read": "Delivery was 3 days late and never shipped. Automatic 100% refund of £120 GBP (12,000 $ETHOS) with £0.00 fee."
+        "easy_read": "Mediation 1: £32.00 GBP willow basket arrived without the wheelchair strap. Maker offers to post the free strap today or refund £6.40 right away."
       },
       {
-        "id": "DSP-SAT-002",
-        "breach_type": "QUANTITY_SHORTFALL",
-        "breach_label": "⚖️ Weight / Quantity Shortfall (ETHOS-SCAN)",
-        "title": { "native": "น้ำหนักขาดไป 20%: ล็อตข้าวกล้องออร์แกนิก 50 กก. รับจริง 40 กก.", "en": "20% Weight Shortfall: 50 kg Organic Brown Rice Lot Delivered at 40 kg" },
-        "evidence": "0xSCAN Scale Verification: 40.0 kg received vs. 50.0 kg contracted",
-        "escrow_ref": "ESC-SAT-019",
-        "amount_gbp": 50.0,
-        "refund_pct": 20,
-        "status": "PRO_RATA_SPLIT_READY",
-        "hub": "Sattahip Central Co-op Weighbridge (Step-Free)",
+        "id": "DSP-UK-002",
+        "kind": "MILESTONE_EXTENSION",
+        "badge_label": "⏱ Delivery Extension & Partial Rebate Offer • 0xNOTARY Weather Log",
+        "title": { "en": "Mediation #DSP-UK-002: Outdoor Cedar Threshold Ramp — 48h Heavy-Rain Varnish Curing Delay", "cy": "Cyfryngu #DSP-UK-002: Ramp Trothwy Pren Cedr — Oedi 48 Awr Oherwydd Glaw Trwm" },
+        "parties": "Client (southville-hall.ethos) <-> Practitioner (claire-joinery.ethos) • Bilateral Gig #GIG-UK-001",
+        "proposal_summary": "Joint Offer: Extend handover deadline by 48 hours for full waterproof oil curing + apply £15.00 goodwill rebate to Client from locked £180.00 escrow.",
+        "escrow_gbp": 180.0,
         "step_free": true,
-        "easy_read": "40 kg arrived instead of 50 kg. Buyer gets 20% refund (£10 GBP) and farmer gets 80% (£40 GBP) automatically."
-      },
-      {
-        "id": "DSP-SAT-003",
-        "breach_type": "SERIAL_MISMATCH",
-        "breach_label": "🔍 Serial / Spec Mismatch (0xVERACITY)",
-        "title": { "native": "สเปกไม่ตรงประกาศ: ส่งรุ่น 12V แทนรุ่น 24V (คืนเงินเต็ม 100%)", "en": "Hardware Spec Mismatch: 12V Inverter Shipped Instead of 24V Model" },
-        "evidence": "0xVERACITY Serial Barcode Scan Mismatch at Handover",
-        "escrow_ref": "ESC-SAT-022",
-        "amount_gbp": 200.0,
-        "refund_pct": 100,
-        "status": "READY_FOR_INSTANT_REFUND",
-        "hub": "Phlu Ta Luang Tech Verification Desk (Step-Free)",
-        "step_free": true,
-        "easy_read": "Wrong voltage model sent. Automatic 100% refund of £200 GBP (20,000 $ETHOS) upon return QR scan."
+        "easy_read": "Mediation 2: £180.00 GBP wheelchair ramp delayed 2 days by heavy rain so the wood oil can dry properly. Carpenter offers £15.00 discount."
       }
     ]
   }

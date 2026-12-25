@@ -1,60 +1,49 @@
 {
   "id": "EBNF-IVM-2026",
-  "module_num": 1,
-  "anchor": "0xIVM-CORE",
+  "module_num": 2026,
+  "anchor": "0xIVM",
   "name": "ETHOS-IVM",
   "category_id": "CAT-A",
-  "dependency_tier": "Tier 0 • Root Kernel (Zero External Dependencies)",
+  "dependency_tier": "Tier 0 - Bounded 64 KB Zero-Gas Virtual Machine, 6-Gate Silicon Linter, Dry-Run Simulator & Offline Runtime",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier0_root",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Deterministic, non-recursive Invariant Virtual Machine serving as the root execution engine for ETHOS. Enforces bounded 64 KB linear AST stacks to block code injection and buffer overflows, eliminates gas wars via FIFO edge queuing, and guarantees multi-substrate holographic reproducibility so no corporate takeover or gateway blockade can extinguish ETHOS.",
+  "plain_english_purpose": "ETHOS-IVM (the ETHOS Interactive Virtual Machine) is the lightweight, zero-gas safety engine that runs every single ETHOS app, payment, and contract directly in your device's browser or local node without charging transaction gas fees or letting buggy scripts crash your device. Unlike legacy blockchains that charge unpredictable gas tolls for every click or freeze when traffic spikes, ETHOS-IVM enforces a strict 64 KB (65,536-byte) memory ceiling and zero infinite loops so every app runs instantaneously, safely, and completely free (£0.00 execution fee).",
+  "plain_english_how_it_works": "1. Zero Gas Fees & Bounded 64 KB Non-Recursive Execution: Runs ETHOS scripts deterministically on your browser and AO / HyperBEAM nodes at £0.00 cost while rejecting bloated >64 KB scripts or infinite loops. 2. Live 6-Gate Silicon Linter & Plain-English Diagnostic Explainer: Audits every script across 6 safety gates (64 KB Size Cap, Zero Infinite Loops, Zero Platform Fees, £0.01 Parity, Section 4.7 Attribution, and Human-Prime Consent) with plain-English fix hints. 3. Deterministic Dry-Run Preview & Atomic Multi-Module Bundler: Simulates before-and-after wallet balances in plain English before signing and bundles multi-step checkouts (stock + payment + warranty + receipt) so either every step succeeds together or nothing is charged. 4. Offline Air-Gapped Runtime, Eco-Execution & Tab Isolation: Runs completely offline on budget phones or rural nodes, trims heavy animations on low battery, and isolates each storefront in its own sealed 64 KB memory compartment.",
+  "plain_english_how_to_use": "1. Automatic Always-On Runtime: ETHOS-IVM runs silently beneath every single module in ETHOS—validating every payment, escrow lock, and storefront automatically at £0.00 cost. 2. Open the Live IVM Sandbox: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to test scripts or run a Dry-Run Preview directly. 3. Run a Bounded 64 KB Safety Audit: Paste any EBNF grammar or trigger command into the sandbox and click 'Execute Bounded 64 KB IVM Check' to inspect all 6 Silicon Linter gates, exact byte count, and SHA-256 execution digest.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-GENESIS (EBNF-GENESIS-004) — Supplies the founding constitutional invariants (0.00% fees, £0.01 parity, Section 4.7 attribution) enforced on every execution.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Enforces human-first consent gates, accessibility priorities, and dark-pattern blocking inside the virtual machine."
+    ],
+    "links_to": [
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) & ETHOS-ERASER (EBNF-ERASER-2930) — Sanitizes incoming scripts before execution and zeroes out isolated 64 KB compartments afterward.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-NOTARY (EBNF-NOTARY-053) — Validates permanent Arweave bundles and seals execution digests.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-ESCROW (EBNF-ESCROW-031) — Executes all-or-nothing atomic payments and escrow state transitions."
+    ],
+    "linked_by": [
+      "Every single module (#001 through #2932) in the entire ETHOS repository executes inside ETHOS-IVM and is verified by its bounded 64 KB safety engine."
+    ]
+  },
+  "summary": "Zero-gas bounded 64 KB (65,536-byte) deterministic virtual machine for browser RAM and AO / HyperBEAM nodes at £0.00 execution fee. Enforces non-recursive linear AST execution, 6-gate Silicon Linter diagnostics, plain-English Dry-Run previews, bit-for-bit fixed-point parity math, atomic multi-module transaction bundling, offline air-gapped execution, low-battery eco-mode, and isolated 64 KB memory sandboxes.",
   "native_language_triggers": {
-    "en": "ETHOS, run virtual machine status check and verify 64 KB deterministic container integrity.",
-    "th": "ETHOS ตรวจสอบสถานะเครื่องเสมือนและยืนยันความถูกต้องของคอนเทนเนอร์ 64 KB",
-    "es": "ETHOS, ejecuta la verificación del motor virtual y confirma la integridad del contenedor de 64 KB.",
-    "pt": "ETHOS, execute a verificação da máquina virtual e confirme a integridade do contêiner de 64 KB.",
-    "fr": "ETHOS, exécute la vérification de la machine virtuelle et confirme l'intégrité du conteneur de 64 Ko.",
-    "de": "ETHOS, führe die Statusprüfung der virtuellen Maschine durch und bestätige die 64-KB-Containerintegrität."
+    "en": "ETHOS, open the bounded 64 KB zero-gas virtual machine, 6-gate Silicon Linter, and deterministic Dry-Run simulator.",
+    "cy": "ETHOS, agorwch y peiriant rhithwir di-nwy 64 KB, lintiwr Silicon 6-gât ac efelychydd Prawf-Sych penderfynol.",
+    "th": "ETHOS เปิดเครื่องเสมือนไร้ค่าแก๊สขนาดไม่เกิน 64 KB ตัวตรวจสอบความปลอดภัย 6 ด่าน และระบบจำลองผลลัพธ์ก่อนยืนยันจริง",
+    "fr": "ETHOS, ouvre la machine virtuelle sans gaz bornée à 64 Ko, le linter Silicon 6 portes et le simulateur de test déterministe.",
+    "de": "ETHOS, öffne die gebührenfreie 64-KB-Virtual-Machine, den 6-Gate-Silicon-Linter und den deterministischen Dry-Run-Simulator.",
+    "es": "ETHOS, abre la máquina virtual sin gas acotada a 64 KB, el linter Silicon de 6 puertas y el simulador determinista de prueba."
   },
-  "frontend_ebnf": "(* User Voice & Text Input Frame for ETHOS-IVM — HIL <= 64 KB *) ETHOS_IVM_User_Frontend = [ \"HIL_INPUT:Spoken_Audio_OR_Plain_Text|DIALECT:Auto_Detect_Global_Core\" ] < \"->\" > [ \"DISPLAY:Visual_Flowchart_Mirror|AUDIO:ETHOS-VOICE_Confirm\" ] , [ \"USER_CMD:ETHOS_status_check|ETHOS_locate_my_key|ETHOS_verify_anti_extinction_mesh\" ] < \"=>\" > [ \"ACTION:Parse_Deterministic_Token_Vector|FEE:Zero_Gas_Surge|COERCION_BLOCKED:TRUE\" ] ;",
-  "backend_ebnf": "(* Root Grammar, Bounded 64 KB Runtime & Multi-Substrate Anti-Extinction Kernel *) ETHOS_IVM_Core_Backend = GenesisAttributionHeader , SyntaxPrimitiveValidator , BoundedStackMetering , FIFOEdgeIngestionQueue , AntiExtinctionHolographicCommit , AOActorOpcodeCompilerBinding ; GenesisAttributionHeader = [ \"MODULE:ETHOS-IVM|ANCHOR:0xIVM-CORE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"LICENSE:GNU_GPLv3_Commercial_Shell_Exception|VERSION:v1.1.0|TOKEN_VOTING:BANNED\" ] ; SyntaxPrimitiveValidator = [ \"RULE:EcosystemToken=ShellContainer,VectorPort,[CircuitModifier]\" ] < \"->\" > [ \"PRIMITIVES:[Shell]|<->Direct>|<<-Mirror>|<=>Catalyst>|!|^|v\" ] , [ \"CHECK:Non_Recursive_AST|REJECT:Infinite_Loops_Code_Injection_&_Buffer_Overflow\" ] < \"=>\" > [ \"ON_SYNTAX_DRIFT_OR_COERCIVE_TOKEN:Halt_Compilation_And_Zero_RAM\" ] ! ; BoundedStackMetering = [ \"MAX_STACK:65536_BYTES|STEP_LIMIT:Deterministic|UPTIME_FLOOR:99.98%\" ] < \"->\" > [ \"NODE_PAYOUT:0.002_$ETHOS_per_1000_Ops+Arweave_Endowment_Yield\" ] ^ ; FIFOEdgeIngestionQueue = [ \"SURGE_FORMULA:S=max(0,Vf-Ti)|GATEWAY_INVARIANT:GBP_0.01=1_$ETHOS\" ] < \"->\" > [ \"QUEUE:Orderly_FIFO_Edge_Buffer|BALANCE:Parallel_AO_Threads\" ] v ; AntiExtinctionHolographicCommit = [ \"SUBSTRATES:Arweave_v2.9+_ANS104|HyperBEAM|AR.IO|IPFS_Filecoin|Local_Mesh_Cache\" ] < \"=>\" > [ \"STATE:Content_Addressed_SHA256_Holographic_Reproducibility_Immune_To_Single_Chain_Capture\" ] ; AOActorOpcodeCompilerBinding = [ \"PRIMITIVE_SHELL:[Container_ID|State_Map]\" ] < \"->\" > [ \"AO_WASM_MEMORY:Bounded_64KB_Linear_State_Frame\" ] , [ \"PRIMITIVE_PORT:<->|_<<-|_<=>_\" ] < \"->\" > [ \"AO_MESSAGE_OPCODE:->=ao.send(Transfer)|<-=ao.dryrun(ReadOnly)|=>=ao.spawn(Catalyst)\" ] , [ \"PRIMITIVE_MODIFIER:!|^|v\" ] < \"->\" > [ \"RUNTIME_INTERRUPT:!=Halt_And_Zero_RAM|^=Scale_CU_Workers|v=Throttle_Epoch_Rate\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_injection": "Strict non-recursive context-free AST parsing inside a hard-capped 65,536-byte linear stack prevents buffer overflows, recursive loops, and executable payload injection.",
-    "anti_coercion": "Every AST parse cycle passes through 0xHUMAN-PRIME logit bitmask verification before any state transition or AO message opcode executes.",
-    "anti_manipulation": "FIFO edge queuing (S = max(0, Vf - Ti)) and fixed £0.01 = 1 $ETHOS parity eliminate gas wars, MEV front-running, and corporate fee extraction.",
-    "anti_extinction": "Content-addressed SHA-256 containers execute client-side on user devices and mirror holographically across Arweave, HyperBEAM, AR.IO, IPFS/Filecoin, and offline solar mesh hubs with zero corporate kill-switch."
-  },
+  "frontend_ebnf": "(* Bounded 64 KB Zero-Gas Virtual Machine, 6-Gate Linter, Dry-Run Preview & Offline Runtime — HIL <= 64 KB *) ETHOS_Ivm_User_Frontend = [ \"IVM_EXECUTE:Bounded_64KB_Check|Six_Gate_Silicon_Linter|Deterministic_Dry_Run_Preview|Atomic_Multi_Module_Bundle|Offline_AirGap_Queue|Eco_Battery_Profile|GAS_FEE:0.00%\" ] < \"<-\" > [ \"RUNTIME_GUARANTEE:Max_65536_Bytes+Zero_Recursion+Bit_Exact_£0.01_Parity+Isolated_Tab_Sandbox\" ] , [ \"LINKS_&_A11Y:ETHOS-GENESIS(Invariants)|ETHOS-CLEANSE(Sanitize)|ETHOS-NOTARY(Digest)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Non-Recursive 64 KB AST Evaluator, 6-Gate Linter & Atomic Multi-Module Settler *) ETHOS_Ivm_Core_Backend = GenesisAttributionHeader_IV , SixGateSiliconLinterAndDryRunner , AtomicMultiModuleAndOfflineSettler ; GenesisAttributionHeader_IV = [ \"MODULE:ETHOS-IVM|ANCHOR:0xIVM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"MAX_BYTES:65536|RECURSION:FORBIDDEN|GAS_FEE:0.00%|PARITY:£0.01_EXACT\" ] ; SixGateSiliconLinterAndDryRunner = [ \"FRONT_AST+BACK_AST+Sim_Inputs\" ] < \"->\" > [ \"VERIFY_6_GATES_&_SIMULATE:Check_Bounds_Loops_Fees_Parity_Attribution_Consent_&_Preview_Balances\" ] ! ; AtomicMultiModuleAndOfflineSettler = [ \"ATOMIC_TX_BUNDLE+Offline_Flag\" ] < \"=>\" > [ \"COMMIT_ALL_OR_NONE:Execute_Bit_Exact_State_Queue_Offline_Proofs_&_Emit_SHA256|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, run virtual machine status check and verify 64 KB deterministic container integrity.",
+      "voice_command": "ETHOS, open the bounded 64 KB zero-gas virtual machine, 6-gate Silicon Linter, and deterministic Dry-Run simulator.",
       "steps": [
-        "ETHOS-IVM runs automatically beneath every module on your device or local node—no manual installation or configuration is required.",
-        "Speak or run the status check command to verify that your active container is bounded within 65,536 bytes and free of recursive loops or external tracking scripts."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, compile my spoken workflow into a bounded 64 KB non-recursive EBNF container.",
-      "steps": [
-        "Any spoken or typed instruction is parsed phonetically by ETHOS-IVM into deterministic [...] Shell Containers, <...> Vector Ports, and ! ^ v Circuit Modifiers.",
-        "If a script exceeds 65,536 bytes or contains recursive/coercive tokens, ETHOS-IVM halts compilation immediately (!) before any state is written."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, mirror my verified 64 KB EBNF container across Arweave, AR.IO, and local mesh cache.",
-      "steps": [
-        "Because every ETHOS-IVM container is content-addressed by its SHA-256 hash, identical copies can be pinned simultaneously across Arweave, IPFS, and local village ETHOS-RELAY nodes.",
-        "Even if an external cloud provider or gateway is blocked, any device with the local snapshot continues executing identically."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, inspect pre-mainnet kernel invariants for EBNF-IVM-2026.",
-      "steps": [
-        "During pre-mainnet staging, Tier 0 kernel invariants are audited against the 6-Gate Silicon Linter and Section 4.7 Genesis Attribution.",
-        "Once Phase II mainnet cutover completes, EBNF-IVM-2026 seals permanently on Arweave as the immutable root execution standard."
+        "Paste any EBNF grammar or trigger command and click 'Execute Bounded 64 KB IVM Check' to audit all 6 Silicon Linter safety gates with £0.00 gas fee.",
+        "Use the deterministic Dry-Run preview to inspect exact before-and-after wallet balances in plain English or run offline in air-gapped browser RAM."
       ]
     }
   }

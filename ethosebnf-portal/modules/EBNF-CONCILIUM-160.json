@@ -3,59 +3,90 @@
   "module_num": 160,
   "anchor": "0xCONCILIUM",
   "name": "ETHOS-CONCILIUM",
-  "category_id": "CAT-A",
-  "dependency_tier": "Tier 6 • Root Autonomous State Evaluator (Integrates All Tiers 0–6)",
+  "category_id": "CAT-G",
+  "dependency_tier": "Tier 8 - One-Person-One-Vote Community Governance, Constitutional Guardrails & Amendment Chamber",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_root_evaluator",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-human sovereign adjudication matrix and mathematical equilibrium engine. Activated at Phase II Genesis Compilation when Founder veto keys self-terminate, it enforces S = max(0, Vf - Ti), executes 50/50 Macro-Reserve splits, clears FIFO retroactive claims chronologically, and blocks any corporate, political, or token-weighted governance capture forever.",
+  "plain_english_purpose": "ETHOS-CONCILIUM is the community governance council and public amendment chamber where everyday users, workers, and builders can propose, review, and vote on improvements to ETHOS without wealthy whale investors buying control. Unlike corporate boards or coin-weighted voting systems where the richest wallet wins every vote, ETHOS-CONCILIUM gives every verified person an equal voice (1 Verified Person = 1 Vote) while permanently locking the core rules that protect zero fees, £0.01 fixed parity, and creator attribution.",
+  "plain_english_how_it_works": "1. One Verified Person, One Equal Vote: Connects to ETHOS-IDENTITY so every real person gets one equal vote—preventing wealthy speculators or fake bot accounts from hijacking community decisions. 2. Constitutional Guardrails (Protected Core Rules): Automatically blocks any proposal that tries to introduce platform commissions, break the £0.01 = 1 $ETHOS fixed value, or erase original creator attribution (Section 4.7). 3. Quadratic Priority Signal & Revocable Domain Delegation: Lets members allocate priority points across public-goods grants or optionally delegate technical votes to a trusted specialist with a one-tap instant override anytime. 4. 72-Hour Cooling-Off & Plain-English Impact Preview: Requires every approved rule or grant change to display a clear plain-English summary for 72 hours before taking effect.",
+  "plain_english_how_to_use": "1. Open the live Concilium governance screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Read each open community proposal's plain-English impact summary and confirm that it passes all constitutional safety checks. 3. Cast your equal vote (For, Against, or Abstain), allocate priority points on public-goods grants, or set an instantly revocable technical delegate. 4. Click '+ Submit Community Proposal' to put forward your own improvement or accessibility grant at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces the 64 KB code limit and constitutional safety checks on every proposal.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Guarantees 1 Verified Person = 1 Vote without revealing private personal details.",
+      "ETHOS-GENESIS (EBNF-GENESIS-004) — Protects the unchangeable core rules (zero fees, £0.01 parity, and Section 4.7 creator royalties)."
+    ],
+    "links_to": [
+      "ETHOS-VOTE (EBNF-VOTE-095) — Executes secret-ballot tallying and verifiable quorum counts.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Seals ratified proposals and governance decisions with permanent timestamps.",
+      "ETHOS-BOUNTY (EBNF-BOUNTY-133) — Releases community-approved development grants once a proposal passes."
+    ],
+    "linked_by": [
+      "ETHOS-COURT (EBNF-COURT-033), ETHOS-DISPUTE (EBNF-DISPUTE-032), and the portal's Amend & Upload Improved Version workflow link into ETHOS-CONCILIUM whenever a community-wide rule update or public-goods grant requires ratification."
+    ]
+  },
+  "summary": "One-person-one-vote community governance council and public amendment chamber with constitutional invariant guardrails, quadratic priority signaling for public-goods grants, instantly revocable domain delegation, and a mandatory 72-hour plain-English impact preview at 0.00% fee.",
   "native_language_triggers": {
-    "en": "ETHOS, audit Concilium mathematical equilibrium S = max(0, Vf - Ti) and confirm zero human or corporate governance capture.",
-    "th": "ETHOS ตรวจสอบสมดุลทางคณิตศาสตร์ของ Concilium และยืนยันว่าไม่มีการแทรกแซงจากมนุษย์หรือองค์กร",
-    "es": "ETHOS, audita el equilibrio matemático de Concilium y confirma cero captura corporativa o política.",
-    "pt": "ETHOS, audite o equilíbrio matemático do Concilium e confirme zero captura corporativa ou política.",
-    "fr": "ETHOS, audite l'équilibre mathématique du Concilium et confirme zéro capture corporative ou politique.",
-    "de": "ETHOS, prüfe das mathematische Gleichgewicht von Concilium und bestätige null Übernahme durch Konzerne oder Politik."
+    "en": "ETHOS, open the one-person-one-vote community governance council and public amendment chamber.",
+    "cy": "ETHOS, agorwch gyngor llywodraethu cymunedol un-person-un-bleidlais a'r siambr welliannau gyhoeddus.",
+    "th": "ETHOS เปิดสภาธรรมาภิบาลชุมชนหนึ่งคนหนึ่งเสียงและห้องพิจารณาข้อเสนอปรับปรุงระบบ",
+    "fr": "ETHOS, ouvre le conseil de gouvernance communautaire une-personne-une-voix et la chambre d'amendements.",
+    "de": "ETHOS, öffne den Gemeinschafts-Governance-Rat nach dem Prinzip Eine-Person-eine-Stimme und die Änderungskammer.",
+    "es": "ETHOS, abre el consejo de gobernanza comunitaria de una-persona-un-voto y la cámara pública de enmiendas."
   },
-  "frontend_ebnf": "(* Live Mathematical Governance Auditor — Zero Human Veto, Zero Political Capture — HIL <= 64 KB *) ETHOS_Concilium_User_Frontend = [ \"SYSTEM_AUDIT:Inspect_Live_Velocity(Vf)_Vs_Threshold(Ti)_&_State_S\" ] < \"<-\" > [ \"GOVERNANCE_PROOF:Founder_Veto=DELETED|Corporate_Boards=BANNED|Token_Voting=BANNED|Math=ACTIVE\" ] , [ \"EQUILIBRIUM_HEALTH:Node_Uptime>=99.98%|50_50_Macro_Reserves_Auto_Clearing|Autonomous_Continuity:TRUE\" ] < \"->\" > [ \"IMMORTALITY_SEAL:Locked_On_Arweave_v2.9+_&_Multi_Substrate_Mirrors_In_Perpetuity\" ] ;",
-  "backend_ebnf": "(* Zero-Human Sovereign Adjudicator, Congestion Balancer, Anti-Capture Firewall & 50/50 Partition Engine *) ETHOS_Concilium_Core_Backend = GenesisAttributionHeader_CC , DynamicCongestionEquilibriumLoop , ZeroHumanAdjudicationFirewall , AutonomousMacroReserveAndFIFOClearer , MultiSubstrateAutonomousContinuity ; GenesisAttributionHeader_CC = [ \"MODULE:ETHOS-CONCILIUM|ANCHOR:0xCONCILIUM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"GOVERNANCE:100%_Deterministic_Math|HUMAN_OVERRIDE_KEYS:Zero_Post_Genesis|TOKEN_VOTING:BANNED\" ] ; DynamicCongestionEquilibriumLoop = [ \"TELEMETRY:Live_Network_Velocity(Vf)_&_Localized_Ingestion_Threshold(Ti)\" ] < \"->\" > [ \"COMPUTE_S:ETHOS-MATH_S=max(0,Vf-Ti)\" ] , [ \"IF_S>0:Scale_AO_Parallel_Threads_&_Hold_GBP_0.01=1_$ETHOS_Parity\" ] ^ ; ZeroHumanAdjudicationFirewall = [ \"INCOMING_RULE_CHANGE_CORPORATE_TAKEOVER_OR_SEIZURE_ATTEMPT\" ] < \"=>\" > [ \"IF_SOURCE==Human_Committee_Corporation_State_Agency_Or_Token_Vote:Reject_And_Halt\" ] ! ; AutonomousMacroReserveAndFIFOClearer = [ \"VAULT_INFLOWS:ETHOS-VAULT_Overflow+Orphan_Yields+0xCLEANSE_Seizures\" ] < \"=>\" > [ \"EXECUTE_50_50:Stream_To_ETHOS-DISENFRANCHISE_&_ETHOS-HUMAGAIA\" ] , [ \"CLEAR_FIFO:Settle_Queued_Retroactive_Claims_In_Strict_Chronological_Order\" ] ; MultiSubstrateAutonomousContinuity = [ \"EXECUTION_TOPOLOGY:Arweave_Genesis+HyperBEAM+AR.IO+IPFS+Offline_Solar_Mesh\" ] < \"->\" > [ \"INVARIANT:Zero_Central_Server_Or_Founder_Presence_Required_For_Perpetual_Operation\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_coercion": "ZeroHumanAdjudicationFirewall fires an immediate (!) circuit breaker against any human committee, state agency, or corporate board attempting to alter core laws or freeze user vaults.",
-    "anti_manipulation": "DynamicCongestionEquilibriumLoop enforces S = max(0, Vf - Ti) across parallel AO threads, holding £0.01 = 1 $ETHOS parity invariant during high-volume surges while banning plutocratic token-weighted voting.",
-    "anti_injection": "AutonomousMacroReserveAndFIFOClearer executes 50/50 reserve routing and chronological FIFO claim settlement via pure deterministic math with zero discretionary administrator hooks.",
-    "anti_extinction": "MultiSubstrateAutonomousContinuity guarantees that once Phase II genesis seals on Arweave and mirrors across decentralized gateways and local solar meshes, ETHOS operates autonomously forever without any single point of failure."
-  },
+  "frontend_ebnf": "(* One-Person-One-Vote Governance, Quadratic Grant Priority & Revocable Delegation — HIL <= 64 KB *) ETHOS_Concilium_User_Frontend = [ \"GOVERNANCE_ACTION:Submit_Proposal|Cast_1P1V_Ballot|Quadratic_Grant_Signal|Revocable_Delegate|FEE:0.00%\" ] < \"<-\" > [ \"CONSTITUTIONAL_SHIELD:Protect_Zero_Fees+£0.01_Parity+Section_4_7_Royalties+72h_Impact_Preview\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Tally)|ETHOS-BOUNTY(Grants)|ETHOS-NOTARY(Seal)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Constitutional Invariant Guard, 1P1V Ballot Router & 72-Hour Ratification Enforcer *) ETHOS_Concilium_Core_Backend = GenesisAttributionHeader_CN , ConstitutionalInvariantGuard , RatificationAndGrantRouter ; GenesisAttributionHeader_CN = [ \"MODULE:ETHOS-CONCILIUM|ANCHOR:0xCONCILIUM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-GENESIS+ETHOS-VOTE+ETHOS-BOUNTY+ETHOS-NOTARY|FEE:0.00%\" ] ; ConstitutionalInvariantGuard = [ \"PROPOSAL_AST+Voter_Identity_Proof\" ] < \"->\" > [ \"BLOCK_VIOLATIONS:Reject_If_Fee_Added_Or_Parity_Broken_Or_Attribution_Altered\" ] ! ; RatificationAndGrantRouter = [ \"QUORUM_PASSED+72h_Cooling_Off_Elapsed\" ] < \"=>\" > [ \"SEAL_&_DISBURSE:Notarize_Amendment_&_Release_0xBOUNTY_Grant|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, audit Concilium mathematical equilibrium S = max(0, Vf - Ti) and confirm zero human or corporate governance capture.",
+      "voice_command": "ETHOS, open the one-person-one-vote community governance council and public amendment chamber.",
       "steps": [
-        "Open ETHOS-CONCILIUM at any time to verify live network velocity (Vf), threshold equilibrium (S), and 99.98%+ node health.",
-        "Confirm that Founder veto keys are deleted and 100% of governance runs on deterministic math."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, verify my new community module complies with Concilium equilibrium bounds.",
-      "steps": [
-        "All 161 modules plug into ETHOS-CONCILIUM automatically through bounded 64 KB containers.",
-        "No community or commercial module can ever override Concilium's core invariants."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, mirror the Concilium equilibrium state snapshot to our local community node.",
-      "steps": [
-        "Every local ETHOS-RELAY hub and AR.IO gateway mirrors Concilium's content-addressed state hashes.",
-        "Even if external internet routes are severed, local communities verify balances and parity deterministically."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify Phase II genesis seal readiness for EBNF-CONCILIUM-160.",
-      "steps": [
-        "EBNF-CONCILIUM-160 is the final Track B kernel module staged prior to mainnet cutover.",
-        "Once Phase II compilation completes, EBNF-CONCILIUM-160 seals permanently on Arweave as the autonomous sovereign adjudicator."
+        "Review open proposals, verify that constitutional guardrails are intact, and cast your 1-person-1-vote ballot or set an instantly revocable technical delegate.",
+        "Every ratified rule change includes a mandatory 72-hour plain-English impact summary before activation."
       ]
     }
+  },
+  "ui_schema": {
+    "app_type": "governance_concilium",
+    "proposals": [
+      {
+        "id": "PRP-UK-001",
+        "kind": "ACCESSIBILITY_GRANT",
+        "badge_label": "♿ Public-Goods Grant • Quadratic Priority Signal • 72h Cooling-Off",
+        "title": { "en": "Fund Offline British Sign Language (BSL) & Easy-Read Audio Packs Across All UK Community Hubs", "cy": "Ariannu Pecynnau Iaith Arwyddion Prydain (BSL) a Sain Hawdd ei Ddarllen All-lein" },
+        "proposer": "Cardiff & Bristol Accessibility Working Group (0xIDENTITY Verified)",
+        "impact_summary": "Plain-English Impact: Allocates 40,000 $ETHOS (£400.00) via ETHOS-BOUNTY to add offline BSL glosses and natural-voice Easy-Read audio across all public hub kiosks. Zero change to fees (0.00%) or £0.01 parity.",
+        "votes_for": 418,
+        "votes_against": 9,
+        "step_free": true,
+        "easy_read": "Proposal 1: Spend £400 from the community grant pool to add offline sign-language and Easy-Read voice guides to local hubs."
+      },
+      {
+        "id": "PRP-UK-002",
+        "kind": "PROTOCOL_AMENDMENT",
+        "badge_label": "🛡 Constitutional Guardrail Passed • 1 Person = 1 Vote",
+        "title": { "en": "Require Automatic EXIF/GPS Metadata Scrubbing by Default on All Public Marketplace Photo Uploads", "cy": "Gofyn am Sgrwbio Metadata EXIF/GPS yn Awtomatig ar Bob Llwytho Lluniau Marchnad Gyhoeddus" },
+        "proposer": "Manchester Digital Privacy & Safety Commons",
+        "impact_summary": "Plain-English Impact: Enables ETHOS-CLEANSE photo GPS removal automatically whenever neighbors upload item photos to ETHOS-BAZAAR or ETHOS-CLASSIFIED so home addresses are never leaked.",
+        "votes_for": 512,
+        "votes_against": 4,
+        "step_free": true,
+        "easy_read": "Proposal 2: Automatically remove private home GPS location tags from photos before they are posted on local marketplaces."
+      },
+      {
+        "id": "PRP-UK-003",
+        "kind": "COOP_INFRASTRUCTURE",
+        "badge_label": "🌱 Regional Hardware Commons • Revocable Delegate Eligible",
+        "title": { "en": "Publish Open-Hardware USB Air-Gap Installer Blueprints for Rural Village & Island Offline Nodes", "cy": "Cyhoeddi Glasbrintiau Gosodwr USB All-lein Agored ar gyfer Pentrefi Gwledig ac Ynysoedd" },
+        "proposer": "Highlands & Islands Community Mesh Co-op",
+        "impact_summary": "Plain-English Impact: Standardizes the ETHOS-BUNDLE offline USB export format so rural villages without reliable broadband can run local shops, ledgers, and medical directories locally.",
+        "votes_for": 389,
+        "votes_against": 11,
+        "step_free": true,
+        "easy_read": "Proposal 3: Create an easy USB stick installer so rural villages with poor internet can run ETHOS shops and tools offline."
+      }
+    ]
   }
 }

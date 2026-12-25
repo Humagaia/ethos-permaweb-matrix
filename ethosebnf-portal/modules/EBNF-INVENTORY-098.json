@@ -4,15 +4,15 @@
   "anchor": "0xINVENTORY",
   "name": "ETHOS-INVENTORY",
   "category_id": "CAT-D",
-  "dependency_tier": "Tier 6 - Zero-Cost Real-Time Stock Ledger, Perishable Zero-Waste Timer, Tool Library & Recall Tracker",
+  "dependency_tier": "Tier 6 - Zero-Cost Real-Time Stock Ledger, Shelf-Loss Reconciliation, Perishable Timer & Tool Library",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.3.0",
+  "latest_version": "1.4.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-INVENTORY is a zero-cost, real-time stock counter, barcode shelf tracker, and cooperative warehouse ledger for local shops, market stalls, tool libraries, and community pantries. Unlike commercial inventory software that charges £50 to £200 per month per till and locks shopkeepers into proprietary hardware, ETHOS-INVENTORY runs directly in any web browser or offline device at £0.00 cost—automatically subtracting items as they sell so shoppers never waste a trip for something that is already out of stock.",
-  "plain_english_how_it_works": "1. Live Stock Deduction & Verified In-Stock Badge: Connects directly to ETHOS-STORE, ETHOS-MARKET, and ETHOS-COMPARE so every sale reduces shelf counts immediately and shows disabled and local shoppers an honest Verified In-Stock badge before they travel. 2. Perishable Expiry & Zero-Waste Markdown Timer: Alerts shopkeepers 24 hours before food expiry to trigger a one-tap discount or donate surplus to a local community fridge (ETHOS-DINE) instead of throwing food away. 3. Tool Library Check-Out Tracker & Batch Recall Safety: Tracks borrowed community tools with optional refundable ETHOS-ESCROW deposits and logs batch/serial numbers so safety recalls notify only affected buyers privately. 4. Low-Stock Group Re-Order (ETHOS-COOP), Multi-Stall Offline Sync & CSV Export: Launches wholesale ETHOS-COOP restock pools when stock runs low, syncs market stalls offline, and exports valuations straight to ETHOS-LEDGER.",
-  "plain_english_how_to_use": "1. Open the live Inventory screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all wholesale costs, retail prices, and zero-waste markdowns convert automatically at £0.01 = 1 $ETHOS. 3. Scan item barcodes via ETHOS-SCAN, click '+1 Restock' / '-1 Sold', check out a community library tool, or trigger a one-tap ETHOS-COOP wholesale restock when stock runs low. 4. Click '+ Add New Stock Item' or import/export CSV spreadsheets straight into ETHOS-LEDGER at £0.00 cost.",
+  "plain_english_purpose": "ETHOS-INVENTORY is a zero-cost, real-time stock counter, barcode shelf tracker, and cooperative warehouse ledger for local shops, market stalls, tool libraries, and community pantries. It runs directly in any web browser or offline device at £0.00 cost—automatically subtracting items as they sell, letting shopkeepers reconcile physical shelf counts against system stock by logging missing or broken items as Not Paid For / Theft or Damaged / Spillage into ETHOS-LEDGER, and ensuring shoppers never waste a trip for out-of-stock goods.",
+  "plain_english_how_it_works": "1. Live Stock Deduction & Verified In-Stock Badge: Connects directly to ETHOS-STORE, ETHOS-MARKET, and ETHOS-COMPARE so every sale reduces shelf counts immediately and shows disabled and local shoppers an honest Verified In-Stock badge before they travel. 2. Physical Shelf Audit & Stock-Loss Reconciliation (Not Paid For / Theft vs. Damaged / Spillage): Whenever a physical shelf count is lower than the system count, lets the shopkeeper adjust the true shelf number and allocate the exact missing units as Not Paid For / Theft or Damaged / Spillage—automatically calculating the wholesale loss value and logging it in ETHOS-LEDGER. 3. Perishable Expiry & Zero-Waste Markdown Timer: Alerts shopkeepers 24 hours before food expiry to trigger a one-tap discount or donate surplus to a local community fridge (ETHOS-DINE). 4. Tool Library Check-Out Tracker, Batch Recall Safety, Low-Stock ETHOS-COOP Re-Orders & CSV Sync: Tracks borrowed tools, logs batch serial numbers for private recalls, launches wholesale ETHOS-COOP restocks, and syncs market stalls offline.",
+  "plain_english_how_to_use": "1. Open the live Inventory screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all wholesale costs, retail prices, and stock-loss calculations convert automatically at £0.01 = 1 $ETHOS. 3. Scan item barcodes via ETHOS-SCAN, click '+1 Restock' / '-1 Sold', or click 'Reconcile Shelf Count / Log Stock Loss' to enter the actual physical shelf count and allocate any discrepancy as Not Paid For / Theft or Damaged / Spillage in ETHOS-LEDGER. 4. Trigger 50% zero-waste markdowns on near-expiry food, track tool library loans, or launch an ETHOS-COOP wholesale restock at £0.00 cost.",
   "plain_english_links": {
     "depends_on": [
       "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic stock math and bounded 64 KB execution without cloud lock-in.",
@@ -20,32 +20,32 @@
       "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies shopkeepers, volunteers, and tool-library borrowers."
     ],
     "links_to": [
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-NOTARY (EBNF-NOTARY-053) — Logs timestamped stock-loss allocations (Not Paid For / Theft and Damaged / Spillage) alongside stock valuations.",
       "ETHOS-STORE (EBNF-STORE-2929) & ETHOS-MARKET (EBNF-MARKET-109) — Updates live shelf availability and auto-marks sold-out items.",
       "ETHOS-COOP (EBNF-COOP-102) — Launches wholesale group restock pools when inventory runs low.",
-      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-ECOM (EBNF-ECOM-2927) — Syncs stock valuations and bulk CSV catalogs.",
       "ETHOS-COMPARE (EBNF-COMPARE-099) & ETHOS-SEARCH (EBNF-SEARCH-2932) — Displays live Verified In-Stock badges to local shoppers."
     ],
     "linked_by": [
       "ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-ECOM (EBNF-ECOM-2927), ETHOS-COMPARE (EBNF-COMPARE-099), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) all read from and update ETHOS-INVENTORY on every stock check or purchase."
     ]
   },
-  "summary": "Zero-cost real-time stock ledger and cooperative inventory manager across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports live storefront deduction, Verified In-Stock badges, perishable zero-waste markdown timers, tool-library check-out tracking, batch/serial recall alerts, low-stock ETHOS-COOP re-orders, offline market-stall sync, and CSV/ETHOS-LEDGER export.",
+  "summary": "Zero-cost real-time stock ledger and cooperative inventory manager across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports physical shelf-count reconciliation (logging discrepancies as Not Paid For / Theft or Damaged / Spillage into ETHOS-LEDGER), live storefront deduction, Verified In-Stock badges, zero-waste expiry markdowns, tool-library tracking, and low-stock ETHOS-COOP re-orders.",
   "native_language_triggers": {
-    "en": "ETHOS, open the zero-cost real-time inventory ledger, zero-waste expiry tracker, and tool library manager.",
-    "cy": "ETHOS, agorwch y cofrestr stoc amser real am ddim, traciwr dyddiad dod i ben dim gwastraff a rheolwr llyfrgell offer.",
-    "th": "ETHOS เปิดระบบจัดการสต็อกสินค้าฟรีแบบเรียลไทม์ แจ้งเตือนอาหารใกล้หมดอายุลดขยะ ทะเบียนยืมคืนเครื่องมือชุมชน และสั่งซื้อล็อตใหญ่เมื่อของใกล้หมด",
-    "fr": "ETHOS, ouvre le registre d'inventaire en temps réel gratuit, le suivi anti-gaspillage et le gestionnaire d'outilthèque.",
-    "de": "ETHOS, öffne das kostenlose Echtzeit-Bestandsbuch, den Anti-Verschwendungs-Timer und die Werkzeugbibliothek.",
-    "es": "ETHOS, abre el registro de inventario en tiempo real gratuito, el temporizador cero desperdicio y el gestor de biblioteca de herramientas."
+    "en": "ETHOS, open the zero-cost real-time inventory ledger with physical shelf audit, theft and spillage loss tracking, and zero-waste expiry alerts.",
+    "cy": "ETHOS, agorwch y cofrestr stoc amser real am ddim gydag archwiliad silff ffisegol, tracio colledion dwyn a gollwng a rhybuddion dim gwastraff.",
+    "th": "ETHOS เปิดระบบจัดการสต็อกสินค้าฟรีแบบเรียลไทม์ ตรวจนับสต็อกจริงบนชั้นวาง บันทึกยอดสูญหายจากของหายหรือชำรุด และแจ้งเตือนอาหารใกล้หมดอายุ",
+    "fr": "ETHOS, ouvre le registre d'inventaire en temps réel gratuit avec audit physique des rayons, suivi des pertes/casses et alertes anti-gaspillage.",
+    "de": "ETHOS, öffne das kostenlose Echtzeit-Bestandsbuch mit physischer Regalprüfung, Schwund-/Bruch-Erfassung und Anti-Verschwendungs-Timer.",
+    "es": "ETHOS, abre el registro de inventario en tiempo real gratuito con auditoría física de estanterías, control de mermas/robos y alertas cero desperdicio."
   },
-  "frontend_ebnf": "(* Zero-Cost Real-Time Inventory, Zero-Waste Expiry Timer, Tool Library & Recall Ledger — HIL <= 64 KB *) ETHOS_Inventory_User_Frontend = [ \"INVENTORY_ACTION:Scan_Barcode_0xSCAN|Adjust_Shelf_Stock|Zero_Waste_Expiry_Markdown|Tool_Library_Loan|Coop_Low_Stock_Reorder|CSV_Ledger_Sync|FEE:0.00%\" ] < \"<-\" > [ \"LIVE_TRUTH:Verified_In_Stock_Badge+Batch_Recall_Hash(0xNOTARY)+Offline_Stall_Sync+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-STORE(Shelf)|ETHOS-COOP(Restock)|ETHOS-ESCROW(Tool_Deposit)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Deterministic Stock Counter, Expiry Markdown Trigger, Tool Loan & Batch Recall Router *) ETHOS_Inventory_Core_Backend = GenesisAttributionHeader_IN , RealTimeStockAndBatchTracker , ZeroWasteAndCoopReorderRouter ; GenesisAttributionHeader_IN = [ \"MODULE:ETHOS-INVENTORY|ANCHOR:0xINVENTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-SCAN+ETHOS-STORE+ETHOS-COOP+ETHOS-ESCROW+ETHOS-LEDGER+ETHOS-NOTARY|FEE:0.00%\" ] ; RealTimeStockAndBatchTracker = [ \"SKU_ID+Delta_Qty+Batch_Serial+Expiry_Timestamp\" ] < \"->\" > [ \"UPDATE_SHELF_&_BADGE:Decrement_Atomically_Prevent_Oversell_&_Emit_Verified_Stock\" ] ! ; ZeroWasteAndCoopReorderRouter = [ \"LOW_STOCK_OR_NEAR_EXPIRY_EVENT\" ] < \"=>\" > [ \"TRIGGER_ACTION:Offer_50Pct_Zero_Waste_Markdown_Or_Launch_0xCOOP_Restock|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Cost Real-Time Inventory, Shelf-Loss Reconciliation (Theft/Spillage) & Tool Library — HIL <= 64 KB *) ETHOS_Inventory_User_Frontend = [ \"INVENTORY_ACTION:Scan_Barcode_0xSCAN|Adjust_Shelf_Stock|Reconcile_Physical_Shelf_Loss(Not_Paid_For_Theft|Damaged_Spillage)|Zero_Waste_Markdown|Tool_Library_Loan|Coop_Reorder|FEE:0.00%\" ] < \"<-\" > [ \"LIVE_TRUTH:Verified_In_Stock_Badge+0xLEDGER_Shrinkage_Entry+Batch_Recall_Hash+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-LEDGER(Loss_Book)|ETHOS-STORE(Shelf)|ETHOS-COOP(Restock)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Deterministic Stock Counter, Shelf-Discrepancy Loss Allocator & Expiry Router *) ETHOS_Inventory_Core_Backend = GenesisAttributionHeader_IN , RealTimeStockAndLossReconciler , ZeroWasteAndCoopReorderRouter ; GenesisAttributionHeader_IN = [ \"MODULE:ETHOS-INVENTORY|ANCHOR:0xINVENTORY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-SCAN+ETHOS-LEDGER+ETHOS-STORE+ETHOS-COOP+ETHOS-ESCROW+ETHOS-NOTARY|FEE:0.00%\" ] ; RealTimeStockAndLossReconciler = [ \"SKU_ID+System_Qty+Physical_Shelf_Qty+Loss_Reason(THEFT_UNPAID|DAMAGED_SPILLAGE)\" ] < \"->\" > [ \"RECONCILE_&_BOOK_LOSS:Set_Live_Qty_To_Physical_Count_&_Write_Wholesale_Loss_To_0xLEDGER\" ] ! ; ZeroWasteAndCoopReorderRouter = [ \"LOW_STOCK_OR_NEAR_EXPIRY_EVENT\" ] < \"=>\" > [ \"TRIGGER_ACTION:Offer_50Pct_Zero_Waste_Markdown_Or_Launch_0xCOOP_Restock|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-cost real-time inventory ledger, zero-waste expiry tracker, and tool library manager.",
+      "voice_command": "ETHOS, open the zero-cost real-time inventory ledger with physical shelf audit, theft and spillage loss tracking, and zero-waste expiry alerts.",
       "steps": [
-        "Scan barcodes or adjust shelf counts in real time so ETHOS-STORE and ETHOS-COMPARE always display accurate Verified In-Stock status.",
-        "Trigger 50% zero-waste markdowns on near-expiry food, track tool library loans, or launch a wholesale ETHOS-COOP restock pool at £0.00 cost."
+        "Adjust shelf stock live or enter your actual physical shelf count to automatically allocate any missing units as Not Paid For / Theft or Damaged / Spillage in ETHOS-LEDGER.",
+        "Trigger 50% zero-waste markdowns on near-expiry food, track tool library loans, or launch an ETHOS-COOP wholesale restock at £0.00 cost."
       ]
     }
   },
@@ -55,24 +55,24 @@
       {
         "id": "INV-UK-001",
         "kind": "RETAIL_STAPLE",
-        "badge_label": "🟢 Verified In Stock (14 Units) • Low-Stock ETHOS-COOP Re-Order Ready",
+        "badge_label": "🟢 Verified In Stock (14 Units) • Shelf-Loss Audit & ETHOS-COOP Re-Order Ready",
         "title": { "en": "LiFePO4 5.12kWh Home Solar Battery Bank (Batch #LFP-2026-UK09 • 10-Yr Warranty)", "cy": "Banc Batri Solar Cartref LiFePO4 5.12kWh (Swp #LFP-2026-UK09 • Gwarant 10 Mlynedd)" },
         "location": "Bristol BS3 Step-Free Depot & Main Storefront • Barcode: 5060991204118",
-        "status_notes": "Shelf Qty: 14 • Reorder Point: 5 • Batch Serial Logged in 0xNOTARY • Synced Live With ETHOS-STORE & ETHOS-COMPARE",
+        "status_notes": "System Qty: 14 • Reorder Point: 5 • Reconcile Physical Count to Log Theft/Damage in 0xLEDGER • Synced Live With ETHOS-STORE",
         "unit_gbp": 680.0,
         "step_free": true,
-        "easy_read": "5.12kWh Solar Battery: 14 units physically in stock at Bristol step-free depot. £680.00 GBP (68,000 $ETHOS)."
+        "easy_read": "5.12kWh Solar Battery: 14 units in stock at Bristol step-free depot. £680.00 GBP (68,000 $ETHOS). Adjust if physical shelf count differs."
       },
       {
         "id": "INV-UK-002",
         "kind": "PERISHABLE_ZERO_WASTE",
-        "badge_label": "🥖 Zero-Waste Bakery Timer (18h Left) • 50% Evening Markdown Ready",
+        "badge_label": "🥖 Zero-Waste Bakery Timer (18h Left) • Spillage / Spoilage Loss Logger",
         "title": { "en": "Organic Stoneground Country Sourdough Loaves (Baked 06:00 Today • 9 Loaves Remaining)", "cy": "Torthau Surdoes Gwenith Cyflawn Organig (Pobwyd 06:00 Heddiw • 9 Torth ar Ôl)" },
         "location": "Bristol Organic Bakery & Grocer (bristol-bakery.ethos) • Step-Free Counter",
-        "status_notes": "Shelf Qty: 9 • Auto-Alert at 17:00 for 50% Zero-Waste Discount or Community Fridge Donation (ETHOS-DINE)",
+        "status_notes": "System Qty: 9 • Log Damaged/Spoiled Loaves to 0xLEDGER or Trigger 50% Zero-Waste Markdown / Community Fridge Donation",
         "unit_gbp": 3.8,
         "step_free": true,
-        "easy_read": "Fresh Organic Sourdough Bread: 9 loaves left today. £3.80 GBP (380 $ETHOS), or half-price after 5 PM to prevent food waste."
+        "easy_read": "Fresh Organic Sourdough Bread: 9 loaves left today. £3.80 GBP (380 $ETHOS). Log damaged loaves or mark down half-price to prevent waste."
       },
       {
         "id": "INV-UK-003",
@@ -84,7 +84,7 @@
         "unit_gbp": 0.0,
         "step_free": true,
         "easy_read": "Community Library Cordless Drill: 3 drills ready to borrow free (£0.00) from Southville ground-floor tool library."
-      }
-    ]
-  }
+}
+]
+}
 }

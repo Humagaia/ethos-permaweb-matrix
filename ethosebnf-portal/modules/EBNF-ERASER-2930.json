@@ -1,59 +1,51 @@
 {
   "id": "EBNF-ERASER-2930",
-  "module_num": 27,
+  "module_num": 2930,
   "anchor": "0xERASER",
   "name": "ETHOS-ERASER",
-  "category_id": "CAT-D",
-  "dependency_tier": "Tier 2 • Flat £1.00 = 100 $ETHOS Parity Gateway & 1:1 Merchant Cash-Out Bridge",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 - Right-to-Be-Forgotten Privacy Shredder, Kiosk Auto-Wiper, Quick-Exit Shield & GDPR Proof",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Unified flat-rate fiat-to-utility gateway (£1.00 = 100 $ETHOS) and non-custodial 1:1 spoken merchant cash-out bridge. Converts 100% of nominal entry into spendable $ETHOS inside the user's own wallet with 0.00% exchange spread, routes Priority-1 sovereign/corporate inflows to reimburse Arweave treasury underwriting, and enforces spoken ETHOS-VOICE 1:1 cash-out parity at Merchant-Anchor Exchange Nodes.",
-  "native_language_triggers": {
-    "en": "ETHOS, convert local currency at £0.01 parity or execute a 1:1 spoken shop cash-out.",
-    "th": "ETHOS แปลงสกุลเงินท้องถิ่นตามอัตราคงที่ £0.01 หรือแลกเงินสด 1:1 ที่ร้านค้าพร้อมเสียงยืนยัน",
-    "es": "ETHOS, convierte moneda local a la paridad de £0.01 o realiza un retiro 1:1 en tienda con voz.",
-    "pt": "ETHOS, converta moeda local na paridade de £0.01 ou faça um saque 1:1 na loja com voz.",
-    "fr": "ETHOS, convertis la devise locale à parité £0.01 ou effectue un retrait 1:1 en boutique.",
-    "de": "ETHOS, wandle lokale Währung zum £0.01-Kurs um oder führe eine 1:1-Barauszahlung im Laden durch."
+  "plain_english_purpose": "ETHOS-ERASER is a one-tap Right to Be Forgotten privacy shredder and temporary session wiper that permanently erases your personal browsing history, temporary form drafts, cached search terms, and sensitive notes from your device memory. Unlike big tech websites that keep shadow profiles of everything you ever looked at—even after you click Delete—ETHOS-ERASER overwrites local browser memory immediately at £0.00 cost while safely protecting your permanent wallet keys, inheritance plan, and legal receipts.",
+  "plain_english_how_it_works": "1. Instant Local Memory & Selective Per-App Cleaner: Clears temporary search filters, map routes, or form drafts from a single module (such as ETHOS-SEARCH or ETHOS-MAP) or across the whole session without touching your active shopping bag. 2. Public Kiosk Auto-Wipe & Offline USB Cache Sanitizer: Automatically wipes all personal session data after 5, 10, or 15 minutes of inactivity on shared library, clinic, or community-hub computers and portable USB sticks. 3. Quick-Exit Discreet Screen & Burn-After-Reading Notes: Gives people in sensitive situations a single Quick-Exit button that wipes session traces and opens a neutral everyday screen with no Back-button trail, plus self-erasing temporary notes for door codes or delivery instructions. 4. Pre-Wipe Vault Backup Check & GDPR Proof-of-Erasure: Verifies your ETHOS-VAULT key backup before deep wipes so you never lock yourself out, and issues optional ETHOS-NOTARY proof-of-erasure timestamps for clinics and cooperatives.",
+  "plain_english_how_to_use": "1. Open the live Privacy Eraser screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose your cleanup level: Selective Per-App Wipe, Public Kiosk Auto-Wipe Timer (5/10/15 mins), Burn-After-Reading Note, or Quick-Exit Discreet Screen. 3. Click 'Erase Local Session Now'—ETHOS-ERASER first checks that your ETHOS-VAULT keys and ETHOS-NOTARY receipts are safely preserved, then zeroes out temporary RAM and localStorage immediately at £0.00 cost.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces bounded memory cleanup without crashing active apps.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Guarantees that human privacy and personal safety override any attempt to retain tracking logs.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) — Hands quarantined trackers and scrubbed photo metadata directly to ETHOS-ERASER for permanent disposal."
+    ],
+    "links_to": [
+      "ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-VAULT (EBNF-VAULT-024) — Verifies that core private keys and encrypted backups remain untouched during a session wipe.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Issues optional UK-GDPR / GDPR proof-of-erasure timestamps for clinics and cooperatives.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Sanitizes temporary user caches on offline USB sticks while keeping read-only storefront bundles intact."
+    ],
+    "linked_by": [
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-FORM (EBNF-FORM-093), ETHOS-MAP (EBNF-MAP-127), and shared community-hub kiosks trigger ETHOS-ERASER whenever a user finishes a private lookup or taps Clear My Session."
+    ]
   },
-  "frontend_ebnf": "(* Flat £1.00 = 100 $ETHOS Onboarding & Spoken 1:1 Merchant Cash-Out Bridge — HIL <= 64 KB *) ETHOS_Eraser_User_Frontend = [ \"INGRESS_PAYMENT:Pay_Flat_£1.00_Equivalent_Via_Browser_Payment_Frame|SPREAD:0.00%\" ] < \"->\" > [ \"INSTANT_PIN:100_$ETHOS_Pinned_To_Anchor+ETHOS-VOICE_Welcome_Proclamation\" ] , [ \"CASH_OUT_AT_SHOP:Speak_Or_Tap_Amount->ETHOS-VOICE_Reads_Exact_Cash_Aloud\" ] < \"=>\" > [ \"GUARANTEE:Exact_1_To_1_Cash_Parity+Shopkeeper_Protocol_Rebate(20%_Incentives_Pool)\" ] ;",
-  "backend_ebnf": "(* Parity Gateway, Treasury Reimbursement Router & 1:1 Swap Enforcer *) ETHOS_Eraser_Core_Backend = GenesisAttributionHeader_ER , FlatParityIngressMapper , ArweaveTreasuryReimbursementRouter , MerchantParityEnforcementAndRebate ; GenesisAttributionHeader_ER = [ \"MODULE:ETHOS-ERASER|ANCHOR:0xERASER|CODE:EBNF-ERASER-2930|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"INVARIANT_RATE:£1.00=100_$ETHOS(£0.01_Per_Unit)|SPREAD_SLIPPAGE:0.00%\" ] ; FlatParityIngressMapper = [ \"FIAT_OR_STABLECOIN_IN:£1.00_Individual_OR_Bulk_Institutional_Tranche\" ] < \"->\" > [ \"MINT_ALLOCATION:Release_100_$ETHOS_Per_Verified_Unique_Anchor(TASK-26)\" ] ; ArweaveTreasuryReimbursementRouter = [ \"INCOMING_SOVEREIGN_&_ENTERPRISE_FIAT\" ] < \"=>\" > [ \"PRIORITY_1:Reimburse_Arweave_Treasury_Underwriting_At_£0.01_Parity\" ] -> [ \"Arweave_Treasury_Reserve\" ] , [ \"PRIORITY_2_SURPLUS:Capitalize_Local_Merchant_Parity_Clearing_Pools\" ] < \"->\" > [ \"ETHOS-SWAP_Liquidity_Pools\" ] ; MerchantParityEnforcementAndRebate = [ \"MERCHANT_CASH_OUT_TX:Verify_ETHOS-VOICE_Readout_&_Dual_Party_Confirm\" ] < \"=>\" > [ \"PAY_SHOPKEEPER_REBATE:Micro_Yield_From_20%_Ecosystem_Incentives_Pool\" ] -> [ \"Merchant_Anchor\" ] , [ \"ON_OFF_PARITY_SKIM_REPORT(0xTRUST):Trigger_ETHOS-CLEANSE_Revocation\" ] ! ;",
+  "summary": "Right-to-Be-Forgotten local privacy shredder and shared-kiosk session wiper at £0.00 fee. Features selective per-app memory cleaning, 5/10/15-minute public kiosk auto-wipe timers, Quick-Exit discreet safety mode, burn-after-reading notes, offline USB cache sanitization, pre-wipe ETHOS-VAULT backup checks, and optional ETHOS-NOTARY GDPR proof-of-erasure receipts.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the Right-to-Be-Forgotten privacy shredder, public kiosk auto-wiper, and Quick-Exit safety shield.",
+    "cy": "ETHOS, agorwch y rhwygiwr preifatrwydd Hawl i Gael eich Anghofio, sychwr ciosg cyhoeddus a tharian diogelwch Ymadael Cyflym.",
+    "th": "ETHOS เปิดระบบลบประวัติความเป็นส่วนตัวทันที ตั้งเวลาล้างข้อมูลอัตโนมัติบนเครื่องสาธารณะ และปุ่มออกฉุกเฉินเพื่อความปลอดภัย",
+    "fr": "ETHOS, ouvre le broyeur de confidentialité Droit à l'Oubli, l'effaceur automatique de borne publique et le bouton Sortie Rapide.",
+    "de": "ETHOS, öffne den Recht-auf-Vergessenwerden-Datenschredder, Kiosk-Auto-Löscher und Schnell-Ausstieg-Schutzmodus.",
+    "es": "ETHOS, abre el triturador de privacidad Derecho al Olvido, limpiador automático de quiosco público y modo Salida Rápida."
+  },
+  "frontend_ebnf": "(* Right-to-Be-Forgotten Privacy Shredder, Kiosk Auto-Wiper, Quick-Exit & GDPR Proof — HIL <= 64 KB *) ETHOS_Eraser_User_Frontend = [ \"ERASER_ACTION:Selective_App_Wipe|Kiosk_Auto_Timer(5m|10m|15m)|Quick_Exit_Discreet|Burn_After_Reading_Note|USB_Cache_Clean|FEE:0.00%\" ] < \"<-\" > [ \"VAULT_GUARD_&_PROOF:Verify_0xVAULT_Backup_First+Preserve_0xNOTARY_Receipts+Emit_GDPR_Erasure_Seal\" ] , [ \"LINKS_&_A11Y:ETHOS-CLEANSE(Quarantine)|ETHOS-WALLET(Key_Safe)|ETHOS-BUNDLE(USB_Sanitize)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Vault-Safe RAM/Storage Zeroizer, Kiosk Idle Timer & GDPR Erasure Attestor *) ETHOS_Eraser_Core_Backend = GenesisAttributionHeader_ER , VaultSafeMemoryZeroizer , KioskTimerAndGdprProofEmitter ; GenesisAttributionHeader_ER = [ \"MODULE:ETHOS-ERASER|ANCHOR:0xERASER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-CLEANSE+ETHOS-VAULT+ETHOS-WALLET+ETHOS-NOTARY+ETHOS-BUNDLE|FEE:0.00%\" ] ; VaultSafeMemoryZeroizer = [ \"WIPE_SCOPE+Vault_Backup_Flag\" ] < \"->\" > [ \"ZERO_TEMP_RAM:Overwrite_Session_Drafts_History_&_Burn_Notes_While_Guarding_0xVAULT\" ] ! ; KioskTimerAndGdprProofEmitter = [ \"WIPE_COMPLETED+Kiosk_Or_Clinic_Mode\" ] < \"=>\" > [ \"EMIT_ERASURE_PROOF:Seal_Anonymous_0xNOTARY_GDPR_Receipt_&_Trigger_Discreet_View|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, convert local currency at £0.01 parity or execute a 1:1 spoken shop cash-out.",
+      "voice_command": "ETHOS, open the Right-to-Be-Forgotten privacy shredder, public kiosk auto-wiper, and Quick-Exit safety shield.",
       "steps": [
-        "Select your local currency (such as ฿ THB, £ GBP, $ USD, or € EUR) to calculate exact £0.01 = 1 $ETHOS parity with 0.00% exchange spread.",
-        "When cashing out at a participating Merchant-Anchor shop, ETHOS-VOICE speaks the exact local cash amount aloud before signing so both customer and shopkeeper verify 1:1 parity."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, register my shop as a 1:1 Merchant-Anchor Cash-Out Node.",
-      "steps": [
-        "Any verified ETHOS-STORE or ETHOS-MENU shop can enable 1:1 cash-out swaps.",
-        "Every completed 1:1 cash-out pays the shopkeeper an automatic protocol rebate from the 20% Ecosystem Incentives Pool."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, link ETHOS-ERASER parity checkout into my cloned storefront.",
-      "steps": [
-        "Cloned storefronts inherit exact £0.01 parity calculation from ethos_global_core.json automatically.",
-        "Off-parity skimming is blocked by ETHOS-TRUST and ETHOS-CLEANSE."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify Priority-1 Arweave treasury reimbursement routing on EBNF-ERASER-2930.",
-      "steps": [
-        "Priority-1 sovereign and corporate onboarding inflows reimburse Arweave treasury underwriting at exact parity.",
-        "Priority-2 surpluses capitalize local merchant clearing pools."
+        "Wipe temporary searches, map routes, or form drafts from a single app or across an entire shared kiosk session while keeping your ETHOS-VAULT keys and legal receipts safe.",
+        "Use Quick-Exit Discreet Mode for instant single-tap privacy protection or issue a timestamped UK-GDPR proof-of-erasure receipt at £0.00 fee."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "parity_gateway",
-    "default_currency": "THB",
-    "default_amount": 440
   }
 }

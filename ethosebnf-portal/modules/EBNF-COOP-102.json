@@ -1,93 +1,77 @@
 {
-  "id": "EBNF-COOP-102",
-  "module_num": 102,
-  "anchor": "0xCOOP",
-  "name": "ETHOS-COOP",
-  "category_id": "CAT-D",
-  "dependency_tier": "Tier 6 - Zero-Commission Group Bulk-Buy Pool, Tiered Volume Rebates & Shared Delivery Splitter",
+  "id": "EBNF-COURT-033",
+  "module_num": 33,
+  "anchor": "0xCOURT",
+  "name": "ETHOS-COURT",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 4 - Zero-Fee Community Peer Arbitration Panel, Domain-Matched Jurors & Escrow Ruling Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
   "latest_version": "1.2.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-COOP is a zero-commission group bulk-buying pool where neighbors, households, and small local shops combine their orders to unlock wholesale supplier prices without paying middleman buying-club fees. Instead of each household paying expensive supermarket markups for single bags or small packs, neighbors pool their demand together and 100% of the payment goes straight to the farmer, mill, or supplier.",
-  "plain_english_how_it_works": "1. Shared Wholesale Target & Tiered Volume Rebates: Displays the bulk target and unlocks deeper discounts (10% -> 20% -> 30% off) as more neighbors join, automatically rebating extra savings back to early joiners so nobody ever overpays for pledging early. 2. Safe Escrow Protection (ETHOS-ESCROW): Each member's contribution stays safely locked in ETHOS-ESCROW until the target is reached—if missed by the deadline, everyone receives a 100% automatic refund at £0.00 fee. 3. Shared Delivery-Van Cost Splitter (ETHOS-PARCEL): Lets pool members split one single cooperative van or cargo-trike delivery fee equally instead of paying separate charges. 4. Recurring Monthly Pantry & Energy Co-op Pools: Supports optional monthly staples pools (flour, oats, olive oil, firewood) with one-tap pause or cancel anytime.",
-  "plain_english_how_to_use": "1. Open the live group-buy screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all wholesale prices and early-joiner rebates convert automatically at £0.01 = 1 $ETHOS. 3. Click 'Join Group Buy & Lock Share' on an active pool (or click '+ Start New Group Bulk-Buy' to organize a neighborhood order at £0.00 fee). 4. Once the pool hits 100%, collect from the step-free community hub or split one shared ETHOS-PARCEL delivery drop.",
+  "plain_english_purpose": "ETHOS-COURT is a fast, fair, community-run peer arbitration panel that resolves unresolved buyer-seller or worker-client disputes when two people cannot settle things on their own. Instead of paying hundreds of pounds in legal fees or waiting months for a corporate platform to freeze an account without explanation, a randomly chosen panel of verified peers reviews the timestamped evidence and releases the locked ETHOS-ESCROW funds fairly at £0.00 court fee.",
+  "plain_english_how_it_works": "1. 48-Hour Guided Mediation Check (ETHOS-DISPUTE): Confirms both sides first had 48 hours to exchange a guided settlement offer in ETHOS-DISPUTE so simple misunderstandings resolve quickly without a formal panel. 2. Impartial & Domain-Matched Peer Jurors: Selects an odd-numbered panel of verified, conflict-free peers—including at least one specialist with verified ETHOS-PORTFOLIO credentials for technical trades. 3. Timestamped Evidence-Only Review: Jurors inspect only verified ETHOS-NOTARY hashes, signed agreements, and ETHOS-SCAN delivery records. 4. Instant Escrow Execution & Anonymized Precedents: Once the majority rules (full refund, full release, or fair split), ETHOS-ESCROW executes the payout at 0.00% fee and publishes an anonymized plain-English summary.",
+  "plain_english_how_to_use": "1. Open the live peer arbitration screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all disputed escrow amounts convert automatically at £0.01 = 1 $ETHOS. 3. Inspect both parties' notarized evidence hashes, mediation logs, and specialist juror notes (or attach new 0xNOTARY evidence). 4. Assigned jurors cast their ruling (Release 100% to Seller/Worker, Refund 100% to Buyer, or Proportional Split) to disburse the locked ETHOS-ESCROW funds immediately at £0.00 fee.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces threshold release rules and automatic refunds without middleman fees.",
-      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds each neighbor's pledged share safely until the wholesale target is reached.",
-      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Disburses 100% of the pooled funds directly to the supplier (or refunds 100% if the target is missed)."
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces strict juror randomization and deterministic payout execution.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds the disputed funds frozen until the ruling is issued, then disburses them automatically.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies that jurors are real, independent people with no conflict of interest.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies the timestamps and authenticity of submitted evidence."
     ],
     "links_to": [
-      "ETHOS-PARCEL (EBNF-PARCEL-129) — Arranges shared local delivery from the wholesale drop-off point to members' doors.",
-      "ETHOS-INVENTORY (EBNF-INVENTORY-098) — Reserves the wholesale batch directly with the supplier."
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Delivers the ruled refund or payout directly to the winning party's wallet.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Supplies domain-matched specialist jurors and records resolved outcomes."
     ],
     "linked_by": [
-      "ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-MARKET (EBNF-MARKET-109), and ETHOS-STORE (EBNF-STORE-2929) link into ETHOS-COOP whenever a shopper taps Save More With Group Bulk-Buy."
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) and ETHOS-ESCROW (EBNF-ESCROW-031) escalate unresolved cases directly into ETHOS-COURT when mediation does not reach an agreement."
     ]
   },
-  "summary": "Zero-commission group bulk-buying pool across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features tiered volume-discount milestones with automatic early-joiner rebates, ETHOS-ESCROW threshold protection, shared ETHOS-PARCEL delivery cost splitting, optional monthly recurring pantry pools, and full sensory & mobility accessibility.",
+  "summary": "Zero-fee community peer arbitration panel across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Requires prior 48-hour ETHOS-DISPUTE mediation, assigns impartial domain-matched peer jurors via ETHOS-PORTFOLIO, reviews 0xNOTARY evidence only, executes deterministic ETHOS-ESCROW rulings at 0.00% fee, and includes full sensory & mobility accessibility.",
   "native_language_triggers": {
-    "en": "ETHOS, open the zero-commission group bulk-buying pool with tiered volume rebates and shared local delivery.",
-    "cy": "ETHOS, agorwch y gronfa prynu swmp grŵp heb gomisiwn gydag ad-daliadau cyfaint haenog a dosbarthu lleol wedi'i rannu.",
-    "th": "ETHOS เปิดระบบรวมกลุ่มซื้อสินค้าราคาส่งไร้ค่าธรรมเนียม คืนส่วนต่างส่วนลดอัตโนมัติ และหารค่าขนส่งร่วมกัน",
-    "fr": "ETHOS, ouvre la centrale d'achat groupé sans commission avec remises par paliers et livraison partagée.",
-    "de": "ETHOS, öffne den gebührenfreien Sammelbestellungs-Pool mit Staffelrabatten und geteilter Lieferung.",
-    "es": "ETHOS, abre el fondo de compra grupal al por mayor sin comisiones con descuentos escalonados y entrega compartida."
+    "en": "ETHOS, open the zero-fee community peer arbitration panel with domain-matched jurors and direct escrow rulings.",
+    "cy": "ETHOS, agorwch y panel cyflafareddu cymheiriaid cymunedol heb ffioedd gyda rheithwyr arbenigol a dyfarniadau escrow uniongyrchol.",
+    "th": "ETHOS เปิดคณะอนุญาโตตุลาการชุมชนไร้ค่าธรรมเนียม คัดเลือกผู้ตัดสินที่เป็นกลางและเชี่ยวชาญเฉพาะด้าน พร้อมตัดสินคืนหรือจ่ายเงินอัตโนมัติ",
+    "fr": "ETHOS, ouvre le panel d'arbitrage communautaire par les pairs sans frais avec jurés spécialisés et exécution directe.",
+    "de": "ETHOS, öffne das gebührenfreie Gemeinschafts-Schiedsgericht mit Fachjuroren und direkter Treuhand-Auszahlung.",
+    "es": "ETHOS, abre el panel comunitario de arbitraje entre pares sin comisiones con jurados especializados y fallo directo."
   },
-  "frontend_ebnf": "(* Zero-Commission Group Bulk-Buy Pool, Tiered Volume Rebate & Delivery Splitter — HIL <= 64 KB *) ETHOS_Coop_User_Frontend = [ \"COOP_ACTION:Join_Bulk_Pool|Start_New_Pool|Tiered_Volume_Rebate|Split_Van_Delivery|Monthly_Auto_Pool|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_ESCROW:All_160+_Currencies_At_£0.01_Parity+ETHOS-ESCROW_Threshold+Auto_Refund\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Shared_Drop)|ETHOS-COMPARE(Bulk_Savings)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Escrow Threshold Accumulator, Tiered Rebate Redistributor & Shared Freight Splitter *) ETHOS_Coop_Core_Backend = GenesisAttributionHeader_CO , TieredBulkEscrowAccumulator , SupplierDisburseAndRebateRouter ; GenesisAttributionHeader_CO = [ \"MODULE:ETHOS-COOP|ANCHOR:0xCOOP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-PARCEL+ETHOS-INVENTORY|FEE:0.00%\" ] ; TieredBulkEscrowAccumulator = [ \"POOL_ID+Member_Units+Tier_Thresholds\" ] < \"->\" > [ \"LOCK_&_RECALCULATE_TIER:Hold_In_0xESCROW_&_Compute_Early_Joiner_Rebate\" ] ! ; SupplierDisburseAndRebateRouter = [ \"TARGET_REACHED_OR_EXPIRED\" ] < \"=>\" > [ \"SETTLE_100%:Pay_Supplier_100%_&_Refund_Rebates_Or_Full_Stake_If_Missed|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Fee Peer Arbitration Panel, Domain-Matched Jurors & Escrow Ruling Engine — HIL <= 64 KB *) ETHOS_Court_User_Frontend = [ \"COURT_ACTION:Review_0xNOTARY_Evidence|Verify_48h_Mediation|Cast_Juror_Ruling(Release|Refund|Split)|COURT_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_PRECEDENT:All_160+_Currencies_At_£0.01_Parity+ETHOS-ESCROW_Execution+Anonymized_Precedent\" ] , [ \"LINKS_&_A11Y:ETHOS-DISPUTE(Mediation)|ETHOS-PORTFOLIO(Specialists)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Conflict-Free Specialist Juror Selector & Deterministic Escrow Ruling Executor *) ETHOS_Court_Core_Backend = GenesisAttributionHeader_CT , ConflictFreeJurorPanelSelector , DeterministicEscrowRulingExecutor ; GenesisAttributionHeader_CT = [ \"MODULE:ETHOS-COURT|ANCHOR:0xCOURT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-PORTFOLIO|FEE:0.00%\" ] ; ConflictFreeJurorPanelSelector = [ \"CASE_ID+Domain_Tag+Party_Anchors\" ] < \"->\" > [ \"DRAW_ODD_PANEL:Verify_48h_Mediation_Elapsed_&_Select_Impartial_Specialists\" ] ! ; DeterministicEscrowRulingExecutor = [ \"MAJORITY_RULING+Split_Weights\" ] < \"=>\" > [ \"DISBURSE_ESCROW:Execute_0xESCROW_Payout_&_Publish_Anonymized_Precedent|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-commission group bulk-buying pool with tiered volume rebates and shared local delivery.",
+      "voice_command": "ETHOS, open the zero-fee community peer arbitration panel with domain-matched jurors and direct escrow rulings.",
       "steps": [
-        "Join an active neighborhood bulk-buy pool or start a new one—your contribution is held safely in ETHOS-ESCROW until the wholesale target is reached.",
-        "If extra neighbors join and unlock a higher volume discount tier, early joiners receive an automatic rebate with 0.00% platform fee."
+        "Inspect the 48-hour ETHOS-DISPUTE mediation log and both parties' timestamped ETHOS-NOTARY evidence hashes.",
+        "Once the impartial peer panel records its majority ruling, ETHOS-ESCROW releases the funds immediately at 0.00% fee."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "coop_group_buy",
-    "pools": [
+    "app_type": "peer_arbitration_court",
+    "cases": [
       {
-        "id": "COP-UK-001",
-        "category": "PANTRY_STAPLES",
-        "title": { "en": "Cotswold Organic Stoneground Wholemeal & White Bread Flour (20-Sack Pallet Pool)", "cy": "Blawd Bara Gwenith Cyflawn a Gwyn Organig Cotswold (Cronfa Paled 20 Sach)" },
-        "supplier": "Cotswold Heritage Grain Mill Direct (Stroud, UK)",
-        "progress_info": "16 of 20 Sacks Pledged (80%) • Tier 2 Unlocked (22% Off Retail) • Shared E-Bike Van Split: £1.20/Member",
-        "unit_gbp": 16.5,
-        "target_units": 20,
-        "pledged_units": 16,
-        "hub": "Bristol BS3 & Bath Step-Free Community Hubs",
+        "id": "CRT-UK-001",
+        "domain": "RENEWABLE_HARDWARE",
+        "badge_label": "⚖️ 3-Juror Specialist Panel • 48h Mediation Completed • £0.00 Fee",
+        "title": { "en": "Escrow Case #CRT-UK-001: 3.2kW Solar Inverter Transit Enclosure Dent vs Functional Bench Test", "cy": "Achos Escrow #CRT-UK-001: Tolc Cludiant Gwrthdroydd Solar 3.2kW yn erbyn Prawf Gweithredol" },
+        "parties": "Buyer (cardiff-home.ethos) vs Seller (bristol-solar.ethos) • Specialist Juror: NICEIC/MCS Verified",
+        "evidence_summary": "0xNOTARY Photos show minor outer casing scratch from courier drop; 0xSCAN & bench telemetry confirm 100% electrical output. Precedent supports 15% cosmetic rebate to Buyer + 85% release to Seller.",
+        "escrow_gbp": 210.0,
         "step_free": true,
-        "easy_read": "Organic Flour Group Buy: £16.50 GBP (1,650 $ETHOS) per 16kg sack. 16 of 20 sacks pledged—saves 22% off shop prices."
+        "easy_read": "Dispute Case 1: £210.00 GBP solar inverter has a small scratch on the outside box but works 100%. Jurors can split £31.50 back to buyer and £178.50 to seller."
       },
       {
-        "id": "COP-UK-002",
-        "category": "RENEWABLE_ENERGY",
-        "title": { "en": "LiFePO4 5.12kWh Home Solar Battery Bank — 10-Household Cooperative Pallet Order", "cy": "Banc Batri Solar Cartref LiFePO4 5.12kWh — Archeb Paled Cydweithredol 10 Aelwyd" },
-        "supplier": "Bristol & South Wales Renewable Hardware Co-op (UK)",
-        "progress_info": "8 of 10 Units Pledged (80%) • Tier 2 Unlocked (15% Off + £45 Early-Joiner Rebate) • 10-Yr 0xWARRANTY",
-        "unit_gbp": 580.0,
-        "target_units": 10,
-        "pledged_units": 8,
-        "hub": "Cardiff & Bristol Step-Free Freight Depots",
+        "id": "CRT-UK-002",
+        "domain": "SKILLED_CARPENTRY",
+        "badge_label": "🪚 Trade Specialist Panel • Bilateral Gig Contract #GIG-UK-001",
+        "title": { "en": "Escrow Case #CRT-UK-002: Cedar Wheelchair Ramp Gradient Compliance & Handrail Finishing", "cy": "Achos Escrow #CRT-UK-002: Cydymffurfiaeth Graddiant Ramp Cadair Olwyn Pren Cedr" },
+        "parties": "Client (southville-hall.ethos) vs Practitioner (claire-joinery.ethos) • Specialist Juror: City & Guilds Part M",
+        "evidence_summary": "0xNOTARY laser-level photo proves 1:12 UK Part M compliant slope and anti-slip grooves completed on time. Full 100% release to practitioner supported by evidence.",
+        "escrow_gbp": 180.0,
         "step_free": true,
-        "easy_read": "Solar Battery Group Buy: £580.00 GBP (58,000 $ETHOS) per 5.12kWh battery. 8 of 10 pledged—saves £100 per household."
-      },
-      {
-        "id": "COP-UK-003",
-        "category": "WINTER_HEATING",
-        "title": { "en": "Kiln-Dried British Ash & Birch Hardwood Bulk Crates (Monthly Winter Co-op Pool)", "cy": "Cratiau Coed Caled Ynn a Bedw Prydeinig wedi'u Sychu mewn Odyn (Cronfa Fisol)" },
-        "supplier": "Herefordshire Sustainable Woodland Co-op (UK)",
-        "progress_info": "12 of 15 Crates Pledged (80%) • Optional Monthly Auto-Pool (Cancel Anytime) • Shared Tailgate Drop",
-        "unit_gbp": 95.0,
-        "target_units": 15,
-        "pledged_units": 12,
-        "hub": "Hereford, Worcester & Cheltenham Step-Free Curbside Drop",
-        "step_free": true,
-        "easy_read": "Kiln-Dried Firewood Group Buy: £95.00 GBP (9,500 $ETHOS) per bulk crate. 12 of 15 crates pledged with shared delivery."
+        "easy_read": "Dispute Case 2: £180.00 GBP wheelchair ramp job. Laser-level photos prove the slope meets UK safety standards—supports 100% payout to carpenter."
       }
     ]
   }

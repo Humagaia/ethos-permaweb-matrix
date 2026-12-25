@@ -3,51 +3,49 @@
   "module_num": 8,
   "anchor": "0xLINK",
   "name": "ETHOS-LINK",
-  "category_id": "CAT-M",
-  "dependency_tier": "Tier 1 • Permanent Content-Addressed URI Deep-Linker & QR Encoder (Depends on ETHOS-DNS & ETHOS-BUNDLE)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 1 - Permanent Deep-Link Router, Tracker Stripper, Look-Before-You-Leap Preview & Pay-by-Link",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Permanent content-addressed URI deep-linking and cross-module state router across the permaweb. Eliminates 404 link rot by binding every script module, product SKU, medical blueprint, invoice, and referral invitation to an immutable self-verifying pointer rendered via a zero-dependency browser-native QR matrix encoder with zero external APIs or IP leaks.",
-  "native_language_triggers": {
-    "en": "ETHOS, generate permanent shareable link and offline QR code with my referrer key.",
-    "th": "ETHOS สร้างลิงก์ถาวรที่แชร์ได้และรหัส QR ออฟไลน์พร้อมกุญแจผู้แนะนำของฉัน",
-    "es": "ETHOS, genera un enlace permanente compartible y código QR sin conexión con mi clave de referencia.",
-    "pt": "ETHOS, gere um link permanente compartilhável e código QR offline com minha chave de indicação.",
-    "fr": "ETHOS, génère un lien permanent partageable et un code QR hors ligne avec ma clé de parrainage.",
-    "de": "ETHOS, erstelle einen dauerhaften teilbaren Link und Offline-QR-Code mit meinem Empfehlungsschlüssel."
+  "plain_english_purpose": "ETHOS-LINK is a permanent, unbreakable deep-link and tracker-free shortcut router that connects directly to any ETHOS shop, specific product, invoice, gig listing, or receipt without ever breaking (404 Not Found) or attaching invasive affiliate or ad-tracking tags. Unlike legacy Web2 link shorteners that spy on clicks, inject referral cuts, or go dead when hosting bills go unpaid, ETHOS-LINK points permanently to the exact Arweave bundle and module action at £0.00 cost.",
+  "plain_english_how_it_works": "1. Unbreakable Permanent Deep Links & Tracker Stripping: Creates clean links (such as ethos://bristol-bakery.ethos/item/sourdough or #/app/EBNF-GIG-132) that automatically strip UTM/ad-tracking parameters via ETHOS-CLEANSE and resolve offline on local mesh/USB bundles. 2. Look-Before-You-Leap Plain-English Preview & Anti-Phishing Guard: Displays a calm plain-English preview card showing the verified .ethos owner and exact action before opening, while flagging deceptive homograph look-alike characters. 3. Pre-Filled Pay-by-Link Invoices & Auto-Expiring Private Links: Generates one-tap zero-fee payment links across all 160+ world currencies (£0.01 = 1 $ETHOS) and single-use or 24-hour self-erasing share links via ETHOS-ERASER. 4. Accessibility-Preserving Navigation & Printable QR Kits: Carries active Blind/Deaf/Step-Free/Easy-Read settings across module jumps and emits high-contrast QR codes with 6-character fallback codes via ETHOS-SCAN.",
+  "plain_english_how_to_use": "1. Open the live Deep-Link Router screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Select any target module, .ethos shop, product, or pre-filled Pay-by-Link invoice amount to generate a clean, tracker-free permanent link and printable QR badge—or paste an incoming link to inspect its Look-Before-You-Leap safety preview. 3. Share the link or QR badge anywhere at £0.00 fee, knowing it works both online and on offline local mesh/USB bundles.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic link routing within the 64 KB safety boundary.",
+      "ETHOS-DNS (EBNF-DNS-007) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Resolves .ethos names, detects homograph spoofs, and targets permanent Arweave bundles.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) — Strips tracking parameters and neutralizes malicious redirect URLs."
+    ],
+    "links_to": [
+      "ETHOS-SCAN (EBNF-SCAN-052) — Generates scannable QR badges and 6-character fallback codes for every link.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Executes direct zero-fee Pay-by-Link settlements.",
+      "ETHOS-ERASER (EBNF-ERASER-2930) — Expires and wipes single-use or time-limited private links.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Preserves accessibility and language settings across module transitions."
+    ],
+    "linked_by": [
+      "Every cross-module button and deep link across ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-MAP (EBNF-MAP-127), and ETHOS-STORE (EBNF-STORE-2929) uses ETHOS-LINK for unbreakable, tracker-free navigation."
+    ]
   },
-  "frontend_ebnf": "(* One-Tap Shareable Invite, Shop & Receipt Deep-Linker — HIL <= 64 KB *) ETHOS_Link_User_Frontend = [ \"USER_ACTION:Tap_Share_Link_OR_Generate_Browser_Native_QR_Code\" ] < \"->\" > [ \"GENERATE:Permanent_Self-Verifying_Link_With_Embedded_Referrer_Key|EXTERNAL_QR_APIS:NONE\" ] , [ \"ON_OPEN:Launch_Target_Module_Directly_In_Any_Browser_Zero_Install\" ] ;",
-  "backend_ebnf": "(* Permanent Content-Addressed URI Router, Browser-Native QR Encoder & Attribution Carrier *) ETHOS_Link_Core_Backend = GenesisAttributionHeader_LK , ImmutablePointerConstructor , BrowserNativeQRMatrixEncoder , AttributionPayloadCarrier , CrossPlatformBrowserFrameLoader ; GenesisAttributionHeader_LK = [ \"MODULE:ETHOS-LINK|ANCHOR:0xLINK|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"PERMANENCE:Zero_Link_Rot_Content_Addressed|RESOLVER:ETHOS-DNS|IP_LEAKS:ZERO\" ] ; ImmutablePointerConstructor = [ \"TARGET:Arweave_Block_TX+AO_Process_State+Module_Tag+Query_Params\" ] < \"->\" > [ \"URI:ethos://[Handle_Or_TX]/[Module_ID]/[State_Pointer]\" ] ; BrowserNativeQRMatrixEncoder = [ \"INPUT_URI:Self_Contained_Deep_Link_String\" ] < \"->\" > [ \"RENDER_LOCAL:Zero_Dependency_On_Device_QR_Matrix_Canvas_Zero_External_Calls\" ] ; AttributionPayloadCarrier = [ \"CARRY:Referrer_Key+Cohort_Tag+Genesis_Creator_Signature(Section_4.7)\" ] < \"->\" > [ \"BIND_ON_CLICK:Preserve_Twin_Node_Vector_Across_Social_&_SMS_Apps\" ] ; CrossPlatformBrowserFrameLoader = [ \"CLIENT:Mobile_Browser|In-App_WebView|Desktop|Village_Kiosk\" ] < \"=>\" > [ \"RENDER:Lightweight_Zero_Extension_HIL_Frame\" ] ;",
+  "summary": "Permanent, tracker-free deep-link router and Pay-by-Link generator across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features Look-Before-You-Leap plain-English destination previews, anti-phishing homograph detection, offline mesh/USB bundle resolution, single-use auto-expiring private links, accessibility-preserving navigation, and printable QR kits at £0.00 fee.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the permanent tracker-free deep-link router, Look-Before-You-Leap previewer, and Pay-by-Link generator.",
+    "cy": "ETHOS, agorwch y llwybrydd dolenni dwfn parhaol heb dracio, rhagolwg Edrych-Cyn-Neidio a generadur Talu-drwy-Ddolen.",
+    "th": "ETHOS เปิดระบบสร้างลิงก์ถาวรไร้ตัวติดตาม ตรวจสอบปลายทางล่วงหน้าอย่างปลอดภัย และสร้างลิงก์รับชำระเงินไร้ค่าธรรมเนียม",
+    "fr": "ETHOS, ouvre le routeur de liens profonds permanents sans pistage, l'aperçu de sécurité et le générateur Payer-par-Lien.",
+    "de": "ETHOS, öffne den permanenten trackerfreien Deep-Link-Router, Sicherheits-Vorschau-Prüfer und Pay-by-Link-Generator.",
+    "es": "ETHOS, abre el enrutador permanente de enlaces profundos sin rastreo, vista previa segura y generador de Pago-por-Enlace."
+  },
+  "frontend_ebnf": "(* Permanent Tracker-Free Deep-Link Router, Destination Previewer & Pay-by-Link — HIL <= 64 KB *) ETHOS_Link_User_Frontend = [ \"LINK_ACTION:Mint_Permanent_Link|Look_Before_Leap_Preview|Pay_By_Link_Invoice|Auto_Expire_Private_Link(1Click|24h|7d)|Print_QR_And_6Char_Code|FEE:0.00%\" ] < \"<-\" > [ \"SAFE_NAVIGATION:Strip_UTM_Trackers+Homograph_AntiPhish+Offline_Mesh_Resolve+Preserve_A11Y_State\" ] , [ \"LINKS_&_A11Y:ETHOS-DNS(Handle)|ETHOS-SCAN(QR)|ETHOS-ASSET-FLOW(Pay_Link)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Tracker-Stripping Deep-Link Resolver, Homograph Guard & Auto-Expiring Token Engine *) ETHOS_Link_Core_Backend = GenesisAttributionHeader_LK , TrackerStripAndHomographGuard , DeepLinkAndPayLinkResolver ; GenesisAttributionHeader_LK = [ \"MODULE:ETHOS-LINK|ANCHOR:0xLINK|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-DNS+ETHOS-BUNDLE+ETHOS-CLEANSE+ETHOS-SCAN+ETHOS-ASSET-FLOW+ETHOS-ERASER|FEE:0.00%\" ] ; TrackerStripAndHomographGuard = [ \"RAW_LINK_URI+A11Y_Context\" ] < \"->\" > [ \"CLEAN_&_VERIFY_HOST:Strip_Trackers_Detect_Spoof_Chars_&_Emit_Plain_English_Preview\" ] ! ; DeepLinkAndPayLinkResolver = [ \"VERIFIED_TARGET_BUNDLE+Optional_Parity_Amount+Expiry_Rule\" ] < \"=>\" > [ \"ROUTE_OR_EXPIRE:Open_Local_Or_Permaweb_Target_Launch_0xASSET_FLOW_Or_Wipe_Single_Use|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, generate permanent shareable link and offline QR code with my referrer key.",
+      "voice_command": "ETHOS, open the permanent tracker-free deep-link router, Look-Before-You-Leap previewer, and Pay-by-Link generator.",
       "steps": [
-        "Tap Share or QR on any module, storefront item, search result, or receipt to generate a permanent content-addressed link.",
-        "Your QR code renders 100% locally in the browser with zero third-party QR APIs or IP tracking, and never suffers from 404 link rot."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, create a deep link directly into my custom EBNF workflow state.",
-      "steps": [
-        "ETHOS-LINK encodes target module IDs, query parameters, and cohort tags into clean, self-verifying URIs.",
-        "Anyone clicking the link launches the target screen directly in their browser with zero app-store downloads."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, print my counter QR code via ETHOS-LINK for my cloned storefront.",
-      "steps": [
-        "Display your generated storefront QR code at your shop counter or on receipts.",
-        "Scanning it opens your bilingual shop immediately and binds new sign-ups to your merchant referral lineage."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify Section 4.7 attribution preservation across shared ETHOS-LINK URIs.",
-      "steps": [
-        "Every shared link carries both the inviter's referral key and original creator attribution metadata.",
-        "This guarantees automatic rewards across social apps, SMS, and printed QR codes."
+        "Generate permanent, tracker-free deep links, pre-filled Pay-by-Link invoices, or auto-expiring single-use private links with printable QR badges at £0.00 cost.",
+        "Paste any incoming link to view a plain-English Look-Before-You-Leap destination preview and anti-phishing homograph check before opening."
       ]
     }
   }

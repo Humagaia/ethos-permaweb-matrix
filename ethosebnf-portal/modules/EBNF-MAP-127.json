@@ -4,48 +4,48 @@
   "anchor": "0xMAP",
   "name": "ETHOS-MAP",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 - Privacy-First Step-Free Navigator, Market Trails, Vehicle Sightseeing Planner & Foreigner Entry-Cost Transparency",
+  "dependency_tier": "Tier 6 - Privacy-First Point A-to-B Long-Distance Navigator, Multi-Stop Vehicle Sightseeing & Step-Free Atlas",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.4.0",
+  "latest_version": "1.5.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-MAP is a privacy-first, tracker-free local map, step-free accessibility navigator, night-and-day market guide, and multi-stop vehicle sightseeing route planner built on open community map data (OpenStreetMap). Unlike commercial map apps that log your GPS history, hide independent shops unless they pay for pins, or leave travelers guessing about entrance fees, ETHOS-MAP runs locally in browser RAM (£0.00 cost) with zero location tracking—guiding pedestrians and drivers across a chosen number of sightseeing stops (e.g., 3, 5, or 7 sites) while displaying exact foreigner vs. local admission fees upfront across all 160+ world currencies.",
-  "plain_english_how_it_works": "1. Zero GPS Surveillance & Zero Paid Map Pins (0.00% Ad Bias): Calculates routes locally in browser RAM without uploading movement history, and wipes temporary routes anytime via ETHOS-ERASER. 2. Multi-Stop Vehicle Route Planner (Specify N Sites + Foreigner vs. Local Entry Costs): Lets drivers or riders pick a target number of sightseeing stops (e.g., 3, 4, 5, or 7 sites), orders them into the shortest fuel-saving loop with step-free/accessible parking bays, and displays exact statutory foreigner admission fees vs. local resident rates upfront in your chosen currency (£0.01 = 1 $ETHOS) with zero middleman ticket markups. 3. Night & Day Market Trails + Safe Well-Lit Evening Walks: Connects pedestrian travelers to illuminated night markets, covered day markets, well-lit evening walkways, Radar-Key/Changing-Places toilets, and hydration refill taps. 4. Live Obstacle Alerts, Indoor Wayfinding & Offline Vector Packs: Verifies station lift outages via ETHOS-NOTARY, guides indoor station/market layouts, and exports offline regional map packs via ETHOS-BUNDLE.",
-  "plain_english_how_to_use": "1. Open the live Map & Sightseeing Navigator screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown (£0.01 = 1 $ETHOS) and choose your travel mode—'Multi-Stop Vehicle Sightseeing Planner (Select Number of Sites)', 'Night & Day Market Trail', 'Safe Well-Lit Evening Walk', or 'Step-Free Pedestrian Route'. 3. Inspect each stop's accessible parking, step-free entrance, and transparent Foreigner vs. Local entry cost (bookable direct at 0.00% fee via ETHOS-TICKET), or download an offline regional map pack via ETHOS-BUNDLE.",
+  "plain_english_purpose": "ETHOS-MAP is a privacy-first, tracker-free Point A to Point B long-distance turn-by-turn navigator, step-free local accessibility map, night-and-day market guide, and multi-stop vehicle sightseeing planner built on open community map data (OpenStreetMap). Unlike commercial navigation apps that constantly log your GPS movement history to sell ads or push sponsored detours, ETHOS-MAP runs locally in browser RAM (£0.00 cost) with zero location tracking—guiding drivers, riders, and pedestrians across intercity highways or local streets while showing motorway tolls, EV/accessible rest stops, and foreigner vs. local attraction entry costs upfront across all 160+ world currencies.",
+  "plain_english_how_it_works": "1. Point A to Point B Long-Distance Turn-by-Turn Navigation (Zero GPS Surveillance): Computes intercity routes for Car, Motorbike, EV, Accessible Van, Bicycle, or Pedestrian locally in browser RAM with spoken voice guidance, visual turn banners, and route toggles (Fastest Highway, Avoid Tolls, Scenic Route, EV Chargers, and Step-Free Accessible Rest Stops), displaying statutory highway tolls upfront in your chosen currency (£0.01 = 1 $ETHOS). 2. Multi-Stop Vehicle Sightseeing Planner (Specify N Sites + Foreigner vs. Local Entry Costs): Orders a chosen number of sightseeing stops (e.g., 3, 4, 5, or 7 sites) into an optimal loop with accessible parking and displays exact statutory foreigner admission fees vs. local rates upfront. 3. Night & Day Market Trails + Safe Well-Lit Evening Walks: Connects pedestrian travelers to illuminated night markets, covered day markets, well-lit evening walkways, Radar-Key/Changing-Places toilets, and hydration refill taps. 4. Offline Highway Corridor Packs & Live Obstacle Alerts: Downloads entire Point A to Point B highway corridors or town maps onto your phone/USB via ETHOS-BUNDLE for dead-zone driving, verifies lift outages via ETHOS-NOTARY, and wipes temporary routes anytime via ETHOS-ERASER.",
+  "plain_english_how_to_use": "1. Open the live Map & Long-Distance Navigator screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and select 'Point A → Point B Long-Distance Navigation', 'Multi-Stop Vehicle Sightseeing Loop (N Sites)', 'Night & Day Market Trail', or 'Safe Well-Lit Evening Walk'. 3. Toggle 'Avoid Tolls', 'Step-Free Rest Stops & EV Chargers', 'Spoken Turn-by-Turn Audio', or 'Visual Turn Banners', inspect exact toll or foreigner entry costs upfront, and download an offline corridor pack via ETHOS-BUNDLE before departing.",
   "plain_english_links": {
     "depends_on": [
       "ETHOS-IVM (EBNF-IVM-2026) — Enforces local client-side route computation within the 64 KB safety limit without external tracking APIs.",
       "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Protects location privacy (zero GPS history retention) and enforces universal step-free/sensory routing.",
-      "ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies community-submitted lift-outage, ramp, market-hours, and official attraction fee schedules."
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies community-submitted lift-outage, roadwork, market-hours, and official toll/attraction fee schedules."
     ],
     "links_to": [
-      "ETHOS-TICKET (EBNF-TICKET-124) & ETHOS-VOYAGE (EBNF-VOYAGE-125) — Books direct official attraction tickets (displaying exact foreigner vs. local rates with 0.00% agency markup) and local guides.",
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128) & ETHOS-VOYAGE (EBNF-VOYAGE-125) — Compares long-distance Point A-to-B drives against step-free trains, coaches, and ferries.",
+      "ETHOS-TICKET (EBNF-TICKET-124) — Books direct official attraction tickets (displaying exact foreigner vs. local rates with 0.00% agency markup).",
       "ETHOS-MARKET (EBNF-MARKET-109) & ETHOS-DINE (EBNF-DINE-103) — Connects day and night market pins directly to zero-commission stalls and street-food kitchens.",
-      "ETHOS-TRANSIT (EBNF-TRANSIT-128) & ETHOS-PARCEL (EBNF-PARCEL-129) — Links station pins to step-free timetables and optimizes multi-stop routes.",
-      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-ERASER (EBNF-ERASER-2930) — Packages offline regional map packs and wipes temporary search routes cleanly after a trip."
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-ERASER (EBNF-ERASER-2930) — Packages offline Point A-to-B corridor map packs and wipes temporary routes cleanly after a trip."
     ],
     "linked_by": [
-      "ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-GIG (EBNF-GIG-132), ETHOS-PARCEL (EBNF-PARCEL-129), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-STAY (EBNF-STAY-123), and ETHOS-SEARCH (EBNF-SEARCH-2932) all launch ETHOS-MAP whenever a user taps Step-Free Directions, Vehicle Sightseeing Loop, or Night/Day Market Trail."
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-GIG (EBNF-GIG-132), ETHOS-PARCEL (EBNF-PARCEL-129), ETHOS-STAY (EBNF-STAY-123), and ETHOS-SEARCH (EBNF-SEARCH-2932) all launch ETHOS-MAP for Point A-to-B navigation, step-free directions, or sightseeing loops."
     ]
   },
-  "summary": "Privacy-first OpenStreetMap navigator, step-free accessibility router, night-and-day market trail guide, and multi-stop vehicle sightseeing route planner across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Lets drivers specify N sites to visit, calculates exact foreigner vs. local admission costs upfront with zero agency markup, supports well-lit evening walks, and bundles offline regional maps.",
+  "summary": "Privacy-first OpenStreetMap Point A to Point B long-distance turn-by-turn navigator, step-free accessibility router, night-and-day market guide, and multi-stop vehicle sightseeing planner across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports toll-avoidance, EV/accessible rest stops, N-site vehicle sightseeing loops with foreigner entry-cost transparency, well-lit evening walks, and offline highway corridor packs.",
   "native_language_triggers": {
-    "en": "ETHOS, open the tracker-free step-free map, night and day market guide, and multi-stop vehicle sightseeing planner with foreigner entry costs.",
-    "cy": "ETHOS, agorwch y map di-grisiau heb dracio, canllaw marchnadoedd a chynlluniwr llwybr cerbydau aml-safle gyda chostau mynediad.",
-    "th": "ETHOS เปิดแผนที่นำทางไร้การติดตาม เส้นทางตลาดเช้าและกลางคืน และวางแผนเส้นทางขับรถเที่ยวตามจำนวนจุดที่เลือกพร้อมแสดงค่าเข้าชมสำหรับชาวต่างชาติอย่างชัดเจน",
-    "fr": "ETHOS, ouvre la carte sans pistage, le guide des marchés et le planificateur d'itinéraire véhicule multi-sites avec tarifs étrangers transparents.",
-    "de": "ETHOS, öffne die trackerfreie Karte, den Markt-Führer und den Fahrzeug-Routenplaner für eine gewählte Anzahl an Sehenswürdigkeiten samt Eintrittspreisen.",
-    "es": "ETHOS, abre el mapa sin rastreo, guía de mercados y planificador de rutas en vehículo para un número elegido de sitios con tarifas para extranjeros."
+    "en": "ETHOS, open the tracker-free Point A to Point B long-distance navigator, step-free map, market guide, and multi-stop vehicle sightseeing planner.",
+    "cy": "ETHOS, agorwch y llywiwr pellter hir Pwynt A i B heb dracio, map di-grisiau, canllaw marchnadoedd a chynlluniwr llwybr cerbydau.",
+    "th": "ETHOS เปิดระบบนำทางระยะไกลจากจุด A ไปจุด B แบบไร้การติดตาม แผนที่ทางลาดรถเข็น เส้นทางตลาดเช้าและกลางคืน และวางแผนขับรถเที่ยวพร้อมแสดงค่าผ่านทางและค่าเข้าชม",
+    "fr": "ETHOS, ouvre le navigateur longue distance point A à point B sans pistage, la carte sans marche, le guide des marchés et le planificateur véhicule.",
+    "de": "ETHOS, öffne das trackerfreie Langstrecken-Navi von Punkt A nach B, die barrierefreie Karte, den Markt-Führer und den Fahrzeug-Routenplaner.",
+    "es": "ETHOS, abre el navegador de larga distancia punto A a punto B sin rastreo, mapa sin escalones, guía de mercados y planificador de rutas en vehículo."
   },
-  "frontend_ebnf": "(* Privacy-First Step-Free Map, Market Trails & Multi-Stop Vehicle Sightseeing Planner — HIL <= 64 KB *) ETHOS_Map_User_Frontend = [ \"MAP_ACTION:Vehicle_Multi_Stop_Loop(Site_Count_N)|Foreigner_Vs_Local_Entry_Cost|Step_Free_Route|Well_Lit_Evening_Walk|Night_And_Day_Market_Trail|Offline_Map_Pack|TRACKING:0.00%\" ] < \"<-\" > [ \"OPEN_DATA_&_FEES:OpenStreetMap_Local_RAM+All_160+_Currencies_At_£0.01+0xTICKET_Official_Entry_Rates+Accessible_Parking\" ] , [ \"LINKS_&_A11Y:ETHOS-VOYAGE(Itinerary)|ETHOS-MARKET(Stalls)|ETHOS-ERASER(Wipe_Route)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Multi-Stop Vehicle TSP Loop Optimizer, Foreigner Entry-Fee Calculator & Offline Tile Packager *) ETHOS_Map_Core_Backend = GenesisAttributionHeader_MP , VehicleMultiStopAndEntryCostPlanner , ObstacleAlertAndOfflinePackager ; GenesisAttributionHeader_MP = [ \"MODULE:ETHOS-MAP|ANCHOR:0xMAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-TICKET+ETHOS-VOYAGE+ETHOS-MARKET+ETHOS-TRANSIT+ETHOS-NOTARY+ETHOS-BUNDLE+ETHOS-ERASER|FEE:0.00%\" ] ; VehicleMultiStopAndEntryCostPlanner = [ \"VEHICLE_ORIGIN+Target_Site_Count_N+Visitor_Status(FOREIGNER|LOCAL)\" ] < \"->\" > [ \"OPTIMIZE_LOOP_&_FEES:Order_N_Stops_With_Accessible_Parking_&_Sum_Official_Foreigner_Vs_Local_Tickets\" ] ! ; ObstacleAlertAndOfflinePackager = [ \"COMMUNITY_OBSTACLE_REPORT_OR_REGION_ID\" ] < \"=>\" > [ \"UPDATE_&_BUNDLE:Verify_0xNOTARY_Lift_Status_Emit_Offline_USB_Tiles_&_Zero_GPS_Logs|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Privacy-First Point A-to-B Long-Distance Navigator, Multi-Stop Sightseeing & Step-Free Map — HIL <= 64 KB *) ETHOS_Map_User_Frontend = [ \"MAP_ACTION:Point_A_To_B_Navigation(Car|Moto|EV|Van|Bike|Walk)|Route_Pref(Fastest|Avoid_Tolls|Scenic|Accessible_Rest_Stops)|Vehicle_Multi_Stop_Loop(Site_Count_N)|Foreigner_Vs_Local_Entry_Cost|Night_And_Day_Market_Trail|Offline_Corridor_Pack|TRACKING:0.00%\" ] < \"<-\" > [ \"OPEN_NAV_&_FEES:OpenStreetMap_OSRM_Local_RAM+All_160+_Currencies_At_£0.01+Toll_And_0xTICKET_Breakdown+Voice_And_Visual_Turns\" ] , [ \"LINKS_&_A11Y:ETHOS-TRANSIT(Rail_Compare)|ETHOS-VOYAGE(Journey)|ETHOS-ERASER(Wipe_Route)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Surveillance Point A-to-B Router, Multi-Stop TSP Sightseeing Optimizer & Offline Corridor Packager *) ETHOS_Map_Core_Backend = GenesisAttributionHeader_MP , LongDistanceAndSightseeingRouter , ObstacleAlertAndOfflinePackager ; GenesisAttributionHeader_MP = [ \"MODULE:ETHOS-MAP|ANCHOR:0xMAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-TRANSIT+ETHOS-TICKET+ETHOS-VOYAGE+ETHOS-MARKET+ETHOS-NOTARY+ETHOS-BUNDLE+ETHOS-ERASER|FEE:0.00%\" ] ; LongDistanceAndSightseeingRouter = [ \"POINT_A_ORIGIN+Point_B_Or_Site_Count_N+Vehicle_Mode+Toll_And_Access_Prefs\" ] < \"->\" > [ \"COMPUTE_OSRM_LOCAL_ROUTE:Emit_Turn_By_Turn_Steps_Toll_And_Foreigner_Entry_Totals_Without_GPS_Logging\" ] ! ; ObstacleAlertAndOfflinePackager = [ \"CORRIDOR_OR_OBSTACLE_REPORT\" ] < \"=>\" > [ \"UPDATE_&_BUNDLE:Verify_0xNOTARY_Road_Or_Lift_Alert_Emit_Offline_Corridor_Pack_&_Zero_Logs|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the tracker-free step-free map, night and day market guide, and multi-stop vehicle sightseeing planner with foreigner entry costs.",
+      "voice_command": "ETHOS, open the tracker-free Point A to Point B long-distance navigator, step-free map, market guide, and multi-stop vehicle sightseeing planner.",
       "steps": [
-        "Choose a Multi-Stop Vehicle Sightseeing Loop for your chosen number of sites (3, 4, 5, or 7 stops) to see accessible parking and exact foreigner vs. local entry costs upfront.",
-        "Switch to Night & Day Market Trails or Safe Well-Lit Evening Walks for step-free pedestrian navigation with zero GPS tracking."
+        "Enter Point A to Point B for intercity turn-by-turn voice and visual navigation—choosing Fastest Highway, Avoid Tolls, EV Chargers, or Step-Free Accessible Rest Stops with zero GPS tracking.",
+        "Switch to Multi-Stop Vehicle Sightseeing (N sites) or Night & Day Market Trails to see transparent foreigner vs. local entry costs and download offline corridor maps via ETHOS-BUNDLE."
       ]
     }
   },
@@ -54,36 +54,36 @@
     "routes": [
       {
         "id": "MAP-TH-001",
+        "kind": "POINT_A_TO_B_LONG_DISTANCE",
+        "badge_label": "🛣️ Point A → Point B Long-Distance Navigator (168 km • 2h 15m • Avoid-Tolls Option)",
+        "title": { "en": "Phlu Ta Luang, Sattahip (Point A) → Bangkok Suvarnabhumi & Central (Point B) Turn-by-Turn Corridor", "cy": "Llywiwr Pellter Hir Pwynt A i B: Phlu Ta Luang, Sattahip → Bangkok (168 km)" },
+        "route_meta": "Distance: 168 km • Motorway 7 Toll: 105 THB (£2.39 / 239 $ETHOS) OR Route 3 / Bang Na-Trat Avoid-Tolls (£0.00) • 4 Step-Free Service Plazas & EV Chargers",
+        "details": "Turn-by-turn spoken & visual guidance in local RAM • Offline Corridor Pack (14 MB via ETHOS-BUNDLE) • Zero GPS Tracking • Compare Rail/Coach in ETHOS-TRANSIT",
+        "entry_foreigner_gbp": 2.39,
+        "step_free": true,
+        "easy_read": "Long-Distance Drive from Sattahip to Bangkok (168 km, about 2 hours 15 minutes): Motorway toll is £2.39 GBP (105 THB), or pick the free toll-avoiding route with step-free rest stops."
+      },
+      {
+        "id": "MAP-TH-002",
         "kind": "VEHICLE_SIGHTSEEING_LOOP",
         "badge_label": "🚗 4-Site Vehicle Sightseeing Loop (48 km • Accessible Parking • Foreigner Entry Costs Shown)",
         "title": { "en": "Sattahip & Chon Buri 4-Stop Coastal & Botanical Vehicle Loop (Khao Chi Chan • Nong Nooch • HTMS Chakri • Bang Saray)", "cy": "Dolen Cerbyd 4 Safle Arfordirol a Botanegol Sattahip a Chon Buri (Costau Mynediad Tramorwyr)" },
         "route_meta": "4 Selected Sites • Total Foreigner Entry: 900 THB (£20.45 / 2,045 $ETHOS) vs Thai Local: 200 THB • Step-Free Parking at All 4 Sites",
-        "details": "Stop 1: Khao Chi Chan Laser Buddha (Free £0.00) • Stop 2: Nong Nooch Tropical Garden (Foreigner 600 THB / Local 200 THB) • Stop 3: HTMS Chakri Naruebet Pier (Foreigner 300 THB / Local Free) • Stop 4: Bang Saray Night Market (Free £0.00)",
-        "entry_foreigner_gbp": 20.45,
-        "step_free": true,
-        "easy_read": "4-Stop Car Sightseeing Loop in Sattahip: 48 km drive with flat parking at all 4 sites. Total foreigner entry tickets cost £20.45 GBP (900 THB / 2,045 $ETHOS) with zero booking fees."
-      },
-      {
-        "id": "MAP-TH-002",
-        "kind": "NIGHT_DAY_MARKET_TRAIL",
-        "badge_label": "🏮 Well-Lit Evening & Night Market Walk (2.1 km • Flat Promenade • 0% GPS Tracking)",
-        "title": { "en": "Sattahip & Bang Saray Coastal Night Market & Pier Food Loop (Step-Free Illuminated Walk)", "cy": "Taith Gerdded Marchnad Nos Glan y Môr a Pier Sattahip a Bang Saray (Di-grisiau a Goleuo)" },
-        "route_meta": "Distance: 2.1 km • Free Entry (£0.00) • Flat Paved Promenade + Tactile Crossings • Links to ETHOS-MARKET & ETHOS-DINE",
-        "details": "Includes 3 Accessible Restrooms, 2 Hydration Refill Stations, Well-Lit Streetlights, and Direct Zero-Commission QR Stall Payments (£0.01 = 1 $ETHOS)",
-        "entry_foreigner_gbp": 0.0,
+"details": "Stop 1: Khao Chi Chan Laser Buddha (Free £0.00) • Stop 2: Nong Nooch Tropical Garden (Foreigner 600 THB / Local 200 THB) • Stop 3: HTMS Chakri Naruebet Pier (Foreigner 300 THB / Local Free) • Stop 4: Bang Saray Night Market (Free £0.00)",
+"entry_foreigner_gbp": 20.45,
 "step_free": true,
-"easy_read": "Evening Night Market Walk (2.1 km): Free entry (£0.00). Flat, well-lit seaside path past local food stalls and pier with accessible toilets."
+"easy_read": "4-Stop Car Sightseeing Loop in Sattahip: 48 km drive with flat parking at all 4 sites. Total foreigner entry tickets cost £20.45 GBP (900 THB / 2,045 $ETHOS) with zero booking fees."
 },
 {
 "id": "MAP-UK-003",
-"kind": "VEHICLE_SIGHTSEEING_LOOP",
-"badge_label": "🚐 3-Site Heritage Vehicle Loop (34 miles • Blue Badge Parking • Transparent Entry Fees)",
-"title": { "en": "Severn & Wye Valley 3-Stop Heritage Vehicle Itinerary (Chepstow Castle • Tintern Abbey • Clifton Suspension Bridge)", "cy": "Teithlen Cerbyd Treftadaeth 3 Safle Dyffryn Hafren a Gwy (Parcio Bathodyn Glas)" },
-"route_meta": "3 Selected Sites • Total Entry (Equal Domestic/International UK Tariff): £20.20 GBP (2,020 $ETHOS) • Step-Free Blue Badge Bays",
-"details": "Stop 1: Chepstow Castle (£10.70) • Stop 2: Tintern Abbey (£9.50 • Level Nave Access) • Stop 3: Clifton Observatory & Bridge Viewpoint (£0.00) • Direct 0xTICKET Booking",
-"entry_foreigner_gbp": 20.2,
+"kind": "POINT_A_TO_B_LONG_DISTANCE",
+"badge_label": "🛣️ UK Point A → Point B Long-Distance Navigator (152 miles • 2h 50m • £0.00 Toll-Free)",
+"title": { "en": "Cardiff Central (Point A) → Manchester Piccadilly (Point B) A49 Scenic / M5-M6 Accessible Corridor", "cy": "Llywiwr Pellter Hir Pwynt A i B: Caerdydd Canolog → Manceinion (152 milltir • £0.00 Toll)" },
+"route_meta": "Distance: 152 miles • Road Tolls: £0.00 (0 $ETHOS) • 5 Changing-Places Step-Free Service Stations & Rapid EV Chargers",
+"details": "Full offline corridor pack ready via ETHOS-BUNDLE • Spoken turn-by-turn audio & high-contrast visual lane guidance • Compare Rail in ETHOS-TRANSIT",
+"entry_foreigner_gbp": 0.0,
 "step_free": true,
-"easy_read": "3-Stop Heritage Drive in Wales & Bristol: 34 miles with Blue Badge accessible parking. Total tickets cost £20.20 GBP (2,020 $ETHOS) with £0.00 booking fee."
+"easy_read": "Long-Distance Drive from Cardiff to Manchester (152 miles, about 2 hours 50 minutes): £0.00 road tolls, with 5 step-free accessible service stations along the way."
 }
 ]
 }

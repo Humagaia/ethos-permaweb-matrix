@@ -3,92 +3,76 @@
   "module_num": 93,
   "anchor": "0xFORM",
   "name": "ETHOS-FORM",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 5 - Zero-Tracker Voice & Tap Intake Form Builder With Automatic TASK-26 SHA-256 Deduplication",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Cost Encrypted Form Builder, Conditional Intake, Signed Consent & Kiosk Mode",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Ad-free voice and tap intake form builder with automatic TASK-26 one-way SHA-256 identity deduplication in local browser RAM, zero tracking cookies, optional £0.01-parity registration deposits across all 160+ world currencies, delegation to ETHOS-SURVEY/VOTE/CRM, and full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบสร้างแบบฟอร์มลงทะเบียนไร้โฆษณาและตัวติดตาม พร้อมเข้ารหัสป้องกันข้อมูลซ้ำ TASK-26 ฟรี",
-    "en": "ETHOS, open the zero-tracker voice and tap intake form builder with automatic TASK-26 SHA-256 deduplication.",
-    "pt": "ETHOS, abra o construtor de formulários sem rastreadores com desduplicação automática SHA-256 TASK-26.",
-    "es": "ETHOS, abre el creador de formularios sin rastreadores con deduplicación automática SHA-256 TASK-26.",
-    "fr": "ETHOS, ouvre le créateur de formulaires sans traceurs avec déduplication automatique SHA-256 TASK-26.",
-    "de": "ETHOS, öffne den trackerfreien Formular-Builder mit automatischer TASK-26-SHA-256-Deduplizierung."
+  "plain_english_purpose": "ETHOS-FORM is a zero-cost, privacy-first form builder and encrypted intake sheet for cooperatives, clinics, schools, clubs, and community events. Unlike commercial form tools that limit free accounts to 100 replies, inject tracking cookies, or harvest respondent answers to sell ads, ETHOS-FORM collects unlimited responses at £0.00 cost while keeping every answer encrypted and owned solely by the form creator.",
+  "plain_english_how_it_works": "1. Unlimited Tracker-Free Forms (£0.00 Forever): Creates event sign-ups, membership forms, repair intake sheets, and consent waivers with zero monthly fees, zero response caps, and automatic ETHOS-CLEANSE script sanitization. 2. Smart Conditional Logic & One-Tap Identity Auto-Fill: Shows or hides follow-up questions automatically based on earlier answers and lets respondents auto-fill their .ethos handle and accessibility/dietary needs in one tap. 3. Cryptographic Signatures, Capacity Caps & Fee-Free Payments: Seals consent forms with ETHOS-SIGN and ETHOS-NOTARY timestamps, manages auto-closing room capacity waitlists (ETHOS-TICKET), and collects optional dues across all 160+ world currencies at 0.00% fee. 4. Shared-Kiosk Auto-Wipe & CSV/Ledger Export: Runs offline on shared clinic or hub tablets (auto-wiping each submission via ETHOS-ERASER) and exports clean CSVs directly into ETHOS-LEDGER.",
+  "plain_english_how_to_use": "1. Open the live Form Builder screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick a template or fill out an active community intake form using one-tap ETHOS-IDENTITY auto-fill and smart conditional accessibility/dietary presets. 3. Click 'Sign & Submit Form' to generate a timestamped ETHOS-NOTARY receipt (and automatically wipe shared-kiosk browser memory if enabled). 4. Click '+ Build New Zero-Cost Form' to create custom conditional forms, set capacity caps, or export collected responses to CSV/ETHOS-LEDGER at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Runs form logic and conditional rules locally within the 64 KB safety limit.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) — Strips malicious scripts and hidden metadata from every text or file input.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Powers optional one-tap auto-fill and anti-bot verification without tracking cookies."
+    ],
+    "links_to": [
+      "ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-NOTARY (EBNF-NOTARY-053) — Signs and timestamps waivers, consent forms, and intake receipts.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Collects optional membership dues or workshop fees at 0.00% cut.",
+      "ETHOS-ERASER (EBNF-ERASER-2930) — Wipes shared-kiosk form entries automatically after each person submits.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-TICKET (EBNF-TICKET-124) — Syncs fee records and manages event capacity waitlists."
+    ],
+    "linked_by": [
+      "ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-STAY (EBNF-STAY-123), and ETHOS-TICKET (EBNF-TICKET-124) link into ETHOS-FORM whenever a club, host, or community hub needs custom intake questions or signed waivers."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Tracker Voice & Tap Intake Form Builder With TASK-26 Deduplication — HIL <= 64 KB *) ETHOS_Form_User_Frontend = [ \"BUILD_OR_SUBMIT_FORM:Custom_Fields+Zero_Tracking_Cookies+Local_RAM_SHA256_TASK26_Hash|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_DEPOSIT:Optional_Refundable_Registration_In_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-SURVEY(Anon)|ETHOS-VOTE(Ballots)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Client-Side TASK-26 SHA-256 Deduplicator & Zero-Tracker Submission Receipt Emitter *) ETHOS_Form_Core_Backend = GenesisAttributionHeader_FM , LocalRamTask26Deduplicator , ZeroTrackerFormSubmissionRouter ; GenesisAttributionHeader_FM = [ \"MODULE:ETHOS-FORM|ANCHOR:0xFORM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-AUTH(TASK-26)+ETHOS-ESCROW+ETHOS-SURVEY+ETHOS-VOTE|FORM_FEE:0.00%\" ] ; LocalRamTask26Deduplicator = [ \"RESPONDENT_KEY_INPUT\" ] < \"->\" > [ \"HASH_IN_RAM:Emit_One_Way_SHA256_Nullifier_&_Discard_Raw_PII\" ] ! ; ZeroTrackerFormSubmissionRouter = [ \"FORM_SUBMISSION:Form_ID+Answers+TASK26_Hash+Optional_Parity_Deposit\" ] < \"=>\" > [ \"RECORD_SUBMISSION:Block_Duplicate_Hashes_&_Emit_Receipt|FEE:£0.00\" ] ;",
+  "summary": "Zero-cost, tracker-free form builder and encrypted intake engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports conditional logic, one-tap ETHOS-IDENTITY auto-fill, accessibility/dietary presets, ETHOS-SIGN consent receipts, auto-closing capacity waitlists, shared-kiosk ETHOS-ERASER auto-wipe, and CSV/ETHOS-LEDGER export.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost encrypted form builder with conditional logic, signed consent receipts, and kiosk auto-wipe.",
+    "cy": "ETHOS, agorwch yr adeiladwr ffurflenni wedi'u hamgryptio am ddim gyda rhesymeg amodol a derbynebau caniatâd wedi'u llofnodi.",
+    "th": "ETHOS เปิดระบบสร้างแบบฟอร์มและใบสมัครฟรี ไร้คุกกี้ติดตาม รองรับเงื่อนไขอัตโนมัติ ลายเซ็นดิจิทัล และล้างข้อมูลบนเครื่องสาธารณะทันที",
+    "fr": "ETHOS, ouvre le créateur de formulaires chiffrés gratuit avec logique conditionnelle, reçus signés et effacement kiosque.",
+    "de": "ETHOS, öffne den kostenlosen verschlüsselten Formular-Generator mit bedingter Logik, signierten Quittungen und Kiosk-Auto-Löschung.",
+    "es": "ETHOS, abre el creador gratuito de formularios cifrados con lógica condicional, recibos firmados y borrado automático en quiosco."
+  },
+  "frontend_ebnf": "(* Zero-Cost Encrypted Form Builder, Conditional Logic, Signed Consent & Kiosk Wipe — HIL  [ \"INTAKE_PRESETS:Accessibility_&_Dietary_Templates+Capacity_Waitlist(0xTICKET)+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-CLEANSE(Sanitize)|ETHOS-NOTARY(Receipt)|ETHOS-ERASER(Wipe)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Conditional Intake Evaluator, Cryptographic Consent Sealer & Kiosk Memory Wiper *) ETHOS_Form_Core_Backend = GenesisAttributionHeader_FM , ConditionalIntakeAndCapacityEngine , SignedReceiptAndKioskWiper ; GenesisAttributionHeader_FM = [ \"MODULE:ETHOS-FORM|ANCHOR:0xFORM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-CLEANSE+ETHOS-IDENTITY+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-ERASER+ETHOS-LEDGER|FEE:0.00%\" ] ; ConditionalIntakeAndCapacityEngine = [ \"FORM_SCHEMA+Respondent_Answers+Capacity_Cap\" ] < \"->\" > [ \"EVAL_BRANCH_&_CAP:Sanitize_Input_Assign_Slot_Or_Waitlist_&_Compute_Optional_Parity_Fee\" ] ! ; SignedReceiptAndKioskWiper = [ \"SUBMITTED_PAYLOAD+Kiosk_Flag\" ] < \"=>\" > [ \"SEAL_&_WIPE:Emit_0xSIGN_0xNOTARY_Receipt_Export_CSV_&_Zero_Kiosk_RAM|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-tracker voice and tap intake form builder with automatic TASK-26 SHA-256 deduplication.",
+      "voice_command": "ETHOS, open the zero-cost encrypted form builder with conditional logic, signed consent receipts, and kiosk auto-wipe.",
       "steps": [
-        "Fill out community intake forms or build a custom form in seconds—zero ad trackers, zero CAPTCHA farms, and 0.00% fee.",
-        "Your identifier is hashed locally in browser RAM via TASK-26 SHA-256 to prevent duplicate entries without exposing raw personal details."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, publish a zero-tracker community registration or stall intake form on ETHOS-FORM.",
-      "steps": [
-        "Click '+ Build New Intake Form', enter the title, prompt question, and optional parity fee in any world currency, and publish immediately.",
-        "Replaces ad-tracked commercial form builders permanently."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a cooperative, school, or clinic intake form portal on Arweave.",
-      "steps": [
-        "Anonymous polls delegate to ETHOS-SURVEY (0xSURVEY) and governance ballots to ETHOS-VOTE (0xVOTE).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify local RAM TASK-26 hashing and zero-tracker invariants on EBNF-FORM-093.",
-      "steps": [
-        "LocalRamTask26Deduplicator computes SHA-256 digests strictly in client RAM and discards raw PII before submission.",
-        "All accessibility modes execute locally in browser RAM."
+        "Create unlimited tracker-free forms with smart conditional logic, accessibility and dietary presets, and capacity waitlists at £0.00 cost.",
+        "Respondents can auto-fill from ETHOS-IDENTITY, sign consent forms via ETHOS-SIGN, and auto-wipe shared kiosk tablets immediately via ETHOS-ERASER."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "intake_forms",
+    "app_type": "encrypted_form_builder",
     "forms": [
       {
-        "id": "FRM-SAT-001",
-        "kind": "MARKET_STALL",
-        "kind_label": "🏪 Sovereign Market Stall & Grower Intake",
-        "title": { "native": "แบบฟอร์มลงทะเบียนแผงค้าเกษตรอินทรีย์และช่างฝีมือ ตลาดพลูตาหลวง (ฟรี)", "en": "Phlu Ta Luang Sovereign Market Organic Grower & Artisan Stall Registration" },
-        "prompt_q": "Primary produce/craft category & table/ramp requirements:",
-        "fee_gbp": 0,
-        "submissions_count": 42,
-        "hub": "Phlu Ta Luang Sovereign Market Office (Step-Free)",
+        "id": "FRM-UK-001",
+        "kind": "COMMUNITY_WORKSHOP",
+        "badge_label": "📋 Conditional Intake + Capacity Cap (18/24 Spots) • £0.00 Form Fee",
+        "title": { "en": "Bristol Off-Grid Solar & Battery DIY Safety Workshop — Registration, Accessibility & Dietary Intake", "cy": "Gweithdy Diogelwch Solar a Batri Oddi Ar Y Grid Bryste — Cofrestru a Gofynion Hygyrchedd" },
+        "organizer": "Bristol Renewable Hardware Co-op (bristol-solar.ethos)",
+        "fields_summary": "Fields: .ethos Handle (1-Tap Auto-Fill) • Conditional Step-Free / BSL / Allergy Presets • Optional Materials Contribution (£10 / 0% Fee) • 0xSIGN Receipt",
+        "fee_gbp": 10.0,
         "step_free": true,
-        "easy_read": "Free Market Stall Form: Sign up for a step-free market table in Phlu Ta Luang. £0.00 fee, zero tracking."
+        "easy_read": "Solar Workshop Sign-Up Form: 18 of 24 spots filled. Includes one-tap identity fill, wheelchair/allergy checkboxes, and £10.00 optional materials fee."
       },
       {
-        "id": "FRM-SAT-002",
-        "kind": "SOLAR_WORKSHOP",
-        "kind_label": "☀️ Community Solar & Literacy Workshop Intake",
-        "title": { "native": "ลงทะเบียนอบรมการติดตั้งโซลาร์เซลล์และเขียนสคริปต์ EBNF รุ่นที่ 4", "en": "Cohort #4 Community Solar Microgrid & Open EBNF Literacy Workshop Intake" },
-        "prompt_q": "Preferred session day (Weekday / Weekend) & accessibility support needed:",
-        "fee_gbp": 0,
-        "submissions_count": 67,
-        "hub": "Sattahip Open Literacy & Solar Hub (Step-Free)",
+        "id": "FRM-UK-002",
+        "kind": "REPAIR_INTAKE",
+        "badge_label": "🔧 Kiosk Auto-Wipe Ready • 0xNOTARY Repair Claim Receipt",
+        "title": { "en": "Southville Saturday Repair Café — Appliance Fault Intake & Volunteer Safety Waiver", "cy": "Caffi Trwsio Dydd Sadwrn Southville — Ffurflen Ddiffyg Offer a Hepgor Diogelwch" },
+        "organizer": "Southville Tool Library & Repair Café (southville-tools.ethos)",
+        "fields_summary": "Fields: Item Make/Serial • Conditional Electrical/Mechanical Check • Cryptographic Safety Waiver (0xSIGN) • Shared-Tablet Auto-Wipe After Submit",
+        "fee_gbp": 0.0,
         "step_free": true,
-        "easy_read": "Free Workshop Form: Join the solar and coding class in Sattahip. £0.00 fee, wheel-chair accessible classroom."
-      },
-      {
-        "id": "FRM-SAT-003",
-        "kind": "TOOL_LIBRARY",
-        "kind_label": "🔧 Tool Library & Equipment Borrowing Pass",
-        "title": { "native": "สมัครบัตรสมาชิกยืมเครื่องมือช่างชุมชนสัตหีบ (มัดจำคืนได้ 100%)", "en": "Sattahip Neighborhood Tool Library & Maker-Space Borrowing Pass" },
-        "prompt_q": "Tools needed & preferred pickup hub:",
-        "fee_gbp": 5.0,
-        "submissions_count": 31,
-        "hub": "Phlu Ta Luang Tool & Repair Commons (Step-Free)",
-        "step_free": true,
-        "easy_read": "Tool Library Pass: Refundable £5 GBP (500 $ETHOS) tool deposit held in escrow. Borrow drills, saws & sewing machines."
+        "easy_read": "Repair Café Check-In Form: Free (£0.00). Describe what needs fixing, sign the safety note, and the shared tablet clears your details right away."
       }
     ]
   }

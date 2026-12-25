@@ -4,127 +4,86 @@
   "anchor": "0xCRAFT",
   "name": "ETHOS-CRAFT",
   "category_id": "CAT-D",
-  "dependency_tier": "Tier 6 • Zero-Fee Artisan Marketplace, Bespoke Commissions, Print-on-Demand Router & Craft Supplies",
+  "dependency_tier": "Tier 6 - Zero-Commission Handmade Goods Gallery, Bespoke Milestone Escrow & Maker Provenance",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
   "latest_version": "1.2.0",
-  "primary_language": "th",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-fee handmade goods, bespoke custom commissions, Print-on-Demand (POD) artist-to-local-printer marketplace, digital craft patterns/CAD blueprints, and raw craft supplies/DIY workshop kits. Links directly to ETHOS-CREATIVE and ETHOS-GALLERY for artwork/design creation, enforces 0xVERACITY human-maker provenance against factory knockoffs, routes 100% physical / 90-10 pattern & POD artist royalties, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดตลาดงานฝีมือทำมือแท้ สั่งทำพิเศษตามแบบ พิมพ์ภาพศิลปะลงสินค้าท้องถิ่น และแบบแปลนดิจิทัล โดยไม่มีค่าธรรมเนียม",
-    "en": "ETHOS, open the zero-fee artisan craft marketplace for handmade goods, bespoke commissions, Print-on-Demand art, digital patterns, and craft supplies.",
-    "pt": "ETHOS, abra o mercado artesanal sem taxas para peças feitas à mão, encomendas personalizadas, impressão sob demanda e moldes digitais.",
-    "es": "ETHOS, abre el mercado artesanal sin comisiones para piezas hechas a mano, encargos a medida, impresión bajo demanda y patrones digitales.",
-    "fr": "ETHOS, ouvre le marché artisanal sans commission pour créations faites main, commandes sur mesure, impression à la demande et patrons.",
-    "de": "ETHOS, öffne den gebührenfreien Kunsthandwerksmarkt für Handarbeit, Maßanfertigungen, Print-on-Demand-Kunst und Schnittmuster."
+  "plain_english_purpose": "ETHOS-CRAFT is a zero-commission handmade goods gallery, bespoke commission workshop, and maker authenticity studio where independent artisans sell directly to buyers and keep 100% of every sale. Unlike commercial craft marketplaces that charge listing fees, transaction cuts, and mandatory advertising taxes—or allow mass-produced factory resellers to crowd out real makers—ETHOS-CRAFT verifies genuine handmade provenance and pays 100% straight to the maker at £0.00 fee.",
+  "plain_english_how_it_works": "1. Zero Listing or Commission Fees (0.00% Maker Cut): Artisans list handcrafted woodwork, textiles, ceramics, metalwork, and bespoke items for £0.00 listing fee and receive 100% of the sale price. 2. Milestone Split Escrow for Bespoke Commissions (ETHOS-ESCROW): Lets buyers and makers split a custom commission safely into two automatic stages—40% upfront for raw materials and 60% upon ETHOS-NOTARY photo proof of the finished piece—at 0.00% fee. 3. Behind-the-Craft Workshop & Material Provenance Card: Attaches a verified story of sustainable local materials (such as UK coppiced ash, organic Welsh wool, or lead-free stoneware glaze) stamped with ETHOS-NOTARY. 4. Size, Finish & Accessibility Customization: Lets buyers choose custom dimensions, natural finishes, or ergonomic/wheelchair-clearance adaptations directly on the listing.",
+  "plain_english_how_to_use": "1. Open the live craft gallery by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all prices and bespoke milestone splits convert automatically at £0.01 = 1 $ETHOS. 3. Inspect each artisan's material provenance, select any custom size/finish/accessibility adaptation, and click 'Buy Direct (100% Maker Payout)' or 'Lock Bespoke Milestone Escrow (40% / 60%)'. 4. Click '+ List Handcrafted Piece' to publish your own craft listing or bespoke commission slot at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-fee settlement and bounded 64 KB execution.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Stamps each handcrafted item's origin certificate and milestone progress photos.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Protects deposits and 40/60 milestone payments for custom bespoke commissions."
+    ],
+    "links_to": [
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Delivers 100% of every purchase directly to the artisan's wallet.",
+      "ETHOS-PARCEL (EBNF-PARCEL-129) & ETHOS-TRADE (EBNF-TRADE-130) — Arranges local courier delivery or zero-brokerage international shipping with automatic HS-code lookup.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Links to the artisan's permanent, self-owned guild credentials and past commissions."
+    ],
+    "linked_by": [
+      "ETHOS-BAZAAR (EBNF-BAZAAR-101), ETHOS-STORE (EBNF-STORE-2929), ETHOS-SEARCH (EBNF-SEARCH-2932), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) link into ETHOS-CRAFT whenever shoppers search for verified handmade goods or bespoke local artisans."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Fee Artisan Marketplace, Bespoke Commissions, Print-on-Demand & Craft Supplies — HIL <= 64 KB *) ETHOS_Craft_User_Frontend = [ \"TRACKS:Physical_Handmade(100%_Maker)|Print_On_Demand(Artist_90%+Local_Printer)|Digital_Patterns_CAD(90/10)|Supplies_&_DIY_Kits|FEE:0.00%\" ] < \"<-\" > [ \"CUSTOMIZE_&_ESCROW:Bespoke_Personalization_&_Progress_Photo_Milestones(0xESCROW)+Worldwide_Volumetric_Postage\" ] , [ \"STUDIO_LINKS:Create_Artwork_In_ETHOS-CREATIVE_&_ETHOS-GALLERY|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Human-Maker Provenance Guard, Print-on-Demand Split Router & Bespoke Milestone Escrow *) ETHOS_Craft_Core_Backend = GenesisAttributionHeader_CR , HumanMakerVeracityFilter , PrintOnDemandAndCraftEscrowSplitter ; GenesisAttributionHeader_CR = [ \"MODULE:ETHOS-CRAFT|ANCHOR:0xCRAFT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-CREATIVE+ETHOS-GALLERY+ETHOS-ESCROW+ETHOS-VERACITY+ETHOS-GUIDE|PLATFORM_CUT:0.00%\" ] ; HumanMakerVeracityFilter = [ \"CRAFT_LISTING:Artisan_Anchor+Workshop_Photo_Hash(0xVERACITY)+Material_Origin\" ] < \"->\" > [ \"BLOCK_KNOCKOFFS:Reject_Unverified_Mass_Factory_Resellers\" ] ! ; PrintOnDemandAndCraftEscrowSplitter = [ \"ORDER_MODE:HANDMADE|BESPOKE_CUSTOM|PRINT_ON_DEMAND|DIGITAL_PATTERN|CRAFT_SUPPLY\" ] < \"=>\" > [ \"IF_HANDMADE_OR_SUPPLY:100%_Direct_To_Artisan_Anchor\" ] -> [ \"Artisan_Wallet\" ] , [ \"IF_PRINT_ON_DEMAND:90%_Art_Royalty->Artist_Anchor+10%_Commons+100%_Blank_Print_Cost->Local_Print_Workshop\" ] -> [ \"Artist_&_Printer_Anchors\" ] , [ \"IF_DIGITAL_PATTERN:90%_Creator+10%_Community_Commons\" ] ;",
+  "summary": "Zero-commission handmade goods gallery and bespoke commission workshop across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features 40/60 ETHOS-ESCROW milestone splits for custom orders, ETHOS-NOTARY material provenance cards, ergonomic/accessibility adaptations, 100% direct artisan payout with 0.00% fee, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission handmade goods gallery and bespoke commission workshop with verified maker provenance.",
+    "cy": "ETHOS, agorwch yr oriel nwyddau wedi'u gwneud â llaw a'r gweithdy comisiynau pwrpasol heb gomisiwn gyda tharddiad gwneuthurwr dilys.",
+    "th": "ETHOS เปิดแกลเลอรีงานฝีมือและงานสั่งทำพิเศษไร้ค่าคอมมิชชัน ผู้สร้างสรรค์รับรายได้เต็ม 100% พร้อมใบรับรองแหล่งที่มาวัสดุ",
+    "fr": "ETHOS, ouvre la galerie d'artisanat fait main et l'atelier de commandes sur mesure sans commission avec provenance vérifiée.",
+    "de": "ETHOS, öffne die gebührenfreie Handwerksgalerie und Maßanfertigungs-Werkstatt mit verifizierter Herkunft.",
+    "es": "ETHOS, abre la galería de artesanía hecha a mano y taller de encargos a medida sin comisiones con procedencia verificada."
+  },
+  "frontend_ebnf": "(* Zero-Commission Handmade Gallery, Bespoke Milestone Escrow & Provenance Studio — HIL <= 64 KB *) ETHOS_Craft_User_Frontend = [ \"CRAFT_ACTION:Buy_Ready_Made|Lock_Bespoke_40_60_Milestone|Customize_Size_Finish_A11Y|MAKER_CUT:0.00%\" ] < \"<-\" > [ \"PROVENANCE_&_PARITY:0xNOTARY_Material_Story+All_160+_Currencies_At_£0.01_Parity+0xPORTFOLIO_Guild\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Milestone)|ETHOS-PARCEL(Courier)|ETHOS-TRADE(Export)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Maker Origin Verifier, 40/60 Bespoke Milestone Escrow & Zero-Skim Settler *) ETHOS_Craft_Core_Backend = GenesisAttributionHeader_CR , MakerProvenanceAndCustomizationBinder , BespokeMilestoneEscrowSettler ; GenesisAttributionHeader_CR = [ \"MODULE:ETHOS-CRAFT|ANCHOR:0xCRAFT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-NOTARY+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-PARCEL+ETHOS-PORTFOLIO|FEE:0.00%\" ] ; MakerProvenanceAndCustomizationBinder = [ \"CRAFT_ID+0xNOTARY_Origin_Hash+Custom_Adaptations\" ] < \"->\" > [ \"SEAL_ARTISAN_SPEC:Verify_Handmade_Origin_&_Ban_Listing_Or_Ad_Fees\" ] ! ; BespokeMilestoneEscrowSettler = [ \"READY_SALE_OR_BESPOKE_40_60\" ] < \"=>\" > [ \"DISBURSE_100%:Pay_40%_Materials_&_60%_On_0xNOTARY_Completion_Photo|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-fee artisan craft marketplace for handmade goods, bespoke commissions, Print-on-Demand art, digital patterns, and craft supplies.",
+      "voice_command": "ETHOS, open the zero-commission handmade goods gallery and bespoke commission workshop with verified maker provenance.",
       "steps": [
-        "Filter across Physical Handmade Goods, Bespoke Custom Commissions, Print-on-Demand Art & Merch, Digital Patterns/CAD, and Raw Craft Supplies & DIY Kits.",
-        "Physical handmade items settle 100% to the artisan; Print-on-Demand items split artist royalties (90/10) and local print-shop production costs automatically with £0.00 platform fee."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, design artwork in ETHOS-CREATIVE or ETHOS-GALLERY and publish it for Print-on-Demand in ETHOS-CRAFT.",
-      "steps": [
-        "Create your illustration, photograph, or vector pattern in ETHOS-CREATIVE (0xCREATIVE) or ETHOS-GALLERY (0xGALLERY) to lock your permanent 90% human-creator royalty.",
-        "Link it to ETHOS-CRAFT so buyers can order prints, apparel, or ceramics fulfilled by their nearest local print workshop."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional artisan guild and local print-on-demand network on Arweave.",
-      "steps": [
-        "Eliminate 6.5%–15% craft marketplace commissions, listing renewal fees, and 70%–85% POD platform royalty skims.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify Print-on-Demand artist/printer split and bespoke escrow rules on EBNF-CRAFT-115.",
-      "steps": [
-        "PrintOnDemandAndCraftEscrowSplitter guarantees £0.00 ETHOS surcharge and transparent separation of artist royalties from local print production costs.",
-        "All accessibility modes execute locally in browser RAM."
+        "Browse ready-made pieces or custom commissions, verify the artisan's sustainable material provenance, and select size, finish, or accessibility adaptations.",
+        "Buy directly or lock a 40% material / 60% completion milestone escrow with 100% paid to the maker and 0.00% commission."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "artisan_craft_market",
-    "local_currency": "THB",
-    "pod_blanks": [
-      { "id": "BLK-TEE", "label": "Organic Cotton T-Shirt (Local Eco-Screenprint)", "print_cost_thb": 220, "weight_kg": 0.25 },
-      { "id": "BLK-MUG", "label": "Hand-Glazed Stoneware Mug (Kiln Transfer)", "print_cost_thb": 176, "weight_kg": 0.45 },
-      { "id": "BLK-PRT", "label": "Archival Cotton-Rag Framed Art Print (A3)", "print_cost_thb": 308, "weight_kg": 0.85 },
-      { "id": "BLK-TOT", "label": "Heavyweight Unbleached Canvas Market Tote", "print_cost_thb": 154, "weight_kg": 0.30 }
-    ],
+    "app_type": "artisan_craft_studio",
     "crafts": [
       {
-        "id": "CRF-SAT-001",
-        "track": "HANDMADE",
-        "track_label": "🏺 Handmade & Bespoke Commission",
-        "artisan": "Phlu Ta Luang Clay & Kiln Guild (Chon Buri)",
-        "provenance_seal": "0xVERACITY Hand-Thrown Stoneware • Custom Engraving Ready",
-        "title": { "native": "ชุดกาน้ำชาและถ้วยเซรามิกปั้นมือ (สั่งสลักชื่อหรือเลือกสีเคลือบได้)", "en": "Hand-Thrown Wood-Fired Stoneware Teapot & Cups (Bespoke Glaze / Engraving)" },
-        "description": { "native": "ปั้นมือทีละใบโดยช่างเซรามิกชุมชนพลูตาหลวง สั่งทำพิเศษพร้อมภาพอัปเดตความคืบหน้าใน Escrow ช่างรับเงินเต็ม 100%", "en": "Wheel-thrown by Phlu Ta Luang potters using local clay—order ready-made or request custom glaze/engraving with ETHOS-ESCROW progress photos." },
-        "photo_url": "https://unsplash.com",
-        "zone": "Phlu Ta Luang Kiln Studio (Step-Free Courtyard)",
-        "price_thb": 660,
-        "weight_kg": 1.4,
-        "customizable": true,
+        "id": "CRF-UK-001",
+        "discipline": "WOODWORK_FURNITURE",
+        "badge_label": "🪚 Handcrafted Joinery • 40/60 Bespoke Milestone • 0xNOTARY Origin",
+        "title": { "en": "Bespoke Coppiced Welsh Ash Writing & Craft Desk (Custom Wheelchair Knee-Clearance Height)", "cy": "Desg Ysgrifennu a Chrefft Ynn Cymreig Pwrpasol (Uchder Cliriad Pen-glin Cadair Olwyn)" },
+        "artisan": "Eryri Woodland Furniture Guild, Gwynedd (eryri-wood.ethos)",
+        "provenance": "Behind-the-Craft: Sustainably coppiced local Welsh ash finished with pure organic beeswax & tung oil (0xNOTARY #0x4e1a). Custom height & ergonomic edge bevels included.",
+        "price_gbp": 340.0,
         "step_free": true,
-        "easy_read": "🧠 Handmade Teapot Set: Made by local potters. ฿660 THB (1,500 $ETHOS). Add custom name engraving. 100% goes to maker."
+        "easy_read": "Handmade Wooden Desk: £340.00 GBP (34,000 $ETHOS). Made to order from local Welsh ash with custom wheelchair height. Pay 40% deposit and 60% when finished."
       },
       {
-        "id": "CRF-POD-002",
-        "track": "PRINT_ON_DEMAND",
-        "track_label": "🎨 Print-on-Demand (ETHOS-CREATIVE / GALLERY)",
-        "artisan": "Artist: 0xCREATIVE_SIAM_WAVE • Printer: Sattahip Eco-Print Hub",
-        "provenance_seal": "0xCREATIVE Human Art Seal • 90% Royalty to Artist",
-        "title": { "native": "ภาพพิมพ์ศิลปะอ่าวสัตหีบยามเช้า (เลือกพิมพ์ลงเสื้อ แก้วเซรามิก หรือกรอบรูป)", "en": "Sattahip Dawn Wave & Fishing Boat Art (Print-on-Demand Tee, Mug or Print)" },
-        "description": { "native": "เลือกสินค้าต้นแบบที่ต้องการให้โรงพิมพ์ชุมชนสัตหีบผลิตสดใหม่ ค่าลิขสิทธิ์ 90% โอนตรงให้ศิลปินและค่าผลิต 100% เข้าโรงพิมพ์ท้องถิ่น", "en": "Select your physical blank below—printed locally on demand in Sattahip with 90% art royalty routed directly to the artist and 100% print cost to the local workshop." },
-        "photo_url": "https://unsplash.com",
-        "zone": "Sattahip Local Print & Framing Studio (Step-Free)",
-        "price_thb": 110,
-        "weight_kg": 0.35,
-        "customizable": true,
+        "id": "CRF-UK-002",
+        "discipline": "TEXTILES_WEAVING",
+        "badge_label": "🧶 Heritage Loom Textiles • Natural Plant Dyes • 100% Weaver Payout",
+        "title": { "en": "Hand-Loomed Organic Cambrian Wool & Nettle Throw Blanket (Sensory-Soft Unbleached Finish)", "cy": "Blanced Gwlân Cambria Organig a Danadl Poethion wedi'i Gwehyddu â Llaw" },
+        "artisan": "Teifi Valley Weaving Co-op, Ceredigion (teifi-loom.ethos)",
+        "provenance": "Behind-the-Craft: Spun from single-flock organic Welsh mountain wool and British nettle fibre, dyed with weld and madder root (0xNOTARY #0x8b29). Soft sensory-friendly weave.",
+        "price_gbp": 115.0,
         "step_free": true,
-        "easy_read": "🧠 Print-on-Demand Art: Pick a T-shirt, mug, or framed print. Artist gets ฿99 royalty + local printer makes it fresh!"
+        "easy_read": "Hand-Woven Wool Blanket: £115.00 GBP (11,500 $ETHOS). Made from organic Welsh wool with gentle plant dyes. 100% paid directly to the weaver."
       },
       {
-        "id": "CRF-PAT-003",
-        "track": "DIGITAL_PATTERN",
-        "track_label": "📐 Digital Pattern & 3D CAD Blueprint",
-        "artisan": "Eastern Seaboard Bamboo & Joinery Studio",
-        "provenance_seal": "0xGALLERY CAD/SVG Blueprint • 90% Creator / 10% Commons",
-        "title": { "native": "แบบแปลนดิจิทัล: เก้าอี้ไม้ไผ่พับได้และทางลาดพกพา (PDF + SVG + CAD)", "en": "Digital Craft Blueprint: Folding Bamboo Chair & Portable Wheelchair Ramp (PDF + SVG)" },
-        "description": { "native": "ไฟล์แบบตัดขนาดจริง 1:1 พร้อมคู่มือเข้าเดือยไม้ทีละขั้นตอน ดาวน์โหลดได้ทันที รายได้ 90% เข้าผู้เขียนแบบ และ 10% เข้ากองทุนชุมชน", "en": "Full-scale printable 1:1 joinery templates and illustrated assembly guide—instant Arweave download (90% creator / 10% commons)." },
-        "photo_url": "https://unsplash.com",
-        "zone": "Instant Digital Download (Arweave Permaweb)",
-        "price_thb": 110,
-        "weight_kg": 0,
-        "customizable": false,
+        "id": "CRF-UK-003",
+        "discipline": "CERAMICS_POTTERY",
+        "badge_label": "🏺 Wheel-Thrown Stoneware • Lead-Free Food-Safe Glaze • Ergonomic Grip",
+        "title": { "en": "Wheel-Thrown Devon Clay Twin-Handle Ergonomic Tea & Soup Bowl Set (Set of 4)", "cy": "Set o 4 Powlen Te a Chawl Ergonomig Dwy Ddolen Clai Dyfnaint wedi'u Taflu ar Olwyn" },
+        "artisan": "Dartmoor Wood-Fired Pottery Studio, Devon (dartmoor-clay.ethos)",
+        "provenance": "Behind-the-Craft: Dug local Devon ball clay thrown on a kick-wheel and glazed with non-toxic wood-ash stoneware glaze (0xNOTARY #0x2c7f). Wide twin handles for steady two-hand grip.",
+        "price_gbp": 68.0,
         "step_free": true,
-        "easy_read": "🧠 Printable Woodwork Pattern: Digital guide to build a folding chair & ramp. ฿110 THB (250 $ETHOS). Instant download."
-      },
-      {
-        "id": "CRF-SUP-004",
-        "track": "SUPPLIES_KITS",
-        "track_label": "🧶 Raw Craft Supplies & DIY Workshop Kit",
-        "artisan": "Sattahip Coastal Handloom & Indigo Collective",
-        "provenance_seal": "0xVERACITY Organic Raw Materials + ETHOS-GUIDE Tutorial",
-        "title": { "native": "ชุดคิทมัดย้อมครามธรรมชาติพร้อมผ้าฝ้ายทอมือและวิดีโอสอนทำ", "en": "Natural Botanical Indigo Dye Kit + Handspun Organic Cotton & Guide Pass" },
-"description": { "native": "วัตถุดิบครามธรรมชาติแท้ ผ้าฝ้ายออร์แกนิก และสิทธิ์เข้าเรียนเวิร์กช็อปออนไลน์กับช่างทอชุมชน เหมาะสำหรับผู้เริ่มต้นและโรงเรียน", "en": "Complete natural indigo vat kit, organic cotton fabric, and live/recorded ETHOS-GUIDE workshop pass from Sattahip weavers." },
-"photo_url": "unsplash.com",
-"zone": "Sattahip Weaving Co-op (Step-Free Pickup or Worldwide Parcel)",
-"price_thb": 396,
-"weight_kg": 1.1,
-"customizable": false,
-"step_free": true,
-"easy_read": "🧠 DIY Indigo Dye Kit: Everything needed to dye organic cotton at home + video lesson. ฿396 THB (900 $ETHOS)."
-}
-]
-}
+        "easy_read": "Handmade Ceramic Bowl Set (4 Bowls): £68.00 GBP (6,800 $ETHOS). Wide twin handles for easy holding, food-safe glaze, £0.00 app fee."
+      }
+    ]
+  }
 }

@@ -4,57 +4,47 @@
   "anchor": "0xLINEAGE",
   "name": "ETHOS-LINEAGE",
   "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 • Immutable Referral Chain & Yield Router (Depends on ETHOS-AUTH & ETHOS-GENESIS)",
+  "dependency_tier": "Tier 1 - Permanent Version Family Tree, Section 4.7 Contributor Split, Safe Rollback & Provenance Tracker",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier1_lineage",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Immutable twin-node cryptographic referral chain and perpetual attribution router. Locks originating invite vectors permanently on Arweave against overwrites or hijacking, streams non-extractive velocity rewards from the 20% Ecosystem Incentives Pool, and routes orphan referral yields 50/50 into Disenfranchisement and Humagaia Macro-Reserves.",
+  "plain_english_purpose": "ETHOS-LINEAGE is a permanent family-tree and version-history tracker for every ETHOS app, shop template, physical craft, and improvement—ensuring that whenever someone copies, translates, or upgrades a module, the full chain of creators stays intact and everyone receives fair credit and automatic Section 4.7 royalties. Unlike closed software companies that lock away source code or erase the names of open-source contributors, ETHOS-LINEAGE records every parent-to-child evolution transparently at £0.00 cost so communities can compare changes in plain English and roll back safely anytime.",
+  "plain_english_how_it_works": "1. Permanent Parent-to-Child Version Tree & Section 4.7 Splits: Links every updated module or cloned storefront back to its exact parent SHA-256 hash, preserving Charles_Fox_0x00-GENESIS-FOX attribution and splitting 1% creator micro-royalties automatically among verified contributors. 2. Side-by-Side Plain-English Diff & One-Tap Safe Rollback: Shows everyday users a non-technical Before-vs-After summary of what changed between versions and lets shopkeepers or hubs revert to a previous known-good version in one click. 3. Regional Community Remix Registry & Offline USB Sync: Tracks helpful local adaptations (such as Welsh, Thai, or rural clinic editions) and bundles version manifests onto offline USB sticks via ETHOS-BUNDLE. 4. Physical Craft Lifecycle & Anti-Knockoff Tamper Detector: Extends provenance tracking to handmade items (maker -> repair -> second-hand owner), credits ratified improvements to ETHOS-PORTFOLIO, and warns users if a third party strips Section 4.7 attribution or injects fees.",
+  "plain_english_how_to_use": "1. Open the live Lineage Tracker screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Enter or select any module ID (such as EBNF-GIG-132 or EBNF-STORE-2929) to inspect its parent-to-child version history, plain-English Before-vs-After diff, and Section 4.7 contributor chain. 3. When you click 'Amend & Upload Improved Version' on any module, ETHOS-LINEAGE automatically attaches your upgrade as the newest verified child branch while keeping prior versions intact for instant rollback at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic SHA-256 hashing and bounded 64 KB checks on every version node.",
+      "ETHOS-GENESIS (EBNF-GENESIS-004) — Supplies the founding Section 4.7 attribution root and royalty-split rules.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Packages each version snapshot into a self-contained permanent Arweave bundle."
+    ],
+    "links_to": [
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Credits ratified code, translation, and accessibility improvements to contributors' permanent profiles.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Stamps every version creation and rollback checkpoint with an immutable timestamp.",
+      "ETHOS-CONCILIUM (EBNF-CONCILIUM-160) — Links ratified governance amendments to their exact lineage version hash."
+    ],
+    "linked_by": [
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006), ETHOS-GENESIS (EBNF-GENESIS-004), ETHOS-ECOM (EBNF-ECOM-2927), ETHOS-CRAFT (EBNF-CRAFT-115), and the portal's Amend & Upload Improved Version engine all write to and query ETHOS-LINEAGE."
+    ]
+  },
+  "summary": "Permanent parent-to-child version lineage, Section 4.7 multi-contributor royalty chain, and product provenance tracker at £0.00 fee. Features plain-English Before-vs-After diffs, one-tap safe rollback, regional remix registry, offline USB manifest sync, physical craft lifecycle tracking, ETHOS-PORTFOLIO contributor credits, and anti-knockoff tamper alerts.",
   "native_language_triggers": {
-    "en": "ETHOS, verify my immutable referral lineage and lifelong creator attribution stream.",
-    "th": "ETHOS ตรวจสอบสายใยการแนะนำที่ไม่สามารถแก้ไขได้และกระแสผลตอบแทนผู้สร้างตลอดชีพ",
-    "es": "ETHOS, verifica mi linaje de referencia inmutable y mi flujo de atribución de creador de por vida.",
-    "pt": "ETHOS, verifique minha linhagem de indicação imutável e meu fluxo vitalício de atribuição de criador.",
-    "fr": "ETHOS, vérifie ma lignée de parrainage immuable et mon flux perpétuel d'attribution de créateur.",
-    "de": "ETHOS, überprüfe meine unveränderliche Empfehlungslinie und meinen lebenslangen Urheber-Ertragsstrom."
+    "en": "ETHOS, open the permanent version lineage tracker, plain-English diff viewer, safe rollback, and Section 4.7 contributor ledger.",
+    "cy": "ETHOS, agorwch y traciwr llinach fersiynau parhaol, gwyliwr gwahaniaethau Saesneg plaen a chofrestr cyfranwyr Adran 4.7.",
+    "th": "ETHOS เปิดระบบติดตามสายประวัติเวอร์ชันถาวร เปรียบเทียบความเปลี่ยนแปลงแบบเข้าใจง่าย ย้อนกลับเวอร์ชันปลอดภัย และแบ่งค่าลิขสิทธิ์ผู้ร่วมพัฒนาตามมาตรา 4.7",
+    "fr": "ETHOS, ouvre le suivi permanent de lignée des versions, le comparateur en langage clair, la restauration sûre et le registre Section 4.7.",
+    "de": "ETHOS, öffne den permanenten Versions-Stammbaum, Klartext-Diff-Viewer, sicheren Rollback und das Abschnitt-4.7-Mitwirkendenbuch.",
+    "es": "ETHOS, abre el rastreador permanente de linaje de versiones, comparador en lenguaje sencillo, reversión segura y registro Sección 4.7."
   },
-  "frontend_ebnf": "(* Permanent Invite Link Binding & Lifelong Downstream Thank-You Streams — HIL <= 64 KB *) ETHOS_Lineage_User_Frontend = [ \"INVITE_FLOW:New_User_Joins_Via_Personal_Invite_Link_Or_QR_Code\" ] < \"->\" > [ \"LOCK_VECTOR:[Referrer_Key]-><Ingress_Port>->[Referee_Anchor]|OVERWRITE:IMPOSSIBLE\" ] , [ \"LIFELONG_YIELD:Automatic_Micro_Rewards_From_20%_Ecosystem_Incentives_Pool\" ] < \"<-\" > [ \"NON_EXTRACTIVE:Zero_Deduction_From_Invited_Friend_Or_Shop_Earnings\" ] ;",
-  "backend_ebnf": "(* Immutable Twin-Node Referral Vector, Anti-Overwrite Lock & Perpetual Yield Router *) ETHOS_Lineage_Core_Backend = GenesisAttributionHeader_LN , TwinNodeIngressBinder , ImmutableLineageLockGuard , EcosystemIncentivesYieldRouter ; GenesisAttributionHeader_LN = [ \"MODULE:ETHOS-LINEAGE|ANCHOR:0xLINEAGE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"REWARD_SOURCE:20%_Ecosystem_Incentives_Pool(Section_5.4)|OVERWRITE_LOCK:Permanent\" ] ; TwinNodeIngressBinder = [ \"VALIDATED_SIGNUP:ETHOS-AUTH_Passed+GBP_1.00_Gateway_Cleared\" ] < \"->\" > [ \"INSCRIBE_VECTOR:[Referrer_Key]-><Ingress_Port>->[Referee_Anchor]\" ] ; ImmutableLineageLockGuard = [ \"ATTEMPT:Overwrite_OR_Hijack_Existing_Referee_Origin_Vector\" ] < \"=>\" > [ \"REJECT_OVERWRITE:Halt_And_Allow_Only_Separate_Mirror_Shadow_Mentorship_Tag\" ] ! ; EcosystemIncentivesYieldRouter = [ \"EVENT:Downstream_Storefront_Commerce|Script_Execution|Logistics_Clear\" ] < \"=>\" > [ \"IF_HUMAN_REFERRER:Stream_Non_Extractive_Velocity_Yield_To_Referrer_Anchor\" ] -> [ \"Referrer_Wallet\" ] , [ \"IF_ORPHAN_0x00-GENESIS-FOX:Route_100%_To_50_50_Macro_Reserves\" ] < \"->\" > [ \"ETHOS-DISENFRANCHISE_&_ETHOS-HUMAGAIA\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_manipulation": "ImmutableLineageLockGuard triggers a (!) circuit breaker against any attempt to overwrite, reassign, or hijack a user's originating referral vector after genesis inscription.",
-    "anti_coercion": "Non-extractive yield design pays referrers and script creators strictly from the 20% Ecosystem Incentives Pool—never deducting from or taxing the referred user's or merchant's own balance.",
-    "anti_injection": "Mentorship and educational cohorts use a separate non-extractive Mirror_Shadow_Mentorship tag (Section 12.1.4), preventing tutors or institutions from injecting themselves into a student's origin chain.",
-    "anti_extinction": "Creates a permanent, self-reinforcing grassroots distribution loop across 112 cohorts so independent citizens and merchants actively expand and mirror the network without corporate marketing budgets."
-  },
+  "frontend_ebnf": "(* Permanent Version Lineage, Plain-English Diff, Safe Rollback & Section 4.7 Contributor Chain — HIL <= 64 KB *) ETHOS_Lineage_User_Frontend = [ \"LINEAGE_ACTION:Inspect_Version_Tree|Plain_English_Before_After_Diff|One_Tap_Safe_Rollback|Regional_Remix_Registry|Product_Provenance_Chain|Offline_USB_Sync|FEE:0.00%\" ] < \"<-\" > [ \"INTEGRITY_&_CREDIT:SHA256_Parent_Link+Section_4_7_Contributor_Split+0xPORTFOLIO_Credit+Anti_Tamper_Alert\" ] , [ \"LINKS_&_A11Y:ETHOS-GENESIS(Attribution)|ETHOS-BUNDLE(Snapshot)|ETHOS-NOTARY(Seal)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Deterministic Parent-Child Hash Chainer, Diff Explainer & Tamper-Alert Verifier *) ETHOS_Lineage_Core_Backend = GenesisAttributionHeader_LN , ParentChildHashAndDiffEngine , ContributorCreditAndTamperGuard ; GenesisAttributionHeader_LN = [ \"MODULE:ETHOS-LINEAGE|ANCHOR:0xLINEAGE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-GENESIS+ETHOS-BUNDLE+ETHOS-PORTFOLIO+ETHOS-NOTARY+ETHOS-CONCILIUM|FEE:0.00%\" ] ; ParentChildHashAndDiffEngine = [ \"CHILD_AST+Parent_SHA256+Change_Summary\" ] < \"->\" > [ \"LINK_VERSION_&_DIFF:Append_Immutable_Node_Generate_Plain_Diff_&_Enable_Rollback\" ] ! ; ContributorCreditAndTamperGuard = [ \"LINEAGE_CHAIN+Attribution_Header\" ] < \"=>\" > [ \"CREDIT_&_VERIFY:Route_Section_4_7_Splits_Append_0xPORTFOLIO_&_Flag_Stripped_Headers|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, verify my immutable referral lineage and lifelong creator attribution stream.",
+      "voice_command": "ETHOS, open the permanent version lineage tracker, plain-English diff viewer, safe rollback, and Section 4.7 contributor ledger.",
       "steps": [
-        "Share your personal invite link or browser-native QR code with any friend, shop, or organization.",
-        "When they activate their anchor, your twin-node lineage locks permanently on Arweave and streams thank-you yields from the 20% Ecosystem Incentives Pool."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, attach my Section 4.7 creator lineage to my newly authored script.",
-      "steps": [
-        "Every script you create or amend with voice, text, or scanned input binds permanently to your anchor.",
-        "Whenever anyone or any business uses or amends your script, micro-yields stream automatically to your wallet."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, embed my referrer key inside my cloned storefront QR code.",
-      "steps": [
-        "Customers scanning your shop's QR code to join ETHOS are automatically linked to your merchant anchor.",
-        "Neither the customer nor your shop pays any deduction—rewards come strictly from the Ecosystem Incentives Pool."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, audit pre-mainnet anti-overwrite locks for EBNF-LINEAGE-019.",
-      "steps": [
-        "Pre-mainnet staging verifies that origin vectors are write-once and immune to post-signup reassignment.",
-        "At Phase II mainnet cutover, EBNF-LINEAGE-019 seals permanently on Arweave."
+        "Inspect any module's parent-to-child evolution tree, compare versions with a plain-English Before-vs-After diff, or roll back safely to a prior verified snapshot.",
+        "Every ratified improvement automatically preserves Section 4.7 creator attribution, splits royalties fairly, and credits contributors' ETHOS-PORTFOLIO profiles at £0.00 fee."
       ]
     }
   }

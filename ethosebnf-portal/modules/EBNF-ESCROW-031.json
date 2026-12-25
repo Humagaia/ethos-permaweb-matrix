@@ -3,55 +3,86 @@
   "module_num": 31,
   "anchor": "0xESCROW",
   "name": "ETHOS-ESCROW",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 2 - Self-Executing Non-Custodial Conditional Holding Container",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 3 - Zero-Fee Non-Custodial Escrow, Milestone Splits, Courier-Scan Release & Anti-Ghosting Guard",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Self-executing non-custodial escrow holding container bound to QR handover scans, multi-stage milestones, dual enclave signatures, or auto-refund time-locks with 0.00% escrow fees across all 160+ world currencies.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดตู้พักเงิน Escrow ไร้ค่าธรรมเนียม",
-    "en": "ETHOS, open the zero-fee non-custodial escrow container."
+  "plain_english_purpose": "ETHOS-ESCROW is a zero-fee digital safety deposit box that holds a buyer's or client's payment securely until the seller delivers the goods or the worker finishes the job—and then releases 100% of the money straight to the seller or worker with zero platform fees. Unlike traditional escrow companies or freelance websites that charge 3% to 20% in holding fees and can arbitrarily freeze accounts, ETHOS-ESCROW follows clear, agreed handover rules automatically at £0.00 (0.00%) cost.",
+  "plain_english_how_it_works": "1. Buyer Locks Funds Upfront (0.00% Holding Fee): Locks the agreed amount across all 160+ world currencies at exact £0.01 = 1 $ETHOS parity so the seller or worker has guaranteed funds before starting. 2. Multi-Milestone & Multi-Party Split Escrow: Breaks larger projects into stages (such as 30% materials, 40% mid-point, 30% handover) and can pay the raw-material supplier, worker, and local courier simultaneously in one lock. 3. Courier-Scan Release, Inspection Checklists & Anti-Ghosting Auto-Release: Unlocks payment upon buyer confirmation, ETHOS-SCAN doorstep delivery scan, signed physical safety checklist, or a 72-hour post-delivery inspection window if no dispute is raised. 4. Mutual Cancellation & Portable Portfolio Proof: Allows one-tap 100% mutual refunds before work starts and automatically credits every smooth completion onto the seller's or worker's permanent ETHOS-PORTFOLIO.",
+  "plain_english_how_to_use": "1. Open the live Escrow screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all locked balances, milestone stages, and multi-party splits update automatically at £0.01 = 1 $ETHOS. 3. Click 'Lock Funds in Zero-Fee Escrow' (choosing single-release, 30/40/30 milestone split, or supplier+worker+courier split) and attach your physical inspection checklist. 4. Click 'Confirm Delivery & Release 100%' once satisfied, 'Mutual Cancel & Refund 100%' if agreed before start, or 'Open Guided Mediation (ETHOS-DISPUTE)' if anything needs fixing—all at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces strict non-custodial locking and deterministic release rules with zero gas fees.",
+      "ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Moves 100% of locked and released funds directly between buyer, supplier, courier, and seller wallets.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies the buyer, seller, and optional courier anchors."
+    ],
+    "links_to": [
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Pauses funds safely if an issue is flagged and executes the agreed mediation or peer-jury ruling.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-SCAN (EBNF-SCAN-052) — Verifies delivery QR scans and milestone completion photos.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Credits every completed escrow onto the worker's or seller's permanent track record."
+    ],
+    "linked_by": [
+      "ETHOS-GIG (EBNF-GIG-132), ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-AUCTION (EBNF-AUCTION-100), ETHOS-BAZAAR (EBNF-BAZAAR-101), ETHOS-COOP (EBNF-COOP-102), ETHOS-CRAFT (EBNF-CRAFT-115), ETHOS-PROPERTY (EBNF-PROPERTY-121), and ETHOS-STAY (EBNF-STAY-123) all rely on ETHOS-ESCROW to protect high-trust transactions at 0.00% fee."
+    ]
   },
-  "frontend_ebnf": "ETHOS_Escrow_User_Frontend = [ \"CREATE_OR_MANAGE_ESCROW:QR_Handshake|Milestone|Dual_Sign|Time_Lock|FEE:0.00%\" ] ;",
-  "backend_ebnf": "ETHOS_Escrow_Core_Backend = [ \"MODULE:ETHOS-ESCROW|ANCHOR:0xESCROW|CREATOR:Charles_Fox_0x00-GENESIS-FOX|ESCROW_FEE:0.00%\" ] ;",
+  "summary": "Zero-fee non-custodial escrow engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports 30/40/30 milestone splits, multi-party supplier+worker+courier splits, ETHOS-SCAN courier-triggered release, physical inspection checklists, 72-hour anti-ghosting auto-release, 100% mutual cancellation refunds, and automatic ETHOS-PORTFOLIO completion badges.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee escrow vault with milestone splits, multi-party supplier payouts, and courier-scan release.",
+    "cy": "ETHOS, agorwch y gladdgell escrow heb ffioedd gyda rhaniadau cerrig milltir, taliadau cyflenwyr a rhyddhau drwy sgan negesydd.",
+    "th": "ETHOS เปิดระบบคุ้มครองเงินมัดจำไร้ค่าธรรมเนียม แบ่งจ่ายตามงวดงาน แยกจ่ายค่าวัสดุให้ซัพพลายเออร์ และปลดล็อกเงินอัตโนมัติเมื่อสแกนรับพัสดุ",
+    "fr": "ETHOS, ouvre le coffre séquestre sans frais avec jalons, paiement direct fournisseur/coursier et libération par scan de livraison.",
+    "de": "ETHOS, öffne den gebührenfreien Treuhand-Tresor mit Meilenstein-Aufteilung, Lieferanten-Split und Kurier-Scan-Freigabe.",
+    "es": "ETHOS, abre la bóveda de custodia sin comisiones con pagos por hitos, reparto a proveedores y liberación por escaneo de entrega."
+  },
+  "frontend_ebnf": "(* Zero-Fee Escrow, Milestone Splits, Multi-Party Payout & Anti-Ghosting Guard — HIL <= 64 KB *) ETHOS_Escrow_User_Frontend = [ \"ESCROW_ACTION:Lock_Zero_Fee|Milestone_30_40_30|Multi_Party_Split(Supplier+Worker+Courier)|Checklist_SignOff|Mutual_Cancel_100%|ESCROW_FEE:0.00%\" ] < \"<-\" > [ \"RELEASE_TRIGGERS:Buyer_Confirm|0xSCAN_Doorstep_QR|72h_Anti_Ghosting_Window+All_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-DISPUTE(Pause)|ETHOS-PORTFOLIO(Completion_Badge)|ETHOS-NOTARY(Proof)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Non-Custodial Multi-Party Escrow Locker, Courier-Scan & Anti-Ghosting Releaser *) ETHOS_Escrow_Core_Backend = GenesisAttributionHeader_ES , MultiPartyMilestoneLocker , DeterministicReleaseAndPortfolioEmitter ; GenesisAttributionHeader_ES = [ \"MODULE:ETHOS-ESCROW|ANCHOR:0xESCROW|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-WALLET+ETHOS-ASSET-FLOW+ETHOS-DISPUTE+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-PORTFOLIO|FEE:0.00%\" ] ; MultiPartyMilestoneLocker = [ \"BUYER_STAKE_GBP+Milestone_Weights+Recipient_Anchors+Checklist\" ] < \"->\" > [ \"LOCK_NON_CUSTODIAL:Freeze_100%_With_Zero_Skim_&_Allow_Mutual_100%_Cancel\" ] ! ; DeterministicReleaseAndPortfolioEmitter = [ \"BUYER_SIGN_OR_0xSCAN_OR_72h_GRACE_ELAPSED\" ] < \"=>\" > [ \"DISBURSE_100%_&_BADGE:Pay_100%_To_Recipients_&_Mint_0xPORTFOLIO_Proof|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-fee non-custodial escrow container.",
+      "voice_command": "ETHOS, open the zero-fee escrow vault with milestone splits, multi-party supplier payouts, and courier-scan release.",
       "steps": [
-        "Create a new zero-fee escrow lock in any world currency or inspect active contracts.",
-        "When the delivery QR or milestone catalyst fires, 100% of funds release immediately."
+        "Lock funds in any of the 160+ world currencies with single release, 30/40/30 milestone stages, or simultaneous supplier + worker + courier splits at 0.00% fee.",
+        "Release 100% upon buyer confirmation, doorstep ETHOS-SCAN QR scan, or the 72-hour post-delivery inspection window—or trigger a 100% mutual refund before work starts."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "conditional_escrow",
-    "contracts": [
+    "app_type": "escrow_vault",
+    "escrows": [
       {
-        "id": "ESC-SAT-001",
-        "catalyst": "QR_HANDSHAKE",
-        "catalyst_label": "QR Delivery Handshake (ETHOS-SCAN)",
-        "title": { "native": "สัญญาพักเงินซื้อชุดแบตเตอรี่โซลาร์ 5kWh", "en": "5kWh LiFePO4 Solar Battery Purchase (Releases on QR Scan)" },
-        "parties": "Buyer: 0xBUYER_PHLU_01 -> Seller: Sattahip Solar Co-op",
-        "amount_gbp": 450.0,
-        "status": "LOCKED_AWAITING_QR",
-        "hub": "Phlu Ta Luang Solar Hub (Step-Free Bay)",
+        "id": "ESC-UK-001",
+        "mode": "MULTI_PARTY_MILESTONE",
+        "badge_label": "🔒 30/40/30 Milestone & Supplier Split • £0.00 Escrow Fee",
+        "title": { "en": "Bespoke Cedar Wheelchair Ramp & Handrail — Materials + Carpenter + Local Timber Yard Split", "cy": "Ramp Cadair Olwyn Pren Cedr Pwrpasol — Rhaniad Deunyddiau + Saer + Iard Goed Leol" },
+        "parties": "Client (southville-hall.ethos) -> 30% Bristol Timber Co-op (£54) + 70% claire-joinery.ethos (£126)",
+        "checklist": "Checklist: 1:12 UK Part M Slope Verified • Anti-Slip Grooves Tested • 72h Anti-Ghosting Auto-Release Armed • 0xPORTFOLIO Auto-Badge",
+        "amount_gbp": 180.0,
         "step_free": true,
-        "easy_read": "QR Delivery Escrow: £450 GBP (45,000 $ETHOS) held safely until you scan the delivery QR code."
+        "easy_read": "Milestone Escrow: £180.00 GBP (18,000 $ETHOS). Pays £54 directly to the timber yard for wood and £126 to the carpenter when finished. £0.00 fee."
       },
       {
-        "id": "ESC-SAT-002",
-        "catalyst": "MILESTONE_2STAGE",
-        "catalyst_label": "2-Stage Work Milestone (ETHOS-SIGN)",
-        "title": { "native": "งานติดตั้งทางลาดรถเข็นและหลังคาโซลาร์ชุมชน", "en": "Community Wheelchair Ramp & Solar Canopy (2-Stage Milestone)" },
-        "parties": "Client: Sattahip Community Hub -> Builder: 0xBUILDER_CHON_09",
-        "amount_gbp": 600.0,
-        "status": "STAGE_1_PAID_50PCT",
-        "hub": "Phlu Ta Luang Community Center (Step-Free)",
+        "id": "ESC-UK-002",
+        "mode": "COURIER_SCAN_RELEASE",
+        "badge_label": "📦 Doorstep ETHOS-SCAN QR Auto-Release • 72h Inspection Guard",
+        "title": { "en": "3.2kW Off-Grid Solar Inverter + 24-Month Transferable Warranty (#AUC-UK-001)", "cy": "Gwrthdroydd Solar 3.2kW + Gwarant Drosglwyddadwy 24 Mis (#AUC-UK-001)" },
+        "parties": "Buyer (cardiff-home.ethos) -> Seller (bristol-solar.ethos) + E-Bike Courier (£5)",
+        "checklist": "Checklist: Serial #0xSCAN Verified • 24-Month 0xWARRANTY Attached • Releases Automatically on Doorstep QR Scan",
+        "amount_gbp": 210.0,
         "step_free": true,
-        "easy_read": "Milestone Escrow: £600 GBP total (50% paid for materials, £300 GBP held until finished ramp passes inspection)."
+        "easy_read": "Parcel Escrow: £210.00 GBP (21,000 $ETHOS) held safely until the courier scans the delivery QR code at your door. £0.00 fee."
+      },
+      {
+        "id": "ESC-UK-003",
+        "mode": "MUTUAL_CANCEL_ELIGIBLE",
+        "badge_label": "🤝 Mutual 100% Refund Eligible • Pre-Start Protection",
+        "title": { "en": "Hand-Loomed Organic Cambrian Wool Blanket Commission (#CRF-UK-002)", "cy": "Comisiwn Blanced Gwlân Cambria Organig wedi'i Gwehyddu â Llaw (#CRF-UK-002)" },
+        "parties": "Buyer (bath-reader.ethos) -> Artisan (teifi-loom.ethos)",
+        "checklist": "Checklist: Organic Welsh Wool Provenance (0xNOTARY) • One-Tap 100% Mutual Refund Available Before Loom Setup",
+        "amount_gbp": 115.0,
+        "step_free": true,
+        "easy_read": "Craft Escrow: £115.00 GBP (11,500 $ETHOS). Either side can cancel together for an instant 100% refund before weaving begins."
       }
     ]
   }

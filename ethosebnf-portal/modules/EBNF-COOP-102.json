@@ -3,93 +3,91 @@
   "module_num": 102,
   "anchor": "0xCOOP",
   "name": "ETHOS-COOP",
-  "category_id": "CAT-F",
-  "dependency_tier": "Tier 6 • Neighborhood Group-Buying & Farm-to-Table Cooperative Pools (Depends on ETHOS-ESCROW, ETHOS-INVENTORY & ETHOS-ASSET-FLOW)",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Commission Group Bulk-Buy Pool, Tiered Volume Rebates & Shared Delivery Splitter",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.2.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Neighborhood group-buying pool and direct farm-to-table cooperative bulk ordering protocol eliminating wholesale distributor markups. Pools household and shop orders inside non-custodial ETHOS-ESCROW until the producer minimum threshold clears, auto-refunds if unfulfilled, and includes step-free pickup hub tags, spoken pool updates, visual milestone alerts, and Easy-Read mode.",
-  "native_language_triggers": {
-    "th": "ETHOS เข้าร่วมกลุ่มสั่งซื้อสินค้าราคาส่งจากเกษตรกรและสหกรณ์ชุมชนใกล้บ้าน",
-    "en": "ETHOS, join a neighborhood group-buying pool or farm-to-table cooperative bulk order at wholesale parity.",
-    "pt": "ETHOS, participe de um grupo de compras coletivas ou pedido direto de cooperativa agrícola a preço de atacado.",
-    "es": "ETHOS, únete a un grupo de compra comunitaria o pedido directo de cooperativa agrícola a precio mayorista.",
-    "fr": "ETHOS, rejoins un groupement d'achat de quartier ou une commande directe auprès d'une coopérative.",
-    "de": "ETHOS, tritt einer Einkaufsgemeinschaft oder direkten Erzeugergenossenschafts-Bestellung bei."
+  "plain_english_purpose": "ETHOS-COOP is a zero-commission group bulk-buying pool where neighbors, households, and small local shops combine their orders to unlock wholesale supplier prices without paying middleman buying-club fees. Instead of each household paying expensive supermarket markups for single bags or small packs, neighbors pool their demand together and 100% of the payment goes straight to the farmer, mill, or supplier.",
+  "plain_english_how_it_works": "1. Shared Wholesale Target & Tiered Volume Rebates: Displays the bulk target and unlocks deeper discounts (10% -> 20% -> 30% off) as more neighbors join, automatically rebating extra savings back to early joiners so nobody ever overpays for pledging early. 2. Safe Escrow Protection (ETHOS-ESCROW): Each member's contribution stays safely locked in ETHOS-ESCROW until the target is reached—if missed by the deadline, everyone receives a 100% automatic refund at £0.00 fee. 3. Shared Delivery-Van Cost Splitter (ETHOS-PARCEL): Lets pool members split one single cooperative van or cargo-trike delivery fee equally instead of paying separate charges. 4. Recurring Monthly Pantry & Energy Co-op Pools: Supports optional monthly staples pools (flour, oats, olive oil, firewood) with one-tap pause or cancel anytime.",
+  "plain_english_how_to_use": "1. Open the live group-buy screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all wholesale prices and early-joiner rebates convert automatically at £0.01 = 1 $ETHOS. 3. Click 'Join Group Buy & Lock Share' on an active pool (or click '+ Start New Group Bulk-Buy' to organize a neighborhood order at £0.00 fee). 4. Once the pool hits 100%, collect from the step-free community hub or split one shared ETHOS-PARCEL delivery drop.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces threshold release rules and automatic refunds without middleman fees.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds each neighbor's pledged share safely until the wholesale target is reached.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Disburses 100% of the pooled funds directly to the supplier (or refunds 100% if the target is missed)."
+    ],
+    "links_to": [
+      "ETHOS-PARCEL (EBNF-PARCEL-129) — Arranges shared local delivery from the wholesale drop-off point to members' doors.",
+      "ETHOS-INVENTORY (EBNF-INVENTORY-098) — Reserves the wholesale batch directly with the supplier."
+    ],
+    "linked_by": [
+      "ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-MARKET (EBNF-MARKET-109), and ETHOS-STORE (EBNF-STORE-2929) link into ETHOS-COOP whenever a shopper taps Save More With Group Bulk-Buy."
+    ]
   },
-  "frontend_ebnf": "(* Neighborhood Group-Buying & Direct Farm-to-Table Cooperative Pools — HIL <= 64 KB *) ETHOS_Coop_User_Frontend = [ \"JOIN_POOL:Select_Neighborhood_Produce_Rice_Honey_Or_Solar_Bulk_Pool\" ] < \"<-\" > [ \"LOCK_PLEDGE:Lock_Share_In_Non-Custodial_ETHOS-ESCROW_At_Wholesale_Parity\" ] , [ \"ACCESSIBILITY:Step_Free_Pickup_Hub(♿)|Speak_Pool_Progress(👁️)|Visual_Threshold_Alert(👂)|Easy_Read(🧠)\" ] < \"=>\" > [ \"AUTO_CLEAR_OR_REFUND:100%_Direct_To_Producer_When_Goal_Met_Or_Instant_Refund\" ] ;",
-  "backend_ebnf": "(* Non-Custodial Group-Buying Escrow, Threshold Catalyst & Auto-Refund Engine *) ETHOS_Coop_Core_Backend = GenesisAttributionHeader_CO , WholesaleProducerPoolManifest , NonCustodialGroupEscrowAggregator , ThresholdSettlementOrAutoRefund ; GenesisAttributionHeader_CO = [ \"MODULE:ETHOS-COOP|ANCHOR:0xCOOP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-INVENTORY+ETHOS-ASSET-FLOW|MIDDLEMAN_CUT:0.00%\" ] ; WholesaleProducerPoolManifest = [ \"PRODUCER_OFFER:Farmer_Or_Coop_Anchor+Wholesale_Unit_Price+Min_Target_Units+Deadline\" ] < \"->\" > [ \"PUBLISH:Open_To_Households_&_ETHOS-INVENTORY_Low_Stock_Reorders\" ] ; NonCustodialGroupEscrowAggregator = [ \"MEMBER_PLEDGE:Buyer_Anchor+Units_Committed\" ] < \"<-\" > [ \"LOCK_SHARES:Hold_In_ETHOS-ESCROW_Until_Total_Committed>=Min_Target_Units\" ] ; ThresholdSettlementOrAutoRefund = [ \"EVALUATE:ETHOS-MATH_Total_Committed>=Min_Target_Units\" ] < \"=>\" > [ \"IF_MET:Release_100%_To_Producer_&_Schedule_Hub_Drop\" ] -> [ \"Producer_Anchor\" ] , [ \"IF_UNMET_AT_DEADLINE:Auto_Return_100%_To_Every_Member_Wallet\" ] -> [ \"Member_Wallets\" ] ;",
+  "summary": "Zero-commission group bulk-buying pool across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features tiered volume-discount milestones with automatic early-joiner rebates, ETHOS-ESCROW threshold protection, shared ETHOS-PARCEL delivery cost splitting, optional monthly recurring pantry pools, and full sensory & mobility accessibility.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission group bulk-buying pool with tiered volume rebates and shared local delivery.",
+    "cy": "ETHOS, agorwch y gronfa prynu swmp grŵp heb gomisiwn gydag ad-daliadau cyfaint haenog a dosbarthu lleol wedi'i rannu.",
+    "th": "ETHOS เปิดระบบรวมกลุ่มซื้อสินค้าราคาส่งไร้ค่าธรรมเนียม คืนส่วนต่างส่วนลดอัตโนมัติ และหารค่าขนส่งร่วมกัน",
+    "fr": "ETHOS, ouvre la centrale d'achat groupé sans commission avec remises par paliers et livraison partagée.",
+    "de": "ETHOS, öffne den gebührenfreien Sammelbestellungs-Pool mit Staffelrabatten und geteilter Lieferung.",
+    "es": "ETHOS, abre el fondo de compra grupal al por mayor sin comisiones con descuentos escalonados y entrega compartida."
+  },
+  "frontend_ebnf": "(* Zero-Commission Group Bulk-Buy Pool, Tiered Volume Rebate & Delivery Splitter — HIL <= 64 KB *) ETHOS_Coop_User_Frontend = [ \"COOP_ACTION:Join_Bulk_Pool|Start_New_Pool|Tiered_Volume_Rebate|Split_Van_Delivery|Monthly_Auto_Pool|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_ESCROW:All_160+_Currencies_At_£0.01_Parity+ETHOS-ESCROW_Threshold+Auto_Refund\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Shared_Drop)|ETHOS-COMPARE(Bulk_Savings)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Escrow Threshold Accumulator, Tiered Rebate Redistributor & Shared Freight Splitter *) ETHOS_Coop_Core_Backend = GenesisAttributionHeader_CO , TieredBulkEscrowAccumulator , SupplierDisburseAndRebateRouter ; GenesisAttributionHeader_CO = [ \"MODULE:ETHOS-COOP|ANCHOR:0xCOOP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-PARCEL+ETHOS-INVENTORY|FEE:0.00%\" ] ; TieredBulkEscrowAccumulator = [ \"POOL_ID+Member_Units+Tier_Thresholds\" ] < \"->\" > [ \"LOCK_&_RECALCULATE_TIER:Hold_In_0xESCROW_&_Compute_Early_Joiner_Rebate\" ] ! ; SupplierDisburseAndRebateRouter = [ \"TARGET_REACHED_OR_EXPIRED\" ] < \"=>\" > [ \"SETTLE_100%:Pay_Supplier_100%_&_Refund_Rebates_Or_Full_Stake_If_Missed|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, join a neighborhood group-buying pool or farm-to-table cooperative bulk order at wholesale parity.",
+      "voice_command": "ETHOS, open the zero-commission group bulk-buying pool with tiered volume rebates and shared local delivery.",
       "steps": [
-        "Browse open neighborhood pools (organic jasmine rice, Chon Buri wildflower honey, harbor seafood, or solar batteries) with wholesale unit pricing.",
-        "Pledge your units into non-custodial ETHOS-ESCROW; once the community target hits 100%, 100% of funds release directly to the producer—or auto-refund in full if the target isn't reached."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, launch a direct farm-to-table or cooperative bulk pool for our village.",
-      "steps": [
-        "Farmers, fishers, or neighborhood coordinators set the wholesale unit price, minimum target quantity, and step-free pickup hub.",
-        "Connects directly to ETHOS-INVENTORY low-stock reorders for local shops."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, replace high-markup wholesale distributors with direct ETHOS-COOP pools.",
-      "steps": [
-        "Eliminate 30%–50% distributor and supermarket supply-chain markups.",
-        "Every participant pays the exact same wholesale parity price."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 100% escrow auto-refund guarantees on EBNF-COOP-102.",
-      "steps": [
-        "ThresholdSettlementOrAutoRefund guarantees zero loss if a group order fails to meet its minimum batch size.",
-        "Section 4.7 creator attribution remains permanently locked."
+        "Join an active neighborhood bulk-buy pool or start a new one—your contribution is held safely in ETHOS-ESCROW until the wholesale target is reached.",
+        "If extra neighbors join and unlock a higher volume discount tier, early joiners receive an automatic rebate with 0.00% platform fee."
       ]
     }
   },
   "ui_schema": {
     "app_type": "coop_group_buy",
-    "local_currency": "THB",
     "pools": [
       {
-        "id": "COP-SAT-001",
-        "title": { "native": "กลุ่มซื้อข้าวหอมมะลิอินทรีย์ 100% ตรงจากชาวนาสุรินทร์ (ถุง 5 กก.)", "en": "Surin Organic Hom Mali Jasmine Rice Direct Farmer Pool (5 kg Bag)" },
-        "producer": "Surin Organic Rice Growers Co-op",
-        "pickup_hub": "Phlu Ta Luang Community Solar Hub (Sattahip)",
-        "wholesale_thb": 145,
-        "retail_ref_thb": 210,
-        "target_units": 50,
-        "pledged_units": 42,
-        "step_free_hub": true,
-        "easy_read": "🧠 Easy-Read: 5 kg organic rice bag for ฿145 (saves ฿65 vs supermarket). 42 of 50 bags pledged. Ramp access at pickup hub."
+        "id": "COP-UK-001",
+        "category": "PANTRY_STAPLES",
+        "title": { "en": "Cotswold Organic Stoneground Wholemeal & White Bread Flour (20-Sack Pallet Pool)", "cy": "Blawd Bara Gwenith Cyflawn a Gwyn Organig Cotswold (Cronfa Paled 20 Sach)" },
+        "supplier": "Cotswold Heritage Grain Mill Direct (Stroud, UK)",
+        "progress_info": "16 of 20 Sacks Pledged (80%) • Tier 2 Unlocked (22% Off Retail) • Shared E-Bike Van Split: £1.20/Member",
+        "unit_gbp": 16.5,
+        "target_units": 20,
+        "pledged_units": 16,
+        "hub": "Bristol BS3 & Bath Step-Free Community Hubs",
+        "step_free": true,
+        "easy_read": "Organic Flour Group Buy: £16.50 GBP (1,650 $ETHOS) per 16kg sack. 16 of 20 sacks pledged—saves 22% off shop prices."
       },
       {
-        "id": "COP-SAT-002",
-        "title": { "native": "กลุ่มสั่งน้ำผึ้งป่าแท้และเกสรผึ้ง ตรงจากสวนชลบุรี (ขวด 1 กก.)", "en": "Chon Buri Raw Wildflower Honey 1 kg Bulk Apiary Pool" },
-        "producer": "Chon Buri Highlands Apiary Co-op",
-        "pickup_hub": "ETHOS Sovereign Market (Phlu Ta Luang)",
-        "wholesale_thb": 195,
-        "retail_ref_thb": 290,
-        "target_units": 30,
-        "pledged_units": 27,
-        "step_free_hub": true,
-        "easy_read": "🧠 Easy-Read: 1 kg pure honey jar for ฿195 (saves ฿95). 27 of 30 jars pledged. Flat wheelchair pickup."
+        "id": "COP-UK-002",
+        "category": "RENEWABLE_ENERGY",
+        "title": { "en": "LiFePO4 5.12kWh Home Solar Battery Bank — 10-Household Cooperative Pallet Order", "cy": "Banc Batri Solar Cartref LiFePO4 5.12kWh — Archeb Paled Cydweithredol 10 Aelwyd" },
+        "supplier": "Bristol & South Wales Renewable Hardware Co-op (UK)",
+        "progress_info": "8 of 10 Units Pledged (80%) • Tier 2 Unlocked (15% Off + £45 Early-Joiner Rebate) • 10-Yr 0xWARRANTY",
+        "unit_gbp": 580.0,
+        "target_units": 10,
+        "pledged_units": 8,
+        "hub": "Cardiff & Bristol Step-Free Freight Depots",
+        "step_free": true,
+        "easy_read": "Solar Battery Group Buy: £580.00 GBP (58,000 $ETHOS) per 5.12kWh battery. 8 of 10 pledged—saves £100 per household."
       },
       {
-        "id": "COP-SAT-003",
-        "title": { "native": "กลุ่มซื้อชุดแบตเตอรี่โซลาร์ LiFePO4 12V ชุมชนสัตหีบ", "en": "Community Solar LiFePO4 12V 100Ah Battery Direct Factory Pool" },
-        "producer": "ASEAN Open-Grid Solar Cooperative",
-        "pickup_hub": "Sattahip Coastal Co-op Depot",
-        "wholesale_thb": 4400,
-        "retail_ref_thb": 6200,
+        "id": "COP-UK-003",
+        "category": "WINTER_HEATING",
+        "title": { "en": "Kiln-Dried British Ash & Birch Hardwood Bulk Crates (Monthly Winter Co-op Pool)", "cy": "Cratiau Coed Caled Ynn a Bedw Prydeinig wedi'u Sychu mewn Odyn (Cronfa Fisol)" },
+        "supplier": "Herefordshire Sustainable Woodland Co-op (UK)",
+        "progress_info": "12 of 15 Crates Pledged (80%) • Optional Monthly Auto-Pool (Cancel Anytime) • Shared Tailgate Drop",
+        "unit_gbp": 95.0,
         "target_units": 15,
-        "pledged_units": 11,
-        "step_free_hub": true,
-        "easy_read": "🧠 Easy-Read: Solar backup battery for ฿4,400 (saves ฿1,800). 11 of 15 units pledged. Step-free loading bay."
+        "pledged_units": 12,
+        "hub": "Hereford, Worcester & Cheltenham Step-Free Curbside Drop",
+        "step_free": true,
+        "easy_read": "Kiln-Dried Firewood Group Buy: £95.00 GBP (9,500 $ETHOS) per bulk crate. 12 of 15 crates pledged with shared delivery."
       }
     ]
   }

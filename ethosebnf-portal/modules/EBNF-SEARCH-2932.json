@@ -1,77 +1,87 @@
 {
   "id": "EBNF-SEARCH-2932",
-  "module_num": 5,
+  "module_num": 2932,
   "anchor": "0xSEARCH",
   "name": "ETHOS-SEARCH",
-  "category_id": "CAT-M",
-  "dependency_tier": "Tier 1 • Universal Language-Group Search & Permaweb Indexer (Depends on ETHOS-IVM & ETHOS-GENESIS)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 6 - Universal Ad-Free Search, Academic Research & Humagaia/Disenfranchisement Fund Index, AI Mode & Creator Micropayments",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
-  "primary_language": "en",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-ad universal permaweb and open-web search engine operating at the broad language-group level (all English, all Spanish, all Portuguese, Thai, Chinese, etc.). Features subsequent cross-language expansion dropdowns, automatic on-device translation back to the user's original query language, direct query-carrying vertical tabs for dedicated modules, cryptographic key/link resolution, and orphan ingress routing to 0x00-GENESIS-FOX.",
-  "native_language_triggers": {
-    "en": "ETHOS, locate my key, show my invite link, or search across all languages with zero ads.",
-    "th": "ETHOS ค้นหากุญแจของฉัน แสดงลิงก์เชิญ หรือค้นหาข้อมูลทุกภาษาโดยไม่มีโฆษณา",
-    "es": "ETHOS, localiza mi clave, muestra mi enlace o busca en todos los idiomas sin anuncios.",
-    "pt": "ETHOS, localize minha chave, mostre meu link ou pesquise em todos os idiomas sem anúncios.",
-    "fr": "ETHOS, localise ma clé, affiche mon lien ou recherche dans toutes les langues sans publicité.",
-    "de": "ETHOS, finde meinen Schlüssel, zeige meinen Link oder suche werbefrei in allen Sprachen."
+  "plain_english_purpose": "ETHOS-SEARCH is a universal, ad-free, surveillance-free search engine and cross-ecosystem discovery index with a dedicated AI Mode search box (BYO-AI + citation-fair ETHOS-AI), specialized Academic Research Paper discovery, and an ETHOS Disenfranchisement & Humagaia Community Funds finder. It combines native ETHOS/Arweave Web3 records with ad-stripped Web2 databases, ranks results transparently by % Relevance and % Proximity, and pays ETHOS community creators even per-show micropayments (across Pages 1 to N) and unique per-click micropayments—with automatic exemptions for self-clicks, self-impressions, and repeat clicks by the same user.",
+  "plain_english_how_it_works": "1. Universal Hybrid Search (ETHOS Web3 + Ad-Stripped Web2 Bridge) & % Relevance / Proximity Scoring: Searches local ETHOS shops, markets, gigs, directories, and books first, then fans out to open Web2 databases for general queries—stripping all ads and trackers via ETHOS-CLEANSE while displaying transparent % Relevance and % Proximity scores. 2. Specialized Academic Research & Humagaia / Disenfranchisement Funds Search: Provides dedicated filters for peer-reviewed papers and open preprints (OpenAlex, arXiv, PubMed, CORE, and ETHOS-LIT) alongside live discovery of ETHOS disenfranchisement relief pools, mutual-aid grants, and Humagaia community funding ledgers (ETHOS-BOUNTY, ETHOS-CONCILIUM, ETHOS-VOUCHER). 3. ETHOS-Member Impression (Pages 1..N) & Unique-Click Micropayments With Self-Exemption: Pays verified ETHOS community creators an equal flat micropayment per page impression (including Pages 2..N when viewed) and per unique click—while exempting self-impressions, self-clicks by the creator's own root or linked venture handles, and repeat clicks by the same user. 4. Separate AI Mode Search Box (BYO-AI + Citation-Fair ETHOS-AI) & Offline Mesh Index: Lets users query their own preferred AI or local WebGPU ETHOS-AI using privacy-stripped results while still crediting and paying cited ETHOS creators.",
+  "plain_english_how_to_use": "1. Open the live Universal Search & AI Mode screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose your search mode—'Universal Web3 + Ad-Stripped Web2', 'Academic Research Papers', 'ETHOS Disenfranchisement & Humagaia Funds', or the separate 'AI Mode (BYO-AI / ETHOS-AI)' box—and toggle 'Step-Free Only', 'Verified In-Stock', or 'Open Now'. 3. Inspect each result's % Relevance / Proximity breakdown and open any ETHOS listing, academic paper, or Humagaia/disenfranchisement grant pool directly at £0.00 platform fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes local client-side ranking, self-click/repeat-click deduplication, and bounded 64 KB execution.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021) & ETHOS-ERASER (EBNF-ERASER-2930) — Strips ads and tracking parameters from external Web2 databases and wipes ephemeral search histories.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-NAME (EBNF-NAME-013) — Verifies ETHOS creator membership and blocks self-impressions/self-clicks across root and venture handles."
+    ],
+    "links_to": [
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-WILL (EBNF-WILL-012) — Delivers 100% of page-1..N impression and unique-click micropayments to ETHOS community creators as lifelong transferable income.",
+      "ETHOS-LIT (EBNF-LIT-101) & ETHOS-NOTARY (EBNF-NOTARY-053) — Indexes open academic papers, preprints, and verified research timestamps.",
+      "ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-CONCILIUM (EBNF-CONCILIUM-160) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Connects directly to active ETHOS disenfranchisement relief pools and Humagaia community funding grants.",
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-GIG (EBNF-GIG-132), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-COMPARE (EBNF-COMPARE-099) & ETHOS-MAP (EBNF-MAP-127) — Routes local and global search hits straight to their direct source."
+    ],
+    "linked_by": [
+      "The main ETHOS Portal directory search bar (index.html), ETHOS-LINK (EBNF-LINK-008), and offline community hub kiosks all route universal, academic, Humagaia-fund, and AI-mode queries through ETHOS-SEARCH."
+    ]
   },
-  "frontend_ebnf": "(* Universal Language-Group Search, Query-Carrying Vertical Tabs & Key/Link Resolver — HIL <= 64 KB *) ETHOS_Search_User_Frontend = [ \"SEARCH_INPUT:Voice_Or_Text_Query|PRIMARY_SCOPE:Full_Language_Group(e.g._All_EN_All_ES_TH)|ADS:0.00%\" ] < \"->\" > [ \"VERTICAL_TABS_INLINE:All|Modules|Keys_&_Links|News|Academic_&_Cures|Images|Videos|Audio\" ] , [ \"VERTICAL_TABS_DIRECT_BRIDGE:Shopping(0xCOMPARE/0xSTORE)|Maps(0xMAP)|Food(0xMENU/0xDINE)|Stays(0xSTAY/0xPROPERTY)|Transit(0xVOYAGE/0xTRANSIT)|Jobs(0xHIRE/0xGIG)|Civic(0xGAZETTE)\" ] < \"=>\" > [ \"CARRY_QUERY_OR_OPEN_DIRECT:Pass_Search_Term_To_Target_Module\" ] , [ \"CROSS_LANGUAGE_EXPANSION:Dropdown_For_Secondary_Language_Group+One_Tap_Translate_To_Original_Query_Language\" ] < \"<-\" > [ \"KEY_RESOLVER:ETHOS_locate_my_key|ETHOS_show_my_link|ZERO_LOCAL_STORAGE_BLOAT\" ] ;",
-  "backend_ebnf": "(* Language-Group Permaweb Indexer, Zero-Ad Ranker, Key Scanner & Orphan Intercept *) ETHOS_Search_Core_Backend = GenesisAttributionHeader_SR , LanguageGroupTagIndexScanner , ZeroAdProvenanceRanker , CrossLanguageTranslationBridge , IdentityKeyAndLinkResolver , OrphanIngressInterceptor ; GenesisAttributionHeader_SR = [ \"MODULE:ETHOS-SEARCH|ANCHOR:0xSEARCH|CODE:EBNF-SEARCH-2932|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:Arweave_v2.9+_Tag_Schema|GATEWAY:HyperBEAM_&_AR.IO|PAID_ADS:BANNED\" ] ; LanguageGroupTagIndexScanner = [ \"QUERY_INPUT:Text_Or_Voice_Tokens+Base_Language_Group(en|es|pt|th|zh|fr|de|ar|hi|ru)\" ] < \"<-\" > [ \"INDEX:All_Regional_Variants_In_Language_Group+Optional_Secondary_Language_Sweep\" ] ; ZeroAdProvenanceRanker = [ \"RANK_SIGNALS:Semantic_Tag_Match+ETHOS-TRUST_Tx_Proof+ETHOS-VERACITY_Hash+Chronos_Freshness\" ] < \"=>\" > [ \"BLOCK_PAID_PLACEMENT:Reject_Sponsored_Auctions_And_Behavioral_Tracking\" ] ! ; CrossLanguageTranslationBridge = [ \"FOREIGN_LANGUAGE_RESULTS+User_Original_Query_Language(Or_Optional_Third_Lang)\" ] < \"->\" > [ \"TRANSLATE_EDGE:Invoke_ETHOS-TRANSLATE_&_ETHOS-INTERPRET_Side_By_Side\" ] ; IdentityKeyAndLinkResolver = [ \"TRIGGER:ETHOS_locate_my_key_OR_ETHOS_show_my_link\" ] < \"<-\" > [ \"VERIFY:Enclave_Signature_Match_TASK26\" ] , [ \"OUTPUT:Unique_Cryptographic_Referral_Key_String\" ] < \"->\" > [ \"VIEWPORT_&_TTS_AUDIO_LOOP\" ] ; OrphanIngressInterceptor = [ \"INSPECT:Inbound_Registration_Payload\" ] < \"=>\" > [ \"IF_REFERRER_EMPTY:Inject_0x00-GENESIS-FOX|Route_Yields_50_50_To_Macro_Reserves\" ] ;",
+  "summary": "Universal ad-free hybrid search engine (ETHOS Web3 + ad-stripped Web2), specialized Academic Paper search, ETHOS Disenfranchisement & Humagaia Funds discovery index, and separate BYO-AI / ETHOS-AI Mode search box. Ranks by transparent % Relevance / Proximity and pays ETHOS community creators flat impression micropayments (Pages 1..N) plus unique-click micropayments with self-click, self-impression, and repeat-click exemptions.",
+  "native_language_triggers": {
+    "en": "ETHOS, open universal search, academic paper finder, Humagaia and disenfranchisement funds search, and citation-fair AI mode.",
+    "cy": "ETHOS, agorwch chwiliad cyffredinol, chwiliwr papurau academaidd, chwiliad cronfeydd Humagaia a modd AI teg.",
+    "th": "ETHOS เปิดระบบค้นหาสากลไร้โฆษณา ค้นหางานวิจัยวิชาการ ค้นหากองทุนช่วยเหลือผู้ด้อยโอกาสและ Humagaia พร้อมโหมด AI ที่จ่ายค่าตอบแทนให้ผู้สร้างสรรค์",
+    "fr": "ETHOS, ouvre la recherche universelle sans publicité, la recherche d'articles académiques, les fonds Humagaia et le mode IA équitable.",
+    "de": "ETHOS, öffne die werbefreie Universalsuche, akademische Papiersuche, Humagaia-Fördermittelsuche und den fairen KI-Modus.",
+    "es": "ETHOS, abre la búsqueda universal sin anuncios, buscador de artículos académicos, fondos Humagaia y modo IA justo."
+  },
+  "frontend_ebnf": "(* Universal Hybrid Search, Academic & Humagaia/Disenfranchisement Fund Index, AI Mode & Creator Micropayments — HIL <= 64 KB *) ETHOS_Search_User_Frontend = [ \"SEARCH_MODE:Universal_Web3_Plus_Clean_Web2|Academic_Research_Papers|Humagaia_And_Disenfranchisement_Funds|Separate_AI_Mode(BYO_AI|ETHOS_AI)|Filter(Nearest|In_Stock|Step_Free|Open_Now)|AD_BIAS:0.00%\" ] < \"<-\" > [ \"RANK_&_MICROPAY:Pct_Relevance_Proximity_Score+Flat_Page_1_To_N_Impression_Pay+Unique_Click_Pay(Self_And_Repeat_Exempt)\" ] , [ \"LINKS_&_A11Y:ETHOS-LIT(Papers)|ETHOS-BOUNTY(Humagaia_Funds)|ETHOS-CLEANSE(Ad_Strip)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Hybrid Web3/Web2 Ad-Stripping Federator, Academic & Fund Indexer, AI Citation Router & Anti-Self-Farm Micropayer *) ETHOS_Search_Core_Backend = GenesisAttributionHeader_SR , HybridFederatedAndAcademicIndexer , AntiSelfFarmMicropayAndAiRouter ; GenesisAttributionHeader_SR = [ \"MODULE:ETHOS-SEARCH|ANCHOR:0xSEARCH|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-CLEANSE+ETHOS-IDENTITY+ETHOS-ASSET-FLOW+ETHOS-LIT+ETHOS-BOUNTY+ETHOS-CONCILIUM+ETHOS-ERASER|FEE:0.00%\" ] ; HybridFederatedAndAcademicIndexer = [ \"QUERY_TEXT+Scope(UNIVERSAL|ACADEMIC|HUMAGAIA_FUNDS)+Geo_Band\" ] < \"->\" > [ \"SCORE_&_STRIP:Merge_ETHOS_Web3_And_Clean_Web2_By_Pct_Relevance_Proximity_Without_Ads\" ] ! ; AntiSelfFarmMicropayAndAiRouter = [ \"VIEWED_PAGE_OR_CLICK_OR_AI_CITATION+Searcher_0xIDENTITY+Creator_0xIDENTITY\" ] < \"=>\" > [ \"PAY_IF_ELIGIBLE:Skip_If_Self_Or_Repeat_Else_Route_100%_Even_Impression_And_Click_Micropay|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, search all English for organic honey, then expand search into Thai and translate results to English.",
+      "voice_command": "ETHOS, open universal search, academic paper finder, Humagaia and disenfranchisement funds search, and citation-fair AI mode.",
       "steps": [
-        "Type or speak any search query; ETHOS-SEARCH first searches across the entire language group of your request (e.g., all English variants, all Spanish variants, or Thai) with zero paid ads.",
-        "Tap any inline vertical tab (All, Modules, Keys & Links, News, Academic & Cures, Images, Videos, Audio) or tap a direct module tab (Shopping, Maps, Food & Menus, Stays, Transit, Jobs, Civic) to jump straight there—carrying your typed query along automatically.",
-        "Use the 'Expand Search Into Another Language Group' dropdown to run a follow-up sweep in another language and tap 'Translate Results Back to Original Query Language' to read every result seamlessly."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, index my new storefront or article with language-group tags in ETHOS-SEARCH.",
-      "steps": [
-        "Every published module, storefront, or article is automatically indexed by its base language group and content-addressed Arweave tags.",
-        "No SEO ad budget or corporate directory fee is ever required."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, index my cloned .com storefront in ETHOS-SEARCH across all local and traveler languages.",
-      "steps": [
-        "Cloned storefronts appear immediately in ETHOS-SEARCH and its Shopping / Food & Menus vertical tabs.",
-        "Travelers searching in their own language automatically see your bilingual listings."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, amend EBNF-SEARCH-2932 to add specialized regional dialect dictionaries.",
-      "steps": [
-        "All language-group rules inherit directly from ethos_global_core.json.",
-        "Community amendments preserve Section 4.7 creator attribution alongside Charles_Fox_0x00-GENESIS-FOX."
+        "Search across ETHOS Web3 and ad-stripped Web2 databases, open-access academic research papers, or live ETHOS disenfranchisement and Humagaia community funding pools ranked by transparent % Relevance and % Proximity.",
+        "Use the separate AI Mode box with your own AI or ETHOS-AI—verified ETHOS community creators receive equal per-page impression and unique-click micropayments automatically, with self-clicks and repeat clicks exempt."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "universal_search",
-    "inline_tabs": [
-      { "id": "all", "label": "🌐 All Results" },
-      { "id": "modules", "label": "🧩 Scripts & Modules (161)" },
-      { "id": "keys", "label": "🔑 Keys, Links & .ethos" },
-      { "id": "news", "label": "📰 News & Wire" },
-      { "id": "academic", "label": "🧬 Academic, Cures & Manuals" },
-      { "id": "images", "label": "🖼 Images & Art" },
-      { "id": "videos", "label": "🎬 Videos & Streams" },
-      { "id": "audio", "label": "🎧 Audio & Podcasts" }
-    ],
-    "external_vertical_tabs": [
-      { "id": "shopping", "label": "🛍 Shopping", "target_id": "EBNF-STORE-2929", "fallback_id": "EBNF-COMPARE-099", "keywords": ["buy", "shop", "store", "honey", "coffee", "eggs", "bread", "price", "compare", "market", "bazaar"] },
-      { "id": "maps", "label": "🗺 Maps & 1:1 Cash", "target_id": "EBNF-MAP-127", "fallback_id": "EBNF-DIRECTORY-113", "keywords": ["map", "near", "nearby", "cash out", "cash-out", "exchange", "direction", "sattahip", "location"] },
-      { "id": "food", "label": "🍜 Food & Menus", "target_id": "EBNF-MENU-104", "fallback_id": "EBNF-DINE-103", "keywords": ["food", "eat", "restaurant", "menu", "cafe", "coffee shop", "dinner", "lunch", "thai food", "delivery"] },
-      { "id": "stays", "label": "🏠 Stays & Property", "target_id": "EBNF-STAY-123", "fallback_id": "EBNF-PROPERTY-121", "keywords": ["hotel", "stay", "rent", "apartment", "house", "property", "room", "accommodation", "lease"] },
-      { "id": "transit", "label": "✈️ Flights & Transit", "target_id": "EBNF-VOYAGE-125", "fallback_id": "EBNF-TRANSIT-128", "keywords": ["flight", "train", "bus", "ferry", "taxi", "ride", "ticket", "travel", "airport"] },
-      { "id": "jobs", "label": "💼 Jobs & Gigs", "target_id": "EBNF-GIG-132", "fallback_id": "EBNF-HIRE-135", "keywords": ["job", "work", "gig", "hire", "freelance", "bounty", "developer", "tutor", "ectsc"] },
-      { "id": "civic", "label": "🏛 Civic & Tenders", "target_id": "EBNF-GAZETTE-158", "fallback_id": "EBNF-CENSUS-157", "keywords": ["law", "gazette", "tender", "budget", "census", "permit", "municipal", "pension"] }
-    ]
-  }
+    "app_type": "universal_search_engine",
+    "results": [
+      {
+        "id": "SRC-FUND-001",
+        "scope": "HUMAGAIA_DISENFRANCHISEMENT",
+        "relevance_badge": "98% Relevance • Verified ETHOS Community Pool • Creator Micropay Active",
+        "title": { "en": "ETHOS Disenfranchisement Relief & Humagaia Community Sovereignty Fund — Active Grant & Mutual-Aid Ledger", "cy": "Cronfa Rhyddhad Difreinio ETHOS a Sofraniaeth Gymunedol Humagaia — Cofrestr Grantiau Gweithredol" },
+        "source_meta": "Native ETHOS Web3 (0xBOUNTY + 0xCONCILIUM + 0xVOUCHER) • Direct Allocation • 0.00% Admin Overhead",
+        "details": "Transparent community-governed funding pools supporting unbanked, displaced, rural, and economically disenfranchised communities via direct $ETHOS grants, cooperative tool libraries, and microgrid infrastructure.",
+        "step_free": true,
+        "easy_read": "Humagaia & Disenfranchisement Funds: 98% match. Direct community grants and mutual-aid pools with zero middleman admin cuts."
+      },
+      {
+        "id": "SRC-ACAD-002",
+        "scope": "ACADEMIC_RESEARCH",
+        "relevance_badge": "95% Relevance • Open-Access Academic Paper (OpenAlex / arXiv / ETHOS-LIT)",
+        "title": { "en": "Deterministic Bounded-Memory Virtual Machines & Zero-Fee Local Mesh Settlement for Rural Economic Resilience (2026)", "cy": "Peiriannau Rhithwir Cof-Rhwymedig Penderfynol a Setlo Rhwyll Leol Di-Ffi (2026)" },
+        "source_meta": "Academic Research Index (DOI / OpenAlex / ETHOS-LIT Preprint) • Full PDF & Citation BibTeX Free (£0.00)",
+        "details": "Peer-reviewed open research examining 64 KB bounded execution, fixed-parity local currency buffers, and offline village market settlement without centralized banking dependencies.",
+"step_free": true,
+"easy_read": "Academic Research Paper: 95% match. Free full-text study on offline local digital money and zero-fee village trade."
+},
+{
+"id": "SRC-LOC-003",
+"scope": "UNIVERSAL_LOCAL",
+"relevance_badge": "94% Match (96% Relevance • 1.2 km Nearest) • Verified In-Stock Today",
+"title": { "en": "Phlu Ta Luang & Sattahip Step-Free Orchard Co-op, Night Market Trail & Solar Hardware Hub", "cy": "Cydweithfa Perllan Di-grisiau Phlu Ta Luang a Sattahip, Llwybr Marchnad Nos a Hyb Solar" },
+"source_meta": "Native ETHOS Web3 (somchai-orchard.ethos) • ETHOS-MARKET + ETHOS-MAP • Equal Local & Visitor Pricing",
+"details": "Direct zero-commission local produce, step-free illuminated night market route, and off-grid solar parts—0% ads, self-click micropay exempt.",
+"step_free": true,
+"easy_read": "Local Sattahip Co-op & Night Market: 94% match (1.2 km away). Step-free access, verified stock, and zero middleman fees."
+}
+]
+}
 }

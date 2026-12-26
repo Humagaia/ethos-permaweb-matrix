@@ -12,7 +12,7 @@
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
   "plain_english_purpose": "ETHOS-TRANSIT is a zero-commission public transport, train, bus, ferry, and community shuttle planner & direct ticket-pass bridge across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% booking markups. It verifies working station lifts before you travel, gives exact destination exit routes to taxi ranks and coach stations, generates a large-print Show-to-Driver address card in the local language for non-verbal/mute travelers, provides dyslexia- and ADHD-friendly step-by-step guidance, and includes a one-tap silent medical/overload alert for staff and neighboring travelers (diabetic, heart condition, seizures/fits, or ADHD/sensory breakdown).",
   "plain_english_how_it_works": "1. Zero Middleman Booking Fees & Official Direct Passes (0.00% Cut): Books official train, coach, bus, ferry, and rural community minibus fares across all 160+ world currencies (£0.01 = 1 $ETHOS) via ETHOS-TICKET and ETHOS-ASSET-FLOW with split-ticket savings, local/foreigner/concession transparency, and storm/connection protection (ETHOS-PERTURBATION). 2. Destination Exit Wayfinding (Route Out, Taxi Rank, Coach Station) + Non-Verbal 'Show-to-Driver' Card: Shows step-free exit paths from every arrival platform/pier to the exact taxi rank, local bus bay, or coach station (ETHOS-MAP) and generates a full-screen large-print destination address card in the driver's local language (e.g., Thai + English) for non-verbal, mute, or Deaf travelers. 3. Neurodivergent Indicators (Dyslexia, ADHD, Autism) & Deaf Visual Stop Alarms: Displays dyslexia-spaced typography, single-step numbered transition cards, quiet-carriage markers, and high-contrast visual/vibration stop alarms 2 stops before arrival. 4. One-Tap Silent Medical & Sensory Overload Alert to Staff & Neighbors: Lets travelers trigger a calm, plain-English visual alert card for transit staff and nearby passengers (Diabetic Hypo, Heart Condition, Seizures/Fits, or ADHD/Sensory Breakdown) with exact step-by-step help instructions.",
-  "plain_english_how_to_use": "1. Open the live Public Transit & Accessibility Navigator screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), enter Point A → Point B, and toggle 'Step-Free & Working Lifts Only', 'Neurodivergent Step-by-Step / Quiet Zone', or 'Deaf Visual Stop Alarm'. 3. Book official passes at 0.00% fee, inspect your destination's exit route to the taxi rank or coach station, open the full-screen 'Show-to-Driver Destination Address Card', or activate the 'Silent Medical / Overload Alert Card' anytime.",
+  "plain_english_how_to_use": "1. Open the live Public Transit & Accessibility Navigator screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), enter Point A -> Point B, and toggle 'Step-Free & Working Lifts Only', 'Neurodivergent Step-by-Step / Quiet Zone', or 'Deaf Visual Stop Alarm'. 3. Book official passes at 0.00% fee, inspect your destination's exit route to the taxi rank or coach station, open the full-screen 'Show-to-Driver Destination Address Card', or activate the 'Silent Medical / Overload Alert Card' anytime.",
   "plain_english_links": {
     "depends_on": [
       "ETHOS-IVM (EBNF-IVM-2026) — Computes multi-leg timetables, split-ticket savings, and zero-fee fares locally within the 64 KB limit.",
@@ -55,7 +55,7 @@
         "id": "TRN-TH-001",
         "kind": "RAIL_COACH_TRANSFER",
         "badge_label": "🚆 Official State Rail & Coach • Show-to-Driver Thai/EN Card • Exit Taxi/Songthaew Map • 0% Fee",
-        "title": { "en": "Phlu Ta Luang & Sattahip Railway Station → Bangkok Ekkamai / Hua Lamphong (Step-Free + Exit Guide)", "cy": "Gorsaf Reilffordd Phlu Ta Luang a Sattahip → Bangkok (Di-grisiau + Canllaw Allanfa)" },
+        "title": { "en": "Phlu Ta Luang & Sattahip Railway Station -> Bangkok Ekkamai / Hua Lamphong (Step-Free + Exit Guide)", "cy": "Gorsaf Reilffordd Phlu Ta Luang a Sattahip -> Bangkok (Di-grisiau + Canllaw Allanfa)" },
         "transit_meta": "Destination Exit Guide: Platform 1 Level Ramp -> South Exit Covered Songthaew & Metered Taxi Rank (40m) / Ekkamai Eastern Bus Terminal Bay 1-6",
         "accessibility_care": "Neurodivergent Ready: Dyslexia-Spaced & 3-Step ADHD Card • Full-Screen Thai+English Show-to-Driver Address Card • Silent Medical/Overload Alert Active",
         "fare_gbp": 3.86,
@@ -65,8 +65,8 @@
       {
         "id": "TRN-UK-002",
         "kind": "ACCESSIBLE_RAIL_FERRY",
-        "badge_label": "♿ Working Lifts Verified (0xNOTARY) • 🧠 ADHD/Dyslexia Quiet Ca
-        "title": { "en": "Cardiff Central (Lift B Working) → Bristol Temple Meads & Harbourside Step-Free Ferry Interchange", "cy": "Caerdydd Canolog (Lifft B yn Gweithio) → Bryste Temple Meads a Chyfnewidfa Fferi Di-grisiau" },
+        "badge_label": "♿ Working Lifts Verified (0xNOTARY) • 🧠 ADHD/Dyslexia Quiet Carriage • 👂 Visual Stop Flash",
+        "title": { "en": "Cardiff Central (Lift B Working) -> Bristol Temple Meads & Harbourside Step-Free Ferry Interchange", "cy": "Caerdydd Canolog (Lifft B yn Gweithio) -> Bryste Temple Meads a Chyfnewidfa Fferi Di-grisiau" },
 "transit_meta": "Destination Exit Guide: Temple Meads Lift 2 -> Station Approach Accessible Taxi Rank (25m) & Airport/City Coach Stop T1 • Quiet Coach B Reserved",
 "accessibility_care": "Includes £0.00 Essential Companion Pass, Visual/Vibration Stop Alert 2 Stops Early, and One-Tap Staff/Neighbor Medical Alert (Diabetic / Heart / Fits / Sensory)",
 "fare_gbp": 11.4,
@@ -77,7 +77,7 @@
 "id": "TRN-TH-003",
 "kind": "ISLAND_FERRY_SHUTTLE",
 "badge_label": "⛴️ Storm-Protected Ferry Escrow • Transparent Local/Visitor Tariff • Wheelchair Ramp Confirmed",
-"title": { "en": "Sattahip Khao Ma Jor Pier → Koh Samae San Accessible Eco-Island Ferry & Pier Shuttle", "cy": "Pier Khao Ma Jor Sattahip → Fferi Ynys Eco Hygyrch Koh Samae San" },
+"title": { "en": "Sattahip Khao Ma Jor Pier -> Koh Samae San Accessible Eco-Island Ferry & Pier Shuttle", "cy": "Pier Khao Ma Jor Sattahip -> Fferi Ynys Eco Hygyrch Koh Samae San" },
 "transit_meta": "Destination Exit Guide: Pier Gate 1 Level Gangway -> Island Electric Tram Stop (15m) • Storm Cancellation Auto-Refund via ETHOS-PERTURBATION",
 "accessibility_care": "Equal Official Pier Tariff (Foreigner 600 THB / Thai Local 300 THB • 0% Agency Markup) • Non-Verbal Pier & Return Address Card Ready",
 "fare_gbp": 13.64,

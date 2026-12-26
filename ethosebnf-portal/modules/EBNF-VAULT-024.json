@@ -3,58 +3,47 @@
   "module_num": 24,
   "anchor": "0xVAULT",
   "name": "ETHOS-VAULT",
-  "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 • 1B Supply Governor & 50/50 Partition Gate (Depends on ETHOS-IVM, ETHOS-IDENTITY & ETHOS-GENESIS)",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 2 - Zero-Knowledge Client-Side AES-GCM-256 Vault, Family Guardian Splitter, Emergency ICE Card & Duress Mode",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier1_vault",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Master 1,000,000,000 $ETHOS supply controller, Personal-Family vesting taper governor, and silicon-layer 50/50 Planetary Macro-Reserve partition trigger. Enforces the immutable four-pool genesis allocation, triggers a hard halt (!) on any supply overflow, and routes overflow inflows 50/50 into Disenfranchisement and Humagaia with zero human veto or political capture.",
+  "plain_english_purpose": "ETHOS-VAULT is a zero-cost, military-grade client-side encrypted personal, family, and cooperative safe where you store your ETHOS-IDENTITY recovery keys, signed contracts (ETHOS-SIGN), notarized receipts (ETHOS-NOTARY), property deeds (ETHOS-PROPERTY), medical emergency cards, and accounting snapshots (ETHOS-LEDGER)—encrypted locally in browser RAM (AES-GCM-256) before anything ever touches disk or Arweave (£0.00 monthly storage rent). Only you—and your chosen 2-of-3 family guardians or ETHOS-WILL heirs—can ever unlock your vault.",
+  "plain_english_how_it_works": "1. Zero-Knowledge Client-Side Encryption (AES-GCM-256 in Browser RAM): Encrypts every file, key, receipt, warranty, and tax archive locally inside your browser at £0.00 monthly rent so no node operator or cloud provider can ever read your private data, and wipes RAM immediately via ETHOS-ERASER on lock. 2. Shamir 2-of-3 / 3-of-5 Family Guardian & Inheritance Key Splitter + Co-op Multi-Trustee Vault: Splits master recovery keys across trusted family guardians (ETHOS-IDENTITY / ETHOS-WILL) so any 2-of-3 can restore a lost device or execute estate transfer without any single guardian snooping alone, and supports 2-of-3 committee co-signatures for cooperatives. 3. Emergency Medical & ICE Outer QR Pocket + Duress / Panic Decoy Vault Mode: Keeps life-saving allergy, diabetic, heart, and seizure instructions accessible on an outer ETHOS-SCAN QR card for first responders while keeping deeds/keys locked, and provides an optional decoy PIN mode (ETHOS-HUMAN-PRIME) for coercion protection. 4. Automatic Receipt/Warranty/Tax Auto-Archiver, Offline USB Sync & Vault Health Checkup: Files ETHOS-NOTARY receipts, ETHOS-WARRANTY certificates, and ETHOS-LEDGER tax packages automatically, exports offline USB backups, and reminds you gently when a backup or guardian checkup is due.",
+  "plain_english_how_to_use": "1. Open the live Encrypted Personal Vault screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Unlock locally in browser RAM using your device key or passphrase to browse Identity & Family Guardians, Signed Contracts & Deeds, Receipts & Warranties, or Tax & Ledger Backups. 3. Drop any file to encrypt locally at £0.00 cost, print your outer Emergency Medical ICE QR card (ETHOS-SCAN), configure 2-of-3 family guardians (ETHOS-WILL), or export an offline USB backup snapshot.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes AES-GCM-256 encryption/decryption and Shamir threshold splitting locally in browser RAM within the 64 KB limit.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Authenticates the vault owner and protects anti-coercion / duress safety."
+    ],
+    "links_to": [
+      "ETHOS-WILL (EBNF-WILL-012) — Executes time-locked estate handover of encrypted deeds, wills, and wallet recovery shares to designated heirs.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Generates printable emergency ICE QR cards and offline USB archive packs.",
+      "ETHOS-ERASER (EBNF-ERASER-2930) — Wipes decrypted browser-RAM session buffers cleanly the instant you lock or close the vault."
+    ],
+    "linked_by": [
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-WARRANTY (EBNF-WARRANTY-100), and ETHOS-WILL (EBNF-WILL-012) all store their encrypted keys, receipts, and backups inside ETHOS-VAULT."
+    ]
+  },
+  "summary": "Zero-cost client-side AES-GCM-256 encrypted vault for keys, contracts, deeds, warranties, medical ICE cards, and tax ledgers at £0.00 monthly rent. Features Shamir 2-of-3 family guardian recovery & ETHOS-WILL inheritance splitting, outer Emergency Medical ICE QR cards, duress decoy PIN protection, 2-of-3 cooperative trustee vaults, offline USB archive export, and automatic browser-RAM lock wipe.",
   "native_language_triggers": {
-    "en": "ETHOS, audit the 1 billion supply cap, four genesis pools, and 50/50 Planetary Macro-Reserve partition.",
-    "th": "ETHOS ตรวจสอบเพดานอุปทาน 1 พันล้านเหรียญ กองทุนเริ่มต้นทั้ง 4 และการจัดสรร 50/50 สู่กองทุนสำรองระดับโลก",
-    "es": "ETHOS, audita el límite de suministro de mil millones, los cuatro fondos génesis y la partición 50/50.",
-    "pt": "ETHOS, audite o limite de oferta de 1 bilhão, os quatro fundos gênese e a partição 50/50.",
-    "fr": "ETHOS, audite le plafond d'offre d'un milliard, les quatre réserves de genèse et la partition 50/50.",
-    "de": "ETHOS, prüfe die 1-Milliarde-Obergrenze, die vier Genesis-Pools und die 50/50-Makroreserve-Aufteilung."
+    "en": "ETHOS, open the zero-knowledge encrypted personal vault, 2-of-3 family guardian splitter, emergency ICE card, and offline USB safe.",
+    "cy": "ETHOS, agorwch y gladdgell bersonol wedi'i hamgryptio heb wybodaeth, holltwr gwarcheidwaid 2-o-3, cerdyn brys ICE a sêff USB all-lein.",
+    "th": "ETHOS เปิดตู้นิรภัยส่วนตัวเข้ารหัสฝั่งผู้ใช้ฟรี แบ่งกุญแจกู้คืนให้ผู้ดูแลในครอบครัว 2 ใน 3 บัตรฉุกเฉินทางการแพทย์ ICE และสำรองข้อมูลลง USB ออฟไลน์",
+    "fr": "ETHOS, ouvre le coffre-fort personnel chiffré zéro connaissance, le partage familial 2 sur 3, la carte médicale d'urgence ICE et la sauvegarde USB.",
+    "de": "ETHOS, öffne den kostenlosen Zero-Knowledge-Tresor, die 2-aus-3-Familien-Wiederherstellung, die ICE-Notfallkarte und den Offline-USB-Safe.",
+    "es": "ETHOS, abre la bóveda personal cifrada de conocimiento cero, el divisor familiar 2 de 3, la tarjeta médica de emergencia ICE y el respaldo USB."
   },
-  "frontend_ebnf": "(* Transparent Public Supply Audit, Zero-Veto Proof & 50/50 Reserve Meter — HIL <= 64 KB *) ETHOS_Vault_User_Frontend = [ \"PUBLIC_AUDIT:Query_1B_Hard_Supply_Cap_&_Four_Genesis_Pools\" ] < \"<-\" > [ \"DISPLAY:40%_Commons|30%_Founder(Locked_Taper)|20%_Incentives|10%_AMM_Buffer\" ] , [ \"GOVERNANCE_STATUS:Founder_Veto_Key_Deleted_At_Genesis|100%_Concilium_Math|Raiding_Blocked:TRUE\" ] < \"->\" > [ \"MACRO_RESERVE_METER:Live_50_50_Split_To_Disenfranchisement_&_Humagaia\" ] ;",
-  "backend_ebnf": "(* Hardcoded 1B Supply Invariant, Vesting Taper, Anti-Raid Lock & 50/50 Partition Engine *) ETHOS_Vault_Core_Backend = GenesisAttributionHeader_VL , HardcodedOneBillionSupplyLock , FounderVaultVestingAndExtraVaultSplit , SiliconLayer5050PartitionGate , AtomicSubUnitVelocityEngine ; GenesisAttributionHeader_VL = [ \"MODULE:ETHOS-VAULT|ANCHOR:0xVAULT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"TOTAL_SUPPLY:1,000,000,000_$ETHOS_Hard_Cap|MINT_ABOVE_CAP:Impossible|POLITICAL_OR_CORPORATE_RAID:BANNED\" ] ; HardcodedOneBillionSupplyLock = [ \"POOL_1_PUBLIC_COMMONS:400,000,000_$ETHOS(40%)\" , \"POOL_2_FOUNDER_TREASURY:300,000,000_$ETHOS(30%_Split_100M_Onboard+200M_Family)\" , \"POOL_3_ECOSYSTEM_INCENTIVES:200,000,000_$ETHOS(20%)\" , \"POOL_4_AMM_INSULATION_BUFFER:100,000,000_$ETHOS(10%)\" ] < \"->\" > [ \"IMMUTABLE_GENESIS_STATE\" ] ; FounderVaultVestingAndExtraVaultSplit = [ \"PERSONAL_FAMILY_200M:6Mo_Zero_Move->18Mo_1%_Monthly_Taper->5%_Quarterly_Cap\" ] < \"->\" > [ \"ENFORCE_VESTING_SCHEDULE\" ] , [ \"EXTRA_VAULT_CREATOR_&_REFERRAL_ACCRUALS(Section_5.2)\" ] < \"->\" > [ \"LIQUID_UNCONSTRAINED_ROUTE:Founder_Anchor_&_Charitable_Remediation\" ] ; SiliconLayer5050PartitionGate = [ \"CONDITION:Cumulative_Founder_Vault_Inflows>=Mathematical_Vault_Ceiling\" ] < \"=>\" > [ \"SPLIT_50_PERCENT_A:Route_To_ETHOS-DISENFRANCHISE(0xDISENFRANCHISE)\" ] -> [ \"Disenfranchisement_Vault\" ] , [ \"SPLIT_50_PERCENT_B:Route_To_ETHOS-HUMAGAIA(0xHUMAGAIA)\" ] -> [ \"Humagaia_Vault\" ] ; AtomicSubUnitVelocityEngine = [ \"UNIT_PRECISION:1_$ETHOS=100,000,000_Atomic_Micro_Units(10^-8)\" ] < \"->\" > [ \"RECYCLE_VELOCITY:Sub_Second_AO_Settlement_Within_Hard_1B_Supply_Ceiling\" ] , [ \"MINT_GUARD:Reject_Any_Emission_Exceeding_1,000,000,000_$ETHOS\" ] < \"=>\" > [ \"HARD_HALT_ON_SUPPLY_OVERFLOW\" ] ! ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_manipulation": "AtomicSubUnitVelocityEngine triggers an immediate (!) hard halt against any attempt to mint above the 1,000,000,000 $ETHOS cap, preventing inflationary dilution or token-supply manipulation.",
-    "anti_coercion": "HardcodedOneBillionSupplyLock isolates all four genesis pools inside non-recursive EBNF containers with zero administrative raid keys—preventing political, banking, or corporate seizure.",
-    "anti_injection": "SiliconLayer5050PartitionGate enforces deterministic 50/50 routing into ETHOS-DISENFRANCHISE and ETHOS-HUMAGAIA without human trustee discretion.",
-    "anti_extinction": "Sub-second atomic micro-unit velocity (10^-8 precision) recycles existing liquidity indefinitely across parallel AO threads with zero reliance on external fiat money printers."
-  },
+  "frontend_ebnf": "(* Zero-Knowledge AES-GCM-256 Personal Vault, 2-of-3 Family Guardians, Emergency ICE QR & Duress Mode — HIL <= 64 KB *) ETHOS_Vault_User_Frontend = [ \"VAULT_ACTION:Unlock_Local_RAM_AES256|Encrypt_And_Store_File|Split_Family_Guardian_Key(2of3|3of5)|Print_Emergency_ICE_QR|Coop_MultiTrustee_Vault|Duress_Decoy_Mode|Export_Offline_USB_Backup|Lock_And_Wipe_RAM_0xERASER|STORAGE_RENT:0.00%\" ] < \"<-\" > [ \"ZERO_KNOWLEDGE_SHIELD:Client_Side_WebCrypto_AES_GCM_256+Auto_Archive_Receipts_Warranties_TaxBooks+90d_Backup_Health_Check\" ] , [ \"LINKS_&_A11Y:ETHOS-WILL(Inheritance)|ETHOS-SCAN(ICE_QR)|ETHOS-ERASER(RAM_Wipe)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Client-Side Ciphertext Vault, Shamir Threshold Splitter & Emergency ICE QR Dispatcher *) ETHOS_Vault_Core_Backend = GenesisAttributionHeader_VL , ZeroKnowledgeCipherAndGuardianSplitter , EmergencyIceAndBackupVerifier ; GenesisAttributionHeader_VL = [ \"MODULE:ETHOS-VAULT|ANCHOR:0xVAULT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-HUMAN-PRIME+ETHOS-WILL+ETHOS-SCAN+ETHOS-BUNDLE+ETHOS-ERASER|FEE:0.00%\" ] ; ZeroKnowledgeCipherAndGuardianSplitter = [ \"PLAINTEXT_BUFFER+Owner_Key+Optional_Guardian_List(2_Of_3)\" ] < \"->\" > [ \"ENCRYPT_&_SPLIT_LOCAL:Seal_AES_GCM_256_Blob_Emit_Guardian_Shares_&_Zero_Plaintext_RAM\" ] ! ; EmergencyIceAndBackupVerifier = [ \"ICE_PUBLIC_SUBSET_OR_USB_EXPORT_REQUEST\" ] < \"=>\" > [ \"EMIT_ICE_OR_ARCHIVE:Generate_Outer_0xSCAN_Medical_QR_Or_Signed_Offline_USB_Vault_Pack|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, audit the 1 billion supply cap, four genesis pools, and 50/50 Planetary Macro-Reserve partition.",
+      "voice_command": "ETHOS, open the zero-knowledge encrypted personal vault, 2-of-3 family guardian splitter, emergency ICE card, and offline USB safe.",
       "steps": [
-        "Any citizen or auditor can query ETHOS-VAULT in real time to verify the exact 1,000,000,000 $ETHOS supply cap and the four genesis pool balances.",
-        "Live inflows above the Founder Vault ceiling automatically split 50/50 into Disenfranchisement and Humagaia."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, verify that my new commerce module settles within the 1B atomic micro-unit ceiling.",
-      "steps": [
-        "All commerce and utility modules settle using atomic micro-units (10^-8 precision) drawn strictly from existing circulating pools.",
-        "No external module can ever mint unbacked tokens."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, connect my cloned storefront payments to the ETHOS-VAULT parity pool.",
-      "steps": [
-        "Merchant checkouts draw from and recycle into the 10% AMM Insulation Buffer and 20% Ecosystem Incentives Pool at exact £0.01 parity.",
-        "This guarantees 0.00% slippage and zero inflation."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify immutability of EBNF-VAULT-024 supply and 50/50 partition invariants.",
-      "steps": [
-        "Pre-mainnet staging verifies exact conservation of supply across all 100,000,000,000,000,000 atomic micro-units.",
-        "At Phase II mainnet cutover, EBNF-VAULT-024 seals permanently on Arweave."
+        "Encrypt identity keys, signed contracts, property deeds, warranties, and ETHOS-LEDGER tax backups locally in browser RAM using AES-GCM-256 at £0.00 monthly rent.",
+        "Split recovery keys across 2-of-3 trusted family guardians, print an outer Emergency Medical ICE QR card for first responders, or export an offline USB backup anytime."
       ]
     }
   }

@@ -3,77 +3,49 @@
   "module_num": 26,
   "anchor": "0xSWAP",
   "name": "ETHOS-SWAP",
-  "category_id": "CAT-D",
-  "dependency_tier": "Tier 2 • 10% AMM Insulation Buffer & Zero-Slippage £0.01 Parity Liquidity Router (Depends on ETHOS-VAULT, ETHOS-ERASER & ETHOS-MATH)",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 3 - Zero-Fee £0.01 Parity AMM, Multi-Currency Hold & Send-Later Vault, and 100M $ETHOS Insulation Buffer",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "10% AMM insulation buffer controller (100M $ETHOS) and zero-slippage £0.01 parity liquidity router. Absorbs external exchange volatility, routes zero-fee conversions between local currencies (THB, GBP, USD, EUR, JPY, BRL) and $ETHOS via ETHOS-MATH fixed-point arithmetic, backs 1:1 physical cash-out pools, delegates macro-supply to ETHOS-VAULT, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบแลกเปลี่ยนความเที่ยงตรง £0.01 ไร้ค่าความคลาดเคลื่อนและตัวกันชนสภาพคล่อง AMM 10%",
-    "en": "ETHOS, open the 10% AMM insulation buffer and zero-slippage £0.01 parity liquidity router.",
-    "pt": "ETHOS, abra o controlador de amortecimento AMM de 10% e o roteador de liquidez de paridade £0,01 sem derrapagem.",
-    "es": "ETHOS, abre el controlador de amortiguación AMM del 10 % y el enrutador de liquidez de paridad £0,01 sin deslizamiento.",
-    "fr": "ETHOS, ouvre le contrôleur tampon AMM de 10 % et le routeur de liquidité à parité £0,01 sans glissement.",
-    "de": "ETHOS, öffne den 10-%-AMM-Puffer-Controller und den schlupffreien £0,01-Paritäts-Liquiditätsrouter."
+  "plain_english_purpose": "ETHOS-SWAP is a zero-fee, zero-slippage Automated Market Maker (AMM), multi-currency holding pocket, and deferred-send parity bridge across all 160+ world currencies (GBP, THB, USD, EUR, JPY, and more) at the locked constitutional parity of £0.01 = 1 $ETHOS (100 $ETHOS = £1.00)—protected by a dedicated 100,000,000 $ETHOS (10% of genesis supply) insulation buffer. Users can convert currencies immediately at 0.00% fee, hold multiple currency balances safely in their ETHOS-WALLET with £0.00 custody rent, and send or schedule transfers later to family, merchants, or suppliers whenever they are ready.",
+  "plain_english_how_it_works": "1. Exact £0.01 = 1 $ETHOS Fixed Parity & 0.00% Swap Fee: Converts any amount across all 160+ world currencies with zero commission, zero gas fee, and zero hidden FX spread—showing exact bank FX fees saved in plain English. 2. Convert, Hold & Send Later (Multi-Currency Wallet Pockets & Scheduled Transfers): Lets travelers, households, and importers convert funds upfront, hold separate currency balances safely inside ETHOS-WALLET / ETHOS-VAULT at £0.00 holding rent, and send them later either on-demand in one tap or on a scheduled future date/milestone (ETHOS-ASSET-FLOW / ETHOS-ESCROW). 3. 100,000,000 $ETHOS (10%) AMM Insulation Buffer & Anti-Arbitrage Household Priority: Absorbs short-term global FX fluctuations via ETHOS-PERTURBATION while prioritizing verified human households and merchants over high-frequency bots. 4. Auto-Convert on Receipt, Offline QR Rate-Lock Vouchers & ETHOS-LEDGER FX Audit: Lets merchants auto-settle incoming payments in local currency or $ETHOS, mints offline parity QR travel vouchers (ETHOS-VOUCHER + ETHOS-SCAN), and logs timestamped conversion proofs in ETHOS-LEDGER.",
+  "plain_english_how_to_use": "1. Open the live Currency Parity, Hold & Send-Later Bridge screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Enter your amount and pick source and target currencies from the 160+ world currencies (£0.01 = 1 $ETHOS)—choose 'Convert & Hold in My Multi-Currency Wallet (£0.00 Rent)' or 'Convert & Send Now / Schedule Send Later'. 3. Inspect your held currency pockets, review the 100M $ETHOS (10%) AMM buffer health gauge, or release a held balance to any .ethos handle or offline ETHOS-VOUCHER QR pass at 0.00% fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes bit-exact fixed-point parity math (£0.01 = 1 $ETHOS) with zero rounding drift and 0.00% gas fees.",
+      "ETHOS-GENESIS (EBNF-GENESIS-004) & ETHOS-PERTURBATION (EBNF-PERTURBATION-003) — Locks the £0.01 constitutional parity invariant and governs the 100,000,000 $ETHOS (10%) AMM insulation reserve against FX shocks and bot arbitrage.",
+      "ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Stores held multi-currency pockets at £0.00 custody rent and dispatches immediate or scheduled send-later transfers."
+    ],
+    "links_to": [
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) & ETHOS-SCAN (EBNF-SCAN-052) — Mints offline parity-locked QR travel vouchers from held balances for zero-roaming spending.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Allows held multi-currency balances to be committed into milestone or future-dated escrows.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-NOTARY (EBNF-NOTARY-053) — Logs timestamped zero-spread conversion and deferred-send receipts for business and cooperative accounts."
+    ],
+    "linked_by": [
+      "Every multi-currency commerce, travel, and work module—including ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-MENU (EBNF-MENU-104), ETHOS-STAY (EBNF-STAY-123), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-TRADE (EBNF-TRADE-130), and ETHOS-WALLET (EBNF-WALLET-011)—uses ETHOS-SWAP for seamless 0.00%-fee currency parity across all 160+ world currencies."
+    ]
   },
-  "frontend_ebnf": "(* 10% AMM Insulation Buffer & Zero-Slippage £0.01 Parity Liquidity Router — HIL <= 64 KB *) ETHOS_Swap_User_Frontend = [ \"PARITY_CONVERTER:Local_Fiat(THB|GBP|USD|EUR|JPY|BRL)<->100_$ETHOS_Per_GBP|SLIPPAGE:0.00%|FEE:0.00%\" ] < \"<-\" > [ \"BUFFER_TELEMETRY:10%_AMM_Insulation_Pool(100M_$ETHOS)_Absorbs_External_DEX_Drift\" ] , [ \"ACCESSIBILITY:Step_Free_Liquidity_Desks(♿)|Speak_Parity_Quote(👁️)|Visual_Peg_Banner(👂)|Easy_Read(🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Slippage Fixed-Point Parity Router & 10% AMM Shock Absorber *) ETHOS_Swap_Core_Backend = GenesisAttributionHeader_SW , FixedPointParitySwapRouter , TenPercentAmmInsulationGovernor ; GenesisAttributionHeader_SW = [ \"MODULE:ETHOS-SWAP|ANCHOR:0xSWAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-VAULT(0xVAULT)+ETHOS-ERASER(0xERASER)+ETHOS-MATH(0xMATH)|SWAP_FEE:0.00%\" ] ; FixedPointParitySwapRouter = [ \"SWAP_REQUEST:Source_Currency+Amount+Target_Currency\" ] < \"->\" > [ \"COMPUTE_EXACT:ETHOS-MATH_Fixed_Point_At_GBP_0.01_Anchor|SLIPPAGE:0.00%\" ] ; TenPercentAmmInsulationGovernor = [ \"EXTERNAL_DEX_DRIFT_DETECTED\" ] < \"=>\" > [ \"DAMPEN_SHOCK:Deploy_10%_AMM_Buffer(100M_$ETHOS)_To_Preserve_1:1_Merchant_Parity\" ] ! ;",
+  "summary": "Zero-fee, zero-slippage Automated Market Maker (AMM) and multi-currency Convert, Hold & Send-Later bridge across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Protected by the 100,000,000 $ETHOS (10%) genesis insulation buffer, supporting £0.00-rent multi-currency wallet holding pockets, on-demand or scheduled send-later remittances, auto-convert on receipt, offline QR travel vouchers, and ETHOS-LEDGER FX audit logs.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee £0.01 parity currency swap, multi-currency hold pocket, and send-later remittance bridge.",
+    "cy": "ETHOS, agorwch y gyfnewidfa arian paredd £0.01 heb ffioedd, poced dal aml-arian a phont anfon yn ddiweddarach.",
+    "th": "ETHOS เปิดระบบแลกเปลี่ยนสกุลเงินอัตราคงที่ £0.01 ไร้ค่าธรรมเนียม เก็บถือครองหลายสกุลเงินในกระเป๋า และตั้งเวลาโอนส่งภายหลังได้ฟรี",
+    "fr": "ETHOS, ouvre le pont de change sans frais à parité £0.01, le portefeuille multidevise de conservation et l'envoi différé.",
+    "de": "ETHOS, öffne den gebührenfreien £0.01-Paritäts-Währungstausch, das Mehrwährungs-Haltekonto und die zeitversetzte Überweisung.",
+    "es": "ETHOS, abre el intercambio de divisas sin comisiones a paridad £0.01, bolsillo multidivisa de retención y envío programado."
+  },
+  "frontend_ebnf": "(* Zero-Fee £0.01 Parity AMM, Multi-Currency Hold Pocket & Send-Later Bridge — HIL <= 64 KB *) ETHOS_Swap_User_Frontend = [ \"SWAP_ACTION:Convert_Instant_0%|Convert_And_Hold_Pocket(£0_Rent)|Send_Later_Now_Or_Scheduled|Auto_Convert_On_Receipt|Mint_Offline_Travel_QR_0xVOUCHER|View_100M_AMM_Buffer|SWAP_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_RESERVE:All_160+_Currencies_At_£0.01_Fixed_Parity+100000000_$ETHOS_Buffer+Anti_Bot_Household_Priority+Bank_FX_Savings_Calc\" ] , [ \"LINKS_&_A11Y:ETHOS-WALLET(Hold_Pockets)|ETHOS-ASSET-FLOW(Deferred_Send)|ETHOS-LEDGER(FX_Log)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Fixed-Parity AMM Engine, Multi-Currency Custody-Free Holder & Deferred Remittance Dispatcher *) ETHOS_Swap_Core_Backend = GenesisAttributionHeader_SW , FixedParityAmmAndHoldEngine , DeferredSendAndVoucherSettler ; GenesisAttributionHeader_SW = [ \"MODULE:ETHOS-SWAP|ANCHOR:0xSWAP|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-GENESIS+ETHOS-PERTURBATION+ETHOS-WALLET+ETHOS-ASSET-FLOW+ETHOS-VOUCHER+ETHOS-LEDGER|FEE:0.00%\" ] ; FixedParityAmmAndHoldEngine = [ \"SOURCE_CCY+Target_CCY+Amount+Mode(HOLD_IN_WALLET|SEND_NOW|SCHEDULE_DATE)\" ] < \"->\" > [ \"COMPUTE_EXACT_PARITY:Convert_At_£0.01_Using_100M_Buffer_Guard_And_Credit_Held_Pocket\" ] ! ; DeferredSendAndVoucherSettler = [ \"HELD_POCKET_ID+Recipient_0xIDENTITY_Or_Offline_QR+Send_Trigger\" ] < \"=>\" > [ \"DISPATCH_100%:Release_Held_Funds_On_Trigger_Mint_0xVOUCHER_And_Log_0xLEDGER|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the 10% AMM insulation buffer and zero-slippage £0.01 parity liquidity router.",
+      "voice_command": "ETHOS, open the zero-fee £0.01 parity currency swap, multi-currency hold pocket, and send-later remittance bridge.",
       "steps": [
-        "Enter any amount in THB, GBP, USD, EUR, JPY, or BRL to convert to or from $ETHOS at exact £0.01 parity with 0.00% slippage and 0.00% swap fees.",
-        "Inspect live 10% AMM Insulation Buffer health and local liquidity pools backing 1:1 cash-out counters."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, pledge local currency liquidity into a community 1:1 cash-out parity pool.",
-      "steps": [
-        "Local cooperatives and verified merchants can pledge local fiat reserves to back instant 1:1 cash-out counters in their neighborhood.",
-        "Zero speculative leverage or algorithmic impermanent-loss traps exist."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a zero-slippage parity liquidity desk for a regional co-op on Arweave.",
-      "steps": [
-        "Eliminate 1%–4% foreign-exchange spreads, card conversion fees, and AMM slippage taxes.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify £0.01 parity anchor and 10% AMM buffer isolation invariants on EBNF-SWAP-026.",
-      "steps": [
-        "FixedPointParitySwapRouter enforces exact £0.01 = 1 $ETHOS parity via ETHOS-MATH.",
-        "All accessibility modes execute locally in browser RAM."
+        "Convert across all 160+ world currencies at exact £0.01 = 1 $ETHOS parity with 0.00% fee, and hold multiple currency balances safely in your ETHOS-WALLET at £0.00 custody rent.",
+        "Send held balances later on-demand or on a scheduled date to family, merchants, or suppliers—or mint an offline QR travel voucher at zero FX spread."
       ]
     }
-  },
- "ui_schema": {
-    "app_type": "parity_liquidity_swap",
-    "currency_source": "ETHOS_GLOBAL_CORE_ALL_WORLD_CURRENCIES",
-    "local_currency": "THB",
-    "liquidity_pools": [
-      {
-        "id": "POOL-SAT-THB",
-        "name": "Sattahip & Phlu Ta Luang THB 1:1 Parity Reserve",
-        "reserve_display": "฿4,400,000 THB <-> 10,000,000 $ETHOS",
-        "buffer_status": "10% AMM Insulation Buffer Active (100% Peg Stability • 0.00% Slippage)",
-        "hub": "Phlu Ta Luang Community Solar Hub & Sovereign Market",
-        "step_free": true,
-        "easy_read": "🧠 Thai Baht Parity Pool: ฿0.44 THB always equals 1 $ETHOS. Zero swap fees, zero price drift, wheelchair accessible desk."
-      },
-      {
-        "id": "POOL-GEN-GBP",
-        "name": "Genesis Root GBP (£0.01) Sovereign Parity Anchor",
-        "reserve_display": "£1,000,000 GBP <-> 100,000,000 $ETHOS (10% AMM Buffer)",
-        "buffer_status": "Hardcoded 0xVAULT 10% Insulation Pool • Speculative Volatility Dampened",
-        "hub": "Global Permaweb Clearing & ETHOS-ERASER Bridge",
-        "step_free": true,
-        "easy_read": "🧠 British Pound Root Pool: £1.00 GBP always equals 100 $ETHOS. Protects everyday prices from outside market swings."
-      }
-    ]
   }
 }

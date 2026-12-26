@@ -147,20 +147,31 @@
       letter-spacing: 0.04em;
     }
 
-    /* 2. Flagship Gallery Hero With Editorial Serif Headline & Value-Prop Strip */
+   /* 2. Flagship Gallery Hero With Panoramic ETHOS Banner & Value-Prop Strip */
     .sf-hero {
       max-width: 1320px;
       margin: 2rem auto 2.25rem;
       border-radius: 28px;
       background:
-        radial-gradient(circle at 85% 18%, rgba(94, 234, 212, 0.32) 0%, transparent 45%),
-        radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.26) 0%, transparent 50%),
-        linear-gradient(135deg, #04222e 0%, #083d4f 46%, #0d7a75 100%) !important;
+        linear-gradient(115deg, rgba(4, 20, 38, 0.88) 0%, rgba(6, 44, 58, 0.78) 55%, rgba(13, 122, 117, 0.74) 100%),
+        url("./ethos-banner.png") center / cover no-repeat !important;
       color: #ffffff;
       padding: 3.4rem 3.5rem 2.8rem;
-      box-shadow: 0 24px 54px rgba(4, 34, 46, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      box-shadow: 0 24px 54px rgba(4, 34, 46, 0.2);
       position: relative;
       overflow: hidden;
+    }
+    .sf-hero::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 155px;
+      margin-bottom: 1.5rem;
+      border-radius: 18px;
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      box-shadow: 0 10px 28px rgba(4, 18, 36, 0.45);
+      background: #071324 url("./ethos-banner.png") center / cover no-repeat;
     }
     .sf-hero::after {
       content: "0.00% MIDDLEMAN FEES   •   100% DIRECT TO CREATORS & WORKERS   •   £0.01 = 1 $ETHOS FIXED PARITY   •   PERMANENT SOVEREIGN HOSTING";

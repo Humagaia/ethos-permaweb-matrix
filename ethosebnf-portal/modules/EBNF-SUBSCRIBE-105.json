@@ -3,95 +3,86 @@
   "module_num": 105,
   "anchor": "0xSUBSCRIBE",
   "name": "ETHOS-SUBSCRIBE",
-  "category_id": "CAT-F",
-  "dependency_tier": "Tier 6 • User-Push-Only Recurring Farm Boxes, Water & Memberships (Zero Corporate Auto-Debit)",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Commission Recurring Memberships, Farm-Box Standing Orders & One-Tap Pause/Cancel Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "User-push-only recurring subscription protocol for weekly organic farm boxes, drinking water jugs, solar co-op shares, and local memberships. Enforces 0xHUMAN-PRIME strict pull-ban: merchants can never auto-debit a user's wallet; every cycle is pushed explicitly by the subscriber with one-tap pause, skip, or instant exit, 0.00% platform fees, and full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบสมาชิกและจัดส่งประจำแบบผู้ใช้กดยืนยันเองเท่านั้น ห้ามหักเงินอัตโนมัติ",
-    "en": "ETHOS, open user-push-only subscriptions for weekly farm boxes, water jugs, and memberships with zero corporate auto-debit.",
-    "pt": "ETHOS, abra assinaturas controladas apenas pelo usuário para cestas semanais e água sem débito automático.",
-    "es": "ETHOS, abre suscripciones impulsadas solo por el usuario para cajas semanales y agua sin débito automático.",
-    "fr": "ETHOS, ouvre les abonnements à déclenchement utilisateur uniquement pour paniers hebdomadaires sans prélèvement automatique.",
-    "de": "ETHOS, öffne nutzergesteuerte Abonnements für Wochenkisten und Wasser ohne automatische Abbuchung."
+  "plain_english_purpose": "ETHOS-SUBSCRIBE is a zero-commission, user-controlled recurring membership, farm-box standing order, and patron-support engine where subscribers and creators deal directly—with 0.00% platform fees, one-tap instant pause or cancellation, and zero dark-pattern retention traps across all 160+ world currencies (£0.01 = 1 $ETHOS). Subscribers can skip holiday delivery weeks, enforce hard monthly caps on pay-per-issue micropayments, gift non-renewing solidarity memberships, and cancel in a single click at £0.00 fee.",
+  "plain_english_how_it_works": "1. Zero Subscription Commission (100% Direct Provider / Creator Payout): Delivers 100% of every recurring payment directly to local farms, co-ops, tool libraries, or independent creators via ETHOS-ASSET-FLOW (including automatic co-creator splits) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. 2. Anti-Dark-Pattern Consent, Price-Lock Guarantee & One-Tap Pause / Cancel: Enforces a plain-English Before-You-Subscribe summary and 48-hour pre-renewal notice (ETHOS-HUMAN-PRIME), blocks silent price hikes without explicit re-approval, and lets subscribers skip a holiday week or cancel permanently in one tap with £0.00 exit fee. 3. Capped Pay-Per-Issue Micropayments & Non-Renewing Solidarity Gifts: Supports pay-as-you-read newsletter/podcast micropayments (ETHOS-LIT) with a hard monthly spending ceiling, plus gifted community subscriptions (ETHOS-VOUCHER) that end cleanly without auto-charging recipients. 4. Family Shared Passes & Automatic ETHOS-LEDGER Bookkeeping: Shares household co-op passes across family .ethos handles and logs every ETHOS-NOTARY receipt straight into ETHOS-LEDGER.",
+  "plain_english_how_to_use": "1. Open the live Subscriptions & Standing Orders screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and inspect your active standing orders, weekly farm boxes, or capped creator micropayment plans. 3. Click 'Skip Next Week (Holiday Pause)', 'Adjust Monthly Spending Cap', or 'Cancel Immediately (£0.00 Fee)' on any plan—or click '+ Create Zero-Commission Membership / Farm-Box Plan' to publish your own recurring offering at £0.00 setup fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic billing schedules, hard spending caps, and zero-fee execution within the 64 KB limit.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Blocks dark patterns, enforces 48-hour renewal notices, and bans silent price hikes.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-WALLET (EBNF-WALLET-011) — Executes user-authorized standing orders (100% to provider) and multi-contributor splits."
+    ],
+    "links_to": [
+      "ETHOS-MARKET (EBNF-MARKET-109) & ETHOS-PARCEL (EBNF-PARCEL-129) — Coordinates recurring weekly farm-box harvests and local e-bike drop-offs.",
+      "ETHOS-LIT (EBNF-LIT-101) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Powers capped pay-per-issue creator subscriptions and non-renewing gift passes.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-NOTARY (EBNF-NOTARY-053) — Records timestamped renewal receipts in user and provider tax books."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-LIT (EBNF-LIT-101), ETHOS-COOP (EBNF-COOP-102), and ETHOS-WALLET (EBNF-WALLET-011) all link into ETHOS-SUBSCRIBE whenever a user sets up or manages a recurring plan or standing order."
+    ]
   },
-  "frontend_ebnf": "(* User-Push-Only Recurring Deliveries & Memberships — HIL <= 64 KB *) ETHOS_Subscribe_User_Frontend = [ \"BROWSE_PLANS:Weekly_Farm_Box|Drinking_Water_Jugs|Community_Coop_Pass|AUTO_PULL:BANNED\" ] < \"<-\" > [ \"USER_PUSH_CONTROL:One_Tap_Push_Next_Cycle|Skip_Week|Instant_Zero_Friction_Pause\" ] , [ \"ACCESSIBILITY:Step_Free_Doorstep_Drop(♿)|Speak_Plan_Status(👁️)|Visual_Renewal_Banner(👂)|Easy_Read(🧠)\" ] ;",
-  "backend_ebnf": "(* Anti-Auto-Debit Pull Guard, User-Push Cycle Settler & Escrow Delivery Trigger *) ETHOS_Subscribe_Core_Backend = GenesisAttributionHeader_SB , PullDebitProhibitionGuard , UserPushCycleEscrowSettler ; GenesisAttributionHeader_SB = [ \"MODULE:ETHOS-SUBSCRIBE|ANCHOR:0xSUBSCRIBE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-HUMAN-PRIME|MERCHANT_PULL:BANNED\" ] ; PullDebitProhibitionGuard = [ \"MERCHANT_PULL_ATTEMPT\" ] < \"<-\" > [ \"HALT_IMMEDIATELY:Only_Subscriber_Enclave_Signature_Can_Initiate_Cycle_Payment\" ] ! ; UserPushCycleEscrowSettler = [ \"USER_TAP_PUSH_CYCLE:Subscriber_Anchor+Plan_ID+Parity_Amount\" ] < \"=>\" > [ \"LOCK_&_DISPATCH:100%_Direct_To_Producer_Upon_Delivery_Scan(0xSCAN)|FEE:0.00%\" ] -> [ \"Producer_Anchor\" ] ;",
+  "summary": "Zero-commission recurring membership, farm-box standing order, and patron-support engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features 100% direct provider payouts, one-tap holiday skip and instant cancel, 48-hour renewal notices, price-lock guarantees, capped pay-per-issue micropayments, co-creator splits, non-renewing gift passes, and automatic ETHOS-LEDGER sync.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission subscription manager with one-tap pause or cancel, holiday skip, and price-lock protection.",
+    "cy": "ETHOS, agorwch y rheolwr tanysgrifiadau heb gomisiwn gydag oedi neu ganslo un-tap, hepgor gwyliau a diogelwch cloi pris.",
+    "th": "ETHOS เปิดระบบจัดการสมาชิกและคำสั่งซื้อประจำไร้ค่าคอมมิชชัน พักจัดส่งช่วงวันหยุดหรือยกเลิกได้ทันทีในคลิกเดียว พร้อมล็อกราคาและแจ้งเตือนล่วงหน้า",
+    "fr": "ETHOS, ouvre le gestionnaire d'abonnements sans commission avec pause ou résiliation en un clic, saut vacances et blocage des prix.",
+    "de": "ETHOS, öffne den gebührenfreien Abo-Manager mit Ein-Klick-Pause oder -Kündigung, Urlaubspause und Preisgarantie.",
+    "es": "ETHOS, abre el gestor de suscripciones sin comisiones con pausa o cancelación en un toque, salto por vacaciones y precio bloqueado."
+  },
+  "frontend_ebnf": "(* Zero-Commission Subscriptions, One-Tap Pause/Cancel, Holiday Skip & Capped Micropayments — HIL <= 64 KB *) ETHOS_Subscribe_User_Frontend = [ \"SUBSCRIBE_ACTION:Subscribe_Direct_100%|One_Tap_Pause_Or_Cancel|Holiday_Skip_Delivery|Set_Monthly_Micropay_Cap|Gift_Non_Renewing_Pass|Family_Shared_Pass|PLATFORM_CUT:0.00%\" ] < \"<-\" > [ \"SUBSCRIBER_SHIELD:48h_Renewal_Notice+Price_Lock_Guarantee+All_160+_Currencies_At_£0.01+CoCreator_Split+0xLEDGER_Receipt\" ] , [ \"LINKS_&_A11Y:ETHOS-MARKET(Farm_Box)|ETHOS-LIT(Capped_Issues)|ETHOS-PARCEL(Drop)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Price-Locked Standing Order Scheduler, Holiday Skip & Capped Micropayment Settler *) ETHOS_Subscribe_Core_Backend = GenesisAttributionHeader_SB , PriceLockedScheduleAndCapEngine , DirectSplitAndReceiptSettler ; GenesisAttributionHeader_SB = [ \"MODULE:ETHOS-SUBSCRIBE|ANCHOR:0xSUBSCRIBE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-ASSET-FLOW+ETHOS-WALLET+ETHOS-MARKET+ETHOS-LIT+ETHOS-VOUCHER+ETHOS-LEDGER|FEE:0.00%\" ] ; PriceLockedScheduleAndCapEngine = [ \"PLAN_ID+Locked_Parity_GBP+Cadence+Holiday_Skip_Dates+Monthly_Cap\" ] < \"->\" > [ \"VERIFY_CONSENT_&_CAP:Emit_48h_Notice_Block_Silent_Hikes_And_Enforce_Hard_Cap\" ] ! ; DirectSplitAndReceiptSettler = [ \"DUE_CYCLE_CONFIRMED+CoCreator_Weights\" ] < \"=>\" > [ \"DISBURSE_100%_&_BOOK:Pay_100%_To_Provider_Team_Post_0xLEDGER_And_Seal_0xNOTARY_Receipt|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open user-push-only subscriptions for weekly farm boxes, water jugs, and memberships with zero corporate auto-debit.",
+      "voice_command": "ETHOS, open the zero-commission subscription manager with one-tap pause or cancel, holiday skip, and price-lock protection.",
       "steps": [
-        "Every subscription is 100% user-push: your wallet can never be silently auto-debited by a merchant.",
-        "Tap 'Push Next Cycle' when you want a delivery, or tap 'Skip / Pause' with zero cancellation hoops."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, offer a weekly organic farm box or drinking-water refill plan on ETHOS-SUBSCRIBE.",
-      "steps": [
-        "Set your per-cycle local currency price, delivery frequency, and step-free doorstep drop note.",
-        "You receive 100% of every pushed cycle with zero recurring SaaS fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, replace SaaS recurring-billing traps with user-push ETHOS-SUBSCRIBE plans.",
-      "steps": [
-        "Eliminate 3%–5% recurring card processor fees and involuntary churn from expired cards.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 0xHUMAN-PRIME pull-debit prohibition invariants on EBNF-SUBSCRIBE-105.",
-      "steps": [
-        "PullDebitProhibitionGuard triggers a (!) halt on any merchant-initiated pull instruction.",
-        "All accessibility modes execute locally in browser RAM."
+        "Manage weekly farm boxes, co-op memberships, and capped pay-per-issue creator subscriptions with 48-hour renewal alerts, price-lock protection, and one-tap holiday skip or cancel at £0.00 fee.",
+        "100% of every subscription payment goes directly to the provider or co-creator team across all 160+ world currencies."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "user_push_subscriptions",
-    "local_currency": "THB",
+    "app_type": "sovereign_subscriptions",
     "plans": [
       {
-        "id": "SUB-SAT-001",
-        "cadence": "Weekly (Every Tuesday)",
-        "provider": "Phlu Ta Luang Organic Growers Co-op",
-        "title": { "native": "ตะกร้าผักผลไม้ออร์แกนิกประจำสัปดาห์ (ส่งถึงหน้าบ้าน)", "en": "Weekly Organic Harvest & Herb Box (Farm-to-Doorstep)" },
-        "description": { "native": "ผักสดปลอดสาร ผลไม้ตามฤดูกาล และไข่ไก่อารมณ์ดี 10 ฟอง กดยืนยันรับเฉพาะสัปดาห์ที่ต้องการ ไม่หักเงินอัตโนมัติ", "en": "Seasonal chemical-free greens, tropical fruit, and 10 free-range eggs—push renewal only for weeks you want, zero auto-debit." },
-        "cycle_thb": 220,
-        "step_free_drop": true,
-        "cycles_completed": 4,
-        "status": "ACTIVE_USER_PUSH",
-        "easy_read": "🧠 Easy-Read: Fresh organic food box for ฿220 THB (500 $ETHOS). You only pay when you press the green Push button!"
+        "id": "SUB-TH-001",
+        "kind": "WEEKLY_FARM_BOX",
+        "badge_label": "🥭 Weekly Orchard & Veg Box • Holiday Skip Ready • 100% To Smallholder Farm",
+        "title": { "en": "Phlu Ta Luang & Sattahip Weekly Spray-Free Tropical Fruit, Herb & Veg Harvest Box", "cy": "Bocs Cynhaeaf Ffrwythau Trofannol, Perlysiau a Llysiau Wythnosol Heb Chwistrellu Sattahip" },
+        "provider": "Lung Somchai Smallholder Orchard, Sattahip (somchai-orchard.ethos) • Price-Locked Rate",
+        "details": "Weekly Delivery (Skip Any Week While Traveling in 1 Tap) • 180 THB (£4.09 / 409 $ETHOS) • 0.00% App Fee • Optional ETHOS-PARCEL E-Bike Drop",
+        "price_gbp": 4.09,
+        "step_free": true,
+        "easy_read": "Weekly Fresh Fruit & Veg Box in Sattahip: £4.09 GBP/week (180 THB / 409 $ETHOS). Pause any holiday week or cancel in one tap at £0.00 fee."
       },
       {
-        "id": "SUB-SAT-002",
-        "cadence": "Every 5 Days",
-        "provider": "Sattahip Solar-Purified Water Station",
-        "title": { "native": "น้ำดื่มสะอาดกรองระบบโซลาร์ RO ถัง 18.9 ลิตร (2 ถัง/รอบ)", "en": "Solar-Powered RO Drinking Water Refill (2 × 18.9L Jugs)" },
-        "description": { "native": "เปลี่ยนถังน้ำดื่มสะอาดถึงหน้าประตูบ้านแบบไม่มีขั้นบันได กดสั่งรอบถัดไปได้ทุกเมื่อ", "en": "Two sterilized 18.9L pure water jugs delivered straight to your doorstep—zero auto-billing, zero delivery fee." },
-        "cycle_thb": 44,
-        "step_free_drop": true,
-        "cycles_completed": 9,
-        "status": "ACTIVE_USER_PUSH",
-        "easy_read": "🧠 Easy-Read: 2 big water jugs delivered to your door for ฿44 THB (100 $ETHOS). No automatic bills."
+        "id": "SUB-UK-002",
+        "kind": "FAMILY_COOP_PASS",
+        "badge_label": "🔧 Family Shared Tool-Library & Repair Co-op Pass • One-Tap Cancel (£0.00 Fee)",
+        "title": { "en": "Southville Tool Library & Saturday Repair Café — Unlimited Household Tool Borrowing Pass", "cy": "Llyfrgell Offer Southville — Pas Benthyca Offer Aelwyd Diderfyn" },
+        "provider": "Southville Tool Library Co-op, Bristol BS3 (southville-tools.ethos) • Covers Up to 4 Household Handles",
+        "details": "Monthly Co-op Dues: £5.00 GBP (500 $ETHOS — 100% Funds Community Workshop Tools) • 48h Pre-Renewal Notice • Cancel Anytime in 1 Click",
+        "price_gbp": 5.0,
+        "step_free": true,
+        "easy_read": "Bristol Family Tool-Library Membership: £5.00 GBP/month (500 $ETHOS). Borrow drills, ladders, and sewing machines free; cancel anytime in one click."
       },
       {
-        "id": "SUB-SAT-003",
-        "cadence": "Monthly (Optional)",
-        "provider": "Sattahip Community Tool Library & Workshop",
-        "title": { "native": "สมาชิกห้องสมุดเครื่องมือช่างและศูนย์โซลาร์ชุมชน", "en": "Community Tool Library & Solar Maker-Space Monthly Pass" },
-        "description": { "native": "ยืมเครื่องมือช่าง จักรเย็บผ้า และใช้พื้นที่เวิร์กช็อปทางลาดรถเข็นได้ไม่จำกัด ต่ออายุเฉพาะเดือนที่ใช้งาน", "en": "Unlimited borrowing from the neighborhood tool library and wheelchair-accessible maker workshop—renew only months you use." },
-        "cycle_thb": 110,
-        "step_free_drop": true,
-        "cycles_completed": 2,
-        "status": "PAUSED_BY_USER",
-        "easy_read": "🧠 Easy-Read: Borrow tools & use the workshop for ฿110 THB (250 $ETHOS) a month. Pause or skip anytime in 1 tap."
-      }
-    ]
-  }
+        "id": "SUB-UK-003",
+        "kind": "CAPPED_CREATOR_MICROPAY",
+        "badge_label": "📰 Pay-Per-Issue Creator Support (5 $ETHOS / Issue • Hard £2.00/Mo Cap) • 60/40 Team Split",
+        "title": { "en": "Off-Grid Solar, Permaculture & Community Microgrid Weekly Field Notes (Capped Micropayment Plan)", "cy": "Nodiadau Maes Wythnosol Solar Oddi Ar Y Grid a Microgrid Cymunedol (Cynllun Micro-Daliadau)" },
+        "provider": "Owain Davies (60%) & Carys Evans Diagrams (40%) • owain-solar.ethos • Non-Renewing Gift Pass Available",
+        "details": "Pay Only When Published: 5 $ETHOS (£0.05) per issue with an automatic £2.00/month hard spending ceiling • 100% Split Directly to Writers",
+        "price_gbp": 0.05,
+        "step_free": true,
+        "easy_read": "Weekly Solar & Farming Field Notes: 5p (5 $ETHOS) per issue, capped at £2.00 GBP/month maximum. Paid 100% directly to the author and illustrator."
 }
-Use code with caution
+]
+}

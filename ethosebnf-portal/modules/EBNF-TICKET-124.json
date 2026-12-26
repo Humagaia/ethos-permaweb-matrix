@@ -4,92 +4,86 @@
   "anchor": "0xTICKET",
   "name": "ETHOS-TICKET",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 - Cryptographic Event & Transit Ticketing With Anti-Scalping Face-Value Cap",
+  "dependency_tier": "Tier 6 - Zero-Commission Ticketing, Aircraft-Style Seat Map, View-From-Seat Preview, Nearest-Door Routing & Performer Tips",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Cryptographic event, concert, ferry, and cultural venue ticketing engine with anti-scalping resale capped at <= 100% original face value, 100% direct organizer/artist payout, and 0.00% booking fee across all 160+ world currencies at £0.01 parity. Delegates gate QR scanning to ETHOS-SCAN and multi-leg itineraries to ETHOS-VOYAGE, with full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบจำหน่ายตั๋วงานแสดง เรือข้ามฟาก และกิจกรรมชุมชน ไร้ค่าธรรมเนียมจองและห้ามโก่งราคาตั๋วผี",
-    "en": "ETHOS, open the zero-fee cryptographic event and venue ticketing engine with anti-scalping face-value caps.",
-    "pt": "ETHOS, abra o sistema criptográfico de ingressos sem taxas com teto anti-cambismo de valor nominal.",
-    "es": "ETHOS, abre el sistema criptográfico de entradas sin comisiones con tope antirreventa al valor nominal.",
-    "fr": "ETHOS, ouvre la billetterie cryptographique sans frais avec plafond anti-spéculation à la valeur faciale.",
-    "de": "ETHOS, öffne das gebührenfreie kryptografische Ticketing-System mit Anti-Scalping-Nennwertgrenze."
+  "plain_english_purpose": "ETHOS-TICKET is a zero-commission event, venue, attraction, concert, and community-workshop ticketing engine across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% booking fees and strict face-value anti-scalping rules. Attendees choose their exact seat from an aircraft-style seating plan featuring long-legroom, large-body extra-width, and disabled wheelchair/companion options, preview the pre-show view from their seat to the performer, get directions to the venue entrance nearest their seat and to the seat itself, and can send an optional 100%-direct thank-you tip to performers and crew.",
+  "plain_english_how_it_works": "1. Zero Ticketing Junk Fees & Anti-Scalping Face-Value Lock (0.00% Cut): Delivers 100% of ticket revenue directly to organizers, performers, and crew via ETHOS-ASSET-FLOW (including automatic band/venue/crew splits), enforces 100%-max face-value resale waitlists, and displays transparent local vs. foreigner attraction tariffs (ETHOS-MAP). 2. Aircraft-Style Interactive Seating Chart (Long Legroom, Large-Body Extra-Width & Disabled/Companion Bays): Lets attendees pick exact seats on a clear row-and-column map highlighting extra-legroom rows, wider large-body seating, wheelchair transfer bays, hearing loops, and £0.00 essential companion tickets. 3. Pre-Show 'View From Your Seat' Preview + Nearest Entrance & Seat Directions: Shows an expandable pre-show sightline preview from the selected seat toward the stage/performer and guides the attendee via ETHOS-MAP to the exact venue entrance nearest their seat and straight to their row. 4. Performer & Sponsor Thank-You Tipping, Tipping-Point Escrow & Offline QR Gate Scanner: Lets individuals or sponsors send an extra 100%-direct thank-you tip for a great performance, backs weather/minimum-attendance events in ETHOS-ESCROW, and validates offline QR + 6-character passes via ETHOS-SCAN.",
+  "plain_english_how_to_use": "1. Open the live Direct Ticketing & Seat-Finder screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), open the interactive aircraft-style seating chart to pick a Standard, Long-Legroom, Large-Body Extra-Width, or Step-Free Wheelchair + £0.00 Companion seat, and tap 'Preview View From Seat' to inspect the sightline to the stage. 3. Buy your pass at 0.00% fee to receive an offline ETHOS-SCAN QR + 6-character pass with step-by-step directions to the venue entrance nearest your seat and to your row—and optionally send a 100%-direct thank-you tip after the show.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces face-value anti-scalping rules, revenue splits, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-ESCROW (EBNF-ESCROW-031) — Delivers 100% of ticket proceeds and post-show performer thank-you tips directly, while protecting tipping-point or weather-dependent events.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-NOTARY (EBNF-NOTARY-053) — Mints tamper-proof offline QR + 6-character passes and prevents duplicate gate scans."
+    ],
+    "links_to": [
+      "ETHOS-MAP (EBNF-MAP-127) & ETHOS-TRANSIT (EBNF-TRANSIT-128) — Guides attendees directly to the venue entrance nearest their chosen seat, provides indoor seat directions, and links public transit timetables.",
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Powers Pay-It-Forward solidarity tickets, £0.00 essential-companion passes, and accessible seating filters.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) — Logs event ticket revenue, performer splits, and sponsor tips automatically in organizer accounts."
+    ],
+    "linked_by": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-FORM (EBNF-FORM-093), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link directly into ETHOS-TICKET whenever users book event, workshop, or attraction passes."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Fee Cryptographic Event & Venue Ticketing With Anti-Scalping Cap — HIL <= 64 KB *) ETHOS_Ticket_User_Frontend = [ \"ISSUE_OR_RESELL_TICKET:Select_Event_&_Tier|100%_Organizer_Payout|Anti_Scalping_Cap(<=100%_Face_Value)|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_&_QR_PASS:All_160+_Currencies_At_£0.01_Parity+Dynamic_ETHOS-SCAN_Gate_QR\" ] , [ \"LINKS_&_A11Y:ETHOS-SCAN(Gate_CheckIn)|ETHOS-VOYAGE(Travel)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Anti-Scalping Price Ceiling Enforcer & Cryptographic QR Ticket Minter *) ETHOS_Ticket_Core_Backend = GenesisAttributionHeader_TK , AntiScalpingFaceValueGovernor , CryptographicQrTicketMinter ; GenesisAttributionHeader_TK = [ \"MODULE:ETHOS-TICKET|ANCHOR:0xTICKET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SCAN+ETHOS-ESCROW+ETHOS-VOYAGE+ETHOS-MATH|BOOKING_FEE:0.00%\" ] ; AntiScalpingFaceValueGovernor = [ \"RESALE_OFFER:Ticket_ID+Proposed_Resale_GBP+Original_Face_GBP\" ] < \"->\" > [ \"ENFORCE_CEILING:Reject_If_Resale_GBP > Original_Face_GBP|Block_Bot_Scalpers\" ] ! ; CryptographicQrTicketMinter = [ \"PRIMARY_OR_CAPPED_RESALE_SETTLED\" ] < \"=>\" > [ \"MINT_QR_PASS:Route_100%_Direct_To_Organizer_Or_Capped_Seller|FEE:£0.00\" ] -> [ \"Organizer_Anchor\" ] ;",
+  "summary": "Zero-commission event, venue, and attraction ticketing engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features aircraft-style seating plans (long legroom, large-body extra-width, disabled/companion bays), pre-show view-from-seat sightline previews, directions to the nearest venue entrance and seat, 100%-direct performer thank-you tips, face-value anti-scalping waitlists, and offline QR passes.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission ticketing engine with aircraft-style seating maps, view-from-seat previews, nearest-entrance directions, and performer tips.",
+    "cy": "ETHOS, agorwch yr injan docynnau heb gomisiwn gyda mapiau seddi arddull awyren, rhagolwg golygfa o'r sedd, cyfarwyddiadau mynedfa agosaf a thipiau perfformwyr.",
+    "th": "ETHOS เปิดระบบจองบัตรเข้าชมไร้ค่าธรรมเนียม เลือกผังที่นั่งแบบเครื่องบิน ดูมุมมองจากที่นั่งไปยังเวที นำทางไปยังประตูที่ใกล้ที่นั่งที่สุด และส่งทิปขอบคุณศิลปินได้เต็ม 100%",
+    "fr": "ETHOS, ouvre la billetterie sans commission avec plan de salle style avion, vue depuis le siège, itinéraire vers l'entrée la plus proche et pourboires aux artistes.",
+    "de": "ETHOS, öffne das gebührenfreie Ticketsystem mit Flugzeug-Sitzplan, Sichtvorschau vom Platz, Wegbeschreibung zum nächsten Eingang und Künstler-Trinkgeldern.",
+    "es": "ETHOS, abre la taquilla sin comisiones con mapa de asientos estilo avión, vista desde el asiento, ruta a la entrada más cercana y propinas para artistas."
+  },
+  "frontend_ebnf": "(* Zero-Commission Ticketing, Aircraft-Style Seat Map, View-From-Seat Preview, Nearest-Door Routing & Performer Tips — HIL <= 64 KB *) ETHOS_Ticket_User_Frontend = [ \"TICKET_ACTION:Select_Seat_Aircraft_Map(Standard|Long_Legroom|Large_Body_Wide|Disabled_Wheelchair_Plus_£0_Companion)|Preview_View_From_Seat|Directions_Nearest_Entrance_And_Seat|Buy_Direct_0%|Send_Performer_ThankYou_Tip_100%|Face_Value_Waitlist|Pay_It_Forward_Voucher|TICKET_FEE:0.00%\" ] < \"<-\" > [ \"PASS_&_SIGHTLINE:Offline_0xSCAN_QR_And_6Char_Code+PreShow_Stage_Sightline+0xMAP_Nearest_Gate+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-ASSET-FLOW(Performer_Tip)|ETHOS-ESCROW(Tipping_Point)|ETHOS-VOUCHER(Solidarity)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Aircraft-Style Seat Allocator, Nearest-Gate Wayfinder, Face-Value Guard & Direct Performer Tipper *) ETHOS_Ticket_Core_Backend = GenesisAttributionHeader_TK , SeatMapAndSightlineAllocator , OfflinePassAndPerformerTipSettler ; GenesisAttributionHeader_TK = [ \"MODULE:ETHOS-TICKET|ANCHOR:0xTICKET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-MAP+ETHOS-VOUCHER+ETHOS-LEDGER|FEE:0.00%\" ] ; SeatMapAndSightlineAllocator = [ \"EVENT_ID+Seat_Class(STANDARD|LONG_LEGROOM|LARGE_BODY_WIDE|DISABLED_COMPANION)+Visitor_Tariff\" ] < \"->\" > [ \"LOCK_SEAT_&_ROUTE:Assign_Seat_Attach_PreShow_Sightline_Photo_&_Compute_Nearest_Entrance_Path\" ] ! ; OfflinePassAndPerformerTipSettler = [ \"TICKET_PURCHASE_OR_POST_SHOW_TIP+Performer_Splits\" ] < \"=>\" > [ \"MINT_PASS_OR_TIP:Emit_0xSCAN_QR_Pass_Or_Disburse_100%_ThankYou_Tip_To_Performers_&_Crew|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-fee cryptographic event and venue ticketing engine with anti-scalping face-value caps.",
+      "voice_command": "ETHOS, open the zero-commission ticketing engine with aircraft-style seating maps, view-from-seat previews, nearest-entrance directions, and performer tips.",
       "steps": [
-        "Select an event, concert, or island ferry pass, choose your ticket quantity in any world currency, and issue a cryptographic QR pass with 0.00% booking fee.",
-        "Any peer-to-peer ticket resale is cryptographically capped at or below original face value to eliminate ticket scalping."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, publish a zero-fee event or venue ticket tier on ETHOS-TICKET.",
-      "steps": [
-        "Click '+ Publish Event / Venue Tickets', enter the event name, venue accessibility notes, and face-value price in any world currency.",
-        "100% of every ticket sale routes directly to the organizer or performer with zero platform junk fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional theater, sports club, or community ferry ticketing portal on Arweave.",
-      "steps": [
-        "Gate check-in verifies rotating QR codes offline via ETHOS-SCAN (0xSCAN).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify anti-scalping face-value ceiling and 0.00% booking fee invariants on EBNF-TICKET-124.",
-      "steps": [
-        "AntiScalpingFaceValueGovernor rejects any secondary transfer priced above original face value.",
-        "All accessibility modes execute locally in browser RAM."
+        "Pick your exact seat on an aircraft-style seating plan (including long-legroom, large-body extra-width, and step-free wheelchair + £0.00 companion bays), preview the view from your seat to the performer, and get directions to the nearest venue entrance.",
+        "Pay 0.00% booking fees across all 160+ world currencies and optionally send a 100%-direct thank-you tip to performers and crew after a great show."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "cryptographic_ticketing",
+    "app_type": "direct_ticketing_seatmap",
     "events": [
       {
-        "id": "TKT-SAT-001",
-        "kind": "CULTURAL_CONCERT",
-        "kind_label": "🎶 Live Acoustic & Traditional Arts Evening",
-        "title": { "native": "คอนเสิร์ตดนตรีพื้นบ้านและอะคูสติกริมอ่าวสัตหีบ (พื้นที่รถเข็นแถวหน้าฟรี)", "en": "Sattahip Bay Sunset Acoustic & Traditional Arts Concert (Step-Free Front Row)" },
-        "organizer": "Sattahip Coastal Musicians & Arts Guild",
-        "date_venue": "Sat 19:00 • Sattahip Waterfront Amphitheater (Step-Free + Companion Seat)",
-        "face_gbp": 8.0,
-        "seats_left": 64,
+        "id": "TKT-UK-001",
+        "kind": "LIVE_CONCERT_SEATMAP",
+        "badge_label": "🎶 Aircraft-Style Seat Map (Long Legroom • Large-Body Wide • Wheelchair + £0 Companion) • Performer Tip Ready",
+        "title": { "en": "Cardiff Bay Acoustic & Folk Orchestra — Harbourside Amphitheatre (Interactive Seat Map & Sightline Preview)", "cy": "Cerddorfa Acwstig a Gwerin Bae Caerdydd — Map Seddi Rhyngweithiol a Rhagolwg Golygfa" },
+        "venue_meta": "Venue: harbour-hall.ethos (Cardiff Bay • Nearest Entrance: West Level Lift Gate B -> Row D • Hearing Loop + BSL)",
+        "details": "Pre-Show View-From-Seat Photo Ready • Long-Legroom Row D, Large-Body Extra-Width Aisle Seats & £0.00 Companion Pass • Post-Show 100% Performer/Crew Tipping • 0.00% Fee",
+        "price_gbp": 14.0,
         "step_free": true,
-        "easy_read": "Sunset Concert Ticket: £8.00 GBP (800 $ETHOS). Zero booking fees. Flat wheelchair seating with free companion spot."
+        "easy_read": "Cardiff Acoustic Concert: £14.00 GBP (1,400 $ETHOS) with £0.00 booking fee. Pick extra-legroom, wide, or wheelchair seats, see the stage view first, and follow directions to the nearest door."
       },
       {
-        "id": "TKT-SAT-002",
-        "kind": "ISLAND_FERRY",
-        "kind_label": "⛴ Community Eco-Ferry & Marine Sanctuary Pass",
-        "title": { "native": "ตั๋วเรือเฟอร์รี่พลังงานแสงอาทิตย์ไปเกาะแสมสาร (ทางลาดขึ้นเรือสำหรับรถเข็น)", "en": "Samae San Island Solar Eco-Ferry & Reef Conservation Day Pass (Ramp Boarding)" },
-        "organizer": "Samae San Community Marine Co-op",
-        "date_venue": "Daily 09:00 • Khao Ma Jor Pier, Sattahip (Step-Free Boarding Ramp)",
-        "face_gbp": 6.0,
-        "seats_left": 38,
-        "step_free": true,
-        "easy_read": "Island Ferry Pass: £6.00 GBP (600 $ETHOS) round-trip. Level boarding ramp for wheelchairs and strollers."
-      },
-      {
-        "id": "TKT-SAT-003",
-        "kind": "COMMUNITY_SPORTS",
-        "kind_label": "⚽ Regional Youth & Co-op Football Match",
-        "title": { "native": "การแข่งขันฟุตบอลกระชับมิตรเยาวชนภาคตะวันออก สนามพลูตาหลวง", "en": "Eastern Seaboard Youth & Co-op Cup Final — Phlu Ta Luang Stadium" },
-        "organizer": "Phlu Ta Luang Youth Athletics Club",
-        "date_venue": "Sun 16:30 • Phlu Ta Luang Municipal Stadium (Covered Step-Free Stand)",
-        "face_gbp": 3.0,
-        "seats_left": 145,
-        "step_free": true,
-        "easy_read": "Football Match Ticket: £3.00 GBP (300 $ETHOS). Covered grandstand with flat wheelchair access."
-      }
-    ]
-  }
+        "id": "TKT-TH-002",
+        "kind": "ATTRACTION_TRANSPARENT_TARIFF",
+        "badge_label": "🌺 Transparent Local / Foreigner Tariff • Step-Free Tram Seat Map • Zero Agency Markup",
+        "title": { "en": "Nong Nooch Tropical Botanical Garden & Cultural Show — Direct Gate Pass + Shaded Tram Seat Selector", "cy": "Gardd Fotaneg Drofannol Nong Nooch a Sioe Ddiwylliannol — Pas Porth Uniongyrchol" },
+        "venue_meta": "Venue: nongnooch-gate.ethos (Sattahip, Chon Buri • Nearest Gate: South Step-Free Pavilion Entrance -> Zone 2)",
+"details": "Official Posted Tariff: Foreigner 600 THB (£13.64 / 1,364 $ETHOS) | Thai Local 200 THB (£4.55) • Sightline Preview & Extra-Legroom Cultural Theatre Seats • Optional Artist Tip",
+"price_gbp": 13.64,
+"step_free": true,
+"easy_read": "Nong Nooch Garden & Show Pass in Sattahip: £13.64 GBP (600 THB / 1,364 $ETHOS) official foreigner gate price with zero booking fees. Pick shaded, wide, or wheelchair seats."
+},
+{
+"id": "TKT-UK-003",
+"kind": "TIPPING_POINT_WORKSHOP",
+"badge_label": "🛠️ Crowdfunded Tipping-Point Escrow (28/30 Seats) • Pay-It-Forward Solidarity Ticket Pool",
+"title": { "en": "Bristol Off-Grid Solar Inverter & Battery Hands-On Build Day (All-or-Nothing ETHOS-ESCROW)", "cy": "Diwrnod Adeiladu Gwrthdroydd Solar a Batri Oddi Ar Y Grid Bryste (ETHOS-ESCROW)" },
+"venue_meta": "Venue: southville-hall.ethos (Bristol BS3 • Ground-Floor Workbench Bay 1-10 • Step-Free Entrance)",
+"details": "100% Refunded Automatically if 30-Seat Minimum Not Reached • Includes 4 Free Pay-It-Forward Solidarity Seats (ETHOS-VOUCHER) • 0.00% Fee",
+"price_gbp": 12.0,
+"step_free": true,
+"easy_read": "Hands-On Solar Build Workshop in Bristol: £12.00 GBP (1,200 $ETHOS). Protected by escrow refund guarantee, with free sponsored community seats available."
+}
+]
+}
 }

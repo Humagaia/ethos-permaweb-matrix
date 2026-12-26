@@ -3,102 +3,49 @@
   "module_num": 54,
   "anchor": "0xSIGN",
   "name": "ETHOS-SIGN",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 3 - Zero-Fee Multi-Party Digital Contract Co-Signer & Escrow Activator",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 3 - Zero-Cost Local Cryptographic Signature Engine, Multi-Party Co-Signing & Auto-Escrow Trigger",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-fee multi-party digital contract signing protocol with automatic ETHOS-ESCROW activation across all 160+ world currencies at £0.01 parity. Enforces plain-language term summaries, hardware-enclave co-signatures (2-of-2 / N-of-N) without per-envelope SaaS fees, delegates timestamping to ETHOS-NOTARY and fund holding to ETHOS-ESCROW, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบลงนามสัญญาดิจิทัลหลายฝ่ายฟรี พร้อมเปิดใช้งานตู้พักเงิน Escrow อัตโนมัติทันทีที่ลงนามครบ",
-    "en": "ETHOS, open the zero-fee multi-party digital contract co-signer with automatic escrow activation.",
-    "pt": "ETHOS, abra o co-assinador digital de contratos multipartidários sem taxas com ativação automática de custódia.",
-    "es": "ETHOS, abre el co-firmante digital de contratos multiparte sin comisiones con activación automática de depósito.",
-    "fr": "ETHOS, ouvre le co-signataire numérique de contrats multipartites sans frais avec activation automatique du séquestre.",
-    "de": "ETHOS, öffne den gebührenfreien digitalen Mehrparteien-Vertragsunterzeichner mit automatischer Treuhandaktivierung."
+  "plain_english_purpose": "ETHOS-SIGN is a zero-cost, legally verifiable cryptographic digital signature tool that lets two or more people sign contracts, tenancy agreements, gig milestones, parental consent forms, and receipts directly on their own devices—without paying £15–£40/month to corporate e-signature platforms or uploading private contracts to third-party cloud servers. Every signature binds the signer's self-owned ETHOS-IDENTITY to the document's ETHOS-NOTARY SHA-256 fingerprint in browser RAM (£0.00 fee) and enforces a mandatory plain-English Before-You-Sign summary.",
+  "plain_english_how_it_works": "1. Zero Subscription & Zero-Upload Browser-RAM Signing (£0.00 Forever): Computes the contract's SHA-256 fingerprint and applies your ETHOS-IDENTITY signature locally in browser RAM after displaying a 3-bullet plain-English Before-You-Sign summary (ETHOS-HUMAN-PRIME). 2. Sequential & Multi-Party Co-Signing + Conditional Auto-Escrow Trigger: Supports 2-of-2 bilateral contracts (ETHOS-GIG, ETHOS-PROPERTY) and N-of-M committee sign-offs—automatically locking or releasing ETHOS-ESCROW funds the exact second the final required signature is applied. 3. Side-by-Side Bilingual Contracts & Printable QR Hybrid Certificates: Displays cross-border agreements side-by-side in Local Language + English under one SHA-256 hash and prints A4/wallet QR verification sheets (ETHOS-SCAN) for councils, landlords, or customs desks. 4. Offline In-Person QR Co-Signing, Revocable Role Delegation & Mutual Amendment Tracker: Lets two people co-sign offline device-to-device, supports revocable delegated signing roles, and tracks mutual addenda via ETHOS-LINEAGE.",
+  "plain_english_how_to_use": "1. Open the live Digital Signature screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Review the 3-bullet plain-English Before-You-Sign summary, side-by-side bilingual text, SHA-256 document fingerprint, and co-signers' .ethos handles. 3. Click 'Sign Agreement With My ETHOS-IDENTITY (£0.00 Fee)' to append your cryptographic signature and ETHOS-NOTARY timestamp (triggering any linked ETHOS-ESCROW lock automatically), or print an offline QR verification sheet via ETHOS-SCAN.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic signature verification within the 64 KB safety boundary at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-NOTARY (EBNF-NOTARY-053) — Binds each signer's self-owned cryptographic key to the document's immutable SHA-256 timestamp.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Enforces the mandatory plain-English Before-You-Sign consent summary and accessibility readouts."
+    ],
+    "links_to": [
+      "ETHOS-ESCROW (EBNF-ESCROW-031) — Automatically activates or releases escrow locks once all required signatures are collected.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-LINK (EBNF-LINK-008) — Generates printable QR signature certificates and unbreakable verification links.",
+      "ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-LINEAGE (EBNF-LINEAGE-019) — Archives signed contracts in encrypted personal vaults and tracks mutual amendments."
+    ],
+    "linked_by": [
+      "ETHOS-GIG (EBNF-GIG-132), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-FORM (EBNF-FORM-093), ETHOS-LIT (EBNF-LIT-101), ETHOS-WARRANTY (EBNF-WARRANTY-100), and ETHOS-WILL (EBNF-WILL-012) all rely on ETHOS-SIGN for zero-cost, legally verifiable signatures."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Fee Multi-Party Digital Contract Co-Signer & Escrow Activator — HIL <= 64 KB *) ETHOS_Sign_User_Frontend = [ \"CONTRACT_ENVELOPE:Bilingual_Terms+Plain_Language_Summary+Co_Signers(2_of_2|N_of_N)|FEE:0.00%\" ] < \"<-\" > [ \"ATOMIC_ACTIVATION:Final_Enclave_Signature_Triggers_ETHOS-ESCROW_Across_160+_Currencies\" ] , [ \"LINKS_&_A11Y:ETHOS-NOTARY(Timestamp)|ETHOS-ESCROW(Funds)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Enclave Multi-Signature Threshold Verifier & Escrow Catalyst Emitter *) ETHOS_Sign_Core_Backend = GenesisAttributionHeader_SG , MultiPartyEnclaveSignatureVerifier , AtomicEscrowActivationCatalyst ; GenesisAttributionHeader_SG = [ \"MODULE:ETHOS-SIGN|ANCHOR:0xSIGN|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IDENTITY+ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-HABITAT|ENVELOPE_FEE:0.00%\" ] ; MultiPartyEnclaveSignatureVerifier = [ \"CONTRACT_HASH:SHA256_Digest+Required_Signer_Anchors[]+Signed_Anchors[]\" ] < \"->\" > [ \"VERIFY_THRESHOLD:Confirm_All_Required_Enclave_Signatures_Without_Coercion\" ] ! ; AtomicEscrowActivationCatalyst = [ \"THRESHOLD_REACHED(100%_Signed)\" ] < \"=>\" > [ \"EMIT_CATALYST:Activate_Linked_ETHOS-ESCROW_Container|FEE:£0.00\" ] -> [ \"ETHOS-ESCROW_Anchor\" ] ;",
+  "summary": "Zero-cost local RAM cryptographic signature engine across all 160+ world currencies at £0.00 fee. Enforces plain-English Before-You-Sign consent summaries, supports 2-of-2 bilateral and N-of-M committee co-signing, auto-triggers ETHOS-ESCROW on final signature, displays side-by-side bilingual contracts, supports offline QR co-signing, and prints verifiable QR hybrid certificates.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost cryptographic signature engine, multi-party co-signer, and auto-escrow contract verifier.",
+    "cy": "ETHOS, agorwch yr injan llofnodion cryptograffig am ddim, cyd-lofnodwr aml-barti a dilyswr contractau awto-escrow.",
+    "th": "ETHOS เปิดระบบลงนามดิจิทัลฟรี ตรวจสอบสรุปภาษาเข้าใจง่ายก่อนเซ็น รองรับการเซ็นสัญญาร่วมกันหลายฝ่ายและปลดล็อกเงินประกันอัตโนมัติ",
+    "fr": "ETHOS, ouvre le moteur de signature cryptographique gratuit, le cosignataire multipartite et le déclencheur automatique de séquestre.",
+    "de": "ETHOS, öffne die kostenlose kryptografische Signatur-Engine, den Mehrparteien-Mitunterzeichner und den Auto-Treuhand-Auslöser.",
+    "es": "ETHOS, abre el motor gratuito de firmas criptográficas, cofirmante multiparte y activador automático de custodia."
+  },
+  "frontend_ebnf": "(* Zero-Cost Local Cryptographic Signature Engine, Multi-Party Co-Signing & Auto-Escrow Trigger — HIL <= 64 KB *) ETHOS_Sign_User_Frontend = [ \"SIGN_ACTION:Plain_English_PreSign_Gate|Sign_Local_RAM_0xIDENTITY|Multi_Party_CoSign(2of2|NofM)|Side_By_Side_Bilingual|Offline_QR_CoSign|Print_Hybrid_QR_Cert|Revocable_Role_Delegate|SIGN_FEE:0.00%\" ] < \"<-\" > [ \"VERIFIED_EXECUTION:WebCrypto_Signature+0xNOTARY_SHA256_Timestamp+Auto_Trigger_0xESCROW+0xLINEAGE_Amendment_Log\" ] , [ \"LINKS_&_A11Y:ETHOS-NOTARY(Timestamp)|ETHOS-ESCROW(Auto_Lock)|ETHOS-SCAN(QR_Cert)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Pre-Sign Consent Gate, Threshold Co-Signature Aggregator & Auto-Escrow Trigger *) ETHOS_Sign_Core_Backend = GenesisAttributionHeader_SG , PreSignConsentAndThresholdSigner , AutoEscrowAndHybridCertRouter ; GenesisAttributionHeader_SG = [ \"MODULE:ETHOS-SIGN|ANCHOR:0xSIGN|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-HUMAN-PRIME+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-LINEAGE|FEE:0.00%\" ] ; PreSignConsentAndThresholdSigner = [ \"DOC_SHA256+Plain_Summary_Ack+Signer_0xIDENTITY+Threshold_Rule\" ] < \"->\" > [ \"APPEND_SIGNATURE:Verify_Key_Bind_Bilingual_Hash_&_Check_Quorum_Completion\" ] ! ; AutoEscrowAndHybridCertRouter = [ \"QUORUM_SIGNED+Optional_Escrow_Or_Print_Flag\" ] < \"=>\" > [ \"TRIGGER_&_EMIT:Activate_0xESCROW_Archive_0xVAULT_&_Emit_Printable_QR_Cert|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-fee multi-party digital contract co-signer with automatic escrow activation.",
+      "voice_command": "ETHOS, open the zero-cost cryptographic signature engine, multi-party co-signer, and auto-escrow contract verifier.",
       "steps": [
-        "Review the plain-language contract summary, verify the SHA-256 document digest, and co-sign with your hardware enclave at 0.00% fee.",
-        "Once the final required signer co-signs, any linked ETHOS-ESCROW deposit activates automatically."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, draft a multi-party contract envelope with automatic escrow activation on ETHOS-SIGN.",
-      "steps": [
-        "Enter the contract title, plain-language summary, co-signer handles, and optional escrow parity amount in any world currency.",
-        "Eliminates per-envelope SaaS subscriptions and monthly seat taxes."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional cooperative lease, trade, or bill-of-sale signing desk on Arweave.",
-      "steps": [
-        "Pairs seamlessly with ETHOS-PROPERTY (0xPROPERTY) and ETHOS-AUCTION (0xAUCTION) for atomic deed and vehicle transfers.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify zero-coercion multi-signature threshold and 0.00% envelope fee invariants on EBNF-SIGN-054.",
-      "steps": [
-        "MultiPartyEnclaveSignatureVerifier blocks contract execution until every named party signs independently.",
-        "All accessibility modes execute locally in browser RAM."
+        "Inspect the 3-bullet plain-English Before-You-Sign summary and SHA-256 fingerprint, then sign locally in browser RAM with your ETHOS-IDENTITY at £0.00 fee.",
+        "When the final required co-signer signs a bilateral gig or property agreement, linked ETHOS-ESCROW locks or releases automatically with a printable QR verification certificate."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "enclave_cosigner",
-    "envelopes": [
-      {
-        "id": "SGN-SAT-001",
-        "kind": "ESCROW_CONTRACT",
-        "kind_label": "🔒 Contract + Auto-Escrow Activation",
-        "title": { "native": "สัญญาซื้อขายและโอนกรรมสิทธิ์รถกระบะดีเซล 2.5L (พร้อมเปิดตู้พักเงิน Escrow)", "en": "2019 Diesel Pickup Truck Bill of Sale & Green Book Transfer Agreement" },
-        "summary_plain": "Seller transfers unencumbered Green Book title; Buyer locks £4,000 GBP (400,000 $ETHOS) in ETHOS-ESCROW upon final co-signature.",
-        "signers_status": "1 of 2 Signed (Seller Signed • Awaiting Your Co-Signature)",
-        "signed_count": 1,
-        "required_count": 2,
-        "escrow_ref": "ESC-VEH-003",
-        "amount_gbp": 4000.0,
-        "hub": "Phlu Ta Luang Vehicle Inspection Bay (Step-Free)",
-        "step_free": true,
-        "easy_read": "Vehicle Bill of Sale: Seller already signed. When you tap Co-Sign, £4,000 GBP locks safely in escrow for the truck."
-      },
-      {
-        "id": "SGN-SAT-002",
-        "kind": "LEASE_AGREEMENT",
-        "kind_label": "🏡 Co-op Lease + 105% Subsistence Voucher Ready",
-        "title": { "native": "สัญญาเช่าพื้นที่ร้านค้าและเวิร์กช็อปทางลาดรถเข็น ตลาดพลูตาหลวง (12 เดือน)", "en": "12-Month Step-Free Market Stall & Solar Workshop Lease — Phlu Ta Luang" },
-        "summary_plain": "Fixed monthly parity rent with zero agency commission; accepts 105% ETHOS-VOUCHER landlord subsistence credits.",
-        "signers_status": "1 of 2 Signed (Co-op Steward Signed • Awaiting Tenant Co-Signature)",
-        "signed_count": 1,
-        "required_count": 2,
-        "escrow_ref": "ESC-PRP-012",
-        "amount_gbp": 150.0,
-        "hub": "Phlu Ta Luang Sovereign Market Office (Step-Free)",
-        "step_free": true,
-        "easy_read": "Shop Lease Agreement: Fixed monthly rent (£150 GBP) with zero agent fees. Tap Co-Sign to finalize."
-      },
-      {
-        "id": "SGN-SAT-003",
-        "kind": "COOP_CHARTER",
-        "kind_label": "🤝 3-Party Cooperative Bulk Supply Pact",
-        "title": { "native": "บันทึกข้อตกลงจัดซื้อปุ๋ยอินทรีย์และเมล็ดพันธุ์รวมกลุ่มเกษตรกรสัตหีบ", "en": "Sattahip Growers 3-Farm Bulk Organic Seed & Compost Supply Pact" },
-        "summary_plain": "Three local farms co-sign shared bulk delivery schedule via ETHOS-COOP with pro-rata escrow split.",
-        "signers_status": "3 of 3 Signed (FULLY EXECUTED & ESCROW ACTIVE)",
-        "signed_count": 3,
-        "required_count": 3,
-        "escrow_ref": "ESC-COP-008",
-        "amount_gbp": 300.0,
-        "hub": "Sattahip Agricultural Co-op Hall (Step-Free)",
-        "step_free": true,
-        "easy_read": "Completed Farm Pact: All 3 farms signed. £300 GBP bulk seed order is active in escrow."
-      }
-    ]
   }
 }

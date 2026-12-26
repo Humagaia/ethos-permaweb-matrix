@@ -1,174 +1,53 @@
 {
   "id": "EBNF-STORE-2929",
-  "module_num": 97,
-  "anchor": "0xSTORE2929",
+  "module_num": 2929,
+  "anchor": "0xSTORE",
   "name": "ETHOS-STORE",
   "category_id": "CAT-D",
-  "dependency_tier": "Tier 1 Pilot • Sovereign Storefront",
-  "nda_gated": false,
+  "dependency_tier": "Tier 6 - Zero-Commission Sovereign Storefront, Shopkeeper Back-Office, Extended Hours & Humagaia-Funded Anti-Waste Cascade",
+  "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.3.0",
-  "primary_language": "en",
+  "latest_version": "1.8.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Transforms any traditional .com storefront or spoken business idea into a sovereign, zero-fee Arweave web store where merchants price directly in local fiat currency (with automatic $ETHOS parity calculation) and include mandatory bilingual (Native + English) listings for travelers and expats.",
-  "native_language_triggers": {
-    "en": "ETHOS, open my zero-fee sovereign storefront or clone my .com shop onto Arweave.",
-    "th": "ETHOS เปิดร้านค้าปลอดค่าธรรมเนียมของฉัน หรือโคลนเว็บไซต์ .com ของฉันขึ้นสู่ Arweave",
-    "es": "ETHOS, abre mi tienda soberana sin comisiones o clona mi tienda .com en Arweave.",
-    "fr": "ETHOS, ouvre ma boutique souveraine sans frais ou clone mon site .com sur Arweave.",
-    "de": "ETHOS, öffne meinen gebührenfreien Shop oder klone meine .com-Website auf Arweave.",
-    "hi": "ETHOS, मेरा शून्य-शुल्क स्टोरफ्रंट खोलें या मेरी .com वेबसाइट को Arweave पर क्लोन करें।"
+  "plain_english_purpose": "ETHOS-STORE is the flagship zero-commission, permanent Arweave online storefront and point-of-sale checkout engine that lets any shopkeeper, artisan, farm cooperative, or community business run a complete digital shop with £0.00 monthly platform rent and 0.00% card transaction fees across all 160+ world currencies (£0.01 = 1 $ETHOS). It includes receipt-verified shop reviews, extended regional business hours (UK after 6 PM, Spain lunchtime), holiday closure banners, a 'What Would You Like Me to Stock?' neighbor request board, spillage/theft/delivery-shortfall reconciliation, and a French-style anti-waste food cascade funded directly by the Humagaia Food-Security & Disenfranchisement Relief Funds (10% value + 5 $ETHOS/kg for community kitchens/food banks; 5% value + 2 $ETHOS/kg for species-safe farm feed) logged cleanly in ETHOS-LEDGER as Scrap / Salvage Value.",
+  "plain_english_how_it_works": "1. Zero Monthly Rent & Zero Card Fees (100% Direct Merchant Payout): Settles every order across all 160+ world currencies at £0.01 = 1 $ETHOS parity via ETHOS-ASSET-FLOW (100% par) or ETHOS-VOUCHER (105% bonus), with tap-to-expand product photos, countertop QR POS mode (ETHOS-SCAN), and ETHOS-ECOM .com cloning. 2. Extended Business Hours, Holiday Closures & 'What Would You Like Me to Stock?' Board: Displays live open/closed status including regional extended hours (UK after 6 PM, Spain open during lunchtime/siesta), holiday closure dates, and an interactive neighbor request box where locals vote on items they want stocked. 3. Spillage, Theft & Supplier Delivery Shortfall/Over-Delivery Reconciliation: Lets shopkeepers log damaged/spilled items, unpaid shrinkage, and supplier short- or over-deliveries—updating ETHOS-INVENTORY stock and posting exact entries to ETHOS-LEDGER. 4. French-Style Anti-Waste Cascade, Humagaia Fund $ETHOS Salvage Rewards & Scrap-Value Accounting: Supports Voluntary Distribution Charters (with printable A4 shop-window notice) and Mandatory Charity Conventions—routing early close-to-sell-by discounts to regular customers, edible surplus to community kitchens/food banks (accruing 10% wholesale value + 5 $ETHOS/kg paid directly from Humagaia Food-Security & Disenfranchisement Funds upon ETHOS-SCAN handover), and species-safe overstock to local farms (accruing 5% value + 2 $ETHOS/kg from Humagaia Funds), while booking the batch in ETHOS-LEDGER under Scrap / Salvage Value.",
+  "plain_english_how_to_use": "1. Open the live Flagship Storefront by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), check live extended hours or holiday notices, browse regular-customer close-to-sell-by food deals, tap any product photo to enlarge it, or submit a request on the 'What Would You Like Me to Stock?' board. 3. Add items to your Bag and complete checkout at 0.00% card fee (leaving an optional receipt-verified shop review afterward). 4. Shopkeepers click 'Shopkeeper Back-Office & .com Cloner' to log spillage, theft, or supplier delivery discrepancies into ETHOS-LEDGER, route unsold perishables to community kitchens, food banks, or species-safe farm feed (receiving direct $ETHOS salvage disbursements from the Humagaia Funds and logging Scrap / Salvage Value), and print their A4 Shop-Window Anti-Waste Charter Notice.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces 0.00% merchant commission, £0.01 = 1 $ETHOS parity math, and bounded 64 KB execution.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Settles 100% of checkout totals directly to the merchant and routes Humagaia Fund $ETHOS anti-waste salvage disbursements.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-NAME (EBNF-NAME-013) — Packages the storefront permanently on Arweave and binds it to a clean top-level .ethos shopfront handle."
+    ],
+    "links_to": [
+      "ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-CONCILIUM (EBNF-CONCILIUM-160) & ETHOS-SEARCH (EBNF-SEARCH-2932) — Draws verified $ETHOS anti-waste salvage rewards directly from the Humagaia Food-Security & Disenfranchisement Relief Funds.",
+      "ETHOS-INVENTORY (EBNF-INVENTORY-098) & ETHOS-LEDGER (EBNF-LEDGER-136) — Updates live shelf stock, reconciles spillage/theft/delivery discrepancies, and logs anti-waste batches as Scrap / Salvage Value.",
+      "ETHOS-DINE (EBNF-DINE-103) & ETHOS-PARCEL (EBNF-PARCEL-129) — Routes short-shelf-life surplus to community kitchens, food banks, or local zero-skim e-bike deliveries.",
+      "ETHOS-ECOM (EBNF-ECOM-2927) & ETHOS-COOP (EBNF-COOP-102) — Clones existing .com shops and pools neighbor stock requests into wholesale co-op orders.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-WARRANTY (EBNF-WARRANTY-100) & ETHOS-SCAN (EBNF-SCAN-052) — Verifies receipt-gated shop reviews, prints the A4 Voluntary Anti-Waste Charter window notice, and verifies food-rescue handovers."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-MAP (EBNF-MAP-127), ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-DNS (EBNF-DNS-007), and ETHOS-LINK (EBNF-LINK-008) all link directly into ETHOS-STORE whenever shoppers visit a merchant's shop."
+    ]
   },
-  "frontend_ebnf": "(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *) ETHOS_Sovereign_Storefront_HIL = [ \"STORE_SHELL:Full_Bleed_Ecommerce|THEME:Custom_Brand_Palette|PRICING:Local_Fiat_First_Or_ETHOS\" ] < \"->\" > [ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers|RUNNING_TOTAL:Fiat_And_ETHOS\" ] < \"->\" > [ \"STOREFRONT_CLONER:Import_DotCom_Catalog_3_Stage_Cutover|CART_DRAWER:Slide_Out_Bag\" ] < \"->\" > [ \"CHECKOUT_SCREEN:Dedicated_Order_Review|SETTLE:ETHOS-ASSET-FLOW_100%_Par|VOUCHER_105%|CARD_FEE:0.00%\" ] ;",
-  "backend_ebnf": "(* Module: EBNF-STORE-2929 | Version: 1.3.0 | Genesis Creator: Charles_Fox_0x00-GENESIS-FOX *) ETHOS_Sovereign_Storefront_Core = [ \"MODULE:EBNF-STORE-2929|ANCHOR:0xSTORE2929|GENESIS:0x00-GENESIS-FOX\" ] < \"=>\" > [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback_When_Lang_Non_EN|STACK_MAX:65536_BYTES\" ] < \"=>\" > [ \"COMPUTE_PARITY:Local_Fiat_To_ETHOS_Anchor|SETTLE_LEDGER:100%_Direct_Merchant_Par|ATTRIBUTION:Section_4.7\" ] < \"=>\" > [ \"INSCRIBE_PERMAWEB:Arweave_ANS104_Immutable_Storefront_Bundle\" ] ;",
-  "amendment_history": [
-    {
-      "version": "1.1.0",
-      "date": "2026-12-17",
-      "amender_anchor": "0xCOMMUNITY_BUILDER_01 (Section 4.7 Attribution Split)",
-      "arweave_tx": "PENDING_MAINNET_CUTOVER",
-      "feature_description": {
-        "native": "Upgraded from basic POS table to full-bleed consumer e-commerce storefront with .com cloner and slide-out shopping bag.",
-        "en": "Upgraded from basic POS table to full-bleed consumer e-commerce storefront with .com cloner and slide-out shopping bag."
-      },
-      "amended_ebnf_snippet": "[ \"STORE_SHELL:Full_Bleed_Ecommerce|STOREFRONT_CLONER:Import_DotCom_Catalog\" ] < \"->\" > [ \"CART_DRAWER:Slide_Out_Bag\" ] ;"
-    },
-    {
-      "version": "1.2.0",
-      "date": "2026-12-17",
-      "amender_anchor": "0xTRAVELER_ACCESS_02 (Section 4.7 Attribution Split)",
-      "arweave_tx": "PENDING_MAINNET_CUTOVER",
-      "feature_description": {
-        "native": "Added mandatory Native + English bilingual descriptions on all non-English storefronts, menus, and property listings for travelers and expats.",
-        "en": "Added mandatory Native + English bilingual descriptions on all non-English storefronts, menus, and property listings for travelers and expats."
-      },
-      "amended_ebnf_snippet": "[ \"BILINGUAL_ENGINE:Mandatory_Native_Plus_English_For_Travelers\" ] < \"=>\" > [ \"ENFORCE_BILINGUAL_GATE:Require_English_Fallback\" ] ;"
-    },
-    {
-      "version": "1.3.0",
-      "date": "2026-12-18",
-      "amender_anchor": "0xLOCAL_MERCHANT_03 (Section 4.7 Attribution Split)",
-      "arweave_tx": "PENDING_MAINNET_CUTOVER",
-      "feature_description": {
-        "native": "Enabled Local-Fiat-First pricing (calculating $ETHOS automatically from the merchant's local currency price), persistent running total in local fiat + $ETHOS, dedicated Checkout Screen, and 3-Stage Zero-Overhead .com cutover guide.",
-        "en": "Enabled Local-Fiat-First pricing (calculating $ETHOS automatically from the merchant's local currency price), persistent running total in local fiat + $ETHOS, dedicated Checkout Screen, and 3-Stage Zero-Overhead .com cutover guide."
-      },
-      "amended_ebnf_snippet": "[ \"PRICING:Local_Fiat_First_Or_ETHOS|RUNNING_TOTAL:Fiat_And_ETHOS\" ] < \"->\" > [ \"CHECKOUT_SCREEN:Dedicated_Order_Review\" ] ;"
-    }
-  ],
+  "summary": "Zero-commission permanent Arweave storefront and POS engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features receipt-verified reviews, extended regional hours, neighbor stock requests, spillage/theft/delivery reconciliation, French-style anti-waste food rescue with printable A4 charter notices, and Humagaia Fund $ETHOS salvage rewards (10% + 5 $ETHOS/kg human rescue; 5% + 2 $ETHOS/kg safe farm feed) booked as Scrap / Salvage Value in ETHOS-LEDGER.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission sovereign storefront with Humagaia-funded anti-waste salvage rewards, scrap-value accounting, and extended hours.",
+    "cy": "ETHOS, agorwch y siop sofran heb gomisiwn gyda gwobrau achub bwyd Cronfa Humagaia, cyfrifo gwerth sgrap ac oriau estynedig.",
+    "th": "ETHOS เปิดหน้าร้านค้าถาวรไร้ค่าคอมมิชชัน พร้อมระบบรับรางวัล $ETHOS จากกองทุน Humagaia เมื่อส่งต่ออาหารส่วนเกิน และบันทึกบัญชีมูลค่าซากสินค้า",
+    "fr": "ETHOS, ouvre la boutique souveraine sans commission avec récompenses anti-gaspillage financées par les fonds Humagaia et comptabilité valeur résiduelle.",
+    "de": "ETHOS, öffne den gebührenfreien souveränen Storefront mit Humagaia-finanzierten Anti-Verschwendungs-Prämien und Schrottwert-Buchung.",
+    "es": "ETHOS, abre la tienda soberana sin comisiones con recompensas contra el desperdicio financiadas por los fondos Humagaia y registro de valor residual."
+  },
+  "frontend_ebnf": "(* Zero-Commission Sovereign Storefront, Shopkeeper Reconciliation & Humagaia-Funded Anti-Waste Cascade — HIL <= 64 KB *) ETHOS_Store_User_Frontend = [ \"STORE_ACTION:Add_To_Bag|Checkout_100%_Par_Or_105%_Voucher|Receipt_Verified_Review|Wish_To_Stock_Request|Log_Spillage_Theft_Delivery_Delta|Toggle_Extended_Hours_Or_Holiday|Anti_Waste_Cascade(Voluntary_Charter|Mandatory_Convention|Regular_Discount|Humagaia_Kitchen_FoodBank_10Pct_Plus_5ETHOS_Kg|Humagaia_Species_Safe_Farm_5Pct_Plus_2ETHOS_Kg)|Print_A4_Voluntary_Notice|CARD_FEE:0.00%\" ] < \"<-\" > [ \"LIVE_SHOP_STATE:All_160+_Currencies_At_£0.01+Bilingual_Native_EN+Expandable_Photos+0xINVENTORY_Stock+0xLEDGER_Scrap_Value_Book+Humagaia_Pool_Grant\" ] , [ \"LINKS_&_A11Y:ETHOS-BOUNTY(Humagaia_Funds)|ETHOS-DINE(Kitchen_Donation)|ETHOS-SCAN(Rescue_QR)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Skim Checkout Settler, Discrepancy Reconciler & Humagaia-Funded Anti-Waste Scrap-Value Settler *) ETHOS_Store_Core_Backend = GenesisAttributionHeader_ST , CheckoutAndReviewVerifier , HumagaiaAntiWasteAndScrapLedgerRouter ; GenesisAttributionHeader_ST = [ \"MODULE:ETHOS-STORE|ANCHOR:0xSTORE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ASSET-FLOW+ETHOS-VOUCHER+ETHOS-INVENTORY+ETHOS-LEDGER+ETHOS-BOUNTY+ETHOS-CONCILIUM+ETHOS-DINE+ETHOS-NOTARY+ETHOS-SCAN|FEE:0.00%\" ] ; CheckoutAndReviewVerifier = [ \"CART_ITEMS+Currency_Code+Or_Receipt_Hash_Review\" ] < \"->\" > [ \"SETTLE_100%_&_GATE_REVIEW:Disburse_100%_Merchant_Payout_Update_0xINVENTORY_&_Allow_Only_Receipt_Holders_To_Review\" ] ! ; HumagaiaAntiWasteAndScrapLedgerRouter = [ \"SKU_ID+Wholesale_Value_GBP+Weight_Kg+Rescue_Tier(HUMAN_10PCT_5KG|FARM_SAFE_5PCT_2KG)+0xSCAN_Handover+Humagaia_Pool_ID\" ] < \"=>\" > [ \"BOOK_SCRAP_&_DRAW_HUMAGAIA:Log_Scrap_Salvage_Value_In_0xLEDGER_Disburse_$ETHOS_From_Humagaia_Fund_&_Emit_Window_Notice|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open ETHOS Sovereign Market, add Wildflower Raw Organic Honey to my bag, and go to checkout.",
+      "voice_command": "ETHOS, open the zero-commission sovereign storefront with Humagaia-funded anti-waste salvage rewards, scrap-value accounting, and extended hours.",
       "steps": [
-        "Browse products by category or search bar; every price shows the merchant's local fiat price first alongside its automatic $ETHOS equivalent, and non-English listings always include an English translation for travelers and expats.",
-        "Click '+ Add to Bag' on any product card to update the persistent running total bar in both local fiat currency and $ETHOS.",
-        "Click 'Checkout Screen' (or open your Bag) and tap 'Complete Payment via ETHOS-ASSET-FLOW' (100% direct parity, 0.00% card fee) or 'ETHOS-VOUCHER' (105% grocer bonus)."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, create a new storefront called Sattahip Fresh Market priced in Thai Baht with Organic Honey at 110 Baht.",
-      "steps": [
-        "Click '⚙️ Clone .com' inside the storefront (or open 'Amend & Upload to Arweave').",
-        "Speak or type your store name, brand color, local currency, and product prices in local fiat (or directly in $ETHOS).",
-        "If authoring in a non-English language, include the English translation for travelers/expats, then click 'Apply Storefront Changes' or export your standalone JSON module."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, clone my existing website myshop.com into a zero-fee Arweave storefront.",
-      "steps": [
-        "Open '⚙️ Clone .com' in the storefront header bar and enter your existing .com domain, brand colors, and product catalog.",
-        "Export your standalone JSON module and pin it to Arweave (one-time permanent upload with zero monthly hosting).",
-        "Follow the 3-Stage Zero-Overhead Cutover guide inside the panel: cancel your paid web hosting immediately, point your .com via free registrar DNS (CNAME + TXT) while transitioning, and retire the annual .com renewal once customers adopt your permanent Arweave/ETHOS QR code."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, amend module EBNF-STORE-2929 to add table delivery slots and loyalty discounts.",
-      "steps": [
-        "Click '✏️ Amend & Upload Improved Version' on the module page to load the latest consolidated <= 64 KB EBNF code.",
-        "Speak or type your requested feature change; ETHOS appends your Section 4.7 creator attribution anchor alongside genesis creator Charles_Fox_0x00-GENESIS-FOX.",
-        "Until ETHOS mainnet launches, only the latest consolidated code is shown; once live, every amendment is listed with its feature description, amended code snippet, and uploader attribution."
+        "Shop directly with 0.00% card fees across all 160+ world currencies, check extended evening or lunchtime hours, vote on 'What Would You Like Me to Stock?', and leave receipt-verified reviews.",
+        "Shopkeepers log rescued short-shelf-life food as Scrap / Salvage Value in ETHOS-LEDGER and draw direct $ETHOS anti-waste salvage rewards from the Humagaia Food-Security & Disenfranchisement Funds upon ETHOS-SCAN handover."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "ecommerce_storefront",
-    "store_name": {
-      "en": "ETHOS Sovereign Market & Goods",
-      "native": "ตลาดชุมชนเอธอส (ETHOS Sovereign Market & Goods)"
-    },
-    "tagline": {
-      "en": "Zero-Fee Permaweb Commerce • Local Currency Pricing with Automatic $ETHOS Parity • Built for Locals & Travelers",
-      "native": "การค้าปลอดค่าธรรมเนียมบน Permaweb • ตั้งราคาเป็นสกุลเงินท้องถิ่นพร้อมคำนวณ $ETHOS อัตโนมัติ"
-    },
-    "source_domain": "ethosmarket.com (Arweave Clone)",
-    "local_currency": "THB",
-    "merchant_anchor": "0xTEST_SHOP_001",
-    "theme": {
-      "primary": "#0f766e",
-      "accent": "#1e3a8a",
-      "hero_bg": "linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%)"
-    },
-    "items": [
-      {
-        "sku": "SKU-001",
-        "category": { "en": "Pantry & Honey", "native": "ของแห้งและน้ำผึ้ง" },
-        "name": { "en": "Wildflower Raw Organic Honey (350g)", "native": "น้ำผึ้งป่าออร์แกนิกแท้ (350 กรัม)" },
-        "description": {
-          "en": "Unfiltered cold-extracted blossom honey harvested from local chemical-free apiaries. Glass jar.",
-          "native": "น้ำผึ้งดอกไม้ป่าสกัดเย็นไม่ผ่านการกรองความร้อน จากฟาร์มผึ้งปลอดสารเคมีในท้องถิ่น บรรจุขวดแก้ว"
-        },
-        "badge": "Best Seller",
-        "price_mode": "fiat",
-        "price_fiat": 110,
-        "price_currency": "THB",
-        "price_ethos": 250,
-        "stock": 24
-      },
-      {
-        "sku": "SKU-002",
-        "category": { "en": "Artisan Bakery", "native": "เบเกอรี่โฮมเมด" },
-        "name": { "en": "Stone-Milled Country Sourdough Loaf", "native": "ขนมปังซาวโดว์โฮลวีตบดหิน" },
-        "description": {
-          "en": "36-hour slow-fermented sourdough baked fresh each morning with heritage grain flour and sea salt.",
-          "native": "ขนมปังหมักยีสต์ธรรมชาติ 36 ชั่วโมง อบสดใหม่ทุกเช้าด้วยแป้งธัญพืชและเกลือทะเล"
-        },
-        "badge": "Baked Today",
-        "price_mode": "fiat",
-        "price_fiat": 80,
-        "price_currency": "THB",
-        "price_ethos": 182,
-        "stock": 15
-      },
-      {
-        "sku": "SKU-003",
-        "category": { "en": "Farm Fresh", "native": "สินค้าสดจากฟาร์ม" },
-        "name": { "en": "Pasture-Raised Free-Range Eggs (Box of 6)", "native": "ไข่ไก่อารมณ์ดีเลี้ยงปล่อยอิสระ (แพ็ก 6 ฟอง)" },
-        "description": {
-          "en": "Rich golden-yolk eggs from pasture-roaming hens fed non-GMO grains. Recyclable pulp carton.",
-          "native": "ไข่ไก่สดเปลือกหนาไข่แดงเข้มจากแม่ไก่เลี้ยงปล่อยธรรมชาติ อาหารปลอด GMO"
-        },
-"badge": "105% Voucher Eligible",
-"price_mode": "fiat",
-"price_fiat": 65,
-"price_currency": "THB",
-"price_ethos": 148,
-"stock": 30
-},
-{
-"sku": "SKU-004",
-"category": { "en": "Coffee & Tea", "native": "กาแฟและชา" },
-"name": { "en": "Single-Estate Shade-Grown Arabica Beans (250g)", "native": "เมล็ดกาแฟอาราบิก้าคั่วกลางจากไร่เดี่ยว (250 กรัม)" },
-"description": {
-"en": "Medium roast whole beans with notes of dark chocolate, toasted hazelnut, and citrus peel.",
-"native": "เมล็ดกาแฟคั่วกลาง หอมกลิ่นดาร์กช็อกโกแลต เฮเซลนัทคั่ว และเปลือกส้ม"
-},
-"badge": "Direct Trade",
-"price_mode": "fiat",
-"price_fiat": 140,
-"price_currency": "THB",
-"price_ethos": 318,
-"stock": 18
-}
-]
-}
+  }
 }

@@ -4,89 +4,86 @@
   "anchor": "0xTRANSIT",
   "name": "ETHOS-TRANSIT",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 - Zero-Commission Local Bus, Songthaew, EV Shuttle & Micro-Mobility Pass",
+  "dependency_tier": "Tier 6 - Zero-Commission Transit & Ferry Planner, Show-to-Driver Card, Neurodivergent Guide & Silent Medical Alert",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-commission local bus, songthaew, electric community shuttle, and neighborhood micro-mobility ticketing engine across all 160+ world currencies at £0.01 parity. Delivers 100% direct driver/cooperative payout with 0.00% transit app fee, delegates intercity flights/rail to ETHOS-VOYAGE and vector maps to ETHOS-MAP, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบตั๋วรถสองแถว รถเมล์ไฟฟ้าชุมชน และรถรับส่งท้องถิ่น ไร้ค่าธรรมเนียมแอป 100%",
-    "en": "ETHOS, open the zero-commission local bus, songthaew, EV shuttle, and micro-mobility transit pass engine.",
-    "pt": "ETHOS, abra o sistema sem comissões de passes para ônibus locais, vans comunitárias e mobilidade urbana.",
-    "es": "ETHOS, abre el sistema sin comisiones de pases para autobuses locales, lanzaderas eléctricas y micromovilidad.",
-    "fr": "ETHOS, ouvre le système sans commission de titres de transport locaux, navettes électriques et micromobilité.",
-    "de": "ETHOS, öffne das provisionsfreie Nahverkehrs-, Elektro-Shuttle- und Mikromobilitäts-Ticketsystem."
+  "plain_english_purpose": "ETHOS-TRANSIT is a zero-commission public transport, train, bus, ferry, and community shuttle planner & direct ticket-pass bridge across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% booking markups. It verifies working station lifts before you travel, gives exact destination exit routes to taxi ranks and coach stations, generates a large-print Show-to-Driver address card in the local language for non-verbal/mute travelers, provides dyslexia- and ADHD-friendly step-by-step guidance, and includes a one-tap silent medical/overload alert for staff and neighboring travelers (diabetic, heart condition, seizures/fits, or ADHD/sensory breakdown).",
+  "plain_english_how_it_works": "1. Zero Middleman Booking Fees & Official Direct Passes (0.00% Cut): Books official train, coach, bus, ferry, and rural community minibus fares across all 160+ world currencies (£0.01 = 1 $ETHOS) via ETHOS-TICKET and ETHOS-ASSET-FLOW with split-ticket savings, local/foreigner/concession transparency, and storm/connection protection (ETHOS-PERTURBATION). 2. Destination Exit Wayfinding (Route Out, Taxi Rank, Coach Station) + Non-Verbal 'Show-to-Driver' Card: Shows step-free exit paths from every arrival platform/pier to the exact taxi rank, local bus bay, or coach station (ETHOS-MAP) and generates a full-screen large-print destination address card in the driver's local language (e.g., Thai + English) for non-verbal, mute, or Deaf travelers. 3. Neurodivergent Indicators (Dyslexia, ADHD, Autism) & Deaf Visual Stop Alarms: Displays dyslexia-spaced typography, single-step numbered transition cards, quiet-carriage markers, and high-contrast visual/vibration stop alarms 2 stops before arrival. 4. One-Tap Silent Medical & Sensory Overload Alert to Staff & Neighbors: Lets travelers trigger a calm, plain-English visual alert card for transit staff and nearby passengers (Diabetic Hypo, Heart Condition, Seizures/Fits, or ADHD/Sensory Breakdown) with exact step-by-step help instructions.",
+  "plain_english_how_to_use": "1. Open the live Public Transit & Accessibility Navigator screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), enter Point A → Point B, and toggle 'Step-Free & Working Lifts Only', 'Neurodivergent Step-by-Step / Quiet Zone', or 'Deaf Visual Stop Alarm'. 3. Book official passes at 0.00% fee, inspect your destination's exit route to the taxi rank or coach station, open the full-screen 'Show-to-Driver Destination Address Card', or activate the 'Silent Medical / Overload Alert Card' anytime.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Computes multi-leg timetables, split-ticket savings, and zero-fee fares locally within the 64 KB limit.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-IDENTITY (EBNF-IDENTITY-010) — Carries passenger assistance, neurodivergent, Deaf visual-alarm, and optional silent medical-alert cards into every journey.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-PERTURBATION (EBNF-PERTURBATION-003) — Verifies live station lift status and protects multi-leg connections during weather/rail delays."
+    ],
+    "links_to": [
+      "ETHOS-TICKET (EBNF-TICKET-124) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Issues offline QR + 6-character transit passes and settles 100% of official fares directly to operators (0.00% fee).",
+      "ETHOS-MAP (EBNF-MAP-127) — Links station platforms to step-free exit paths, taxi ranks, coach stations, and compares transit against Point A-to-B driving routes.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-ESCROW (EBNF-ESCROW-031) — Caches offline timetables and holds storm/connection-protected ferry escrows."
+    ],
+    "linked_by": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-STAY (EBNF-STAY-123), ETHOS-TICKET (EBNF-TICKET-124), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into ETHOS-TRANSIT whenever travelers plan public transport, ferries, or airport/station transfers."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Commission Local Bus, Songthaew & EV Shuttle Pass — HIL <= 64 KB *) ETHOS_Transit_User_Frontend = [ \"TRANSIT_PASS:Single_Ride|All_Day_Hop_Pass|Low_Floor_EV_Shuttle|APP_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_BOARDING:100%_Direct_Driver_Or_Coop_Payout_In_160+_Currencies+ETHOS-SCAN_QR\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Stop_Nav)|ETHOS-VOYAGE(Intercity)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Skim Local Transit Pass Minter & Direct Driver/Co-op Disburser *) ETHOS_Transit_Core_Backend = GenesisAttributionHeader_TR , DirectTransitFareSettler , LowFloorAccessibilityRouter ; GenesisAttributionHeader_TR = [ \"MODULE:ETHOS-TRANSIT|ANCHOR:0xTRANSIT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-SCAN+ETHOS-MAP+ETHOS-VOYAGE+ETHOS-MATH|APP_FEE:0.00%\" ] ; DirectTransitFareSettler = [ \"ROUTE_ID+Riders_Count+Pass_Type+Parity_GBP\" ] < \"->\" > [ \"DISBURSE_100%:Route_100%_Fare_To_Driver_Or_Transit_Coop_Anchor|Platform_Cut:£0.00\" ] ! ; LowFloorAccessibilityRouter = [ \"MOBILITY_&_SENSORY_PREFS\" ] < \"=>\" > [ \"SURFACE_ROUTES:Low_Floor_Wheelchair_Ramp_&_Audio_Visual_Stop_Alerts\" ] ;",
+  "summary": "Zero-commission public transit, train, bus, ferry, and community shuttle planner across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features working-lift checks, destination exit guides to taxi ranks and coach stations, non-verbal Show-to-Driver local-script address cards, dyslexia/ADHD step-by-step neurodivergent indicators, Deaf visual stop alarms, and silent medical/overload alerts (diabetic, heart, seizures, ADHD breakdown).",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission public transit planner with taxi/coach exit guides, Show-to-Driver address card, neurodivergent indicators, and medical alerts.",
+    "cy": "ETHOS, agorwch y cynlluniwr trafnidiaeth gyhoeddus heb gomisiwn gyda chanllawiau allanfa tacsi/coets, cerdyn Dangos-i'r-Gyrrwr a rhybuddion meddygol.",
+    "th": "ETHOS เปิดระบบวางแผนรถไฟ รถบัส และเรือข้ามฟากไร้ค่าธรรมเนียม แสดงทางออกไปยังจุดจอดแท็กซี่และสถานีรถทัวร์ บัตรแสดงที่อยู่ให้คนขับอ่าน และปุ่มแจ้งเตือนเหตุฉุกเฉินทางการแพทย์",
+    "fr": "ETHOS, ouvre le planificateur de transports sans commission avec plans de sortie taxi/car, carte Montrer-au-Chauffeur, repères neurodivergents et alerte médicale silencieuse.",
+    "de": "ETHOS, öffne den gebührenfreien ÖPNV-Planer mit Taxi-/Busbahnhof-Wegweiser, Zeige-dem-Fahrer-Zielkarte, Neurodivergenz-Hilfen und stillem medizinischem Notfallalarm.",
+    "es": "ETHOS, abre el planificador de transporte sin comisiones con guía de salida a taxis/autobuses, tarjeta Mostrar-al-Conductor, indicadores neurodivergentes y alerta médica silenciosa."
+  },
+  "frontend_ebnf": "(* Zero-Commission Transit & Ferry Planner, Exit Wayfinding, Show-to-Driver Card, Neurodivergent Guide & Silent Medical Alert — HIL <= 64 KB *) ETHOS_Transit_User_Frontend = [ \"TRANSIT_ACTION:Search_Point_A_To_B|Book_Official_Fare_0%|Destination_Exit_Taxi_Coach_Guide|Show_To_Driver_Local_Card|Neurodivergent_Step_Mode(Dyslexia|ADHD|Quiet_Zone)|Deaf_Visual_Stop_Alarm|Trigger_Silent_Medical_Overload_Alert(Diabetic|Heart|Fits|ADHD_Breakdown)|BOOKING_FEE:0.00%\" ] < \"<-\" > [ \"CARE_&_WAYFINDING:Verified_Working_Lifts(0xNOTARY)+Offline_0xSCAN_Pass+Local_English_Driver_Card+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Exit_&_Rank)|ETHOS-TICKET(Direct_Pass)|ETHOS-PERTURBATION(Storm_Protect)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Lift-Verified Transit Router, Destination Exit Mapper, Show-to-Driver Card & Silent Medical Alert Dispatcher *) ETHOS_Transit_Core_Backend = GenesisAttributionHeader_TN , AccessibleTransitAndExitRouter , ShowToDriverAndMedicalAlertEngine ; GenesisAttributionHeader_TN = [ \"MODULE:ETHOS-TRANSIT|ANCHOR:0xTRANSIT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-IDENTITY+ETHOS-TICKET+ETHOS-MAP+ETHOS-NOTARY+ETHOS-PERTURBATION+ETHOS-SCAN|FEE:0.00%\" ] ; AccessibleTransitAndExitRouter = [ \"ORIGIN_STOP+Destination_Stop+Step_Free_Flag+Neurodivergent_Prefs\" ] < \"->\" > [ \"BUILD_SAFE_JOURNEY:Verify_Lifts_Emit_Dyslexia_ADHD_Step_Cards_And_Map_Exit_To_Taxi_Coach_Bay\" ] ! ; ShowToDriverAndMedicalAlertEngine = [ \"DRIVER_CARD_REQUEST_OR_MEDICAL_ALERT(DIABETIC|HEART|SEIZURE|ADHD_OVERLOAD)\" ] < \"=>\" > [ \"EMIT_CARD_OR_ALERT:Render_FullScreen_Local_Driver_Address_Or_Broadcast_Calm_Staff_Neighbor_Help_Card|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-commission local bus, songthaew, EV shuttle, and micro-mobility transit pass engine.",
+      "voice_command": "ETHOS, open the zero-commission public transit planner with taxi/coach exit guides, Show-to-Driver address card, neurodivergent indicators, and medical alerts.",
       "steps": [
-        "Pick a local songthaew line, low-floor EV community shuttle, or coastal feeder bus, select your riders in any world currency, and issue an instant QR boarding pass.",
-        "100% of every fare goes directly to the driver or local transit cooperative with 0.00% app fee."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, publish a local shuttle or songthaew route on ETHOS-TRANSIT.",
-      "steps": [
-        "Click '+ Add Local Transit Route', enter the stops, frequency, low-floor ramp status, and flat fare in any world currency.",
-        "Zero payment-terminal rental fees and zero percentage skims."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a village feeder shuttle, island electric tuk-tuk, or campus bus pass on Arweave.",
-      "steps": [
-        "Walking directions to stops delegate cleanly to ETHOS-MAP (0xMAP) and intercity trains/flights to ETHOS-VOYAGE (0xVOYAGE).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 100% driver payout and zero-commission invariants on EBNF-TRANSIT-128.",
-      "steps": [
-        "DirectTransitFareSettler routes 100% of every local fare directly to the operator without middleman deductions.",
-        "All accessibility modes execute locally in browser RAM."
+        "Plan step-free train, bus, ferry, and shuttle trips with working-lift verification, destination exit directions to taxi ranks and coach stations, and 0.00% booking fees.",
+        "Open the large-print Show-to-Driver destination card for non-verbal travel, switch on dyslexia/ADHD step-by-step guidance and Deaf visual stop alarms, or trigger a silent medical/overload alert card for staff and nearby passengers."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "local_transit",
+    "app_type": "accessible_public_transit",
     "routes": [
       {
-        "id": "TRN-SAT-001",
-        "mode": "EV_SHUTTLE",
-        "mode_label": "🚐 Low-Floor Electric Community Shuttle (Line E1)",
-        "title": { "native": "รถชัทเทิลบัสไฟฟ้าชานต่ำ สาย E1: ตลาดพลูตาหลวง <-> สถานีรถไฟ <-> รพ.สัตหีบ", "en": "Line E1 Low-Floor EV Shuttle: Phlu Ta Luang Market <-> Rail Station <-> Sattahip Hospital" },
-        "operator": "Sattahip Electric Transit Cooperative",
-        "schedule_info": "Every 15 mins (06:00–21:00) • Hydraulic Wheelchair Ramp + Audio/Visual Stop Display",
-        "fare_gbp": 0.45,
+        "id": "TRN-TH-001",
+        "kind": "RAIL_COACH_TRANSFER",
+        "badge_label": "🚆 Official State Rail & Coach • Show-to-Driver Thai/EN Card • Exit Taxi/Songthaew Map • 0% Fee",
+        "title": { "en": "Phlu Ta Luang & Sattahip Railway Station → Bangkok Ekkamai / Hua Lamphong (Step-Free + Exit Guide)", "cy": "Gorsaf Reilffordd Phlu Ta Luang a Sattahip → Bangkok (Di-grisiau + Canllaw Allanfa)" },
+        "transit_meta": "Destination Exit Guide: Platform 1 Level Ramp -> South Exit Covered Songthaew & Metered Taxi Rank (40m) / Ekkamai Eastern Bus Terminal Bay 1-6",
+        "accessibility_care": "Neurodivergent Ready: Dyslexia-Spaced & 3-Step ADHD Card • Full-Screen Thai+English Show-to-Driver Address Card • Silent Medical/Overload Alert Active",
+        "fare_gbp": 3.86,
         "step_free": true,
-        "easy_read": "Electric Shuttle E1: £0.45 GBP (45 $ETHOS / 20 THB). Runs every 15 minutes with flat wheelchair ramp."
+        "easy_read": "Train & Coach from Sattahip to Bangkok: £3.86 GBP (170 THB / 386 $ETHOS) with £0.00 booking fee. Includes exit directions to taxis, a Thai driver address card, and medical alert button."
       },
       {
-        "id": "TRN-SAT-002",
-        "mode": "SONGTHAEW",
-        "mode_label": "🛻 Coastal Blue Songthaew Feeder (Route S4)",
-        "title": { "native": "รถสองแถวสาย S4: ตลาดพลูตาหลวง <-> หาดบางเสร่ <-> ท่าเรือสัตหีบ", "en": "Route S4 Blue Songthaew: Phlu Ta Luang Market <-> Bang Saray Beach <-> Sattahip Pier" },
-        "operator": "Sattahip–Bang Saray Songthaew Drivers Association",
-        "schedule_info": "Every 10 mins (05:30–20:30) • Direct Driver QR Scan on Boarding",
-        "fare_gbp": 0.45,
-        "step_free": false,
-        "easy_read": "Blue Songthaew S4: £0.45 GBP (45 $ETHOS / 20 THB) to Bang Saray Beach and Sattahip Pier. 100% goes to driver."
-      },
-      {
-        "id": "TRN-SAT-003",
-        "mode": "AIRPORT_LINK",
-        "mode_label": "🚌 U-Tapao Airport (UTP) Step-Free Feeder Bus",
-        "title": { "native": "รถบัสรับส่งสนามบินอู่ตะเภา (UTP) <-> พลูตาหลวง <-> บ้านฉาง (ทางลาดรถเข็น)", "en": "U-Tapao Airport (UTP) Direct Feeder Bus: UTP Terminal <-> Phlu Ta Luang <-> Ban Chang" },
-        "operator": "Eastern Seaboard Airport Commuter Co-op",
-        "schedule_info": "Every 30 mins (06:00–22:00) • Level Wheelchair Lift & Luggage Rack",
-        "fare_gbp": 1.15,
-        "step_free": true,
-        "easy_read": "Airport Bus to U-Tapao (UTP): £1.15 GBP (115 $ETHOS / 50 THB). Has wheelchair lift and luggage space."
-      }
-    ]
-  }
+        "id": "TRN-UK-002",
+        "kind": "ACCESSIBLE_RAIL_FERRY",
+        "badge_label": "♿ Working Lifts Verified (0xNOTARY) • 🧠 ADHD/Dyslexia Quiet Ca
+        "title": { "en": "Cardiff Central (Lift B Working) → Bristol Temple Meads & Harbourside Step-Free Ferry Interchange", "cy": "Caerdydd Canolog (Lifft B yn Gweithio) → Bryste Temple Meads a Chyfnewidfa Fferi Di-grisiau" },
+"transit_meta": "Destination Exit Guide: Temple Meads Lift 2 -> Station Approach Accessible Taxi Rank (25m) & Airport/City Coach Stop T1 • Quiet Coach B Reserved",
+"accessibility_care": "Includes £0.00 Essential Companion Pass, Visual/Vibration Stop Alert 2 Stops Early, and One-Tap Staff/Neighbor Medical Alert (Diabetic / Heart / Fits / Sensory)",
+"fare_gbp": 11.4,
+"step_free": true,
+"easy_read": "Accessible Train from Cardiff to Bristol: £11.40 GBP (1,140 $ETHOS) with £0.00 booking fee. Station lifts verified working, quiet coach available, and clear exit guide to taxis."
+},
+{
+"id": "TRN-TH-003",
+"kind": "ISLAND_FERRY_SHUTTLE",
+"badge_label": "⛴️ Storm-Protected Ferry Escrow • Transparent Local/Visitor Tariff • Wheelchair Ramp Confirmed",
+"title": { "en": "Sattahip Khao Ma Jor Pier → Koh Samae San Accessible Eco-Island Ferry & Pier Shuttle", "cy": "Pier Khao Ma Jor Sattahip → Fferi Ynys Eco Hygyrch Koh Samae San" },
+"transit_meta": "Destination Exit Guide: Pier Gate 1 Level Gangway -> Island Electric Tram Stop (15m) • Storm Cancellation Auto-Refund via ETHOS-PERTURBATION",
+"accessibility_care": "Equal Official Pier Tariff (Foreigner 600 THB / Thai Local 300 THB • 0% Agency Markup) • Non-Verbal Pier & Return Address Card Ready",
+"fare_gbp": 13.64,
+"step_free": true,
+"easy_read": "Koh Samae San Island Ferry in Sattahip: £13.64 GBP (600 THB / 1,364 $ETHOS) official pier fare with £0.00 booking fee and automatic storm refund protection."
+}
+]
+}
 }

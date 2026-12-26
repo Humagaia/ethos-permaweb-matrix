@@ -3,56 +3,88 @@
   "module_num": 94,
   "anchor": "0xSURVEY",
   "name": "ETHOS-SURVEY",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 5 - Sybil-Resistant Anonymous Feedback Engine Using Zero-Knowledge Uniqueness Nullifiers",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Paid (100% Escrow-Pre-Funded Instant $ETHOS Payout) & Unpaid Verified Anonymous Survey Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Sybil-resistant anonymous feedback engine using zero-knowledge uniqueness nullifiers (ETHOS-IDENTITY). Proves one-person-one-response without linking respondent identity to answers, displays live aggregate tallies with 0.00% survey fee, supports all 160+ world currencies at £0.01 parity, delegates formal governance polls to ETHOS-VOTE, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบแบบสำรวจความคิดเห็นแบบนิรนาม ป้องกันการปั่นผลด้วยรหัส ZK Nullifier ฟรี",
-    "en": "ETHOS, open the Sybil-resistant anonymous feedback engine using zero-knowledge uniqueness nullifiers.",
-    "pt": "ETHOS, abra o motor de feedback anônimo resistente a Sybil usando nulificadores de unicidade de conhecimento zero.",
-    "es": "ETHOS, abre el motor de encuestas anónimas resistente a Sybil con anuladores de unicidad de conocimiento cero.",
-    "fr": "ETHOS, ouvre le moteur d'enquêtes anonymes résistant aux attaques Sybil avec nullificateurs à divulgation nulle.",
-    "de": "ETHOS, öffne die Sybil-resistente anonyme Umfrage-Engine mit Zero-Knowledge-Einzigartigkeits-Nullifiern."
+  "plain_english_purpose": "ETHOS-SURVEY is a zero-cost, anonymous-yet-verified Paid and Unpaid survey, community polling, and participatory budgeting engine across all 160+ world currencies (£0.01 = 1 $ETHOS). Unpaid community polls run completely free (£0.00), while every Paid Survey is strictly required to lock 100% of its total respondent remittance upfront in ETHOS-ESCROW before going live—releasing the exact $ETHOS reward immediately upon completion to every verified individual who meets the survey criteria (100% to the respondent, 0.00% platform cut).",
+  "plain_english_how_it_works": "1. Strict Paid vs. Unpaid Survey Gate (100% Upfront ETHOS-ESCROW Lock for Paid Surveys): Unpaid civic and community surveys run at £0.00 cost; Paid Surveys cannot publish until 100% of the total remittance (Target Respondents x Per-Respondent $ETHOS Reward) is locked upfront in ETHOS-ESCROW (0xESCROW), guaranteeing funds exist for every eligible participant. 2. Zero-Knowledge Criteria Check & Instant $ETHOS Escrow Release on Completion: Individuals prove they meet the survey's demographic, geographic, or experience criteria via ETHOS-IDENTITY without revealing their real name, and the exact second they submit their completed survey, ETHOS-ESCROW transfers 100% of their $ETHOS payout immediately via ETHOS-ASSET-FLOW. 3. One-Person-One-Response Anti-Bot Guard, Participatory Budgeting & Transparency Charter: Prevents duplicate ballot stuffing while keeping answers anonymous, supports 100-point participatory budget sliders, and requires a 3-bullet plain-English disclosure charter upfront (ETHOS-HUMAN-PRIME). 4. Shared Kiosk Auto-Wipe, QR Paper Ballots & Open-Data Academic Export: Runs offline on community tablets (auto-wiping each session via ETHOS-ERASER), scans QR paper ballots (ETHOS-SCAN), and seals open CSV/JSON datasets in ETHOS-NOTARY.",
+  "plain_english_how_to_use": "1. Open the live Paid & Unpaid Survey screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Filter by 'Paid Surveys (100% Escrow-Backed • Instant $ETHOS Payout)' or 'Unpaid Community & Participatory Polls (£0.00)', check your eligibility criteria privately via ETHOS-IDENTITY, and complete a survey to earn $ETHOS immediately on submission. 3. Organizers click '+ Launch Paid or Unpaid Survey'—locking 100% of the total $ETHOS reward pool in ETHOS-ESCROW if launching a Paid Survey, or publishing immediately at £0.00 fee for an Unpaid Community Poll.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic vote/tally math, mandatory Paid-Survey escrow verification, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Locks 100% of Paid Survey remittance upfront and releases exact $ETHOS rewards immediately upon completion (0.00% cut).",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies 1-person-1-response uniqueness and zero-knowledge survey eligibility criteria without exposing respondent names.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Seals tamper-proof final tallies and enforces plain-English disclosure charters."
+    ],
+    "links_to": [
+      "ETHOS-FORM (EBNF-FORM-093) & ETHOS-ERASER (EBNF-ERASER-2930) — Powers custom conditional intake questions and auto-wipes shared kiosk tablets after each respondent.",
+      "ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-CONCILIUM (EBNF-CONCILIUM-160) — Escalates binding community consensus proposals directly into formal governance ballots.",
+      "ETHOS-LIT (EBNF-LIT-101) — Publishes open-access anonymized research datasets for citation."
+    ],
+    "linked_by": [
+      "ETHOS-FORM (EBNF-FORM-093), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-COOP (EBNF-COOP-102), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), and ETHOS-SEARCH (EBNF-SEARCH-2932) link into ETHOS-SURVEY whenever individuals earn from paid studies or communities gather public input."
+    ]
   },
-  "frontend_ebnf": "ETHOS_Survey_User_Frontend = [ \"SUBMIT_OR_LAUNCH_SURVEY:ZK_Uniqueness_Nullifier+Zero_Identity_Link|FEE:0.00%\" ] ;",
-  "backend_ebnf": "ETHOS_Survey_Core_Backend = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX|FEE:0.00%\" ] ;",
+  "summary": "Paid and Unpaid anonymous verified survey engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Enforces 100% upfront ETHOS-ESCROW remittance lock before any Paid Survey goes live, verifies respondent eligibility criteria anonymously via ETHOS-IDENTITY, releases 100% of $ETHOS rewards immediately upon completion (0.00% cut), and supports free Unpaid community polls and participatory budgeting.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the Paid and Unpaid verified survey platform with 100% upfront escrow lock and instant $ETHOS completion payouts.",
+    "cy": "ETHOS, agorwch y platfform arolygon dilys Taledig a Di-dâl gyda chlo escrow 100% ymlaen llaw a thaliadau $ETHOS ar unwaith.",
+    "th": "ETHOS เปิดระบบแบบสำรวจแบบมีค่าตอบแทนและแบบฟรี แบบสำรวจมีค่าตอบแทนต้องวางเงินประกันเต็ม 100% ล่วงหน้าและจ่าย $ETHOS ทันทีที่ทำเสร็จ",
+    "fr": "ETHOS, ouvre la plateforme de sondages rémunérés et gratuits avec séquestre 100 % préfinancé et paiement immédiat en $ETHOS.",
+    "de": "ETHOS, öffne die Plattform für bezahlte und unbezahlte verifizierte Umfragen mit 100 % Treuhand-Vorfinanzierung und sofortiger $ETHOS-Auszahlung.",
+    "es": "ETHOS, abre la plataforma de encuestas remuneradas y gratuitas con custodia 100% prefinanciada y pago inmediato en $ETHOS."
+  },
+  "frontend_ebnf": "(* Paid (100% Upfront Escrow Lock + Instant $ETHOS Release) & Unpaid Verified Survey Engine — HIL <= 64 KB *) ETHOS_Survey_User_Frontend = [ \"SURVEY_ACTION:Filter_Survey_Mode(PAID_ESCROW_BACKED|UNPAID_COMMUNITY)|Verify_Criteria_0xIDENTITY|Submit_Survey_Instant_Payout($ETHOS)|Participatory_Budget_Slider(100Pts)|Kiosk_Auto_Wipe|Create_Survey_Lock_Total_Remittance_0xESCROW|PLATFORM_CUT:0.00%\" ] < \"<-\" > [ \"ESCROW_&_INTEGRITY:Mandatory_100%_Escrow_Lock_Before_Paid_Publish+Immediate_Completion_Release+One_Person_One_Ballot+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Total_Remittance)|ETHOS-ASSET-FLOW(Instant_$ETHOS)|ETHOS-VOTE(Escalation)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Mandatory Paid-Survey Escrow Gate, Zero-Knowledge Criteria Verifier & Instant $ETHOS Disburser *) ETHOS_Survey_Core_Backend = GenesisAttributionHeader_SV , PaidEscrowGateAndCriteriaVerifier , InstantCompletionDisburserAndSealer ; GenesisAttributionHeader_SV = [ \"MODULE:ETHOS-SURVEY|ANCHOR:0xSURVEY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-HUMAN-PRIME+ETHOS-ERASER|FEE:0.00%\" ] ; PaidEscrowGateAndCriteriaVerifier = [ \"SURVEY_TYPE(PAID|UNPAID)+Total_Remittance_ETHOS+Target_Quota+Respondent_Criteria_Proof\" ] < \"->\" > [ \"GATE_PUBLISH_&_ELIGIBILITY:Reject_Paid_Publish_Unless_100%_Locked_In_0xESCROW_And_Verify_Anonymous_Criteria\" ] ! ; InstantCompletionDisburserAndSealer = [ \"VALID_SUBMISSION_COMPLETE+Nullifier_Hash\" ] < \"=>\" > [ \"RELEASE_IMMEDIATE_$ETHOS:Transfer_100%_Per_Person_$ETHOS_From_Escrow_Now_And_Seal_0xNOTARY_Tally|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the Sybil-resistant anonymous feedback engine using zero-knowledge uniqueness nullifiers.",
+      "voice_command": "ETHOS, open the Paid and Unpaid verified survey platform with 100% upfront escrow lock and instant $ETHOS completion payouts.",
       "steps": [
-        "Select a community, workplace, or cooperative survey, pick your response option, and submit with a zero-knowledge uniqueness nullifier.",
-        "Your answer counts once toward the live public tally while remaining mathematically unlinkable to your personal identity."
+        "Filter between Paid Surveys (100% pre-funded in ETHOS-ESCROW with guaranteed immediate $ETHOS payout on completion) and Unpaid Community Polls (£0.00).",
+        "Prove you meet survey criteria anonymously via ETHOS-IDENTITY without exposing your name, and receive 100% of your $ETHOS reward the second you submit."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "zk_anonymous_survey",
+    "app_type": "community_survey_poll",
     "surveys": [
       {
-        "id": "SRV-SAT-001",
-        "kind": "MARKET_QUALITY",
-        "kind_label": "🏪 Sovereign Market & Accessibility Audit",
-        "title": { "native": "แบบสำรวจความพึงพอใจทางลาดรถเข็นและความสะอาดตลาดชุมชนพลูตาหลวง (นิรนาม 100%)", "en": "Phlu Ta Luang Market Step-Free Ramp & Hygiene Anonymous Member Audit" },
-        "options": ["Excellent — Smooth & Safe Access", "Good — Minor Signage Needed", "Needs Urgent Ramp / Lighting Fix"],
-        "hub": "Phlu Ta Luang Sovereign Market (Step-Free Kiosk)",
+        "id": "SRV-PAID-001",
+        "kind": "PAID_ESCROW_SURVEY",
+        "badge_label": "💰 PAID SURVEY • 50 $ETHOS (£0.50) Instant Payout • 100% Total Remittance Locked in ETHOS-ESCROW (142/200 Slots Left)",
+        "title": { "en": "Paid Study: Rural & Coastal Household Off-Grid Solar & Battery Adoption (10 Questions • Criteria: Household Resident)", "cy": "Astudiaeth Daledig: Mabwysiadu Solar a Batri Oddi Ar Y Grid Cartrefi Gwledig (50 $ETHOS Ar Unwaith)" },
+        "charter_meta": "Paid Escrow Status: 10,000 $ETHOS (£100.00) 100% Pre-Locked in 0xESCROW (#ESC-SRV-001) • Instant Automatic Release on Completion • 0.00% Fee",
+        "details": "Eligibility Criteria: Verified Unique Human (0xIDENTITY) + Household Energy Decision-Maker (Zero Name/Address Stored) • Pays 50 $ETHOS (£0.50 / 22 THB) Immediately",
+        "reward_gbp": 0.5,
         "step_free": true,
-        "easy_read": "Anonymous Market Survey: Tell us if the wheelchair ramps and stalls are safe. Your name is completely hidden."
+        "easy_read": "Paid Survey (Earns 50p / 50 $ETHOS): Total prize pot is 100% locked in escrow. Answer 10 questions anonymously and get paid 50 $ETHOS right away."
       },
       {
-        "id": "SRV-SAT-002",
-        "kind": "COOP_WORKPLACE",
-        "kind_label": "☀️ Solar Co-op Schedule & Safety Feedback",
-        "title": { "native": "ประเมินความสมดุลชั่วโมงทำงานและความปลอดภัยทีมติดตั้งโซลาร์สัตหีบ", "en": "Sattahip Solar Microgrid Crew Shift Fairness & Heat-Safety Anonymous Check" },
-        "options": ["Safe & Fair Shift Rotation", "Adjust Midday Heat Break", "Request Extra Safety Gear"],
-        "hub": "Sattahip Solar Co-op Hall (Step-Free)",
+        "id": "SRV-PAID-002",
+        "kind": "PAID_ESCROW_SURVEY",
+        "badge_label": "💰 PAID SURVEY • 35 $ETHOS (£0.35) Instant Payout • 100% Pre-Funded in ETHOS-ESCROW (88/150 Slots Left)",
+        "title": { "en": "Paid Accessibility Audit: Step-Free Public Transport, Market Ramps & Tactile Paving Experience (8 Questions)", "cy": "Archwiliad Hygyrchedd Taledig: Trafnidiaeth Gyhoeddus Di-grisiau a Rampiau Marchnad (35 $ETHOS Ar Unwaith)" },
+        "charter_meta": "Paid Escrow Status: 5,250 $ETHOS (£52.50) 100% Pre-Locked in 0xESCROW (#ESC-SRV-002) • Instant Release on Submit • Open-Data Report on ETHOS-LIT",
+        "details": "Eligibility Criteria: Verified Wheelchair, Mobility-Aid, Blind/Low-Vision, or Deaf/Hard-of-Hearing Traveler (0xIDENTITY Selective Proof) • Pays 35 $ETHOS (£0.35) Immediately",
+        "reward_gbp": 0.35,
         "step_free": true,
-        "easy_read": "Anonymous Crew Survey: Share honest feedback on heat breaks and safety gear without anyone knowing who wrote it."
-      }
-    ]
-  }
+"easy_read": "Paid Accessibility Survey (Earns 35p / 35 $ETHOS): Share your step-free or sensory travel feedback anonymously and receive 35 $ETHOS immediately on completion."
+},
+{
+"id": "SRV-UNPAID-003",
+"kind": "UNPAID_PARTICIPATORY_BUDGET",
+"badge_label": "🗳️ UNPAID COMMUNITY POLL (£0.00) • Local Ward Verified (1-Person-1-Ballot Anonymous) • 100-Point Budget Slider",
+"title": { "en": "Phlu Ta Luang & Sattahip Community Micro-Grant Allocation (Allocate 100 Points Across 4 Local Projects)", "cy": "Dyrannu Micro-Grantiau Cymunedol Phlu Ta Luang a Sattahip (Dyrannu 100 Pwynt Ar Draws 4 Prosiect)" },
+"charter_meta": "Unpaid Civic Poll (£0.00) • Asked by Sattahip Community Commons • Decides £2,500 Humagaia Local Grant • Public 0xNOTARY Tally",
+"details": "Options: 1) Step-Free Night-Market Ramp & Lighting • 2) Village Repair Café Tool Library • 3) Community Fridge Solar Backup • 4) Youth Swimming & First-Aid",
+"reward_gbp": 0.0,
+"step_free": true,
+"easy_read": "Unpaid Local Community Budget Vote in Sattahip: Free (£0.00) and completely anonymous. Share 100 points across 4 neighborhood projects."
+}
+]
+}
 }

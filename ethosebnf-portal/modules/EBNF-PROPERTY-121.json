@@ -4,132 +4,88 @@
   "anchor": "0xPROPERTY",
   "name": "ETHOS-PROPERTY",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 • Comprehensive P2P Real Estate & Commercial Generator (Depends on ETHOS-HABITAT, ETHOS-ESCROW & ETHOS-SIGN)",
+  "dependency_tier": "Tier 6 - Zero-Commission Rentals & Property Sales, Owner-Bound Media/Floorplan/Overflight Portfolios & Deposit Escrow",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Comprehensive peer-to-peer residential, commercial, and land portal and listing generator combining global property features (beds/baths/area filters, photo galleries, floorplans, transit proximity, and instant parity calculators) with ETHOS-HABITAT deed verification, zero estate-agent fees, ETHOS-ESCROW deposits, and 105% ETHOS-VOUCHER rent acceptance.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดพอร์ทัลอสังหาริมทรัพย์ P2P ค้นหาหรือลงประกาศบ้าน ร้านค้า และที่ดินโดยตรงจากเจ้าของ ไม่มีค่านายหน้า",
-    "en": "ETHOS, open the peer-to-peer property portal and generator to search or list homes, shops, and land with zero agent fees.",
-    "pt": "ETHOS, abra o portal e gerador imobiliário P2P para buscar ou anunciar casas, lojas e terrenos sem corretagem.",
-    "es": "ETHOS, abre el portal y generador inmobiliario P2P para buscar o publicar casas, locales y terrenos sin comisiones.",
-    "fr": "ETHOS, ouvre le portail et générateur immobilier P2P pour rechercher ou publier des biens sans frais d'agence.",
-    "de": "ETHOS, öffne das P2P-Immobilienportal und den Generator für Häuser, Läden und Grundstücke ohne Maklergebühren."
+  "plain_english_purpose": "ETHOS-PROPERTY is a zero-commission home-rental, long-term lease, community land-trust, and direct property-sale platform where landlords, tenants, and homebuyers deal directly with each other—with zero estate-agent commissions, non-custodial ETHOS-ESCROW deposits across all 160+ world currencies (£0.01 = 1 $ETHOS), and owner-bound bulk photo, video, floorplan, plot-map, and drone overflight portfolios that expand on tap for a closer view while being cryptographically locked against reuse on any other listing.",
+  "plain_english_how_it_works": "1. Zero Estate-Agent Commissions & Non-Custodial ETHOS-ESCROW Deposits: Homeowners, landlords, and housing co-ops list homes, flats, and land plots for £0.00 fee and receive 100% of rent or sale funds directly, while tenant security deposits stay locked safely in ETHOS-ESCROW until mutual move-out sign-off or ETHOS-COURT ruling. 2. Bulk Photo, Video, Floorplan, Plot & Drone Overflight Uploader (Single-Property Owner Lock): Verified owners upload multi-picture galleries, walkthrough videos, floorplans, land-plot maps, and aerial location overflight videos in bulk—cryptographically bound via ETHOS-NOTARY to that exact property and verified owner so fake agents cannot copy or reuse the media on scam listings. 3. Tap-to-Expand Full-Screen Media, Floorplan & Overflight Viewer: Pressing any room photo, floorplan (with zoomable room sizes and step-free turning circles), plot map, or drone overflight video expands it full-screen for a detailed close-up inspection. 4. Statutory Foreign/Local Rules, Co-Signed Move-In Inventories & Repair Escrow: Displays transparent UK/Thai/global tenure rules upfront, seals move-in photo inventories (ETHOS-NOTARY), splits flatmate rent (ETHOS-ASSET-FLOW), and dispatches repairs via ETHOS-GIG.",
+  "plain_english_how_to_use": "1. Open the live Property & Housing screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and filter by Long-Term Rental, Direct Purchase, Community Land Trust, or Step-Free / Wheelchair Adapted. 3. Tap any room photo, architectural floorplan, land-plot map, or aerial overflight video to expand it full-screen for a close-up inspection, review verified safety certificates, and click 'Lock Deposit in ETHOS-ESCROW (0% Fee)'. 4. Verified owners click '+ List Property & Bulk-Upload Media Portfolio' to upload photos, videos, floorplans, and overflight clips locked exclusively to their verified property at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-commission lease/sale settlement, single-property media binding, and bounded 64 KB execution.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Protects tenant security deposits, purchase milestone escrows, and multi-flatmate rent splits at 0.00% fee.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Binds bulk photos, floorplans, plot maps, and overflight videos exclusively to the verified owner and property while sealing move-in inventories."
+    ],
+    "links_to": [
+      "ETHOS-GIG (EBNF-GIG-132) — Dispatches accredited local plumbers, electricians, and carpenters for property repairs.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Resolves deposit or repair disagreements fairly using move-in/move-out photo evidence.",
+      "ETHOS-MAP (EBNF-MAP-127) & ETHOS-LEDGER (EBNF-LEDGER-136) — Shows step-free neighborhood transit/shops and records rental/property tax books."
+    ],
+    "linked_by": [
+      "ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-MAP (EBNF-MAP-127), and ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110) link into ETHOS-PROPERTY whenever users search for zero-agent rentals, homes to buy, or community housing co-ops."
+    ]
   },
-  "frontend_ebnf": "(* Comprehensive P2P Property Portal & Owner Listing Generator — HIL <= 64 KB *) ETHOS_Property_User_Frontend = [ \"SEARCH_FILTER:Mode(Rent|Buy|Commercial|Land)+Beds+Area_m2+Furnishing+Solar_Ready+105%_Voucher\" ] < \"<-\" > [ \"VIEW_GALLERY_&_FLOORPLAN:Verified_0xVERACITY_Photos+Coarse_0xMAP_Zone+Parity_Calculator\" ] , [ \"OWNER_GENERATOR:Create_Bilingual_Listing_From_ETHOS-HABITAT_Deed|AGENT_FEES:0.00%\" ] < \"=>\" > [ \"CO_SIGN_&_ESCROW:ETHOS-SIGN_Contract+ETHOS-ESCROW_Bond+105%_Voucher_Rent\" ] ;",
-  "backend_ebnf": "(* Title-Verified P2P Real Estate Generator, Floorplan Vault & Escrow Settler *) ETHOS_Property_Core_Backend = GenesisAttributionHeader_PR2 , HabitatTitleVerificationGate , BilingualPropertyGeneratorEngine , SignedLeaseAndEscrowDepositLocker , AtomicDeedAndRentSettler ; GenesisAttributionHeader_PR2 = [ \"MODULE:ETHOS-PROPERTY|ANCHOR:0xPROPERTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-HABITAT+ETHOS-ESCROW+ETHOS-SIGN+ETHOS-MAP|BROKER_FEES:0.00%\" ] ; HabitatTitleVerificationGate = [ \"LISTING_REQUEST:Parcel_ID+Seller_Or_Landlord_Anchor\" ] < \"<-\" > [ \"VERIFY_OWNERSHIP:Confirm_Active_Unencumbered_Title_In_ETHOS-HABITAT\" ] ! ; BilingualPropertyGeneratorEngine = [ \"OWNER_INPUT:Property_Type+Specs(Beds,Baths,Area_m2)+Photos+Floorplan+Local_Fiat_Price\" ] < \"->\" > [ \"COMPILE_CONTAINER:Generate_Bilingual_Arweave_Property_Block_With_Section_4.7_Lock\" ] ; SignedLeaseAndEscrowDepositLocker = [ \"EXECUTED_AGREEMENT:ETHOS-SIGN_Multi_Party_Lease_Or_Sale_Contract\" ] < \"->\" > [ \"LOCK_FUNDS:ETHOS-ESCROW_Container_For_Purchase_Principal_Or_Bond\" ] ; AtomicDeedAndRentSettler = [ \"ON_SALE_COMPLETION:Release_100%_To_Seller_&_Update_ETHOS-HABITAT_Owner\" ] < \"=>\" > [ \"ON_MONTHLY_RENT:Accept_ETHOS-ASSET-FLOW_Or_105%_ETHOS-VOUCHER_Credit\" ] -> [ \"Landlord_Wallet_Anchor\" ] ;",
+  "summary": "Zero-commission rental, lease, community land-trust, and direct property-sale platform across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features bulk photo, walkthrough video, floorplan, plot-map, and drone overflight uploads cryptographically locked to the actual owner and single property, tap-to-expand close-up viewers, non-custodial ETHOS-ESCROW deposits, and co-signed move-in inventories.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission property platform with owner-bound photo, floorplan, and drone overflight portfolios and escrow deposits.",
+    "cy": "ETHOS, agorwch y platfform eiddo heb gomisiwn gyda phortffolios lluniau, cynlluniau llawr a fideos drôn wedi'u rhwymo i'r perchennog.",
+    "th": "ETHOS เปิดแพลตฟอร์มเช่าและซื้อขายอสังหาริมทรัพย์ไร้ค่านายหน้า อัปโหลดรูปภาพ แปลนบ้าน แผนที่แปลงที่ดิน และวิดีโอโดรนแบบล็อกสิทธิ์เฉพาะเจ้าของจริง พร้อมแตะขยายดูใกล้ๆ",
+    "fr": "ETHOS, ouvre la plateforme immobilière sans commission avec portfolios photos, plans et survols drone liés au propriétaire et dépôt séquestre.",
+    "de": "ETHOS, öffne die provisionsfreie Immobilienplattform mit eigentümergebundenen Foto-, Grundriss- und Drohnen-Portfolios sowie Treuhandkaution.",
+    "es": "ETHOS, abre la plataforma inmobiliaria sin comisiones con portafolios de fotos, planos y sobrevuelos con dron vinculados al propietario."
+  },
+  "frontend_ebnf": "(* Zero-Commission Property Platform, Owner-Bound Media/Floorplan/Overflight Portfolios & Tap-to-Expand — HIL <= 64 KB *) ETHOS_Property_User_Frontend = [ \"PROPERTY_ACTION:Bulk_Upload_Media_Portfolio(Photos|Videos|Floorplans|Plot_Maps|Drone_Overflight)|Tap_Expand_CloseUp_Viewer|Lock_Escrow_Deposit_0xESCROW|CoSign_MoveIn_Inventory|Flatmate_Rent_Split|AGENT_FEE:0.00%\" ] < \"<-\" > [ \"OWNER_MEDIA_LOCK_&_PARITY:Single_Property_Owner_Binding(0xNOTARY)+Anti_Scrape_Watermark+All_160+_Currencies_At_£0.01+Foreign_Local_Tenure_Rules\" ] , [ \"LINKS_&_A11Y:ETHOS-GIG(Repairs)|ETHOS-COURT(Deposit_Ruling)|ETHOS-MAP(Location)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Single-Property Media & Floorplan Owner Binder, Deposit Escrow & Move-In Inventory Sealer *) ETHOS_Property_Core_Backend = GenesisAttributionHeader_PR , SinglePropertyMediaPortfolioBinder , DepositEscrowAndMoveInSealer ; GenesisAttributionHeader_PR = [ \"MODULE:ETHOS-PROPERTY|ANCHOR:0xPROPERTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-NOTARY+ETHOS-IDENTITY+ETHOS-CLEANSE+ETHOS-GIG|FEE:0.00%\" ] ; SinglePropertyMediaPortfolioBinder = [ \"PROPERTY_ID+Verified_Owner_0xIDENTITY+Bulk_Media_Set(Photos|Floorplans|Plot|Overflight_Video)\" ] < \"->\" > [ \"BIND_EXCLUSIVE_MEDIA:Scrub_EXIF_Seal_Single_Property_Owner_Hash_&_Block_Cross_Listing_Reuse\" ] ! ; DepositEscrowAndMoveInSealer = [ \"LEASE_OR_SALE_TERMS+Deposit_Parity+MoveIn_Photo_Merkle\" ] < \"=>\" > [ \"LOCK_NON_CUSTODIAL:Hold_Deposit_In_0xESCROW_Seal_0xNOTARY_Inventory_&_Zero_Agent_Fee|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the peer-to-peer property portal and generator to search or list homes, shops, and land with zero agent fees.",
+      "voice_command": "ETHOS, open the zero-commission property platform with owner-bound photo, floorplan, and drone overflight portfolios and escrow deposits.",
       "steps": [
-        "Filter listings by transaction type (Rent, Buy, Commercial Shop, Land), minimum bedrooms, furnishing, solar readiness, or 105% rent voucher acceptance.",
-        "Inspect verified ETHOS-HABITAT deeds, photo galleries, floorplan schematics, and transit proximity before co-signing a lease or purchase escrow."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, generate a bilingual peer-to-peer property listing from my ETHOS-HABITAT deed.",
-      "steps": [
-        "Click '+ List Property / Generate P2P Site' inside the portal, enter your deed hash, specs (beds, baths, m²), local currency price, and English description.",
-        "Export the standalone property JSON directly to Arweave with zero listing or agent commissions."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, clone my existing real-estate listing onto Arweave and retire agency portal fees.",
-      "steps": [
-        "Import your existing property specs and photos into the P2P Property Generator to eliminate 1-month letting fees and 3%–5% sales commissions.",
-        "Share your permanent ETHOS-LINK or QR code directly with tenants and buyers."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, update rent, availability, or floorplan attachments on my ETHOS-PROPERTY listing.",
-      "steps": [
-        "Only the verified ETHOS-HABITAT owner enclave can modify listing terms or availability status.",
-        "Section 4.7 creator attribution remains permanently preserved."
+        "Tap any room photo, floorplan, plot map, or location drone overflight video to expand it full-screen for a close-up view—every media file is cryptographically locked to that single property and verified owner.",
+        "Lock viewing or security deposits safely in ETHOS-ESCROW at 0.00% estate-agent commission across all 160+ world currencies."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "property_portal",
-    "local_currency": "THB",
-    "listings": [
+    "app_type": "sovereign_property_exchange",
+    "properties": [
       {
-        "id": "PRP-SAT-001",
-        "mode": "RENT",
-        "property_type": "Detached House",
-        "beds": 2,
-        "baths": 2,
-        "area_sqm": 115,
-        "furnishing": "Fully Furnished",
-        "solar_ready": true,
-        "zone": "Phlu Ta Luang, Sattahip (0.9 km to Market & Rail)",
-        "title": { "native": "บ้านเดี่ยวสวนร่มรื่น พลูตาหลวง สัตหีบ (2 ห้องนอน)", "en": "Garden Detached Home — Phlu Ta Luang, Sattahip (2 Bed / 2 Bath)", "pt": "Casa com Jardim — Phlu Ta Luang, Sattahip (2 Quartos)" },
-        "description": { "native": "บ้านเดี่ยวพร้อมสวนส่วนตัว ใกล้ตลาดพลูตาหลวง ไฟฟ้าโซลาร์เซลล์และน้ำประปาพร้อม เอกสารสิทธิ์ ETHOS-HABITAT ตรวจสอบแล้ว", "en": "Quiet detached home with private garden near Phlu Ta Luang Market, solar-ready power, verified ETHOS-HABITAT deed.", "pt": "Casa tranquila com jardim privativo perto do Mercado Phlu Ta Luang, escritura ETHOS-HABITAT verificada." },
-        "photo_url": "https://unsplash.com",
-        "floorplan_note": "Single-Story Open Plan • 2 Bedrooms • 2 En-Suite Baths • Covered Terrace & Carport (115 m²)",
-        "habitat_deed": "0xHABITAT_TH_CHON_8841",
-        "monthly_or_price_thb": 8800,
-        "deposit_thb": 8800,
-        "accepts_105_voucher": true
+        "id": "PRP-TH-001",
+        "kind": "LONG_TERM_RENTAL",
+        "badge_label": "🏡 Zero-Agent Rental • 📸 24 Photos + Floorplan + Drone Overflight (Tap to Expand • Owner-Locked)",
+        "title": { "en": "Phlu Ta Luang Single-Storey Step-Free Garden Villa & Covered Terrace (Sattahip, Chon Buri)", "cy": "Fila Gardd Un Llawr Di-grisiau Phlu Ta Luang (Sattahip, Chon Buri)" },
+        "owner_meta": "Verified Deed Owner: somchai-estates.ethos (0xNOTARY #0x44b8) • Media Bound Exclusively to #PRP-TH-001",
+        "media_portfolio": "Expandable Media Pack: 24 Room Photos • Dimensioned Floorplan (115 m² • 95cm Doorways) • Land Plot Map (420 m²) • 4K Location Drone Overflight Video",
+        "details": "Monthly Rent: 16,500 THB (£375.00 / 37,500 $ETHOS) • Deposit Locked in ETHOS-ESCROW • Co-Signed Move-In Photo Inventory • 0.00% Agent Fee",
+        "price_gbp": 375.0,
+        "step_free": true,
+        "easy_read": "Single-Storey Garden Home in Sattahip: £375.00 GBP per month (16,500 THB / 37,500 $ETHOS) with £0.00 agent fee. Tap any photo, floorplan, or drone video to zoom in."
       },
       {
-        "id": "PRP-SAT-002",
-        "mode": "COMMERCIAL_LEASE",
-        "property_type": "Commercial Shopfront",
-        "beds": 0,
-        "baths": 1,
-        "area_sqm": 85,
-        "furnishing": "Commercial Fit-Out",
-        "solar_ready": true,
-        "zone": "Sattahip Coastal Road (300m to Pier & Beach)",
-        "title": { "native": "อาคารพาณิชย์ทำเลค้าขาย ใกล้ชายหาดสัตหีบ", "en": "Ground-Floor Commercial Shopfront — Near Sattahip Beach (85 m²)", "pt": "Loja Comercial Térrea — Perto da Praia de Sattahip" },
-        "description": { "native": "พื้นที่หน้าร้านเหมาะสำหรับคาเฟ่หรือร้านค้าชุมชน ติดตั้งระบบ EBNF-STORE-2929 และโซลาร์เซลล์พร้อมเปิดกิจการทันที", "en": "Street-level commercial unit ideal for café or neighborhood market, pre-wired for EBNF-STORE-2929 POS and solar mesh.", "pt": "Loja térrea ideal para café ou mercado comunitário, pronta para EBNF-STORE-2929 e malha solar." },
-        "photo_url": "https://unsplash.com",
-        "floorplan_note": "Wide Street Frontage (6m) • Main Retail/Café Floor (60 m²) • Prep Kitchen & Storage (25 m²)",
-        "habitat_deed": "0xHABITAT_TH_CHON_9104",
-        "monthly_or_price_thb": 13200,
-        "deposit_thb": 13200,
-        "accepts_105_voucher": true
-      },
-      {
-        "id": "PRP-SAT-003",
-        "mode": "SALE",
-        "property_type": "Coastal Cottage & Orchard",
-        "beds": 3,
-        "baths": 2,
-        "area_sqm": 160,
-        "furnishing": "Part Furnished",
-        "solar_ready": true,
-        "zone": "Bang Saray, Sattahip (1.5 km to Beach)",
-        "title": { "native": "ที่ดินพร้อมบ้านพักอาศัย บางเสร่ สัตหีบ (โฉนดตรวจสอบแล้ว)", "en": "Freehold Coastal Cottage & Orchard — Bang Saray, Sattahip (3 Bed)", "pt": "Casa Costeira e Pomar — Bang Saray, Sattahip (3 Quartos)" },
-        "description": { "native": "ขายตรงจากเจ้าของไม่ผ่านนายหน้า โอนกรรมสิทธิ์ผ่านสัญญาอัจฉริยะ ETHOS-SIGN และ ETHOS-ESCROW ปลอดภัย 100%", "en": "Direct owner sale with zero agent commission; atomic deed transfer via ETHOS-SIGN and ETHOS-ESCROW.", "pt": "Venda direta pelo proprietário sem comissão de corretor; transferência atômica via ETHOS-SIGN e ETHOS-ESCROW." },
-        "photo_url": "https://unsplash.com",
-        "floorplan_note": "Two-Story Villa + 400 m² Tropical Fruit Garden • 3 Beds • 2 Baths • Rooftop Solar Array",
-        "habitat_deed": "0xHABITAT_TH_CHON_7720",
-        "monthly_or_price_thb": 1760000,
-        "deposit_thb": 88000,
-        "accepts_105_voucher": false
-      },
-      {
-        "id": "PRP-SAT-004",
-        "mode": "LAND",
-        "property_type": "Agricultural & Solar Land Plot",
-        "beds": 0,
-        "baths": 0,
-        "area_sqm": 1600,
-        "furnishing": "Unimproved Land",
-        "solar_ready": true,
-        "zone": "Khao Chi Chan / Sattahip Corridor",
-        "title": { "native": "ที่ดินเปล่า 1 ไร่ เหมาะทำเกษตรอินทรีย์และโซลาร์ฟาร์มชุมชน", "en": "1-Rai (1,600 m²) Organic Farm & Community Solar Plot — Sattahip", "pt": "Terreno de 1.600 m² para Agricultura Orgânica e Solar — Sattahip" },
-        "description": { "native": "ที่ดินโฉนดครุฑแดงพร้อมแหล่งน้ำธรรมชาติ เหมาะสำหรับ ETHOS-GRID และเกษตรกรรมยั่งยืน ขายตรงไม่ผ่านนายหน้า", "en": "Clean freehold title with natural water access, ideal for ETHOS-GRID microgrid or permaculture—direct owner sale.", "pt": "Escritura limpa com acesso a água natural, ideal para microrrede ETHOS-GRID ou permacultura." },
-"photo_url": "unsplash.com",
-"floorplan_note": "40m x 40m Square Parcel • Road Frontage • Adjacent to Community Water & Solar Mesh",
-"habitat_deed": "0xHABITAT_TH_CHON_6509",
-"monthly_or_price_thb": 950000,
-"deposit_thb": 47500,
-"accepts_105_voucher": false
+        "id": "PRP-TH-002",
+        "kind": "DIRECT_PURCHASE",
+        "badge_label": "🏢 Foreign-Quota Freehold Condo • 📸 Floorplan + Plot + Coastline Overflight Video • 0% Broker Fee",
+        "title": { "en": "Bang Saray Sea-View 2-Bedroom Accessible Condominium (Foreign Freehold Quota Available • Direct Owner Sale)", "cy": "Condominiwm Hygyrch 2 Ystafell Wely Gyda Golygfa o'r Môr Bang Saray (Cwota Rhydd-ddaliad Tramor)" },
+        "owner_meta": "Verified Title Owner: bangsaray-living.ethos (0xNOTARY #0x89e1) • Foreign-Quota & Thai-Quota Tenure Rules Shown Upfront",
+        "media_portfolio": "Expandable Media Pack: 18 Interior Photos • Scaled Floorplan (78 m² • Step-Free Lift Access) • Plot & Beach Distance Map • Aerial Drone Overflight",
+        "details": "Direct Owner Price: 3,450,000 THB (£78,409.09 / 7,840,909 $ETHOS) • Milestone Purchase Escrow (ETHOS-ESCROW) • Zero Estate-Agent Commission",
+"price_gbp": 78409.09,
+"step_free": true,
+"easy_read": "Sea-View 2-Bed Condo in Bang Saray: £78,409.09 GBP (3,450,000 THB) direct from owner with zero broker fees. Tap photos, floorplan, or drone video to inspect closely."
+},
+{
+"id": "PRP-UK-003",
+"kind": "COOP_LAND_TRUST",
+"badge_label": "🌱 Community Land Trust Co-op • 📸 Scaled Floorplan + Site Plot Map • Lifetime Affordable Lease",
+"title": { "en": "Cardiff Riverside Mutual Housing Co-op — Ground-Floor Wheelchair-Adapted 2-Bed Eco-Flat", "cy": "Cydweithfa Tai Cydfuddiannol Glan yr Afon Caerdydd — Eco-Fflat 2 Ystafell Wely Llawr Gwaelod" },
+"owner_meta": "Verified Co-op Steward: cardiff-housing.ethos (0xNOTARY #0x12c9) • Gas/EICR/EPC Safety Certificates Verified",
+"media_portfolio": "Expandable Media Pack: 16 Photos • Part-M Wheelchair Turning-Circle Floorplan • Community Garden Plot Map • Local Walkover Video",
+"details": "Monthly Co-op Rent: £640.00 GBP (64,000 $ETHOS) • Flatmate Split Ready • Non-Custodial ETHOS-ESCROW Deposit • £0.00 Letting Fee",
+"price_gbp": 640.0,
+"step_free": true,
+"easy_read": "Ground-Floor Wheelchair-Adapted Co-op Flat in Cardiff: £640.00 GBP per month (64,000 $ETHOS) with £0.00 letting fee. Tap photos or floorplan to enlarge."
 }
 ]
 }

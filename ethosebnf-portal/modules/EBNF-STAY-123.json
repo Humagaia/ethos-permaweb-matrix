@@ -4,96 +4,86 @@
   "anchor": "0xSTAY",
   "name": "ETHOS-STAY",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 • Zero-Fee Homestays, Boutique Hotels & Host Generator (Depends on ETHOS-BOOK, ETHOS-ESCROW & ETHOS-TRUST)",
+  "dependency_tier": "Tier 6 - Zero-Commission Stays, $ETHOS Member & Long-Stay Discounts (1m-12m), Season/Festival Calendar & Escrow-Verified Reviews",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Direct peer-to-peer homestays, boutique hotels, villas, and rooms worldwide with £0.01 parity pricing, 0.00% OTA commissions, date-range availability, translated amenity tags, built-in host site generator, and escrow check-in release paying 100% directly to hosts.",
-  "native_language_triggers": {
-    "th": "ETHOS ค้นหาโฮมสเตย์หรือโรงแรมบูติกที่ว่าง จองตรงกับเจ้าของที่พัก ไม่มีค่าคอมมิชชั่น OTA",
-    "en": "ETHOS, search verified homestays and boutique hotels by check-in dates and guests with zero OTA fees.",
-    "pt": "ETHOS, pesquise pousadas e hotéis boutique verificados por datas e hóspedes com taxa zero.",
-    "es": "ETHOS, busca alojamientos y hoteles boutique verificados por fechas y huéspedes sin comisiones OTA.",
-    "fr": "ETHOS, recherche des hébergements et hôtels-boutiques vérifiés par dates et voyageurs sans commission.",
-    "de": "ETHOS, suche verifizierte Unterkünfte und Boutique-Hotels nach Reisedaten und Gästen ohne OTA-Gebühren."
+  "plain_english_purpose": "ETHOS-STAY is a zero-commission homestay, guesthouse, boutique eco-lodge, and long-stay accommodation platform where travelers book directly with local hosts across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% platform fees. It rewards ETHOS community members paying in $ETHOS, offers tiered discounts for repeat stayers and 1, 3, 6, or 12-month stays, publishes transparent festival calendars and high-season vs. off-peak rate bands, highlights local facilities, food, and tourism venues, and displays only escrow-verified guest reviews.",
+  "plain_english_how_it_works": "1. Zero Booking Commissions & $ETHOS Community Member Discounts: Hosts keep 100% of every booking (0.00% platform fee), while verified ETHOS-IDENTITY community members paying directly in $ETHOS unlock an automatic member discount across all 160+ world currencies (£0.01 = 1 $ETHOS). 2. Tiered Loyalty & Long-Stay Discounts (1, 3, 6 Months up to Yearly): Automatically applies stacked rate discounts for returning guests and extended stays (1-month, 3-month, 6-month, and 12-month yearly rates) held safely in ETHOS-ESCROW until ETHOS-SCAN QR check-in. 3. Local Facilities, Food, Tourism Venues & Festival / High-Season Calendar: Links each stay to nearby pharmacies, step-free eateries (ETHOS-DINE), markets (ETHOS-MARKET), and sightseeing trails (ETHOS-MAP) while showing local festival dates and high-season vs. off-peak price bands upfront. 4. Escrow-Verified Reviews & Owner-Locked Media Portfolios: Only guests who completed a verified ETHOS-ESCROW stay can post ETHOS-NOTARY stamped reviews, paired with tap-to-expand room photos, floorplans, and walkthrough videos locked to the actual host.",
+  "plain_english_how_to_use": "1. Open the live Direct Accommodation screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and select your stay duration (Nightly, 1 Month, 3 Months, 6 Months, or 12 Months Yearly) plus ETHOS Community Member $ETHOS discount status. 3. Inspect tap-to-expand room photos/floorplans, verified accessibility measurements, local food/tourism guides, festival & high-season price calendars, and escrow-verified reviews before locking your stay in ETHOS-ESCROW at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-commission room settlement, tiered discount math, and bounded 64 KB execution.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Holds guest check-in escrows safely and releases 100% directly to hosts (plus optional non-custodial housekeeping/kitchen staff tips).",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-SCAN (EBNF-SCAN-052) — Verifies $ETHOS member discounts, locks room photos to the host, powers QR check-in, and ensures only real checked-in guests can post reviews."
+    ],
+    "links_to": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-DINE (EBNF-DINE-103), ETHOS-MARKET (EBNF-MARKET-109) & ETHOS-VOYAGE (EBNF-VOYAGE-125) — Connects each stay to local facilities, step-free eateries, markets, festival guides, and sightseeing itineraries.",
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128) — Provides step-free ferry, train, and bus arrival connections.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-ERASER (EBNF-ERASER-2930) — Protects check-in condition disputes and wipes temporary door/gate codes after checkout."
+    ],
+    "linked_by": [
+      "ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-MAP (EBNF-MAP-127), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-TRANSIT (EBNF-TRANSIT-128), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into ETHOS-STAY whenever travelers book direct local accommodation."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Commission Homestays, Boutique Hotels & Host Site Generator — HIL <= 64 KB *) ETHOS_Stay_User_Frontend = [ \"SEARCH_STAYS:CheckIn_CheckOut_Dates+Guests+Stay_Type(Homestay|Hotel|Villa|Eco)+Amenities\" ] < \"<-\" > [ \"VIEW_BILINGUAL:Local_Fiat_First+Traveler_Currency+0xTRUST_Verified_Guest_Reviews\" ] , [ \"HOST_GENERATOR:Create_Bilingual_Stay_Listing_With_0xCOMMONS_Or_Proprietary_Photos|OTA_FEE:0.00%\" ] < \"=>\" > [ \"BOOK_ESCROW:Lock_At_£0.01_Parity->Release_100%_To_Host_On_CheckIn_QR_Scan\" ] ;",
-  "backend_ebnf": "(* Global Accommodation Index, Date-Collision Lock & Check-In Escrow Releaser *) ETHOS_Stay_Core_Backend = GenesisAttributionHeader_ST , GlobalStayAvailabilityMatrix , HostStayGeneratorEngine , GuestStayEscrowCheckInGate ; GenesisAttributionHeader_ST = [ \"MODULE:ETHOS-STAY|ANCHOR:0xSTAY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-BOOK+ETHOS-ESCROW+ETHOS-TRUST+ETHOS-MAP|OTA_COMMISSION:0.00%\" ] ; GlobalStayAvailabilityMatrix = [ \"QUERY:Destination_Zone+CheckIn_CheckOut_Dates+Guest_Count+Amenity_Tags\" ] < \"<-\" > [ \"FILTER:Collision_Free_Calendar_Slots_Ranked_By_0xTRUST_Real_Stays\" ] ; HostStayGeneratorEngine = [ \"HOST_INPUT:Stay_Type+Nightly_Local_Fiat+Amenities+Photos(0xCOMMONS|PROPRIETARY)\" ] < \"->\" > [ \"COMPILE_CONTAINER:Generate_Bilingual_Arweave_Stay_Listing_With_Section_4.7_Lock\" ] ; GuestStayEscrowCheckInGate = [ \"RESERVATION:Lock_Total_Nights_In_ETHOS-ESCROW_At_£0.01_Parity\" ] < \"=>\" > [ \"ON_ARRIVAL_QR_SCAN(0xSCAN):Release_100%_To_Host_&_Unlock_0xTRUST_Review_Right\" ] -> [ \"Host_Wallet_Anchor\" ] ;",
+  "summary": "Zero-commission homestay, guesthouse, and long-stay accommodation platform across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features ETHOS community member $ETHOS discounts, tiered repeat-stayer and 1/3/6/12-month long-stay discounts, local facility/food/tourism guides, festival & high-season price calendars, owner-locked tap-to-expand media, and ETHOS-ESCROW verified guest reviews.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission accommodation platform with $ETHOS member discounts, 1-to-12 month stay tiers, festival calendars, and verified reviews.",
+    "cy": "ETHOS, agorwch y platfform llety heb gomisiwn gyda gostyngiadau aelodau $ETHOS, haenau arhosiad 1-12 mis, calendrau gwyliau ac adolygiadau dilys.",
+    "th": "ETHOS เปิดแพลตฟอร์มจองที่พักไร้ค่าคอมมิชชัน ส่วนลดสมาชิก $ETHOS ส่วนลดพักระยะยาว 1-12 เดือน ปฏิทินเทศกาลและช่วงไฮซีซัน พร้อมรีวิวจากผู้เข้าพักจริง",
+    "fr": "ETHOS, ouvre la plateforme d'hébergement sans commission avec remises membres $ETHOS, tarifs longue durée 1 à 12 mois, calendrier des festivals et avis vérifiés.",
+    "de": "ETHOS, öffne die provisionsfreie Unterkunftsplattform mit $ETHOS-Mitgliederrabatten, Langzeit-Staffelpreisen (1-12 Monate), Festivalkalender und verifizierten Bewertungen.",
+    "es": "ETHOS, abre la plataforma de alojamiento sin comisiones con descuentos para miembros $ETHOS, tarifas de larga estancia (1-12 meses), calendario de festivales y reseñas verificadas."
+  },
+  "frontend_ebnf": "(* Zero-Commission Accommodation, $ETHOS Member & Long-Stay Tiers (1m-12m), Season Calendar & Escrow-Verified Reviews — HIL <= 64 KB *) ETHOS_Stay_User_Frontend = [ \"STAY_ACTION:Book_Direct_0xESCROW|Apply_ETHOS_Member_Discount($ETHOS)|Select_Duration_Tier(Nightly|1m|3m|6m|12m_Yearly)|Repeat_Stayer_Bonus|Expand_Room_Media|Post_Verified_Review(0xNOTARY)|BOOKING_FEE:0.00%\" ] < \"<-\" > [ \"TRANSPARENCY_PACK:All_160+_Currencies_At_£0.01+Local_Facilities_Food_Tourism+Festival_And_High_Season_Price_Band+A11Y_Measurements\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Tourism_&_Food)|ETHOS-DINE(Homestay_Meals)|ETHOS-TRANSIT(Arrival)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Tiered Long-Stay & $ETHOS Member Pricer, Season Calendar Binder & Escrow-Gated Review Verifier *) ETHOS_Stay_Core_Backend = GenesisAttributionHeader_ST , MemberAndLongStayTierPricer , EscrowGatedReviewAndGuideBinder ; GenesisAttributionHeader_ST = [ \"MODULE:ETHOS-STAY|ANCHOR:0xSTAY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-NOTARY+ETHOS-IDENTITY+ETHOS-SCAN+ETHOS-MAP+ETHOS-DINE|FEE:0.00%\" ] ; MemberAndLongStayTierPricer = [ \"NIGHTLY_GBP+Duration_Tier(1m|3m|6m|12m)+Is_ETHOS_Member+Repeat_Stays\" ] < \"->\" > [ \"COMPUTE_TIERED_PARITY:Apply_Member_And_LongStay_Discounts_&_Lock_In_0xESCROW\" ] ! ; EscrowGatedReviewAndGuideBinder = [ \"COMPLETED_0xSCAN_CHECKIN_PROOF+Review_Payload\" ] < \"=>\" > [ \"SEAL_VERIFIED_REVIEW:Reject_Unverified_Reviewers_&_Stamp_0xNOTARY_Guest_Review|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, search verified homestays and boutique hotels by check-in dates and guests with zero OTA fees.",
+      "voice_command": "ETHOS, open the zero-commission accommodation platform with $ETHOS member discounts, 1-to-12 month stay tiers, festival calendars, and verified reviews.",
       "steps": [
-        "Select check-in/check-out dates, number of guests, stay category, and amenities (Wi-Fi, Solar Power, Pool, Breakfast, Free Cancellation).",
-        "Lock your stay in non-custodial ETHOS-ESCROW at exact £0.01 parity; 100% of the rate releases to the host upon arrival QR check-in."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, list my homestay or boutique hotel room directly on ETHOS-STAY with zero commission.",
-      "steps": [
-        "Click '+ List Stay / Generate Host Site', enter your nightly local currency rate, amenities, and English description.",
-        "Eliminate 15%–25% Booking.com / Airbnb commissions permanently."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, migrate our hotel or guesthouse booking page onto Arweave.",
-      "steps": [
-        "Export your standalone stay listing JSON and link your permanent .ethos handle.",
-        "Travelers worldwide view prices in both your local currency and their own home currency automatically."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, update seasonal nightly rates or blocked calendar dates on my ETHOS-STAY listing.",
-      "steps": [
-        "Only the host's hardware enclave key can update rates or availability windows.",
-        "Section 4.7 creator attribution remains permanently preserved."
+        "Select Nightly, 1-Month, 3-Month, 6-Month, or 12-Month Yearly rates with automatic $ETHOS community member and repeat-stayer discounts at 0.00% booking fee.",
+        "Check local facilities, eateries, festival dates, high-season vs. off-peak rate bands, and ETHOS-ESCROW verified guest reviews before locking your stay."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "stay_hospitality",
-    "local_currency": "THB",
+    "app_type": "direct_accommodation",
     "stays": [
       {
-        "id": "STY-SAT-001",
-        "stay_type": "Boutique Homestay",
-        "max_guests": 4,
-        "zone": "Sattahip Bay / Phlu Ta Luang (600m to Beach)",
-        "title": { "native": "บ้านสวนริมอ่าวสัตหีบ โฮมสเตย์", "en": "Sattahip Bay Garden Homestay (2-Room Suite)", "pt": "Pousada Jardim Baía de Sattahip (Suíte 2 Quartos)" },
-        "description": { "native": "โฮมสเตย์บรรยากาศอบอุ่นท่ามกลางสวนมะพร้าว อาหารเช้าพื้นบ้านสดใหม่ ไฟฟ้าโซลาร์เซลล์และ Wi-Fi ความเร็วสูง", "en": "Peaceful coconut-garden homestay with fresh local breakfast, solar backup power, and high-speed fiber Wi-Fi.", "pt": "Pousada tranquila em jardim de coqueiros com café da manhã local fresco, energia solar e Wi-Fi rápido." },
-        "photo_url": "https://unsplash.com",
-        "amenities": ["wifi", "solar_power", "breakfast", "ac", "free_cancellation"],
-        "nightly_thb": 1100,
-        "price_currency": "THB",
-        "trust_score": "100% Verified (84 Real Stays)"
+        "id": "STY-TH-001",
+        "kind": "COASTAL_HOMESTAY",
+        "badge_label": "🌴 8% $ETHOS Member Discount • Long-Stay Tiers (1m -15% | 3m -22% | 6m -28% | 12m -35%) • 42 Verified Reviews",
+        "title": { "en": "Bang Saray & Phlu Ta Luang Step-Free Garden Bungalows & Family Homestay (Sattahip, Chon Buri)", "cy": "Byngalos Gardd Di-grisiau ac Arosfa Deuluol Bang Saray a Phlu Ta Luang (Sattahip)" },
+        "host_meta": "Host: maemali-stay.ethos • 4.96★ (42 ETHOS-ESCROW Verified Guest Reviews • 0xNOTARY Sealed) • 0.00% Commission",
+        "local_and_season_info": "Local Facilities & Tourism: 400m to Bang Saray Beach & Night Market (ETHOS-MARKET), 1.2 km to Clinic/Pharmacy, 12 mins to Nong Nooch & Khao Chi Chan • Festivals & Seasons: Songkran (Apr 13-15), Loy Krathong (Nov); High Season Nov-Feb (+18% posted), Green Season May-Oct (Lowest Rates)",
+        "nightly_gbp": 24.0,
+        "step_free": true,
+        "easy_read": "Sattahip Garden Bungalow: £24.00 GBP/night (1,056 THB / 2,400 $ETHOS). 8% off when paying with $ETHOS, up to 35% off for 1-year stays, step-free access, and 42 verified reviews."
       },
       {
-        "id": "STY-SAT-002",
-        "stay_type": "Boutique Hotel",
-        "max_guests": 2,
-        "zone": "Bang Saray Coastal Promenade (150m to Sea)",
-        "title": { "native": "โรงแรมบูติกบางเสร่ ซีวิว", "en": "Bang Saray Seaview Boutique Hotel (King Balcony)", "pt": "Hotel Boutique Bang Saray Vista Mar (Varanda King)" },
-        "description": { "native": "ห้องพักวิวทะเลพร้อมระเบียงส่วนตัว สระว่ายน้ำระบบเกลือ จองตรงกับโรงแรมราคาสุทธิไม่มีค่าธรรมเนียม OTA", "en": "Ocean-breeze king room with private balcony and saltwater pool—direct hotel parity rate with zero OTA markups.", "pt": "Quarto king com brisa do mar, varanda privativa e piscina de água salgada—tarifa direta sem taxas OTA." },
-        "photo_url": "https://unsplash.com",
-        "amenities": ["wifi", "pool", "ac", "breakfast", "free_cancellation"],
-        "nightly_thb": 1760,
-        "price_currency": "THB",
-        "trust_score": "100% Verified (215 Real Stays)"
-      },
-      {
-        "id": "STY-SAT-003",
-        "stay_type": "Eco-Orchard Villa",
-        "max_guests": 6,
-        "zone": "Khao Chi Chan Valley, Sattahip",
-        "title": { "native": "วิลล่าสวนผลไม้เขาชีจรรย์ (พักได้ 6 ท่าน)", "en": "Khao Chi Chan Organic Orchard Villa (Up to 6 Guests)", "pt": "Vila Pomar Orgânico Khao Chi Chan (Até 6 Hóspedes)" },
-        "description": { "native": "วิลล่าส่วนตัวกลางสวนผลไม้ออร์แกนิก ครัวครบครัน เหมาะสำหรับครอบครัวหรือกลุ่มเพื่อนทำงานทางไกล", "en": "Private solar-powered villa set inside an organic fruit orchard with full kitchen—ideal for families and remote teams.", "pt": "Vila privativa movida a energia solar em pomar orgânico com cozinha completa—ideal para famílias." },
-        "photo_url": "https://unsplash.com",
-        "amenities": ["wifi", "solar_power", "kitchen", "ac", "free_cancellation"],
-        "nightly_thb": 2640,
-        "price_currency": "THB",
-        "trust_score": "100% Verified (53 Real Stays)"
-      }
-    ]
-  }
+        "id": "STY-UK-002",
+        "kind": "ACCESSIBLE_GUESTHOUSE",
+        "badge_label": "🏴󠁧󠁢󠁷󠁬󠁳󠁿 7% $ETHOS Member Discount • Repeat-Stayer +5% Bonus • 1m-12m Extended Stay Tiers • 29 Verified Reviews",
+        "title": { "en": "Cardiff Bay & Riverside Accessible Eco-Guesthouse (Ground-Floor Roll-In Shower + Deaf Visual Alarm Suite)", "cy": "Gwesty Eco Hygyrch Bae Caerdydd a Glan yr Afon (Cawod Rholio-i-Mewn + Larwm Gweledol)" },
+        "host_meta": "Host: severn-guesthouse.ethos • 4.94★ (29 ETHOS-ESCROW Verified Guest Reviews • 94cm Doorways) • 0.00% Fee",
+        "local_and_season_info": "Local Facilities & Tourism: 250m to Step-Free Train/Bus Hub (ETHOS-TRANSIT), Bute Park, Wales Millennium Centre & Co-op Cafés • Festivals & Seasons: Six Nations Rugby (Feb-Mar) & National Eisteddfod (Aug) High Season (+20% posted); Oct-Jan Value Season",
+        "nightly_gbp": 58.0,
+        "step_free": true,
+"easy_read": "Cardiff Accessible Eco-Guesthouse: £58.00 GBP/night (5,800 $ETHOS). 7% off with $ETHOS, discounts for 1 to 12 month stays, roll-in shower, and visual alarms."
+},
+{
+"id": "STY-TH-003",
+"kind": "LONG_STAY_APARTMENT",
+"badge_label": "🏖️ Monthly & Yearly Long-Stay Specialist (1m -18% | 3m -25% | 6m -32% | 12m -40%) • 10% $ETHOS Discount",
+"title": { "en": "Sattahip Coastal View Serviced Apartment & Co-Working Studio (High-Speed Fiber + Backup Solar)", "cy": "Fflat Gwasanaethu Gyda Golygfa o'r Arfordir a Stiwdio Cyd-Weithio Sattahip (Solar Wrth Gefn)" },
+"host_meta": "Host: sattahip-studios.ethos • 4.98★ (36 ETHOS-ESCROW Verified Long-Stay Reviews) • 0.00% Platform Fee",
+"local_and_season_info": "Local Facilities & Tourism: Step-free lift, ground-floor organic market, 24h pharmacy, ferry pier to Koh Samae San • Festivals & Seasons: Sattahip Sea Turtle Release & Navy Day (Mar/Nov); transparent fixed monthly contracts locked in ETHOS-ESCROW",
+"nightly_gbp": 20.0,
+"step_free": true,
+"easy_read": "Sattahip Long-Stay Studio Apartment: £20.00 GBP/night (880 THB / 2,000 $ETHOS), dropping up to 40% off for 6-to-12 month stays plus 10% $ETHOS member discount."
+}
+]
+}
 }

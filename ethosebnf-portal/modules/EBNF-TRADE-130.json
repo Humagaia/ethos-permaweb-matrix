@@ -4,95 +4,87 @@
   "anchor": "0xTRADE",
   "name": "ETHOS-TRADE",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 - Zero-Brokerage Cross-Border Trade, Global Multilingual HS-Code Lookup & Parity Manifests",
+  "dependency_tier": "Tier 6 - Zero-Brokerage Cross-Border Trade, Live Map ETA, Cold-Chain Telemetry, Fair-Return Calculator & Transit Insurance",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
+  "latest_version": "1.4.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-brokerage cross-border peer-to-peer trade engine with global multilingual product-to-HS-code lookup (with ranked alternative HS headings), statutory duty and VAT parity calculation across all 160+ world currencies at £0.01 parity, and cryptographic CN23/commercial trade manifests bound to ETHOS-ESCROW and ETHOS-SCAN with 0.00% platform or brokerage fee.",
-  "native_language_triggers": {
-    "en": "ETHOS, open the zero-brokerage cross-border trade engine with global multilingual HS-code lookup and duty parity calculator.",
-    "th": "ETHOS เปิดระบบการค้าข้ามพรมแดนไร้ค่าธรรมเนียมนายหน้า พร้อมระบบค้นหารหัสพิกัดศุลกากร HS Code ทุกภาษา",
-    "fr": "ETHOS, ouvre le moteur de commerce transfrontalier sans courtage avec recherche multilingue de codes SH.",
-    "de": "ETHOS, öffne die maklerfreie grenzüberschreitende Handels-Engine mit mehrsprachiger HS-Code-Suche.",
-    "es": "ETHOS, abre el motor de comercio transfronterizo sin corretaje con búsqueda multilingüe de códigos SA.",
-    "pt": "ETHOS, abra o motor de comércio transfronteiriço sem corretagem com busca multilíngue de códigos SH."
+  "plain_english_purpose": "ETHOS-TRADE is a zero-brokerage cross-border export/import platform, automated WCO HS-code customs manifest generator, and direct producer-to-buyer international trade bridge across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% platform fees. It includes a Seller Fair-Return / Probable Income calculator so producers never lose money, live in-transit waypoint location and ETA synced to ETHOS-MAP, temperature/humidity/product-requirement alerts to both buyer and seller, customs/weather delay detection with penalty-free rescheduling, transit accident insurance, automatic ETHOS-LEDGER accounting updates, and one-tap repeat orders.",
+  "plain_english_how_it_works": "1. Seller Fair-Return / Probable Income Generator & Zero Brokerage (0.00% Fee): Computes all packaging, freight, insurance, and destination duty costs upfront across all 160+ world currencies (£0.01 = 1 $ETHOS) to guarantee a fair net return so producers never lose money, and supports one-tap repeat orders. 2. Automated WCO HS Codes, Shared Co-op Containers & Milestone Export Escrow: Generates WCO HS tariff codes, FTA origin certificates (ETHOS-NOTARY), and shared container-load pools (ETHOS-COOP), replacing expensive bank Letters of Credit with ETHOS-ESCROW producer + carrier splits. 3. Live In-Transit Locator, ETHOS-MAP ETA & Cold-Chain Temp/Humidity Alerts: Tracks shipment waypoints on ETHOS-MAP with live ETA, monitors temperature, humidity, and product-specific handling limits, and sends instant customs, delay, or environmental disruption alerts to both seller and buyer. 4. Unforeseeable-Circumstance Rescheduling, Transit Insurance & Accidental Damage Accounting: Enables penalty-free ETA rescheduling during storms or customs holds (ETHOS-PERTURBATION) and settles accidental road/transit damage insurance claims automatically into ETHOS-LEDGER.",
+  "plain_english_how_to_use": "1. Open the live Cross-Border Trade & In-Transit Tracker screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), run the 'Seller Fair-Return & Probable Income Calculator' to lock in a profitable quote, and generate WCO HS customs manifests, FTA Certificates of Origin, and transit insurance. 3. Track active shipments live on ETHOS-MAP with real-time ETA, temperature/humidity telemetry, and customs delay alerts—or click 'One-Tap Repeat Order', 'Reschedule Unforeseeable Delay', or 'Log Transit Accident Claim & Update ETHOS-LEDGER' at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-brokerage settlement math, WCO HS-code lookup, fair-return floor checks, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Replaces bank Letters of Credit with milestone export escrows, transit insurance pools, and direct producer + carrier splits.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-SCAN (EBNF-SCAN-052) — Seals Certificates of Origin, phytosanitary records, sensor telemetry checkpoints, and QR customs manifests."
+    ],
+    "links_to": [
+      "ETHOS-MAP (EBNF-MAP-127) — Displays live in-transit shipment waypoints, route corridors, and real-time ETA.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-SWAP (EBNF-SWAP-026) — Updates export/import tax books automatically (including transit accident insurance claims) and settles across all 160+ world currencies.",
+      "ETHOS-COOP (EBNF-COOP-102) & ETHOS-PERTURBATION (EBNF-PERTURBATION-003) — Pools smallholder pallets into shared containers and manages penalty-free rescheduling during unforeseeable disruptions.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Resolves cross-border transit claims using timestamped sensor and photo evidence."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-ECOM (EBNF-ECOM-2927), ETHOS-CRAFT (EBNF-CRAFT-115), ETHOS-COOP (EBNF-COOP-102), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) all link into ETHOS-TRADE whenever a buyer or producer ships goods internationally."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Brokerage Cross-Border Trade & Global Multilingual HS-Code Lookup — HIL <= 64 KB *) ETHOS_Trade_User_Frontend = [ \"LOOKUP_OR_DECLARE:Multilingual_Product_To_WCO_HS_Code+Ranked_Alternatives|Any_Origin_Destination|BROKER_FEE:0.00%\" ] < \"<-\" > [ \"PARITY_MANIFEST:All_160+_Currencies_At_£0.01_Parity+Statutory_Duty_&_VAT+ETHOS-SCAN_Waybill\" ] , [ \"LINKS_&_A11Y:ETHOS-PARCEL(Freight)|ETHOS-ESCROW(Trade_Lock)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Global Multilingual HS-Code Matcher, Statutory Duty Calculator & Trade Manifest Emitter *) ETHOS_Trade_Core_Backend = GenesisAttributionHeader_TRD , MultilingualHsCodeResolver , ZeroBrokerageTradeManifestEmitter ; GenesisAttributionHeader_TRD = [ \"MODULE:ETHOS-TRADE|ANCHOR:0xTRADE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-PARCEL+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-MATH|FEE:0.00%\" ] ; MultilingualHsCodeResolver = [ \"PRODUCT_QUERY(Any_Language)\" ] < \"->\" > [ \"MATCH_WCO_HS:Return_Primary_6_Digit_HS_Code_&_Ranked_Alternatives_In_Local_RAM\" ] ! ; ZeroBrokerageTradeManifestEmitter = [ \"TRADE_DECLARATION:Origin+Destination+HS_Code+Declared_GBP+Duty_Pct+Vat_Pct\" ] < \"=>\" > [ \"EMIT_MANIFEST:CN23_Commercial_Invoice_&_ETHOS-SCAN_QR|Brokerage_Fee:£0.00\" ] ;",
+  "summary": "Zero-brokerage cross-border trade and customs engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features a Seller Fair-Return / Probable Income calculator, live in-transit waypoint locator & ETA synced to ETHOS-MAP, cold-chain temp/humidity & customs delay alerts to buyer and seller, penalty-free rescheduling, transit accident insurance with automatic ETHOS-LEDGER updates, and one-tap repeat orders.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-brokerage cross-border trade engine with live map ETA, cold-chain alerts, fair-return calculator, and transit insurance.",
+    "cy": "ETHOS, agorwch yr injan masnach drawsffiniol heb froceriaeth gydag ETA map byw, rhybuddion cadwyn oer ac yswiriant cludo.",
+    "th": "ETHOS เปิดระบบการค้าระหว่างประเทศไร้ค่านายหน้า ติดตามตำแหน่งสินค้าและเวลาถึงแบบสดบนแผนที่ แจ้งเตือนอุณหภูมิและความชื้น คำนวณกำไรที่เป็นธรรมแก่ผู้ผลิต พร้อมประกันอุบัติเหตุขนส่ง",
+    "fr": "ETHOS, ouvre le moteur de commerce transfrontalier sans courtage avec ETA carte en direct, alertes chaîne du froid, calculateur de revenu équitable et assurance transport.",
+    "de": "ETHOS, öffne die maklerfreie grenzüberschreitende Handelsplattform mit Live-Karten-ETA, Kühlketten-Warnungen, Fair-Return-Rechner und Transportversicherung.",
+    "es": "ETHOS, abre el motor de comercio transfronterizo sin intermediarios con ETA en mapa en vivo, alertas de temperatura/humedad, calculadora de retorno justo y seguro de tránsito."
+  },
+  "frontend_ebnf": "(* Zero-Brokerage Cross-Border Trade, Live Map ETA, Cold-Chain Telemetry, Fair-Return Calc & Transit Insurance — HIL <= 64 KB *) ETHOS_Trade_User_Frontend = [ \"TRADE_ACTION:Seller_Fair_Return_Income_Calc|Generate_WCO_HS_And_Origin_Cert|Track_In_Transit_Map_ETA(0xMAP)|Monitor_Temp_Humidity_And_Customs_Delay|Reschedule_Unforeseeable_Delay|Claim_Transit_Accident_Insurance|One_Tap_Repeat_Order|BROKER_FEE:0.00%\" ] < \"<-\" > [ \"SHIPMENT_&_ACCOUNT_TRUTH:All_160+_Currencies_At_£0.01+Producer_Never_Lose_Floor+Dual_Party_Disruption_Alert+Auto_0xLEDGER_Damage_Sync\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Live_ETA)|ETHOS-ESCROW(Export_&_Insurance)|ETHOS-COOP(Shared_Container)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Fair-Return Floor Verifier, Live Map Waypoint/Sensor Monitor & Transit Insurance Ledger Settler *) ETHOS_Trade_Core_Backend = GenesisAttributionHeader_TR , FairReturnAndCustomsManifestEngine , InTransitTelemetryAndInsuranceSettler ; GenesisAttributionHeader_TR = [ \"MODULE:ETHOS-TRADE|ANCHOR:0xTRADE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-MAP+ETHOS-LEDGER+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-PERTURBATION|FEE:0.00%\" ] ; FairReturnAndCustomsManifestEngine = [ \"ITEM_HS_CODE+Unit_Cost+Freight+Duty+Insurance_Flag\" ] < \"->\" > [ \"VERIFY_PROFIT_&_MANIFEST:Guarantee_Fair_Seller_Net_Return_Emit_WCO_HS_Docs_&_Enable_Repeat_Order\" ] ! ; InTransitTelemetryAndInsuranceSettler = [ \"WAYPOINT_0xSCAN+Temp_Humidity_Reading+Customs_Or_Accident_Event\" ] < \"=>\" > [ \"SYNC_MAP_ALERT_&_LEDGER:Update_0xMAP_ETA_Alert_Both_Parties_Reschedule_Or_Settle_Insurance_In_0xLEDGER|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-brokerage cross-border trade engine with global multilingual HS-code lookup and duty parity calculator.",
+      "voice_command": "ETHOS, open the zero-brokerage cross-border trade engine with live map ETA, cold-chain alerts, fair-return calculator, and transit insurance.",
       "steps": [
-        "Type any product name in any language to find its universal WCO HS code and ranked alternatives, then calculate statutory duty and VAT across any of the 160+ world currencies.",
-        "Eliminates courier customs-advancement brokerage fees with 0.00% ETHOS declaration fee."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, generate a cross-border trade manifest with HS-code lookup on ETHOS-TRADE.",
-      "steps": [
-        "Click '+ Create Cross-Border Trade Manifest', type your product name to auto-fill its HS code, select origin and destination, and seal.",
-        "Pairs directly with ETHOS-ESCROW (0xESCROW) and ETHOS-PARCEL (0xPARCEL)."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional artisan or cooperative cross-border export desk on Arweave.",
-      "steps": [
-        "Supports every WCO member country and all 160+ ISO 4217 currencies at £0.01 parity.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify zero brokerage markup and local RAM HS-lookup invariants on EBNF-TRADE-130.",
-      "steps": [
-        "MultilingualHsCodeResolver runs 100% locally in browser RAM without paid tariff API subscriptions.",
-        "All accessibility modes execute locally in browser RAM."
+        "Run the Seller Fair-Return calculator to ensure every cross-border quote covers packaging, freight, insurance, and duties with a guaranteed fair return and 0.00% broker fee.",
+        "Track live shipment waypoints and ETA on ETHOS-MAP with real-time temperature, humidity, and customs delay alerts, penalty-free rescheduling, transit accident insurance updates in ETHOS-LEDGER, and one-tap repeat orders."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "cross_border_trade",
+    "app_type": "cross_border_trade_tracker",
     "shipments": [
       {
-        "id": "TRD-UK-001",
-        "corridor": "United Kingdom (Bristol / Portsmouth) -> European Union (Rotterdam)",
-        "hs_code": "HS 8504.40",
-        "title": { "en": "UK-Built MPPT Solar Charge Controllers (10-Unit Co-op Export)", "cy": "Rheolyddion Gwefru Solar MPPT wedi'u Gwneud yn y DU" },
-        "parties": "Bristol Renewable Hardware Co-op (UK) -> Rotterdam Community Microgrid (NL)",
-        "declared_gbp": 400.0,
-        "duty_pct": 0.0,
-        "vat_pct": 21.0,
-        "hub": "Portsmouth International Freight Hub (Step-Free Customs Desk)",
+        "id": "TRD-TH-UK-001",
+        "kind": "COLD_CHAIN_EXPORT",
+        "badge_label": "🚢 In-Transit on ETHOS-MAP • Live ETA: 4 Days 6 Hrs • Temp 13.2°C / Humidity 64% OK • Insured",
+        "title": { "en": "Chon Buri & Sattahip Freeze-Dried Mango & Organic Coconut Sugar Co-op Pallet → Bristol UK (HS 0804.50)", "cy": "Paled Mango wedi'i Rhewi-Sychu a Siwgr Cnau Coco Organig Chon Buri → Bryste UK (HS 0804.50)" },
+        "trade_meta": "Seller Fair-Return Verified: +28% Net Producer Margin (Guaranteed Floor) • Shared ETHOS-COOP Container • FTA Origin Cert (0xNOTARY #0x88c1)",
+        "telemetry": "Live Location: Suez Corridor -> Felixstowe Port (Synced to ETHOS-MAP) • Cold-Chain Sensor: 13.2°C / 64% RH (Within Safe Spec) • Customs Pre-Cleared • One-Tap Repeat Order Ready",
+        "value_gbp": 1420.0,
         "step_free": true,
-        "easy_read": "UK to EU Trade: £400.00 GBP solar controllers (HS 8504.40). 0% origin duty, £84.00 import VAT, £0.00 broker fee."
+        "easy_read": "Thailand-to-UK Co-op Fruit Export: £1,420.00 GBP (142,000 $ETHOS / 62,480 THB) with £0.00 broker fee. Tracked live on ETHOS-MAP with temperature, humidity, and transit insurance active."
       },
       {
-        "id": "TRD-UK-002",
-        "corridor": "United Kingdom (Manchester) -> Canada (Halifax)",
-        "hs_code": "HS 6201.40",
-        "title": { "en": "Lancashire Organic Waxed Cotton All-Weather Coats (Artisan Export)", "cy": "Cotiau Cotwm Cwyr Organig Swydd Gaerhirfryn" },
-        "parties": "Pennine Cooperative Textile Mill, Manchester (UK) -> Nova Scotia Outdoor Co-op (CA)",
-        "declared_gbp": 320.0,
-        "duty_pct": 0.0,
-        "vat_pct": 15.0,
-        "hub": "Manchester Cargo Commons (Step-Free Accessibility Bay)",
-        "step_free": true,
-        "easy_read": "UK to Canada Trade: £320.00 GBP waxed cotton coats (HS 6201.40). 0% origin tariff, £48.00 tax, £0.00 broker fee."
-      },
-      {
-        "id": "TRD-UK-003",
-        "corridor": "Switzerland (Zurich) -> United Kingdom (London Heathrow)",
-        "hs_code": "HS 9027.89",
-        "title": { "en": "Precision Optical Water-Quality Sensors (Community River Lab Import)", "cy": "Synwyryddion Profi Ansawdd Dŵr Optegol Manwl" },
-        "parties": "Alpine Open-Science Instruments (CH) -> Thames Valley Water Watch (UK)",
-        "declared_gbp": 600.0,
-        "duty_pct": 2.0,
-        "vat_pct": 20.0,
-        "hub": "Heathrow Community Freight & Inspection Hub (Step-Free)",
-        "step_free": true,
-        "easy_read": "Switzerland to UK Trade: £600.00 GBP water sensors (HS 9027.89). £12.00 statutory duty + £122.40 UK VAT, £0.00 courier fee."
-      }
-    ]
-  }
+        "id": "TRD-UK-TH-002",
+        "kind": "HARDWARE_EXPORT_INSURED",
+        "badge_label": "⚡ UN3480 Battery Spec Verified • Customs Inspection Alert & Penalty-Free Reschedule • Insured",
+        "title": { "en": "Bristol Microgrid 5kWh LiFePO4 Solar Charge Controllers & Inverters (4 Units) → Laem Chabang / Sattahip (HS 8504.40)", "cy": "Rheolwyr Gwefr Solar a Gwrthdroyddion Microgrid Bryste → Laem Chabang / Sattahip (HS 8504.40)" },
+"trade_meta": "Seller Fair-Return Verified: £2,480.00 Net Producer Payout (0.00% Brokerage) • Transit Accident Insurance Active (Auto-Syncs ETHOS-LEDGER)",
+"telemetry": "Live Location: Laem Chabang Port Terminal B (Synced to ETHOS-MAP) • Status: Routine Customs Inspection (+18h ETA Adjusted & Both Parties Notified • Penalty-Free Reschedule Active)",
+"value_gbp": 2480.0,
+"step_free": true,
+"easy_read": "UK-to-Thailand Solar Hardware Shipment: £2,480.00 GBP (248,000 $ETHOS). Shows live port location, customs delay alert to both sides, and full road/sea accident insurance."
+},
+{
+"id": "TRD-TH-EU-003",
+"kind": "ARTISAN_REPEAT_ORDER",
+"badge_label": "🏺 One-Tap Repeat Order • Zero-Brokerage Artisan Export • Road/Sea Accident Ledger Protection",
+"title": { "en": "Hand-Thrown Celadon & Stoneware Tableware Export Crate (120 Pieces) → Cardiff & EU Co-op Shops (HS 6912.00)", "cy": "Crat Llestri Bwrdd Celadon a Chrochenwaith Llaw (120 Darn) → Caerdydd a Siopau Cydweithredol UE" },
+"trade_meta": "Seller Probable Income Calculator: 100% Fair Craft Wage Locked in ETHOS-ESCROW • Shock/Tilt Sensor + Accidental Damage Insurance -> Auto ETHOS-LEDGER Entry",
+"telemetry": "Ready for 1-Tap Repeat Dispatch • WCO HS 6912.00 + CITES/Lead-Free Glaze Certificate (0xNOTARY) • Zero Middleman Export Cut",
+"value_gbp": 960.0,
+"step_free": true,
+"easy_read": "Artisan Tableware Export Crate: £960.00 GBP (96,000 $ETHOS) paid 100% to makers. Includes shock sensor, transit accident insurance, and one-tap repeat ordering."
+}
+]
+}
 }

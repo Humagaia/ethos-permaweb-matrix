@@ -1,60 +1,50 @@
 {
   "id": "EBNF-PERTURBATION-003",
   "module_num": 3,
-  "anchor": "0xPERTURBATION-GUARD",
+  "anchor": "0xPERTURBATION",
   "name": "ETHOS-PERTURBATION",
-  "category_id": "CAT-N",
-  "dependency_tier": "Tier 0 • Integrity Oracle (Depends Only on ETHOS-IVM & ETHOS-HUMAN-PRIME)",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 0 - Offline Outage Shock-Absorber, Parity Buffer Stabilizer, Blackout Survival & Anti-Gouging Guard",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier0_root",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Continuous 1000ms hardware-accelerated integrity validation oracle monitoring uncompiled EBNF trees, validator firmware hashes, and multi-substrate SHA-256 fingerprints. Blocks supply-chain injections, rogue backdoors, and gateway tampering via immediate (!) node quarantine and penalty capture to the 50/50 Planetary Macro-Reserves.",
+  "plain_english_purpose": "ETHOS-PERTURBATION is the system's shock-absorber, offline-resilience, and anti-panic stability guard that keeps everyday people's shops, wallets, and receipts working smoothly during internet blackouts, undersea cable cuts, power outages, or sudden currency market storms. Unlike fragile cloud apps that go completely dead or lock people out of their money whenever a server or bank goes offline, ETHOS-PERTURBATION switches smoothly into local air-gapped survival mode (£0.00 cost) while protecting the £0.01 = 1 $ETHOS fixed parity and queuing offline transactions safely until connectivity returns.",
+  "plain_english_how_it_works": "1. Village & Island Mesh Offline Day-Trading Mode + Self-Healing Gateway Failover: Shifts storefronts, maps, menus, and QR checkouts onto local browser RAM, local Wi-Fi/mesh nodes, or healthy Arweave mirrors during fiber cuts—using cryptographic sequence counters (ETHOS-NOTARY + ETHOS-SCAN) to prevent offline double-spending until sync resumes. 2. Low-Battery Blackout Survival Mode (<15% Power): Switches automatically to an ultra-lite high-contrast text-and-QR view during power cuts to preserve phone battery for medical directories, offline maps, and wallet payments. 3. Currency Storm & Anti-Bank-Run Reserve Stabilizer: Protects the 100,000,000 $ETHOS (10%) ETHOS-SWAP parity buffer during global FX spikes by prioritizing real human household and shop conversions first at exact £0.01 = 1 $ETHOS parity. 4. Disaster Community Mutual-Aid & Emergency Anti-Gouging Shield: Highlights open warm-spaces, charging hubs, community kitchens (ETHOS-DINE), and emergency rooms (ETHOS-STAY) during storms/floods while blocking predatory price gouging on essentials.",
+  "plain_english_how_to_use": "1. Automatic Always-On Shock Protection: ETHOS-PERTURBATION monitors network connectivity, battery level, gateway health, and parity stability automatically beneath every ETHOS screen at £0.00 cost. 2. Open the Live Resilience & Stress-Test Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to inspect offline readiness, low-battery survival mode, or community mutual-aid alerts. 3. Reconcile Offline Receipts or Export Emergency Backup: When connectivity returns after a blackout or storm, click 'Reconcile & Sync Queued Offline Receipts' (or export an encrypted ETHOS-VAULT USB snapshot) in one tap at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes deterministic offline state checkpoints and bounded 64 KB recovery without cloud servers.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Prioritizes human survival, accessibility, and anti-gouging protections during emergencies.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-VAULT (EBNF-VAULT-024) — Supplies self-contained offline app bundles and encrypted local state backups."
+    ],
+    "links_to": [
+      "ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Protects the 100M $ETHOS parity buffer and reconciles queued offline payments safely.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-SCAN (EBNF-SCAN-052) — Verifies offline QR sequence receipts and prevents double-spending during blackouts.",
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-DINE (EBNF-DINE-103) & ETHOS-STAY (EBNF-STAY-123) — Coordinates disaster warm-spaces, community meals, and emergency shelter pins."
+    ],
+    "linked_by": [
+      "Every core infrastructure and commerce module—including ETHOS-IVM (EBNF-IVM-2026), ETHOS-SWAP (EBNF-SWAP-026), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-INVENTORY (EBNF-INVENTORY-098), ETHOS-MAP (EBNF-MAP-127), and ETHOS-VOUCHER (EBNF-VOUCHER-036)—relies on ETHOS-PERTURBATION for outage resilience, gateway failover, and parity shock absorption."
+    ]
+  },
+  "summary": "System shock-absorber, offline blackout survival mode, and parity reserve stabilizer at £0.00 cost. Enables village/island offline QR trading with anti-double-spend counters, <15% battery ultra-lite mode, self-healing gateway failover, 100M $ETHOS AMM buffer protection, disaster mutual-aid overlays, and emergency price-gouging blocks.",
   "native_language_triggers": {
-    "en": "ETHOS, verify code integrity and confirm 100% genesis hash match across active nodes.",
-    "th": "ETHOS ตรวจสอบความถูกต้องของโค้ดและยืนยันว่าแฮชตรงกับต้นฉบับ 100%",
-    "es": "ETHOS, verifica la integridad del código y confirma coincidencia del 100% con el hash génesis.",
-    "pt": "ETHOS, verifique a integridade do código e confirme 100% de correspondência com o hash gênese.",
-    "fr": "ETHOS, vérifie l'intégrité du code et confirme la correspondance à 100 % avec le hachage de genèse.",
-    "de": "ETHOS, überprüfe die Code-Integrität und bestätige 100 % Übereinstimmung mit dem Genesis-Hash."
+    "en": "ETHOS, open the offline outage shock-absorber, blackout survival mode, parity stabilizer, and disaster mutual-aid guard.",
+    "cy": "ETHOS, agorwch yr amsugnydd sioc diffodd all-lein, modd goroesi blacowt, sefydlogwr paredd a gwarchodwr cymorth cilyddol.",
+    "th": "ETHOS เปิดระบบป้องกันระบบล่มและใช้งานออฟไลน์เต็มรูปแบบ โหมดประหยัดแบตเตอรี่ฉุกเฉิน ระบบรักษาเสถียรภาพค่าเงิน และป้องกันการโก่งราคาช่วงภัยพิบัติ",
+    "fr": "ETHOS, ouvre l'amortisseur de pannes hors ligne, le mode survie coupure de courant, le stabilisateur de parité et le bouclier anti-spéculation.",
+    "de": "ETHOS, öffne den Offline-Ausfall-Stoßdämpfer, Stromausfall-Überlebensmodus, Paritäts-Stabilisator und Katastrophen-Preisschutz.",
+    "es": "ETHOS, abre el amortiguador de apagones sin conexión, modo supervivencia, estabilizador de paridad y escudo contra especulación en emergencias."
   },
-  "frontend_ebnf": "(* Public Integrity Verification & Node Health Indicator — HIL <= 64 KB *) ETHOS_Perturbation_User_Frontend = [ \"USER_QUERY:ETHOS_verify_code_integrity\" ] < \"<-\" > [ \"DISPLAY:Genesis_Hash_Match_100%|Node_Health_>=99.98%|Zero_Backdoors|Multi_Substrate_Verified\" ] ;",
-  "backend_ebnf": "(* Continuous Pre-Launch & Runtime Integrity Oracle, Anti-Injection & Multi-Substrate Guard *) ETHOS_Perturbation_Core_Backend = GenesisAttributionHeader_PG , ContinuousASTHashMonitor , FirmwareAndGatewayAttestationGate , SabotageQuarantineAndPenalty ; GenesisAttributionHeader_PG = [ \"MODULE:ETHOS-PERTURBATION|ANCHOR:0xPERTURBATION-GUARD|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"CADENCE:1000ms_Continuous_Validation|BASELINE:Genesis_SHA256_Root|OVERRIDE:NONE\" ] ; ContinuousASTHashMonitor = [ \"INSPECT:Uncompiled_EBNF_Trees|Production_Paths|Invariant_Constants|Global_Core_JSON\" ] < \"<-\" > [ \"COMPARE:Pristine_Genesis_Source_Fingerprint_Across_All_Mirrors\" ] ; FirmwareAndGatewayAttestationGate = [ \"VALIDATOR_NODE:Tier_B_HSM_TPM2.0_Signed_Firmware|GATEWAY:AR.IO_HyperBEAM_Local_Mesh\" ] < \"->\" > [ \"ADMIT_TO_MESH:Only_On_Exact_SHA256_Hash_Match\" ] ; SabotageQuarantineAndPenalty = [ \"ON_DRIFT:Single_Char_Deviation_OR_Unauthorized_Injection_OR_Gateway_Spoof\" ] < \"=>\" > [ \"ISOLATE:Set_Prob_Negative_Infinity_Quarantine_Node_And_Wipe_Cache\" ] ! , [ \"PENALTY_CAPTURE:Rogue_Stake_And_Compromised_Balances\" ] < \"->\" > [ \"DEST:Founder_Vault_50_50_Macro_Reserves\" ] ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_injection": "Continuous 1000ms AST fingerprint scanning detects even a single-character deviation or supply-chain backdoor injection and wipes the offending execution cache immediately (!).",
-    "anti_coercion": "Operates purely on deterministic SHA-256 cryptographic hash comparison—zero corporate committees or state administrators can whitelist altered code.",
-    "anti_manipulation": "Quarantines rogue validator nodes and captures compromised stakes directly into the 50/50 Planetary Macro-Reserves.",
-    "anti_extinction": "Cross-verifies gateway and local mesh snapshots against the immutable genesis SHA-256 fingerprint so corporate-acquired gateways cannot silently serve tampered code."
-  },
+  "frontend_ebnf": "(* Offline Outage Shock-Absorber, Blackout Survival Mode, Parity Stabilizer & Anti-Gouging Guard — HIL <= 64 KB *) ETHOS_Perturbation_User_Frontend = [ \"RESILIENCE_ACTION:Offline_Mesh_Day_Trading|Low_Battery_UltraLite(<15%)|Gateway_Mirror_Failover|Reconcile_Offline_Queue|Disaster_Mutual_Aid_Overlay|Block_Emergency_Gouging|FEE:0.00%\" ] < \"<-\" > [ \"STABILITY_SHIELD:Protect_100M_AMM_Parity_Buffer(£0.01)+Zero_Double_Spend_QR_Counters+Local_RAM_Checkpoint\" ] , [ \"LINKS_&_A11Y:ETHOS-SWAP(Reserve)|ETHOS-BUNDLE(Offline_USB)|ETHOS-MAP(Warm_Spaces)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Air-Gapped Sequence Ledger, Gateway Failover & Parity Buffer Circuit Guard *) ETHOS_Perturbation_Core_Backend = GenesisAttributionHeader_PT , OfflineMeshAndBatterySurvivalEngine , ParityStabilizerAndAntiGougeGuard ; GenesisAttributionHeader_PT = [ \"MODULE:ETHOS-PERTURBATION|ANCHOR:0xPERTURBATION|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-BUNDLE+ETHOS-VAULT+ETHOS-SWAP+ETHOS-NOTARY+ETHOS-SCAN|FEE:0.00%\" ] ; OfflineMeshAndBatterySurvivalEngine = [ \"NETWORK_OR_BATTERY_STATE+Offline_Sequence_Counter\" ] < \"->\" > [ \"FAILOVER_&_CHECKPOINT:Switch_To_Local_Mesh_Mirror_Prevent_Double_Spend_&_Sync_On_Reconnect\" ] ! ; ParityStabilizerAndAntiGougeGuard = [ \"FX_SPIKE_OR_EMERGENCY_FLAG+Item_Price_Delta\" ] < \"=>\" > [ \"PROTECT_HUMANS:Prioritize_Household_£0.01_Swaps_Block_Price_Gouging_&_Show_Mutual_Aid|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, verify code integrity and confirm 100% genesis hash match across active nodes.",
+      "voice_command": "ETHOS, open the offline outage shock-absorber, blackout survival mode, parity stabilizer, and disaster mutual-aid guard.",
       "steps": [
-        "ETHOS-PERTURBATION runs automatically every 1000ms in the background—no user setup is required.",
-        "Speak or run the integrity check to confirm your local node or gateway matches the pristine genesis SHA-256 fingerprint 100%."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, register my new module fingerprint with the 0xPERTURBATION-GUARD integrity oracle.",
-      "steps": [
-        "Every newly published module receives an immutable SHA-256 content hash pinned to Arweave.",
-        "Any unauthorized modification to that module's hash is rejected automatically across all nodes."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, attest my local village caching server against genesis SHA-256 hashes.",
-      "steps": [
-        "Local ETHOS-RELAY hubs verify every cached module against its pristine SHA-256 hash before serving offline users.",
-        "Even during internet blackouts, users are guaranteed authentic, untampered code."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, audit pre-mainnet AST fingerprints for EBNF-PERTURBATION-003.",
-      "steps": [
-        "During pre-mainnet staging, all 12 Track B kernel modules are hashed into the genesis baseline.",
-        "Once Phase II mainnet cutover completes, EBNF-PERTURBATION-003 enforces that baseline permanently."
+        "During internet blackouts or power cuts, ETHOS-PERTURBATION keeps shops, QR receipts, offline maps, and medical directories running in local browser RAM with anti-double-spend protection.",
+        "Protects the £0.01 = 1 $ETHOS parity buffer during market storms and blocks predatory price gouging during local emergencies at £0.00 cost."
       ]
     }
   }

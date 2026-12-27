@@ -4,92 +4,48 @@
   "anchor": "0xCOMPARE",
   "name": "ETHOS-COMPARE",
   "category_id": "CAT-D",
-  "dependency_tier": "Tier 6 - Un-Sponsored Price, Verified Quality & Bulk-Buy Comparator With Local Alerts",
+  "dependency_tier": "Tier 6 - Zero-Commission Normalized Unit-Price Comparator, Barcode Lookup, Voucher Cap & Baggage Fee Checker",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
   "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-COMPARE is an honest, un-sponsored price and verified-quality comparison tool that lines up products side-by-side from local shops, cooperatives, and peer sellers. Unlike commercial comparison sites that accept paid sponsored-placement fees or fake star ratings, ETHOS-COMPARE lets shoppers rank options via a dropdown by Lowest True Price, Highest Verified Quality (derived from notarized ingredients, certifications, warranty length, and zero-dispute escrow history), or Best Price-to-Quality Value at £0.00 fee.",
-  "plain_english_how_it_works": "1. Price & Verified Quality Ranking Dropdown: Lets shoppers sort side-by-side offers by Lowest True Price, Highest Verified Quality & Purity, or Best Price-to-Quality Value—never by paid ad placement. 2. Cross-Module Quality & Ingredient Audit: Calculates an objective quality score from notarized ingredients and purity certificates (ETHOS-NOTARY & ETHOS-SCAN), warranty duration (ETHOS-WARRANTY), and real dispute-free order history (ETHOS-ESCROW & ETHOS-DISPUTE). 3. Unit-Cost Normalization & Group Bulk-Buy Savings: Calculates exact cost per kg, litre, or kWh across pack sizes and links to ETHOS-COOP for neighborhood bulk discounts. 4. Price-Drop & Stock-Back Local Alert: Lets shoppers set a target price or restock alert locally in browser RAM without tracking cookies.",
-  "plain_english_how_to_use": "1. Open the live comparison screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the currency dropdown and choose your priority from the 'Sort & Prioritize By' dropdown (Lowest True Price, Highest Verified Quality & Ingredients, or Best Price-to-Quality Value). 3. Inspect each item's normalized unit price, notarized ingredient/material quality criteria, warranty length, and step-free pickup access. 4. Click 'Buy From Best Match' to settle 100% directly with that seller at 0.00% fee (or join a group bulk-buy via ETHOS-COOP).",
+  "plain_english_purpose": "ETHOS-COMPARE is a zero-commission, ad-free price-comparison engine across all 160+ world currencies (£0.01 = 1 $ETHOS) that exposes shrinkflation and hidden add-on fees by normalizing every product to its true unit price (per kg, per litre, per 100g, or per unit) with zero paid top rankings. It powers instant supermarket barcode price checks (ETHOS-SCAN), verifies fair new-item price caps on disaster-relief vouchers (ETHOS-VOUCHER), highlights close-to-sell-by food markdowns (ETHOS-STORE), and compares true all-in flight fares including checked baggage (ETHOS-VOYAGE).",
+  "plain_english_how_it_works": "1. True Normalized Unit-Price Comparison & Shrinkflation Detector (0.00% Paid Bias): Converts varying pack sizes across local shops (ETHOS-STORE), farmers' markets (ETHOS-MARKET), and co-op bulk crates (ETHOS-COOP) into exact per-kg, per-litre, or per-unit prices at £0.01 = 1 $ETHOS parity—ranking strictly from lowest honest price to highest with zero sponsored overrides. 2. Retail Barcode Price & Ethical-Origin Lookup (ETHOS-SCAN Integration): Lets shoppers scan any EAN/UPC product barcode in a supermarket aisle to compare independent neighborhood prices, live shelf stock (ETHOS-INVENTORY), and close-to-sell-by food rescue markdowns. 3. Disaster-Relief New-Item Price-Cap & Circular Guarantee Check (ETHOS-VOUCHER + ETHOS-WARRANTY): Verifies that new household replacement items purchased with Disenfranchisement/Humagaia relief vouchers meet fair price caps and highlights lifetime-guaranteed zero-upfront-cost circular appliances. 4. True All-In Airline Baggage & Transit Fee Comparator (ETHOS-VOYAGE + ETHOS-TRANSIT): Exposes budget-airline 'drip pricing' by comparing Light Cabin-Only vs. 20kg/23kg Checked-Bag totals alongside zero-baggage-fee train and coach fares.",
+  "plain_english_how_to_use": "1. Open the live Honest Price & Shrinkflation Comparator Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), enter an item or scan its barcode via ETHOS-SCAN, and compare normalized per-kg / per-litre / all-in prices across local independent shops, markets, and bulk co-op pools at £0.00 fee.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces neutral, un-manipulated ranking rules with zero ad-network interference.",
-      "ETHOS-INVENTORY (EBNF-INVENTORY-098) — Pulls live, verified stock counts from local shops and cooperatives.",
-      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-WARRANTY (EBNF-WARRANTY-100) — Supplies notarized ingredient lists, lab purity certificates, and warranty duration to calculate objective quality scores.",
-      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-DISPUTE (EBNF-DISPUTE-032) — Verifies real dispute-free order completion rates."
+      "ETHOS-IVM (EBNF-IVM-2026) — Computes bit-exact unit-price normalization and £0.01 = 1 $ETHOS parity math within the 64 KB limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Prohibits paid sponsored ranking overrides and enforces anti-gouging price transparency."
     ],
     "links_to": [
-      "ETHOS-COOP (EBNF-COOP-102) — Lets shoppers combine orders with neighbors when bulk-buy savings are available.",
-      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Completes direct 100% payout checkout with the chosen seller."
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109) & ETHOS-COOP (EBNF-COOP-102) — Compares normalized shelf prices, close-to-sell-by markdowns, and wholesale bulk crate pools.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-INVENTORY (EBNF-INVENTORY-098) — Powers instant aisle barcode price lookups and live in-stock checks.",
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) & ETHOS-WARRANTY (EBNF-WARRANTY-100) — Verifies fair new-item price caps on relief vouchers and flags lifetime-guaranteed circular goods.",
+      "ETHOS-VOYAGE (EBNF-VOYAGE-125) & ETHOS-TRANSIT (EBNF-TRANSIT-128) — Compares all-in flight + checked-baggage totals against rail and coach fares."
     ],
     "linked_by": [
-      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), and ETHOS-BAZAAR (EBNF-BAZAAR-101) link into ETHOS-COMPARE whenever a shopper taps Compare Prices & Quality on any product."
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-SCAN (EBNF-SCAN-052), ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-VOUCHER (EBNF-VOUCHER-036), and ETHOS-VOYAGE (EBNF-VOYAGE-125) all link into ETHOS-COMPARE for honest unit-price and all-in fee comparison."
     ]
   },
-  "summary": "Un-sponsored side-by-side price, verified quality (notarized ingredients, lab certificates, warranty duration, and dispute-free escrow history), normalized unit-cost, and bulk-buy comparator across all 160+ world currencies at £0.01 = 1 $ETHOS parity.",
+  "summary": "Zero-commission, ad-free normalized unit-price comparator across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Exposes shrinkflation (per kg/litre/unit), powers ETHOS-SCAN retail barcode lookups, checks disaster-relief new-item price caps (ETHOS-VOUCHER), highlights close-to-sell-by markdowns, and compares all-in airline baggage vs. rail/coach fares.",
   "native_language_triggers": {
-    "en": "ETHOS, open the un-sponsored price and verified-quality comparator with ingredient audit, unit-cost normalization, and bulk-buy savings.",
-    "cy": "ETHOS, agorwch y cymharydd pris a hansawdd wedi'i wirio heb noddi gydag archwiliad cynhwysion a chost uned.",
-    "th": "ETHOS เปิดระบบเปรียบเทียบราคาและคุณภาพที่ตรวจสอบได้จริงจากส่วนผสม ใบรับรอง และการรับประกัน แบบไม่มีโฆษณาแฝง",
-    "fr": "ETHOS, ouvre le comparateur non sponsorisé de prix et de qualité vérifiée avec audit des ingrédients et coût unitaire.",
-    "de": "ETHOS, öffne den ungesponserten Preis- und Qualitäts-Vergleich mit Inhaltsstoffprüfung und Grundpreisberechnung.",
-    "es": "ETHOS, abre el comparador sin patrocinio de precio y calidad verificada con auditoría de ingredientes y coste unitario."
+    "en": "ETHOS, open the ad-free unit-price comparator, barcode price checker, voucher price-cap verifier, and all-in baggage fare comparator.",
+    "cy": "ETHOS, agorwch y cymharydd pris uned heb hysbysebion, gwiriwr prisiau cod bar a chymharydd ffioedd bagiau llawn.",
+    "th": "ETHOS เปิดเครื่องมือเปรียบเทียบราคาต่อหน่วยจริงไร้โฆษณา สแกนบาร์โค้ดเทียบราคา ตรวจสอบเพดานราคาคูปองช่วยเหลือ และเปรียบเทียบค่าตั๋วรวมสัมภาระ",
+    "fr": "ETHOS, ouvre le comparateur de prix unitaires sans publicité, le lecteur de prix code-barres et le comparateur de tarifs bagages inclus.",
+    "de": "ETHOS, öffne den werbefreien Grundpreis-Vergleicher, Barcode-Preisprüfer und Gepäck-Gesamtpreis-Vergleicher.",
+    "es": "ETHOS, abre el comparador gratuito de precios por unidad sin anuncios, verificador de códigos de barras y comparador de tarifas con equipaje incluido."
   },
-  "frontend_ebnf": "(* Un-Sponsored Price, Verified Quality & Bulk-Buy Comparator — HIL <= 64 KB *) ETHOS_Compare_User_Frontend = [ \"COMPARE_SORT_DROPDOWN:Lowest_True_Price|Highest_Verified_Quality|Best_Price_To_Quality_Value|AD_BOOST:0.00%\" ] < \"<-\" > [ \"QUALITY_&_PARITY_AUDIT:Notarized_Ingredients(0xNOTARY)+Warranty(0xWARRANTY)+Dispute_Free_Rate(0xESCROW)+All_160+_Currencies\" ] , [ \"LINKS_&_A11Y:ETHOS-COOP(Bulk_Buy)|ETHOS-ASSET-FLOW(Direct_Pay)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Neutral Price & Cross-Module Quality Scorer, Unit Normalizer & Price-Drop Watcher *) ETHOS_Compare_Core_Backend = GenesisAttributionHeader_CP , CrossModuleQualityAndPriceScorer , LocalPriceDropAlertEngine ; GenesisAttributionHeader_CP = [ \"MODULE:ETHOS-COMPARE|ANCHOR:0xCOMPARE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-INVENTORY+ETHOS-NOTARY+ETHOS-WARRANTY+ETHOS-ESCROW+ETHOS-COOP|AD_FEE:0.00%\" ] ; CrossModuleQualityAndPriceScorer = [ \"OFFER_LIST+Notarized_Ingredients+Warranty_Months+Dispute_Free_Pct+Sort_Mode\" ] < \"->\" > [ \"RANK_OBJECTIVE:Sort_By_Price_Quality_Or_Value_Ratio_Without_Paid_Boosts\" ] ! ; LocalPriceDropAlertEngine = [ \"TARGET_PARITY_GBP+Item_ID\" ] < \"=>\" > [ \"WATCH_IN_RAM:Notify_Locally_On_Price_Drop_Or_Restock_Without_Cookies|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Commission Normalized Unit-Price Comparator, Barcode Lookup, Voucher Cap & Baggage Checker — HIL <= 64 KB *) ETHOS_Compare_User_Frontend = [ \"COMPARE_ACTION:Normalize_Unit_Price(Per_Kg|Per_Litre|Per_Unit)|Scan_Barcode_Price_0xSCAN|Verify_Voucher_New_Item_Cap_0xVOUCHER|Compare_AllIn_Baggage_Flight_Vs_Rail|Filter_In_Stock_And_Near_SellBy|SPONSORED_BIAS:0.00%\" ] < \"<-\" > [ \"HONEST_PRICE_TRUTH:All_160+_Currencies_At_£0.01+Shrinkflation_Alert+Lifetime_Circular_0xWARRANTY_Badge+Zero_Paid_Ranking\" ] , [ \"LINKS_&_A11Y:ETHOS-STORE(Shops)|ETHOS-MARKET(Stalls)|ETHOS-COOP(Bulk_Pool)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Normalized Unit-Price Calculator, Barcode Matcher & Relief-Voucher Price-Cap Auditor *) ETHOS_Compare_Core_Backend = GenesisAttributionHeader_CM , UnitPriceAndBarcodeNormalizer , ReliefCapAndBaggageComparator ; GenesisAttributionHeader_CM = [ \"MODULE:ETHOS-COMPARE|ANCHOR:0xCOMPARE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-STORE+ETHOS-MARKET+ETHOS-COOP+ETHOS-SCAN+ETHOS-VOUCHER+ETHOS-VOYAGE|FEE:0.00%\" ] ; UnitPriceAndBarcodeNormalizer = [ \"ITEM_OR_EAN_BARCODE+Pack_Quantity+Unit_Type+Currency_Code\" ] < \"->\" > [ \"NORMALIZE_AND_RANK:Compute_Exact_Per_Unit_Parity_At_£0.01_And_Sort_Strictly_Lowest_First\" ] ! ; ReliefCapAndBaggageComparator = [ \"NEW_ITEM_OR_FLIGHT_QUOTE+Relief_Cap_Or_Luggage_Kg\" ] < \"=>\" > [ \"VERIFY_FAIR_TOTAL:Flag_Cap_Compliance_Lifetime_0xWARRANTY_Option_Or_AllIn_Baggage_Rail_Savings|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the un-sponsored price and verified-quality comparator with ingredient audit, unit-cost normalization, and bulk-buy savings.",
+      "voice_command": "ETHOS, open the ad-free unit-price comparator, barcode price checker, voucher price-cap verifier, and all-in baggage fare comparator.",
       "steps": [
-        "Use the 'Sort & Prioritize By' dropdown to rank offers by Lowest True Price, Highest Verified Quality & Purity, or Best Price-to-Quality Value.",
-        "Every quality score is computed transparently from notarized ingredients, lab certificates, warranty length, and real escrow dispute-free history."
+        "Compare normalized per-kg, per-litre, and per-unit prices across local shops, markets, and bulk co-ops at £0.01 = 1 $ETHOS parity with zero sponsored ads.",
+        "Scan supermarket barcodes via ETHOS-SCAN, check fair price caps on disaster-relief vouchers, and compare all-in flight + checked-baggage totals against rail and coach fares."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "price_comparator",
-    "comparisons": [
-      {
-        "id": "CMP-UK-001",
-        "category": "RENEWABLE_STORAGE",
-        "title": { "en": "LiFePO4 5.12kWh Home Solar Battery Bank (Normalized Per kWh Storage)", "cy": "Banc Batri Solar Cartref LiFePO4 5.12kWh (Wedi'i Normaleiddio fesul kWh)" },
-        "seller": "Bristol Renewable Hardware Co-op",
-        "quality_score": 98,
-        "quality_criteria": "Quality 98/100: Grade-A Prismatic LiFePO4 Cells (6,000 Cycles • 0xNOTARY Lab Sheet) • 10-Yr 0xWARRANTY • 100% Dispute-Free (0xESCROW)",
-        "unit_norm": "£132.81 / kWh (5.12kWh Pack) • Bulk 5-Unit Co-op Price: £119.50 / kWh",
-        "hub": "Bristol BS3 Step-Free Depot (14 Units In Stock)",
-        "price_gbp": 680.0,
-        "step_free": true,
-        "easy_read": "5.12kWh Solar Battery: £680.00 GBP (68,000 $ETHOS), Quality 98/100 (Grade-A cells, 10-year warranty, zero disputes)."
-      },
-      {
-        "id": "CMP-UK-002",
-        "category": "PANTRY_STAPLES",
-        "title": { "en": "Organic Stoneground Wholemeal Bread Flour — 16kg Co-op Sack vs 1.5kg Retail Bag", "cy": "Blawd Bara Gwenith Cyflawn Organig — Sach Cydweithredol 16kg yn erbyn Bag 1.5kg" },
-        "seller": "Cotswold Heritage Grain Mill Direct",
-        "quality_score": 96,
-        "quality_criteria": "Quality 96/100: 100% Single-Origin UK Organic Heritage Wheat • Zero Bleaching Agents or Improvers (0xNOTARY) • Milled Within 48h",
-        "unit_norm": "£1.15 / kg (16kg Sack) vs £1.90 / kg (Retail Bag) • Saves 39% • 0xINVENTORY Verified",
-        "hub": "Stroud Mill & Local E-Bike Hub (Step-Free Pickup)",
-        "price_gbp": 18.4,
-        "step_free": true,
-        "easy_read": "Organic Wholemeal Flour (16kg Sack): £18.40 GBP (1,840 $ETHOS), Quality 96/100 (100% pure organic wheat, zero additives)."
-      },
-      {
-        "id": "CMP-UK-003",
-        "category": "HOUSEHOLD_ENERGY",
-        "title": { "en": "Eco-Friendly Concentrated Laundry Liquid — 5L Refill Jerrycan (Normalized Per Wash)", "cy": "Hylif Golchi Dillad Crynodedig Eco — Jeri-can Ail-lenwi 5L (fesul Golchiad)" },
-        "seller": "Manchester Zero-Waste Refill Co-op",
-        "quality_score": 94,
-        "quality_criteria": "Quality 94/100: 100% Plant-Derived Surfactants • Zero Optical Brighteners, Phosphates or Synthetic Fragrance (0xNOTARY) • Allergy-Safe",
-        "unit_norm": "£0.09 / Wash (166 Washes in 5L) • £2.98 / Litre • Hypoallergenic Refill",
-        "hub": "Manchester M14 Refill Hub (Step-Free + Bottle Return)",
-        "price_gbp": 14.9,
-        "step_free": true,
-        "easy_read": "5L Eco Laundry Refill: £14.90 GBP (1,490 $ETHOS), Quality 94/100 (plant-based, allergy-safe, zero harsh chemicals)."
-      }
-    ]
   }
 }

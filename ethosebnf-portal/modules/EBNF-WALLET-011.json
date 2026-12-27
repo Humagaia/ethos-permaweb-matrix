@@ -3,58 +3,48 @@
   "module_num": 11,
   "anchor": "0xWALLET",
   "name": "ETHOS-WALLET",
-  "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 • Non-Custodial Asset Vault (Depends on ETHOS-IDENTITY)",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 1 - Zero-Fee Self-Custodial Multi-Currency Wallet, Isolated Venture Sub-Accounts & Family Guardian Recovery",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "kernel_seal": "track_b_tier1_vault",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Non-custodial, voice-recoverable multi-partition asset container bound to ETHOS-IDENTITY. Isolates spendable balances, youth escrows, scheduled vesting, and creator yields inside bounded 64 KB EBNF containers while enforcing a hardcoded anti-freeze sovereignty lock against AI, corporate, or state confiscation.",
+  "plain_english_purpose": "ETHOS-WALLET is a zero-fee, self-custodial personal, family, and multi-venture digital wallet that holds your $ETHOS (£0.01 = 1 $ETHOS fixed parity), your held multi-currency pockets across all 160+ world currencies (ETHOS-SWAP), your 105% community & disaster-relief vouchers (ETHOS-VOUCHER), and your offline QR travel passes—with £0.00 monthly rent and 0.00% transfer fees. Encrypted locally in browser RAM via ETHOS-VAULT, it gives every top-level business handle (ETHOS-NAME) its own isolated accounting sub-account while protecting households with anti-scam confirmations, elder-care co-pilots, and 2-of-3 family guardian recovery.",
+  "plain_english_how_it_works": "1. Self-Custodial Zero-Fee Transfers & Held Multi-Currency Pockets (0.00% Fee): Sends and receives $ETHOS or any of the 160+ world currencies (£0.01 = 1 $ETHOS parity) between .ethos handles at £0.00 fee, and stores Convert-Hold-and-Send-Later currency balances (ETHOS-SWAP) at £0.00 custody rent. 2. Isolated Multi-Venture Sub-Accounts & Co-op 2-of-3 Multi-Signature Treasuries: Automatically separates personal funds from each top-level shopfront handle (ETHOS-NAME -> ETHOS-LEDGER) and supports 2-of-3 or 3-of-5 committee co-signing (ETHOS-SIGN) for housing co-ops and community clubs. 3. Plain-English Look-Before-You-Pay Anti-Scam Guard, Youth Allowances & Elder-Care Co-Pilot: Verifies recipient .ethos identity before any transfer executes, lets parents issue capped youth pocket-money allowances, and lets older relatives appoint a trusted family co-pilot (view-only or co-sign above a set threshold) to block phone scammers. 4. Offline Air-Gapped QR Cash, 2-of-3 Family Guardian Recovery & ETHOS-WILL Inheritance: Loads offline QR + 6-character pocket cash for blackouts/rural travel (ETHOS-PERTURBATION + ETHOS-SCAN) and binds Shamir 2-of-3 recovery and zero-fee inheritance via ETHOS-VAULT and ETHOS-WILL.",
+  "plain_english_how_to_use": "1. Open the live Self-Custodial Wallet screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred display currency (£0.01 = 1 $ETHOS) and switch between your Personal Household Wallet, Held Multi-Currency Pockets (ETHOS-SWAP), Active Vouchers (ETHOS-VOUCHER), or any Business Venture Sub-Account (ETHOS-NAME). 3. Click 'Send Zero-Fee Payment' (reviewing the plain-English Look-Before-You-Pay card), 'Show Receive QR & 6-Char Code', 'Load Offline Blackout QR Cash', or 'Configure 2-of-3 Family Guardians & ETHOS-WILL' at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes bit-exact £0.01 = 1 $ETHOS balance accounting and 0.00% transfer routing within the 64 KB safety limit.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-VAULT (EBNF-VAULT-024) — Encrypts private keys locally in browser RAM (AES-GCM-256) and manages 2-of-3 family guardian recovery.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-NAME (EBNF-NAME-013) — Routes payments to top-level .ethos handles and maintains isolated venture sub-accounts."
+    ],
+    "links_to": [
+      "ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Converts across all 160+ world currencies (Convert, Hold & Send Later) and manages 105% bonus / amalgamated relief vouchers.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-LEDGER (EBNF-LEDGER-136) — Locks milestone buyer/tenant protections and syncs venture accounting books.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-WILL (EBNF-WILL-012) — Powers countertop QR payments, offline blackout cash, and zero-fee family inheritance."
+    ],
+    "linked_by": [
+      "Every module in the ETHOS ecosystem—including ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-MENU (EBNF-MENU-104), ETHOS-LIT (EBNF-LIT-101), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-VOYAGE (EBNF-VOYAGE-125), and ETHOS-SUBSCRIBE (EBNF-SUBSCRIBE-105)—settles directly into and out of ETHOS-WALLET."
+    ]
+  },
+  "summary": "Zero-fee self-custodial personal, family, and multi-venture wallet across all 160+ world currencies at £0.01 = 1 $ETHOS parity (£0.00 monthly rent, 0.00% transfer fees). Features held multi-currency pockets, isolated venture sub-accounts synced to ETHOS-LEDGER, Look-Before-You-Pay anti-scam confirmations, youth allowances & elder-care co-pilots, co-op 2-of-3 multi-sig treasuries, offline QR cash, and 2-of-3 family guardian recovery.",
   "native_language_triggers": {
-    "en": "ETHOS, what is my balance and verify my anti-freeze wallet shield.",
-    "th": "ETHOS ยอดเงินคงเหลือของฉันคือเท่าไร และตรวจสอบเกราะป้องกันการอายัดกระเป๋าเงิน",
-    "es": "ETHOS, cuál es mi saldo y verifica mi escudo anti-congelación de billetera.",
-    "pt": "ETHOS, qual é o meu saldo e verifique meu escudo anti-bloqueio da carteira.",
-    "fr": "ETHOS, quel est mon solde et vérifie mon bouclier anti-blocage de portefeuille.",
-    "de": "ETHOS, wie hoch ist mein Kontostand und überprüfe meinen Anti-Sperr-Schutzschild."
+    "en": "ETHOS, open the zero-fee self-custodial wallet, multi-currency hold pockets, isolated venture sub-accounts, and family guardian safe.",
+    "cy": "ETHOS, agorwch y waled hunan-geidwadol heb ffioedd, pocedi dal aml-arian, is-gyfrifon menter ynysig a sêff gwarcheidwaid teulu.",
+    "th": "ETHOS เปิดกระเป๋าเงินดิจิทัลไร้ค่าธรรมเนียม เก็บถือครองหลายสกุลเงิน แยกบัญชีรายธุรกิจอัตโนมัติ พร้อมระบบป้องกันมิจฉาชีพและผู้ดูแลกู้คืนในครอบครัว",
+    "fr": "ETHOS, ouvre le portefeuille auto-détenu sans frais, les poches multidevises, les sous-comptes d'activité isolés et la récupération familiale 2 sur 3.",
+    "de": "ETHOS, öffne die gebührenfreie selbstverwahrte Wallet, Mehrwährungs-Haltekonten, getrennte Geschäftsunterkonten und 2-aus-3-Familienwiederherstellung.",
+    "es": "ETHOS, abre la billetera autocustodiada sin comisiones, bolsillos multidivisa, subcuentas aisladas por negocio y recuperación familiar 2 de 3."
   },
-  "frontend_ebnf": "(* Voice-First Balance Display & Protected Savings Lockboxes — HIL <= 64 KB *) ETHOS_Wallet_User_Frontend = [ \"VOICE_CMD:ETHOS_what_is_my_balance|TAP:Open_My_Money\" ] < \"<-\" > [ \"VERIFY:Enclave_Touch_OR_Voice_Match|PULL_DEBITS:FORBIDDEN\" ] , [ \"SCREEN_&_AUDIO:Speak_Exact_$ETHOS_&_Local_Fiat_Value(£0.01_Parity)\" ] , [ \"LOCKBOX_VIEW:Spendable_Balance|Youth_Escrow|Ongoing_Thank-You_Yields|Unfreezable:TRUE\" ] ;",
-  "backend_ebnf": "(* Non-Custodial Multi-Partition Vault, Anti-Freeze Lock & Cross-Device Reconciler *) ETHOS_Wallet_Core_Backend = GenesisAttributionHeader_WL , VaultSubContainerPartitioner , AntiFreezeSovereigntyLock , CrossDeviceRecoveryReconciler ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WALLET|ANCHOR:0xWALLET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"CUSTODY:100%_Non-Custodial_User_Owned|PARITY:GBP_0.01=1_$ETHOS|FREEZE_CAPABILITY:NONE\" ] ; VaultSubContainerPartitioner = [ \"CONTAINER_1:Spendable_Utility_Balance\" , \"CONTAINER_2:Youth_Parental_Split_Escrow(Unlocks_At_Majority_ZK-AVP)\" , \"CONTAINER_3:Scheduled_Vesting_Taper_Vault(Section_5.1)\" , \"CONTAINER_4:Unconstrained_Creator_&_Referral_Royalty_Stream(Section_5.2)\" ] < \"->\" > [ \"ISOLATION:[Strict_64KB_EBNF_Container_Boundaries]\" ] ; AntiFreezeSovereigntyLock = [ \"INSPECT:External_Freeze_Seizure_OR_Pull_Debit_Request\" ] < \"=>\" > [ \"IF_EXTERNAL_OR_AI_ORIGIN:Reject_Halt_And_Zero_Request_Buffer\" ] ! ; CrossDeviceRecoveryReconciler = [ \"TRIGGER:Device_Lost_OR_Hardware_Replacement\" ] < \"<-\" > [ \"FACTOR_1:New_Device_Hardware_Enclave_Liveness_Attestation\" ] , [ \"FACTOR_2:Argon2id_OPRF_ID_Hash_Match_OR_2_Of_3_Guardian_Enclave_Sigs\" ] < \"=>\" > [ \"REBIND:Transfer_Anchor_Control_To_New_Enclave_And_Revoke_Lost_Chip\" ] ! ;",
-  "sovereignty_and_anti_capture_invariants": {
-    "anti_coercion": "AntiFreezeSovereigntyLock triggers an immediate (!) circuit-breaker halt on any external administrative freeze, seizure, or AI lock request—guaranteeing 100% user custody.",
-    "anti_injection": "Strict [Shell] container isolation separates spendable funds, youth escrows, vesting schedules, and creator royalties so no external module can overflow across vault boundaries.",
-    "anti_manipulation": "Enforces outbound user-push-only transfers; third-party pull debits and hidden auto-renewals are mathematically blocked.",
-    "anti_extinction": "CrossDeviceRecoveryReconciler restores full wallet control onto replacement hardware via zero-knowledge enclave rebinding (Section 7.4) with zero reliance on centralized banks."
-  },
+  "frontend_ebnf": "(* Zero-Fee Self-Custodial Wallet, Multi-Currency Hold Pockets, Venture Sub-Accounts & Family Guardians — HIL <= 64 KB *) ETHOS_Wallet_User_Frontend = [ \"WALLET_ACTION:Send_Zero_Fee_Payment|Show_Receive_QR_And_6Char|Switch_Pocket(Personal|Held_Currency_0xSWAP|Venture_SubAccount_0xNAME|Coop_MultiSig_2of3)|Load_Offline_QR_Cash|Configure_Youth_Or_Elder_CoPilot|Export_0xLEDGER_Statement|TRANSFER_FEE:0.00%\" ] < \"<-\" > [ \"CUSTODY_&_SAFETY:Client_Side_0xVAULT_Keys+Look_Before_You_Pay_AntiScam+All_160+_Currencies_At_£0.01+2of3_Guardian_And_0xWILL\" ] , [ \"LINKS_&_A11Y:ETHOS-SWAP(Convert_Hold)|ETHOS-VOUCHER(Relief_&_105%)|ETHOS-SCAN(QR_Pay)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Self-Custodial Balance Router, Venture Partition Isolator & Co-Pilot / Multi-Sig Guard *) ETHOS_Wallet_Core_Backend = GenesisAttributionHeader_WL , MultiPocketAndVentureRouter , AntiScamAndGuardianSettler ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WALLET|ANCHOR:0xWALLET|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-VAULT+ETHOS-ASSET-FLOW+ETHOS-NAME+ETHOS-SWAP+ETHOS-VOUCHER+ETHOS-LEDGER+ETHOS-WILL|FEE:0.00%\" ] ; MultiPocketAndVentureRouter = [ \"OWNER_0xIDENTITY+Pocket_Or_Venture_Handle+Currency_Code\" ] < \"->\" > [ \"ISOLATE_AND_ROUTE:Maintain_Separate_Personal_Held_Currency_And_Venture_Balances_At_£0.01_Parity\" ] ! ; AntiScamAndGuardianSettler = [ \"OUTGOING_TX_OR_RECOVERY+CoPilot_Or_Quorum_Rule\" ] < \"=>\" > [ \"VERIFY_AND_SETTLE:Enforce_PrePay_Scam_Check_Or_2of3_Threshold_And_Emit_0xNOTARY_Receipt|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, what is my balance and verify my anti-freeze wallet shield.",
+      "voice_command": "ETHOS, open the zero-fee self-custodial wallet, multi-currency hold pockets, isolated venture sub-accounts, and family guardian safe.",
       "steps": [
-        "Speak 'ETHOS, what is my balance?' or tap your wallet screen to hear and view your exact $ETHOS balance alongside its local fiat value.",
-        "Your funds remain 100% non-custodial inside your hardware enclave—no bank, corporation, or AI can freeze or debit your balance."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, open a protected youth escrow sub-container for my child's script yields.",
-      "steps": [
-        "ETHOS-WALLET automatically partitions under-16 student royalties into Container 2 (Youth Parental Split Escrow).",
-        "At statutory majority verified by ZK-AVP, 100% of the escrowed balance unlocks directly to the young adult."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, link my cloned merchant storefront checkout directly to my ETHOS-WALLET.",
-      "steps": [
-        "Customer payments flow straight into Container 1 (Spendable Utility Balance) at exact £0.01 parity with 0.00% card fees.",
-        "Creator and referral yields stream simultaneously into Container 4."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, audit pre-mainnet anti-freeze invariants for EBNF-WALLET-011.",
-      "steps": [
-        "Pre-mainnet staging verifies sub-container isolation and zero-knowledge cross-device recovery.",
-        "At Phase II mainnet cutover, EBNF-WALLET-011 seals permanently as the non-custodial wallet standard."
+        "Hold and transfer $ETHOS and 160+ world currencies at £0.01 = 1 $ETHOS parity with £0.00 monthly rent and 0.00% transfer fees—keeping each business venture handle's accounts cleanly isolated.",
+        "Protect household savings with plain-English Look-Before-You-Pay anti-scam checks, elder-care co-pilots, offline QR blackout cash, and 2-of-3 family guardian recovery."
       ]
     }
   }

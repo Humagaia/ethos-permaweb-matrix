@@ -3,81 +3,50 @@
   "module_num": 12,
   "anchor": "0xWILL",
   "name": "ETHOS-WILL",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 1 - Automated Cryptographic Inheritance, Inactivity Switch & Creator Royalty Succession Vault",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 1 - Zero-Cost Digital Estate & Business Succession, Jurisdiction Paper Will & Direct Electronic Notary Dispatch",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Automated cryptographic inheritance, enclave heartbeat inactivity switch (ETHOS-CHRONOS), and perpetual Section 4.7 creator royalty succession vault across all 160+ world currencies at £0.01 parity. Eliminates probate delays and estate percentage skims with 0.00% ETHOS fee, enforces dual-guardian anti-premature-trigger guards, delegates land deeds to ETHOS-HABITAT, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดตู้พินัยกรรมดิจิทัลและระบบส่งต่อค่าลิขสิทธิ์อัตโนมัติตามกำหนดเวลาโดยไม่มีค่าธรรมเนียม",
-    "en": "ETHOS, open the automated cryptographic inheritance, inactivity switch, and creator royalty succession vault.",
-    "pt": "ETHOS, abra o cofre automatizado de herança criptográfica, interruptor de inatividade e sucessão de royalties.",
-    "es": "ETHOS, abre la bóveda automatizada de herencia criptográfica, interruptor de inactividad y sucesión de regalías.",
-    "fr": "ETHOS, ouvre le coffre automatisé d'héritage cryptographique, interrupteur d'inactivité et succession de redevances.",
-    "de": "ETHOS, öffne den automatisierten kryptografischen Erb-, Inaktivitätsschalter- und Lizenzgebühren-Nachfolgetresor."
+  "plain_english_purpose": "ETHOS-WILL is a zero-cost, self-sovereign inheritance, digital-estate, and business-succession engine across all 160+ world currencies (£0.01 = 1 $ETHOS) that passes your $ETHOS savings, encrypted ETHOS-VAULT safe, top-level .ethos shopfront handles, product warranties, and lifelong creator micropayment royalties to your chosen heirs or successors at £0.00 protocol fee. It also generates a jurisdiction-compliant printable paper will containing the mandatory 'I am free and competent to sign' declaration and delivers the encrypted electronic packet directly to the most appropriate accredited notary or solicitor via ETHOS-DIRECTORY.",
+  "plain_english_how_it_works": "1. Zero-Cost Digital Estate, Business Succession & Lifelong Royalty Transfer (£0.00 Fee): Assigns exact percentage shares for wallet balances, lifelong creator royalties (ETHOS-LIT/ETHOS-MENU/ETHOS-SEARCH), transferable warranties (ETHOS-WARRANTY), and immediate business-continuity succession for operating .ethos shops (ETHOS-NAME) without freezing family enterprises during bereavement. 2. Heartbeat Check-In Timer + 2-of-3 Trusted Family/Executor Guardians (ETHOS-VAULT + ETHOS-SIGN): Requires both your configurable check-in timer (with gentle multi-channel reset pings) and 2-of-3 guardian co-signatures before unlocking estate shares, minor-child age-locked trusts (ETHOS-ESCROW), immediate dependent/pet stipends, or Humagaia community bequests. 3. Jurisdiction-Compliant Printable Paper Will + 'I Am Free and Competent to Sign' Declaration: Generates a clean A4 printable paper copy formatted to your personal legal jurisdiction (UK Wills Act 1837, Thailand Civil & Commercial Code bilingual format, EU/Commonwealth) featuring wet-ink testator and witness signature blocks, the explicit 'I am free and competent to sign' attestation, and an ETHOS-NOTARY / ETHOS-SCAN QR seal. 4. Direct Electronic Routing to the Most Appropriate Accredited Notary: Matches a verified notary or wills solicitor in your jurisdiction via ETHOS-DIRECTORY and transmits the encrypted electronic packet directly for formal execution and registration.",
+  "plain_english_how_to_use": "1. Open the live Inheritance, Succession & Paper Will Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Set your beneficiaries, business-continuity successors, minor-child age locks, living-will/wake wishes, and 2-of-3 trusted guardians (ETHOS-VAULT) with a heartbeat check-in timer at £0.00 fee. 3. Select your personal legal jurisdiction (e.g., UK England & Wales, Thailand Bilingual, EU/International), click 'Generate Printable Paper Will With Free & Competent Declaration', and click 'Deliver Electronic Packet to Matched Accredited Notary (ETHOS-DIRECTORY)' for formal wet-ink witnessing and registration.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic percentage splits, heartbeat timers, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-IDENTITY (EBNF-IDENTITY-010) — Holds encrypted 2-of-3 Shamir guardian shares and verifies beneficiary identities.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-SIGN (EBNF-SIGN-054) — Seals timestamped testator instructions, free-and-competent declarations, and executor co-signatures."
+    ],
+    "links_to": [
+      "ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-MAIL (EBNF-MAIL-091) & ETHOS-SCAN (EBNF-SCAN-052) — Matches the most appropriate accredited notary/solicitor for your jurisdiction, generates printable wet-ink paper copies with QR seals, and delivers the encrypted electronic packet directly.",
+      "ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Distributes $ETHOS and multi-currency balances (100% intact, 0.00% fee) to heirs, dependents, and charities.",
+      "ETHOS-NAME (EBNF-NAME-013), ETHOS-WARRANTY (EBNF-WARRANTY-100) & ETHOS-LIT (EBNF-LIT-101) — Transfers top-level .ethos shopfront handles, product warranties, and lifelong creator micropayment royalties cleanly.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Manages age-locked minor-child trusts, immediate dependent/pet stipends, and Humagaia legacy grants."
+    ],
+    "linked_by": [
+      "ETHOS-VAULT (EBNF-VAULT-024), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-NAME (EBNF-NAME-013), ETHOS-LIT (EBNF-LIT-101), ETHOS-MENU (EBNF-MENU-104), ETHOS-SEARCH (EBNF-SEARCH-2932), and ETHOS-WARRANTY (EBNF-WARRANTY-100) all integrate with ETHOS-WILL to make assets, shops, and creator royalties permanently inheritable."
+    ]
   },
-  "frontend_ebnf": "(* Automated Cryptographic Inheritance, Inactivity Switch & Royalty Succession — HIL <= 64 KB *) ETHOS_Will_User_Frontend = [ \"SUCCESSION_VAULT:Heir_Anchors_&_100%_Split|Inactivity_Window(180d|365d|730d)|One_Tap_Heartbeat_Reset|FEE:0.00%\" ] < \"<-\" > [ \"ROYALTY_&_PARITY:Section_4.7_Creator_Royalty_Succession+All_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-NOTARY(Seal)|ETHOS-SIGN(Witnesses)|ETHOS-HABITAT(Deeds)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Enclave Heartbeat Timer, Anti-Premature Witness Guard & Atomic Heir Disburser *) ETHOS_Will_Core_Backend = GenesisAttributionHeader_WL , HeartbeatInactivityGovernor , SuccessionRoyaltyAndVaultDisburser ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WILL|ANCHOR:0xWILL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-WALLET+ETHOS-CHRONOS+ETHOS-NOTARY+ETHOS-SIGN+ETHOS-HABITAT|FEE:0.00%\" ] ; HeartbeatInactivityGovernor = [ \"OWNER_HEARTBEAT_OR_WINDOW:Last_Enclave_CheckIn+Inactivity_Days+Witness_Quorum\" ] < \"->\" > [ \"VERIFY_LIVENESS:Reset_Timer_On_Owner_Tap_&_Block_Premature_Claims\" ] ! ; SuccessionRoyaltyAndVaultDisburser = [ \"VERIFIED_INACTIVITY_ELAPSED+Witness_Sign(0xSIGN)\" ] < \"=>\" > [ \"EXECUTE_SUCCESSION:Transfer_100%_Vault_&_Section_4.7_Royalty_Streams_To_Heir_Anchors|FEE:£0.00\" ] -> [ \"Heir_&_Commons_Anchors\" ] ;",
+  "summary": "Zero-cost self-sovereign inheritance, business-succession, and jurisdiction-compliant paper will generator at £0.00 protocol fee. Passes $ETHOS savings, ETHOS-VAULT keys, operating .ethos shopfront handles, warranties, and lifelong creator royalties to heirs via 2-of-3 guardians, prints A4 jurisdiction-compliant paper wills with the mandatory 'I am free and competent to sign' attestation, and delivers electronic packets directly to the matched accredited notary.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost digital will, business succession planner, printable jurisdiction paper will, and electronic notary dispatcher.",
+    "cy": "ETHOS, agorwch yr ewyllys ddigidol am ddim, cynlluniwr olyniaeth busnes, ewyllys bapur awdurdodaeth argraffadwy ac anfonwr notari electronig.",
+    "th": "ETHOS เปิดระบบพินัยกรรมดิจิทัลและสืบทอดกิจการฟรี สร้างพินัยกรรมฉบับพิมพ์ตามรูปแบบกฎหมายพร้อมคำรับรองสติสัมปชัญญะสมบูรณ์ และส่งอิเล็กทรอนิกส์ถึงทนายความรับรองลายมือชื่อโดยตรง",
+    "fr": "ETHOS, ouvre le testament numérique gratuit, le planificateur de succession d'entreprise, le testament papier conforme et l'envoi électronique au notaire.",
+    "de": "ETHOS, öffne das kostenlose digitale Testament, den Unternehmensnachfolgeplaner, das druckbare Papier-Testament und den elektronischen Notarversand.",
+    "es": "ETHOS, abre el testamento digital gratuito, planificador de sucesión empresarial, testamento en papel conforme y envío electrónico al notario."
+  },
+  "frontend_ebnf": "(* Zero-Cost Digital Estate, Business Succession, Jurisdiction Paper Will & Electronic Notary Dispatch — HIL <= 64 KB *) ETHOS_Will_User_Frontend = [ \"WILL_ACTION:Set_Beneficiaries_And_Venture_Successors|Configure_2of3_Guardians_And_Heartbeat|Generate_Jurisdiction_Paper_Will(Free_And_Competent_Attestation)|Deliver_Electronic_Packet_Matched_Notary(0xDIRECTORY)|Reset_CheckIn_Timer|Minor_AgeLock_Trust|Immediate_Dependent_Pet_Stipend|PROTOCOL_FEE:0.00%\" ] < \"<-\" > [ \"STATUTORY_&_DIGITAL_TRUTH:Jurisdiction_Template(UK|TH_Bilingual|EU|Global)+WetInk_Witness_Block+0xNOTARY_SHA256_QR+100%_Heir_And_Royalty_Continuity\" ] , [ \"LINKS_&_A11Y:ETHOS-VAULT(2of3_Shares)|ETHOS-DIRECTORY(Matched_Notary)|ETHOS-NAME(Shop_Succession)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Heartbeat & 2-of-3 Estate Distributor, Jurisdiction Paper Will Emitter & Accredited Notary Dispatcher *) ETHOS_Will_Core_Backend = GenesisAttributionHeader_WL , EstateAndVentureSuccessionEngine , PaperWillAndNotaryDispatcher ; GenesisAttributionHeader_WL = [ \"MODULE:ETHOS-WILL|ANCHOR:0xWILL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-VAULT+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-SIGN+ETHOS-DIRECTORY+ETHOS-WALLET+ETHOS-NAME+ETHOS-ESCROW|FEE:0.00%\" ] ; EstateAndVentureSuccessionEngine = [ \"TESTATOR_0xIDENTITY+Beneficiaries+Venture_Handles+Heartbeat_Days+Guardian_Quorum\" ] < \"->\" > [ \"VERIFY_HEARTBEAT_&_QUORUM:Route_100%_Assets_Royalties_And_Operating_Shops_On_Confirmed_Trigger\" ] ! ; PaperWillAndNotaryDispatcher = [ \"JURISDICTION_CODE+Free_And_Competent_Declaration+Matched_Notary_0xDIRECTORY\" ] < \"=>\" > [ \"EMIT_PAPER_&_SEND_NOTARY:Render_Printable_WetInk_Will_With_0xSCAN_QR_And_Transmit_Encrypted_Packet|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the automated cryptographic inheritance, inactivity switch, and creator royalty succession vault.",
+      "voice_command": "ETHOS, open the zero-cost digital will, business succession planner, printable jurisdiction paper will, and electronic notary dispatcher.",
       "steps": [
-        "Review your designated heirs, check your active inactivity timer, or tap 'Confirm Enclave Heartbeat' to reset your check-in clock immediately.",
-        "If the inactivity window elapses and witness signatures confirm, 100% of vault assets and ongoing Section 4.7 creator royalties route directly to your heirs with 0.00% fee."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, create a cryptographic inheritance plan with an inactivity switch on ETHOS-WILL.",
-      "steps": [
-        "Enter the plan title, designate heir .ethos handles and split percentages, set your inactivity window (180, 365, or 730 days), and seal.",
-        "Eliminates probate court freezes and lawyer percentage fees."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a family or open-source guild succession vault on Arweave.",
-      "steps": [
-        "Land tenure records delegate cleanly to ETHOS-HABITAT (0xHABITAT) while co-witnesses sign via ETHOS-SIGN (0xSIGN).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify anti-premature-trigger and 0.00% succession fee invariants on EBNF-WILL-012.",
-      "steps": [
-        "HeartbeatInactivityGovernor resets immediately upon any owner enclave interaction and blocks third-party overrides.",
-        "All accessibility modes execute locally in browser RAM."
+        "Configure beneficiaries, operating .ethos shopfront successors, lifelong creator royalty transfers, and 2-of-3 trusted guardians with a heartbeat check-in timer at £0.00 protocol fee.",
+        "Generate a jurisdiction-compliant printable paper will containing the mandatory 'I am free and competent to sign' declaration and send the encrypted electronic packet straight to the matched accredited notary via ETHOS-DIRECTORY."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "inheritance_will",
-    "plans": [
-      {
-        "id": "WIL-SAT-001",
-        "plan_kind": "FAMILY_VAULT",
-        "kind_label": "👨‍👩‍👧 Family Savings & Home Habitat Succession",
-        "title": { "native": "พินัยกรรมดิจิทัลครอบครัว: บัญชีออมทรัพย์โซลาร์และโฉนดบ้านพลูตาหลวง", "en": "Family Vault & Phlu Ta Luang Homestead Succession Plan" },
-        "beneficiaries": "60% Spouse (mai.ethos) • 40% Children Education Vault (kids-sat.ethos)",
-        "timer_status": "HEARTBEAT ACTIVE • 362 Days Remaining on 365-Day Window",
-        "amount_gbp": 2500.0,
-        "hub": "Phlu Ta Luang Family Notary Kiosk (Step-Free)",
-        "step_free": true,
-        "easy_read": "Family Inheritance Plan: £2,500 GBP (250,000 $ETHOS) goes 60% to spouse and 40% to children with £0.00 fee."
-      },
-      {
-        "id": "WIL-SAT-002",
-        "plan_kind": "CREATOR_ROYALTY",
-        "kind_label": "📜 Section 4.7 Perpetual Creator Royalty Succession",
-        "title": { "native": "ส่งต่อค่าลิขสิทธิ์สคริปต์ EBNF 10% ถาวรให้ครอบครัวและกองทุนเรียนรู้ชุมชน", "en": "Perpetual Section 4.7 Script Royalty & Open Literacy Endowment Succession" },
-        "beneficiaries": "80% Family Heirs (fox-family.ethos) • 20% Sattahip Open Literacy Commons",
-        "timer_status": "HEARTBEAT ACTIVE • 728 Days Remaining on 730-Day Window",
-        "amount_gbp": 1200.0,
-        "hub": "Sattahip Open Literacy & Permaweb Hub (Step-Free)",
-        "step_free": true,
-        "easy_read": "Creator Royalty Will: Passes ongoing 10% script royalties to family heirs and local literacy school with zero legal fees."
-      }
-    ]
   }
 }

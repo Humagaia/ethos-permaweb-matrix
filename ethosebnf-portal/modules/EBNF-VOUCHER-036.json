@@ -3,61 +3,88 @@
   "module_num": 36,
   "anchor": "0xVOUCHER",
   "name": "ETHOS-VOUCHER",
-  "category_id": "CAT-D",
-  "dependency_tier": "Tier 2 • Programmable Loyalty Tokens & 105% Subsistence Vouchers (Depends on ETHOS-ASSET-FLOW & ETHOS-ERASER)",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 3 - Zero-Fee 105% Community Voucher, Amalgamated Multi-Source Disaster Relief & Lifetime-Guaranteed Circular Goods Pass",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "en",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Programmable digital gift card, merchant loyalty stamp, and Day-One community subsistence credit protocol. Converts verified FIFO Retroactive Enfranchisement Claims into spendable food, rent, and utility credits today—and pays participating grocers, landlords, and utilities an automatic 105% redemption payout (100% principal + 5% liquidity bonus) upon Macro-Reserve replenishment.",
-  "native_language_triggers": {
-    "en": "ETHOS, issue a digital shop voucher or redeem a 105% community subsistence credit.",
-    "th": "ETHOS ออกบัตรกำนัลดิจิทัลของร้านค้า หรือแลกรับสิทธิ์คูปองยังชีพชุมชน 105%",
-    "es": "ETHOS, emite un vale digital de tienda o canjea un crédito de subsistencia del 105%.",
-    "pt": "ETHOS, emita um vale digital de loja ou resgate um crédito de subsistência de 105%.",
-    "fr": "ETHOS, émets un bon numérique de boutique ou encaisse un crédit de subsistance de 105 %.",
-    "de": "ETHOS, stelle einen digitalen Ladengutschein aus oder löse ein 105-%-Existenzguthaben ein."
+  "plain_english_purpose": "ETHOS-VOUCHER is a zero-fee, programmable community voucher, amalgamated disaster-recovery pass, and 105% bonus parity token engine across all 160+ world currencies (£0.01 = 1 $ETHOS base parity; £1.00 = 105 $ETHOS voucher spending power). It amalgamates funds from communities, charities, individual charity creations, GoFundMe/crowdfund contributions, and Disenfranchisement/Humagaia pools into a single convenient voucher (issuing additional vouchers over time as new funds arrive), enforces fair price caps on new items, and prioritizes lifetime-guaranteed zero-upfront-cost manufacturer products with guaranteed replacement and zero-landfill recycling.",
+  "plain_english_how_it_works": "1. Amalgamated Multi-Source Relief Voucher + Over-Time Top-Up Vouchers: Merges contributions from communities, charities, individual charity creations (ETHOS-LIT/ETHOS-CRAFT/ETHOS-MENU donations), GoFundMe/crowdfund pools, and Disenfranchisement/Humagaia funds into one single unified voucher in ETHOS-ESCROW (£0.00 fee)—and generates additional vouchers over time as further donations arrive. 2. Fair New-Item Price Caps + Lifetime-Guaranteed Zero-Upfront-Cost Circular Products: Enforces a fair per-item price cap on standard new retail items while prioritizing lifetime-guaranteed, zero-upfront-cost manufacturer goods (ETHOS-WARRANTY) where replacement is guaranteed and damaged/unusable items are collected for repair or material recycling to minimize landfill. 3. 105% Community Spending Bonus, Regional & Single-Dwelling Disaster Support & Partial-Spend Change Retention: Gives £1.05 spending power per £1.00 on community passes, supports regional floods/storms and single-dwelling fire/water emergencies across new, second-hand (ETHOS-BAZAAR), and donated goods + ETHOS-PARCEL van delivery, and retains leftover change down to 1 $ETHOS (£0.01). 4. Pay-It-Forward Walls & Offline QR + 6-Character Paper Cards: Supports suspended meal/ticket walls and prints offline paper voucher cards verified via ETHOS-SCAN and ETHOS-NOTARY.",
+  "plain_english_how_to_use": "1. Open the live Community Voucher & Amalgamated Relief Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and inspect your amalgamated household relief voucher (showing combined community, charity, creator-donation, and GoFundMe/crowdfund contributions), any newly issued follow-up vouchers, or your 105% community bonus passes. 3. Redeem across ETHOS-STORE (price-capped new items & lifetime-guaranteed zero-upfront-cost circular appliances), ETHOS-BAZAAR (second-hand), ETHOS-COOP (donated goods + ETHOS-PARCEL delivery), ETHOS-MARKET, or ETHOS-DINE—any leftover pennies stay on your voucher automatically at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces 105% bonus parity math, multi-source fund amalgamation, new-item price caps, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Pools multi-source relief funds into one unified voucher escrow and settles 100% to suppliers/riders on redemption.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-NOTARY (EBNF-NOTARY-053) — Powers offline printable QR + 6-character voucher cards, fire/water incident attestations, and recycling return stamps."
+    ],
+    "links_to": [
+      "ETHOS-WARRANTY (EBNF-WARRANTY-100) & ETHOS-CRAFT (EBNF-CRAFT-115) — Binds lifetime-guaranteed zero-upfront-cost manufacturer products with guaranteed replacement and damaged-item recycling.",
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-BAZAAR (EBNF-BAZAAR-101) & ETHOS-COOP (EBNF-COOP-102) — Redeems disaster-relief household vouchers across price-capped new, second-hand, and donated goods.",
+      "ETHOS-PARCEL (EBNF-PARCEL-129) — Covers zero-skim van/e-bike delivery of replacement household goods and pickup of damaged items for recycling.",
+      "ETHOS-PERTURBATION (EBNF-PERTURBATION-003), ETHOS-BOUNTY (EBNF-BOUNTY-133) & ETHOS-SEARCH (EBNF-SEARCH-2932) — Connects Disenfranchisement, Humagaia, and GoFundMe/crowdfund pools into rapid amalgamated vouchers."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-BAZAAR (EBNF-BAZAAR-101), ETHOS-WARRANTY (EBNF-WARRANTY-100), ETHOS-DINE (EBNF-DINE-103), ETHOS-TABLE (EBNF-TABLE-126), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-SUBSCRIBE (EBNF-SUBSCRIBE-105), ETHOS-SWAP (EBNF-SWAP-026), and ETHOS-SEARCH (EBNF-SEARCH-2932) all integrate with ETHOS-VOUCHER."
+    ]
   },
-  "frontend_ebnf": "(* Neighborhood Loyalty Cards & 105% Grocer/Landlord Subsistence Vouchers — HIL <= 64 KB *) ETHOS_Voucher_User_Frontend = [ \"VOUCHER_USE:Scan_Loyalty_Stamp_Gift_Card_Or_Verified_Work_Claim\" ] < \"->\" > [ \"SPEND_AT_PARTICIPATING_SHOP:Buy_Food_Rent_Or_Utilities_Today\" ] , [ \"MERCHANT_BONUS:Participating_Grocer_Or_Landlord_Receives_105%_Auto_Payout\" ] < \"=>\" > [ \"PARITY_GUARANTEE:100%_Principal+5%_Community_Liquidity_Bonus\" ] ;",
-  "backend_ebnf": "(* Programmable Loyalty Token & 105% Subsistence Claim Redemption Engine *) ETHOS_Voucher_Core_Backend = GenesisAttributionHeader_VC , ProgrammableMerchantVoucherIssuer , RetroactiveClaimVoucherConverter , OneHundredFivePercentParityRedeemer ; GenesisAttributionHeader_VC = [ \"MODULE:ETHOS-VOUCHER|ANCHOR:0xVOUCHER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSISTENCE_BONUS:105%_Parity(100%_Reserve+5%_Ecosystem_Incentives)|FEES:0.00%\" ] ; ProgrammableMerchantVoucherIssuer = [ \"MERCHANT_CONFIG:Gift_Card_Or_Loyalty_Stamp_Rules(EBNF-STORE-2929_&_EBNF-MENU-104)\" ] < \"->\" > [ \"MINT_VOUCHER:Content_Addressed_Bearer_Or_Anchor_Bound_Token\" ] ; RetroactiveClaimVoucherConverter = [ \"VERIFIED_CLAIM:FIFO_Enfranchisement_Or_Restoration_Credit(Section_4)\" ] < \"->\" > [ \"ENABLE_TRANSFER:Accept_At_Participating_Grocer_Property_Or_Utility_Node\" ] ; OneHundredFivePercentParityRedeemer = [ \"TRIGGER:Replenishing_Inflow_Hits_ETHOS-DISENFRANCHISE_Or_HUMAGAIA\" ] < \"=>\" > [ \"PAY_100_PERCENT_PRINCIPAL:From_Macro_Reserve_Pool\" ] -> [ \"Redeeming_Merchant_Anchor\" ] , [ \"PAY_5_PERCENT_BONUS:From_20%_Ecosystem_Incentives_Pool\" ] -> [ \"Redeeming_Merchant_Anchor\" ] ^ ;",
+  "summary": "Zero-fee 105% bonus community voucher, amalgamated multi-source relief pass, and circular lifetime-product token engine across all 160+ world currencies at £0.01 = 1 $ETHOS base parity. Amalgamates community, charity, individual charity-creation, GoFundMe/crowdfund, and Disenfranchisement funds into one single voucher (issuing additional vouchers over time as new funds arrive), enforces fair price caps on new items, and backs lifetime-guaranteed zero-upfront-cost products with guaranteed replacement and zero-landfill recycling.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee community voucher engine, amalgamated multi-source relief pass, and lifetime-guaranteed circular goods wallet.",
+    "cy": "ETHOS, agorwch yr injan talebau cymunedol heb ffioedd, pas rhyddhad cyfunol aml-ffynhonnell a waled nwyddau cylchol gwarant oes.",
+    "th": "ETHOS เปิดระบบคูปองชุมชนไร้ค่าธรรมเนียม รวมเงินบริจาคจากชุมชน มูลนิธิ ครีเอเตอร์ และ GoFundMe ไว้ในคูปองเดียว พร้อมจำกัดราคาสินค้าใหม่และรับประกันเปลี่ยนสินค้าตลอดชีพแบบไม่เพิ่มขยะฝังกลบ",
+    "fr": "ETHOS, ouvre le moteur de bons communautaires sans frais, le bon d'aide amalgamé multi-sources et le pass produits circulaires garantis à vie.",
+    "de": "ETHOS, öffne das gebührenfreie Gemeinschaftsgutschein-System, den gebündelten Mehrquellen-Hilfsgutschein und den Pass für lebenslang garantierte Recycling-Produkte.",
+    "es": "ETHOS, abre el motor gratuito de vales comunitarios, el vale unificado de ayuda multifuente y el pase de productos circulares con garantía de por vida."
+  },
+  "frontend_ebnf": "(* Zero-Fee 105% Voucher, Amalgamated Multi-Source Relief Pass, Price-Capped New Items & Lifetime Circular Goods — HIL <= 64 KB *) ETHOS_Voucher_User_Frontend = [ \"VOUCHER_ACTION:Amalgamate_Funds_Single_Voucher(Community|Charity|Creator_Donation|GoFundMe|Disenfranchisement)|Issue_Subsequent_TopUp_Voucher|Redeem_Tier(Price_Capped_New|Lifetime_ZeroUpfront_Guaranteed_0xWARRANTY|SecondHand_0xBAZAAR|Donated_0xCOOP)|Recycle_Damaged_Item_Zero_Landfill|Partial_Spend_Keep_Change(1ETHOS)|Print_Offline_QR_6Char|MERCHANT_FEE:0.00%\" ] < \"<-\" > [ \"CIRCULAR_&_RELIEF_SHIELD:Unified_MultiSource_Pool+New_Item_Price_Cap+Guaranteed_Lifetime_Replacement+Zero_Landfill_Recycle+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-WARRANTY(Lifetime_Replace)|ETHOS-BAZAAR(SecondHand)|ETHOS-PARCEL(Van_&_Recycle_Pickup)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Source Relief Amalgamator, New-Item Price-Cap Guard & Lifetime-Guaranteed Circular Product Settler *) ETHOS_Voucher_Core_Backend = GenesisAttributionHeader_VC , MultiSourceReliefAmalgamator , PriceCapAndLifetimeCircularSettler ; GenesisAttributionHeader_VC = [ \"MODULE:ETHOS-VOUCHER|ANCHOR:0xVOUCHER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-WARRANTY+ETHOS-BAZAAR+ETHOS-STORE+ETHOS-COOP+ETHOS-PARCEL+ETHOS-NOTARY|FEE:0.00%\" ] ; MultiSourceReliefAmalgamator = [ \"BENEFICIARY_0xIDENTITY+Incoming_Sources(COMMUNITY|CHARITY|CREATOR_ROYALTY|GOFUNDME|DISENFRANCHISEMENT)\" ] < \"->\" > [ \"MERGE_INTO_SINGLE_VOUCHER:Consolidate_Active_Pool_Into_One_Voucher_Or_Mint_Next_Tranche_As_New_Funds_Arrive\" ] ! ; PriceCapAndLifetimeCircularSettler = [ \"VOUCHER_ID+Item_Type(CAPPED_NEW|LIFETIME_ZERO_UPFRONT|SECOND_HAND|DONATED)+Recycle_Return_Flag\" ] < \"=>\" > [ \"ENFORCE_CAP_&_CIRCULARITY:Verify_New_Price_Cap_Bind_0xWARRANTY_Replacement_And_Log_Recyclable_Return|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, issue a digital shop voucher or redeem a 105% community subsistence credit.",
+      "voice_command": "ETHOS, open the zero-fee community voucher engine, amalgamated multi-source relief pass, and lifetime-guaranteed circular goods wallet.",
       "steps": [
-        "Present your digital gift card, loyalty stamp, or verified FIFO work claim at any participating shop, restaurant, grocer, or landlord.",
-        "The merchant receives 100% of the face value plus an automatic 5% liquidity bonus (105% total) at exact £0.01 parity."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, create a zero-fee digital gift card or loyalty punch card for my shop.",
-      "steps": [
-        "Set your voucher amount in local currency (such as ฿ THB or £ GBP) and issue content-addressed vouchers with zero third-party gift-card fees.",
-        "Customers redeem them directly inside EBNF-STORE-2929 or EBNF-MENU-104."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, accept 105% community subsistence vouchers at my cloned grocery storefront.",
-      "steps": [
-        "Enabling 105% voucher acceptance attracts neighborhood shoppers while earning your shop a guaranteed 5% protocol bonus on redemption.",
-        "Off-parity skimming is blocked automatically by ETHOS-TRUST and ETHOS-CLEANSE."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 100% principal + 5% bonus pool routing on EBNF-VOUCHER-036.",
-      "steps": [
-        "100% principal settles from the parent Macro-Reserve pool while the 5% bonus draws deterministically from the 20% Ecosystem Incentives Pool.",
-        "Section 4.7 creator attribution remains permanently locked."
+        "Amalgamate contributions from communities, charities, individual creator donations, GoFundMe pools, and Disenfranchisement funds into one single household voucher (with additional vouchers issued over time as new funds arrive).",
+        "Spend across price-capped new items, second-hand goods, donated items, or lifetime-guaranteed zero-upfront-cost products where replacement is guaranteed and damaged items are recycled to prevent landfill."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "voucher_hub",
-    "default_currency": "THB",
-    "sample_vouchers": [
-      { "code": "VCH-SUB-105-001", "type": "Subsistence Work Claim (105% Merchant Bonus)", "ethos": 500, "issuer": "ETHOS-DISENFRANCHISE FIFO Queue", "status": "Active • 105% Redeemable" },
-      { "code": "VCH-SHOP-SAT-002", "type": "Sattahip Market Gift Voucher", "ethos": 250, "issuer": "Sattahip Sovereign Market (EBNF-STORE-2929)", "status": "Active • 100% Par" },
-      { "code": "VCH-LOYAL-MNU-003", "type": "Coastal Kitchen 10-Meal Loyalty Credit", "ethos": 200, "issuer": "Sattahip Coastal Kitchen (EBNF-MENU-104)", "status": "Active • 100% Par" }
-    ]
-  }
+    "app_type": "community_voucher_wallet",
+    "vouchers": [
+      {
+        "id": "VCH-AMG-001",
+        "kind": "AMALGAMATED_SINGLE_DWELLING_RELIEF",
+        "badge_label": "🤝 Amalgamated Multi-Source Relief Voucher (Community + Charity + Creator Royalties + GoFundMe) • Single Dwelling Fire/Water",
+        "title": { "en": "Unified Household Disaster Recovery Pass #1 — Amalgamated Community, Charity, Creator & Crowdfund Pool", "cy": "Pas Adfer Cartref Unedig #1 — Cronfa Gyfunol Cymuned, Elusen, Crëwr a Chyllido Torfol" },
+        "issuer_meta": "Amalgamated Sources: Disenfranchisement Fund (£350) + Local Charity (£200) + Creator Royalty Donations (£95) + GoFundMe Pool (£175) = £820.00 Single Voucher",
+        "details": "Enforces Fair Price Cap on New Items • Unlocks Lifetime-Guaranteed Zero-Upfront-Cost Appliances (0xWARRANTY Free Replacement + Damaged-Item Recycling) • Tranche #2 Auto-Mints as New Funds Arrive",
+"value_gbp": 820.0,
+"step_free": true,
+"easy_read": "Amalgamated Home Fire/Water Relief Voucher: £820.00 GBP (82,000 $ETHOS) combining community, charity, creator, and GoFundMe donations into one easy voucher—with lifetime-guaranteed replaceable appliances."
+},
+{
+"id": "VCH-CIR-002",
+"kind": "LIFETIME_CIRCULAR_GUARANTEE",
+"badge_label": "♻️ Lifetime-Guaranteed Zero-Upfront-Cost Manufacturer Pass • Free Replacement & Zero-Landfill Recycling",
+"title": { "en": "Zero-Landfill Circular Home Appliance & Solar Kit Pass (Guaranteed Lifetime Replacement + Damaged-Unit Recycling)", "cy": "Pas Offer Cartref a Solar Cylchol Dim Tirlenwi (Gwarant Amnewid Oes + Ailgylchu Unedau Difrodedig)" },
+"issuer_meta": "Manufacturer Circular Pledge (0xWARRANTY + 0xNOTARY) • Zero Upfront Cost to Household • Damaged/Unusable Units Collected via ETHOS-PARCEL for Recycling",
+"details": "Covers modular washing machine, induction cooker, fridge, or LiFePO4 solar kit • Free lifetime parts/unit swap if damaged • Zero landfill waste",
+"value_gbp": 400.0,
+"step_free": true,
+"easy_read": "Lifetime-Guaranteed Circular Appliance Pass: £400.00 GBP (40,000 $ETHOS) value at zero upfront cost—guaranteed free replacement for life and damaged units are recycled instead of binned."
+},
+{
+"id": "VCH-TH-003",
+"kind": "NEIGHBORHOOD_105_BONUS",
+"badge_label": "🎟️ 105% Community Bonus (£20.00 Locked = 2,100 $ETHOS / £21.00 Buying Power) • Partial-Spend Active",
+"title": { "en": "Sattahip & Bang Saray Local Market, Kitchen & Ferry 105% Circular Community Pass", "cy": "Pas Cymunedol Cylchol 105% Marchnad Leol, Cegin a Fferi Sattahip a Bang Saray" },
+"issuer_meta": "Backed 100% in ETHOS-ESCROW (#ESC-VCH-001) • Offline Printable QR + 6-Char Code (SAT-105) • Zero Expiry Fees",
+"details": "Remaining Balance: 1,645 $ETHOS (£16.45 / 724 THB) • Spend down to 1 $ETHOS (£0.01) at any participating market stall, eatery, or pier with 0.00% merchant cut",
+"value_gbp": 21.0,
+"step_free": true,
+"easy_read": "Sattahip 105% Bonus Voucher: Gives you £21.00 of local shopping power for £20.00, keeps your leftover change automatically, and works offline."
+}
+]
+}
 }

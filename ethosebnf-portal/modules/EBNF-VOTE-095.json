@@ -3,57 +3,72 @@
   "module_num": 95,
   "anchor": "0xVOTE",
   "name": "ETHOS-VOTE",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 5 - One-Human-One-Ballot Advisory Governance Polls Firewalled Against Overriding Concilium Invariants",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Cost One-Person-One-Vote Secret Ballot, Coercion-Resistant Revote, Ranked-Choice & Public ZK Audit",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "One-human-one-ballot community and cooperative governance poll system firewalled against overriding ETHOS-CONCILIUM invariants. Bans plutocratic token-weighted voting, enforces 0.00% ballot fee, tracks live quorum and choice percentages, delegates anonymous feedback to ETHOS-SURVEY, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบลงมติชุมชน 1 คน 1 เสียง ป้องกันการซื้อเสียงและคุ้มครองกฎพื้นฐาน Concilium ฟรี",
-    "en": "ETHOS, open the one-human-one-ballot community governance poll system firewalled by ETHOS-CONCILIUM.",
-    "pt": "ETHOS, abra o sistema de votações comunitárias de um humano, um voto protegido pelo ETHOS-CONCILIUM.",
-    "es": "ETHOS, abre el sistema de votaciones comunitarias de un humano, un voto protegido por ETHOS-CONCILIUM.",
-    "fr": "ETHOS, ouvre le système de scrutins communautaires un humain, une voix protégé par ETHOS-CONCILIUM.",
-    "de": "ETHOS, öffne das Ein-Mensch-eine-Stimme-Abstimmungssystem mit ETHOS-CONCILIUM-Schutz."
+  "plain_english_purpose": "ETHOS-VOTE is a zero-cost, one-person-one-vote secret-ballot election and binding community decision engine that lets housing cooperatives, parish councils, neighborhood associations, unions, and local clubs run tamper-proof votes—where every voter is verified as an eligible human (ETHOS-IDENTITY) while their individual vote remains 100% secret and untraceable. It enforces strict 1 Real Human = 1 Equal Vote (zero wealth or token-whale vote buying) at £0.00 cost and seals final tallies permanently via ETHOS-NOTARY.",
+  "plain_english_how_it_works": "1. Strict One-Person-One-Vote Equality & Secret-Ballot Zero-Knowledge Anonymity: Verifies human uniqueness and ward/co-op eligibility via ETHOS-IDENTITY while mathematically unlinking each voter from their ballot so nobody can see how you voted—issuing a private receipt to confirm your vote was counted. 2. Coercion-Resistant Revote Shield & Ranked-Choice / Quorum Rules: Lets a pressured voter quietly re-cast and replace their encrypted ballot anytime before polls close (ETHOS-HUMAN-PRIME), and supports Yes/No/Abstain, Ranked-Choice (1st/2nd/3rd instant-runoff), and configurable quorum rules (50%+1 or 66.7% supermajority). 3. Neutral Pros/Cons Charter, Revocable Proxy Delegation & Auto-Execution: Displays balanced Pros, Cons, and ETHOS-LEDGER budget impact upfront, lets unwell or traveling members assign a revocable 1-meeting proxy, and triggers ETHOS-CONCILIUM or ETHOS-ESCROW grant releases automatically when passed. 4. Village Hall Shared Kiosks, QR Paper Ballots & Independent Public Audit Bundle: Runs on shared hub tablets with instant ETHOS-ERASER session wipe, scans QR paper ballots (ETHOS-SCAN), and publishes an ETHOS-NOTARY mathematical audit bundle after polls close.",
+  "plain_english_how_to_use": "1. Open the live Secret-Ballot & Community Election screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Verify ward or co-op membership eligibility privately via ETHOS-IDENTITY (zero name exposure) and read the neutral Pros, Cons & Financial Impact summary. 3. Cast your secret ballot (Yes/No or Ranked-Choice 1st/2nd/3rd) at £0.00 fee, quietly update your vote before polls close if needed, or click '+ Create Zero-Cost Secret-Ballot Election / AGM Vote' to launch a community ballot.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic ballot counting, ranked-choice runoff math, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies 1-person-1-vote uniqueness and ward/co-op eligibility via zero-knowledge proofs.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Seals tamper-proof election results and enforces coercion-resistant revoting plus balanced Pro/Con charters."
+    ],
+    "links_to": [
+      "ETHOS-CONCILIUM (EBNF-CONCILIUM-160) & ETHOS-ESCROW (EBNF-ESCROW-031) — Executes ratified governance rules and releases community grant escrows once approved by voters.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-ERASER (EBNF-ERASER-2930) — Scans village-hall QR paper ballots and auto-wipes shared voting kiosks after each voter."
+    ],
+    "linked_by": [
+      "ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-CONCILIUM (EBNF-CONCILIUM-160), ETHOS-COOP (EBNF-COOP-102), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into ETHOS-VOTE whenever communities or cooperatives hold binding elections or motions."
+    ]
   },
-  "frontend_ebnf": "ETHOS_Vote_User_Frontend = [ \"CAST_OR_PROPOSE_BALLOT:One_Human_One_Vote+Concilium_Invariant_Firewall|FEE:0.00%\" ] ;",
-  "backend_ebnf": "ETHOS_Vote_Core_Backend = [ \"MODULE:ETHOS-VOTE|ANCHOR:0xVOTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX|CONCILIUM_FIREWALL:ENFORCED|FEE:0.00%\" ] ;",
+  "summary": "Zero-cost one-person-one-vote secret-ballot election engine at £0.00 fee. Enforces strict 1-human-1-vote equality (zero whale-buying), zero-knowledge ballot secrecy, coercion-resistant revoting before close, ranked-choice instant-runoff & quorum rules, neutral Pros/Cons charters, revocable proxy delegation, offline village-hall kiosk/QR paper ballots, and ETHOS-NOTARY public audit bundles.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost one-person-one-vote secret-ballot election engine, ranked-choice voter, and coercion-resistant civic ballot.",
+    "cy": "ETHOS, agorwch yr injan etholiadau pleidlais gudd un-person-un-bleidlais am ddim, pleidleisiwr dewis wedi'i rancio a baled ddinesig.",
+    "th": "ETHOS เปิดระบบลงคะแนนลับ 1 คน 1 เสียงฟรี ป้องกันการซื้อเสียงและการบังคับลงคะแนน รองรับการเรียงลำดับความชอบและใบลงคะแนนกระดาษ QR ประจำชุมชน",
+    "fr": "ETHOS, ouvre le moteur d'élection à bulletin secret gratuit une-personne-une-voix, vote préférentiel et protection anti-coercition.",
+    "de": "ETHOS, öffne die kostenlose geheime Ein-Person-eine-Stimme-Wahlplattform, Präferenzwahl und Zwangsschutz-Stimmabgabe.",
+    "es": "ETHOS, abre el motor gratuito de votación secreta una-persona-un-voto, voto por orden de preferencia y escudo anti-coerción."
+  },
+  "frontend_ebnf": "(* Zero-Cost 1-Person-1-Vote Secret Ballot, Coercion-Resistant Revote, Ranked-Choice & Public ZK Audit — HIL <= 64 KB *) ETHOS_Vote_User_Frontend = [ \"VOTE_ACTION:Cast_Secret_Ballot(Yes_No|Ranked_Choice_1_2_3)|Coercion_Safe_Revote_Before_Close|Assign_Revocable_Proxy|Kiosk_Or_Paper_QR_0xSCAN|Verify_Ballot_Receipt|Create_Election_£0|BALLOT_FEE:0.00%\" ] < \"<-\" > [ \"DEMOCRATIC_SHIELD:Strict_1_Human_1_Vote(0xIDENTITY)+Zero_Whale_Buying+Neutral_Pros_Cons_Charter+0xNOTARY_Public_ZK_Audit\" ] , [ \"LINKS_&_A11Y:ETHOS-CONCILIUM(Ratify)|ETHOS-ESCROW(Grant_Release)|ETHOS-ERASER(Kiosk_Wipe)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Knowledge Nullifier Ballot Box, Ranked-Choice Runoff Tallier & Coercion-Safe Replacer *) ETHOS_Vote_Core_Backend = GenesisAttributionHeader_VT , SecretBallotAndCoercionGuard , RankedChoiceAndAuditSettler ; GenesisAttributionHeader_VT = [ \"MODULE:ETHOS-VOTE|ANCHOR:0xVOTE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-NOTARY+ETHOS-HUMAN-PRIME+ETHOS-CONCILIUM+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-ERASER|FEE:0.00%\" ] ; SecretBallotAndCoercionGuard = [ \"ELECTION_ID+ZK_Voter_Nullifier+Encrypted_Choice+Timestamp\" ] < \"->\" > [ \"RECORD_OR_REPLACE_SECRET:Overwrite_Prior_Cipher_If_Revoted_Before_Close_Without_Linking_Identity\" ] ! ; RankedChoiceAndAuditSettler = [ \"POLL_CLOSED_EVENT+Quorum_Rule\" ] < \"=>\" > [ \"TALLY_&_EXECUTE:Run_Instant_Runoff_Verify_Quorum_Emit_0xNOTARY_Audit_And_Trigger_0xESCROW|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the one-human-one-ballot community governance poll system firewalled by ETHOS-CONCILIUM.",
+      "voice_command": "ETHOS, open the zero-cost one-person-one-vote secret-ballot election engine, ranked-choice voter, and coercion-resistant civic ballot.",
       "steps": [
-        "Review active community or cooperative governance proposals, verify that the Concilium Constitutional Firewall check is PASSED, and cast your single human ballot at 0.00% fee.",
-        "Every member gets exactly one equal vote regardless of wallet balance."
+        "Cast a secret, one-person-one-vote ballot after reviewing the neutral Pros, Cons & Financial Impact charter—with the freedom to quietly re-cast and replace your vote anytime before polls close if pressured.",
+        "Run community, co-op, or union elections with ranked-choice voting, village-hall QR paper ballots, and an independent ETHOS-NOTARY public audit bundle at £0.00 cost."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "governance_vote",
-    "ballots": [
+    "app_type": "secret_ballot_election",
+    "elections": [
       {
-        "id": "VOT-SAT-001",
-        "kind": "COMMONS_BUDGET",
-        "kind_label": "🏛 Community Commons Allocation Ballot (1 Human = 1 Vote)",
-        "title": { "native": "มติจัดสรรกองทุนชุมชน 10% ประจำไตรมาส: ติดตั้งหลังคาโซลาร์และทางลาดรถเข็นตลาดพลูตาหลวง", "en": "Q1 10% Civic Commons Allocation: Phlu Ta Luang Solar Market Canopy & Step-Free Ramps" },
-        "firewall_status": "CONCILIUM FIREWALL: PASSED (Preserves £0.01 Parity, 0% Fees & 0xHUMAN-PRIME)",
-        "options": ["Approve Solar Canopy & Ramps", "Defer to Q2 & Expand Water Kiosks", "Abstain"],
-        "hub": "Phlu Ta Luang Community Assembly Hall (Step-Free)",
+        "id": "VOT-UK-001",
+        "kind": "COOP_BINDING_MOTION",
+        "badge_label": "🗳️ 1-Person-1-Vote Secret Ballot • Coercion-Safe Revote Active • Auto-Releases ETHOS-ESCROW on Pass",
+        "title": { "en": "Cardiff & Bristol Mutual Housing Co-op — Binding Vote on £8,500 Solar Roof & Heat-Pump Upgrade", "cy": "Cydweithfa Tai Caerdydd a Bryste — Pleidlais Rwymol ar Uwchraddio To Solar a Phwmp Gwres £8,500" },
+        "charter_meta": "Pros: Cuts member winter heating bills by ~38% | Cons: Uses 35% of co-op reserve fund | Quorum: 60% Turnout • 50%+1 Majority • 0xNOTARY Sealed",
+        "details": "Secret ZK Ballot (Zero Whale-Buying) • Quietly update your vote anytime before Sunday 20:00 close • Village-hall QR paper ballots & revocable proxy supported",
         "step_free": true,
-        "easy_read": "Community Vote: Should we spend the 10% community fund on a solar roof and wheelchair ramps for the market? 1 person = 1 vote."
+        "easy_read": "Co-op Solar & Heat-Pump Vote: Free (£0.00) secret ballot where every member gets 1 equal vote. Reads Pros and Cons clearly before you vote."
       },
       {
-        "id": "VOT-SAT-002",
-        "kind": "MARKET_HOURS",
-        "kind_label": "🏪 Sovereign Market Operations Poll (1 Human = 1 Vote)",
-        "title": { "native": "ขยายเวลาเปิดตลาดเย็นวันเสาร์สำหรับเกษตรกรและช่างฝีมือท้องถิ่นถึง 21:00 น.", "en": "Extend Saturday Evening Farmer & Artisan Market Hours to 21:00" },
-        "firewall_status": "CONCILIUM FIREWALL: PASSED (Advisory Local Operations Poll)",
-        "options": ["Yes — Open Until 21:00 Saturdays", "No — Keep Current 18:00 Close", "Abstain"],
-        "hub": "Sattahip Central Market Pavilion (Step-Free)",
+        "id": "VOT-TH-002",
+        "kind": "RANKED_CHOICE_COMMITTEE",
+        "badge_label": "🏅 Ranked-Choice (1st / 2nd / 3rd Preference) • Village Hall Kiosk + QR Paper Ballot Ready • £0.00 Fee",
+        "title": { "en": "Sattahip & Phlu Ta Luang Community Market & Microgrid Stewards — Annual Committee Election (3 Seats)", "cy": "Pwyllgor Marchnad a Microgrid Cymunedol Sattahip a Phlu Ta Luang — Etholiad Blynyddol (3 Sedd)" },
+        "charter_meta": "Ranked-Choice Instant Runoff (Eliminates Spoiler Splits) • Shared Kiosk Auto-Wipe (ETHOS-ERASER) + Printed 0xSCAN Paper Ballots for Elders",
+        "details": "Every verified local member gets 1 equal ranked ballot • Independent public zero-knowledge audit proof published automatically on close",
         "step_free": true,
-        "easy_read": "Market Hours Vote: Keep the Saturday local market open until 9 PM so evening workers can shop? 1 person = 1 vote."
+        "easy_read": "Annual Community Committee Election in Sattahip: Rank your 1st, 2nd, and 3rd choice candidates privately at £0.00 cost."
       }
     ]
   }

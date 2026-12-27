@@ -3,86 +3,49 @@
   "module_num": 136,
   "anchor": "0xLEDGER",
   "name": "ETHOS-LEDGER",
-  "category_id": "CAT-E",
-  "dependency_tier": "Tier 7 - Zero-Cost Double-Entry Ledger, Shrinkage Accounting & Jurisdiction-Specific Year-End Tax Filing Exporter",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Cost Double-Entry Accounting, Isolated Venture Books, Scrap-Value Food Rescue & Tax-Jurisdiction Export",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.3.0",
+  "latest_version": "1.4.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-LEDGER is a zero-cost, automatic double-entry accounting book, tax-ready receipt organizer, and year-end statutory filing exporter for households, sole traders, shops, and cooperatives. Unlike commercial accounting software that charges £20 to £75 per month, ETHOS-LEDGER records every payment (ETHOS-ASSET-FLOW), escrow release (ETHOS-ESCROW), and shelf shrinkage loss (ETHOS-INVENTORY) automatically at £0.00 cost—and packages year-end accounts in the exact digital format required by each country's tax authority (such as UK HMRC MTD/iXBRL, Thailand Revenue Department e-Filing, EU SAF-T, or US IRS Schedule C).",
-  "plain_english_how_it_works": "1. Automatic Double-Entry Bookkeeping & Stock Shrinkage Sync: Logs every direct sale, supplier expense, non-custodial staff tip pass-through (ETHOS-DINE), and physical shelf shrinkage/spillage loss (ETHOS-INVENTORY) automatically across all 160+ world currencies at £0.01 = 1 $ETHOS parity. 2. Jurisdiction-Specific Year-End Tax Package & Direct Upload Format Generator: Formats and validates year-end Profit & Loss, Balance Sheet, and VAT/GST schedules into the exact schema required by your chosen tax jurisdiction (UK HMRC MTD JSON/iXBRL, Thai Revenue Department P.N.D./P.P.30 e-Filing, EU SAF-T XML, US IRS Schedule C, or standard CSV) for direct upload at £0.00 fee. 3. Plain-English Cash-Flow Health Summary & Co-op Open-Books Transparency: Translates accounting columns into an Easy-Read summary (Money In, Money Out, Shrinkage, Net Surplus, Operating Runway) and publishes privacy-scrubbed public audit views for cooperatives. 4. Paper Receipt OCR Scanner & Encrypted Vault Backup: Scans paper supplier receipts via ETHOS-SCAN with GPS scrubbing and backs up encrypted ledgers in ETHOS-VAULT.",
-  "plain_english_how_to_use": "1. Open the live Accounting Ledger screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your reporting currency and select your Tax Jurisdiction (such as UK HMRC MTD / iXBRL, Thailand Revenue Department e-Filing, EU SAF-T, or US IRS) from the dropdown—all entries convert automatically at £0.01 = 1 $ETHOS. 3. Review automated sales, supplier expenses, and ETHOS-INVENTORY shrinkage entries, or click '+ Log Paper Cash Receipt' to scan or enter offline receipts. 4. At year-end, click 'Generate & Upload Jurisdiction Tax Filing Package' to export the exact statutory file format required by your tax authority at £0.00 fee.",
+  "plain_english_purpose": "ETHOS-LEDGER is a zero-cost, client-side double-entry accounting, inventory-valuation, and statutory tax-export engine across all 160+ world currencies (£0.01 = 1 $ETHOS) with £0.00 monthly accounting software rent. It maintains a separate, isolated accounting book for every top-level .ethos shopfront handle an entrepreneur creates (ETHOS-NAME + ETHOS-WALLET), automatically books spillage, theft, supplier delivery shortfalls/over-deliveries, and Scrap / Salvage Value food-rescue rebates from ETHOS-STORE, records transit accident insurance claims from ETHOS-TRADE, and exports audit-ready packages for UK HMRC MTD, Thailand RD e-Filing, EU SAF-T, and US IRS.",
+  "plain_english_how_it_works": "1. Isolated Accounting Books Per Top-Level Venture .ethos Handle (Plus Combined Owner Roll-Up): Automatically provisions a dedicated double-entry book for every top-level business handle (e.g., little-corner-bakery.ethos, owain-solar.ethos) linked via ETHOS-NAME and ETHOS-WALLET—keeping each venture's income, expenses, and tax exports 100% separate while offering a one-click combined owner summary. 2. Automated Scrap / Salvage Value Food-Rescue & Shrinkage Accounting (ETHOS-STORE + ETHOS-INVENTORY): Logs short-shelf-life food donated to community kitchens/food banks (10% + 5 $ETHOS/kg Humagaia salvage rebate) or species-safe farm feed (5% + 2 $ETHOS/kg) cleanly under Scrap / Salvage Value & Charitable Food Disposal alongside spillage, theft, and supplier delivery discrepancy adjustments. 3. Cross-Border FX Parity Proofs & Transit Accident Insurance Entries (ETHOS-SWAP + ETHOS-TRADE): Records exact timestamped £0.01 = 1 $ETHOS conversion rates (ETHOS-NOTARY) and automatically updates asset write-downs and insurance recoveries when accidental road or sea transit damage occurs. 4. Multi-Jurisdiction Statutory Tax Export & Zero Cloud Snooping: Encrypts all books locally in browser RAM via ETHOS-VAULT (£0.00 rent) and exports clean CSV/JSON/XML packages for UK HMRC Making Tax Digital, Thailand Revenue Department e-Filing, EU SAF-T, and US IRS.",
+  "plain_english_how_to_use": "1. Open the live Double-Entry Accounting & Tax Export Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and select any top-level venture handle (e.g., little-corner-bakery.ethos) or view your Combined Entrepreneur Roll-Up. 3. Inspect real-time income, Scrap / Salvage Value anti-waste rebates, spillage/theft reconciliations, transit insurance entries, and £0.01 FX proofs—or click 'Export Statutory Tax Package (HMRC MTD / Thailand RD / EU SAF-T / US IRS)' at £0.00 fee.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces exact fixed-point decimal math with zero rounding drift.",
-      "ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-IDENTITY (EBNF-IDENTITY-010) — Keeps private business and household ledgers encrypted and accessible only to authorized owners.",
-      "ETHOS-NOTARY (EBNF-NOTARY-053) — Links every ledger line item and year-end filing package to its immutable timestamped receipt hash."
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic double-entry debit/credit balance checks and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-NAME (EBNF-NAME-013) & ETHOS-WALLET (EBNF-WALLET-011) — Isolates each top-level venture handle's financial partitions automatically.",
+      "ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-NOTARY (EBNF-NOTARY-053) — Encrypts private business books locally in browser RAM and seals immutable receipt/FX timestamps."
     ],
     "links_to": [
-      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Scans paper receipts locally and scrubs personal identifiers for public cooperative transparency reports.",
-      "ETHOS-ERASER (EBNF-ERASER-2930) — Clears temporary session exports from shared computers."
+      "ETHOS-STORE (EBNF-STORE-2929) & ETHOS-INVENTORY (EBNF-INVENTORY-098) — Syncs daily sales, spillage/theft/delivery discrepancies, LIFO/FIFO stock valuations, and Scrap / Salvage Value food-rescue rebates.",
+      "ETHOS-TRADE (EBNF-TRADE-130) & ETHOS-SWAP (EBNF-SWAP-026) — Logs zero-rated export invoices, transit accident insurance claims, and timestamped £0.01 = 1 $ETHOS FX proofs.",
+      "ETHOS-CONCILIUM (EBNF-CONCILIUM-160) & ETHOS-COOP (EBNF-COOP-102) — Publishes transparent public audit ledgers for Humagaia relief pools and cooperative treasuries."
     ],
     "linked_by": [
-      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-INVENTORY (EBNF-INVENTORY-098), ETHOS-STORE (EBNF-STORE-2929), ETHOS-ECOM (EBNF-ECOM-2927), ETHOS-FORM (EBNF-FORM-093), ETHOS-GIG (EBNF-GIG-132), and ETHOS-DINE (EBNF-DINE-103) automatically stream verified income, expenses, and shrinkage entries into ETHOS-LEDGER."
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-NAME (EBNF-NAME-013), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-INVENTORY (EBNF-INVENTORY-098), ETHOS-TRADE (EBNF-TRADE-130), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-SUBSCRIBE (EBNF-SUBSCRIBE-105), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-VOUCHER (EBNF-VOUCHER-036), and ETHOS-CONCILIUM (EBNF-CONCILIUM-160) all stream auditable records into ETHOS-LEDGER."
     ]
   },
-  "summary": "Zero-cost double-entry accounting book and jurisdiction-specific year-end tax filing exporter across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Auto-syncs sales, supplier costs, non-custodial tip pass-throughs, and ETHOS-INVENTORY shrinkage losses, and formats year-end accounts for direct upload to UK HMRC MTD/iXBRL, Thailand Revenue Department e-Filing, EU SAF-T, US IRS, and global tax authorities.",
+  "summary": "Zero-cost client-side double-entry accounting, venture isolation, and statutory tax-export engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity (£0.00 monthly rent). Maintains isolated books per top-level .ethos shopfront handle, logs Scrap / Salvage Value food-rescue rebates, spillage/theft/delivery discrepancies, and transit accident insurance claims, and exports UK HMRC MTD, Thailand RD, EU SAF-T, and US IRS packages.",
   "native_language_triggers": {
-    "en": "ETHOS, open the zero-cost accounting ledger, stock shrinkage book, and jurisdiction-specific year-end tax filing exporter.",
-    "cy": "ETHOS, agorwch y cofrestr gyfrifo am ddim, llyfr colledion stoc ac allforiwr ffeilio treth diwedd blwyddyn.",
-    "th": "ETHOS เปิดสมุดบัญชีรายรับรายจ่ายฟรี บันทึกยอดสินค้าสูญหาย และส่งออกงบการเงินสิ้นปีในรูปแบบที่กรมสรรพากรแต่ละประเทศกำหนด",
-    "fr": "ETHOS, ouvre le grand livre comptable gratuit, le suivi des pertes de stock et l'exportateur fiscal de fin d'année par juridiction.",
-    "de": "ETHOS, öffne das kostenlose Buchhaltungsbuch, Schwund-Journal und den länderspezifischen Jahresabschluss-Steuerexport.",
-    "es": "ETHOS, abre el libro contable gratuito, registro de mermas y exportador fiscal de cierre de año por jurisdicción."
+    "en": "ETHOS, open the zero-cost double-entry ledger, isolated venture accounting books, scrap-value food rescue log, and tax-filing exporter.",
+    "cy": "ETHOS, agorwch y cyfriflyfr cofnod dwbl am ddim, llyfrau cyfrifo menter ynysig, log gwerth sgrap achub bwyd ac allforiwr treth.",
+    "th": "ETHOS เปิดสมุดบัญชีคู่ไร้ค่าบริการรายเดือน แยกบัญชีอิสระตามแต่ละชื่อธุรกิจ บันทึกมูลค่าซากอาหารส่วนเกิน และส่งออกรายงานภาษีสรรพากรอัตโนมัติ",
+    "fr": "ETHOS, ouvre le grand livre en partie double gratuit, les comptabilités isolées par activité, le registre valeur résiduelle et l'export fiscal.",
+    "de": "ETHOS, öffne die kostenlose doppelte Buchführung, getrennte Geschäftsbücher, Schrottwert-Lebensmittelrettungs-Buchung und Steuerexport.",
+    "es": "ETHOS, abre el libro mayor de partida doble gratuito, contabilidades aisladas por negocio, registro de valor residual y exportador fiscal."
   },
-  "frontend_ebnf": "(* Zero-Cost Double-Entry Ledger, Shrinkage Book & Jurisdiction Year-End Tax Exporter — HIL <= 64 KB *) ETHOS_Ledger_User_Frontend = [ \"LEDGER_ACTION:View_Double_Entry|Select_Tax_Jurisdiction(UK_HMRC_MTD_iXBRL|TH_RD_eFiling|EU_SAFT|US_IRS|ISO20022)|Log_Cash_Receipt_0xSCAN|Coop_Open_Books|Export_Year_End_Tax_Upload|FEE:0.00%\" ] < \"<-\" > [ \"AUDIT_&_PARITY:Auto_Shrinkage(0xINVENTORY)+NonCustodial_Tip_Exclusion(0xDINE)+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-VAULT(Encrypted_Books)|ETHOS-NOTARY(Hash_Seal)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Double-Entry Parity Bookkeeper & Jurisdiction-Specific Statutory Tax Serializer *) ETHOS_Ledger_Core_Backend = GenesisAttributionHeader_LG , DoubleEntryAndShrinkageBookkeeper , JurisdictionTaxPackageSerializer ; GenesisAttributionHeader_LG = [ \"MODULE:ETHOS-LEDGER|ANCHOR:0xLEDGER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-VAULT+ETHOS-NOTARY+ETHOS-INVENTORY+ETHOS-ASSET-FLOW+ETHOS-SCAN|FEE:0.00%\" ] ; DoubleEntryAndShrinkageBookkeeper = [ \"TX_OR_SHRINKAGE_EVENT+Jurisdiction_Code\" ] < \"->\" > [ \"POST_BALANCED_ENTRY:Classify_Income_Expense_Shrinkage_&_Exclude_NonCustodial_Staff_Tips\" ] ! ; JurisdictionTaxPackageSerializer = [ \"TAX_YEAR+Jurisdiction_Schema(HMRC_MTD|TH_RD|EU_SAFT|US_IRS)\" ] < \"=>\" > [ \"EMIT_STATUTORY_UPLOAD:Generate_Validated_Filing_Bundle_&_0xNOTARY_Audit_Hash|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Cost Double-Entry Ledger, Isolated Venture Books, Scrap-Value Food Rescue & Tax Export — HIL <= 64 KB *) ETHOS_Ledger_User_Frontend = [ \"LEDGER_ACTION:Select_Venture_Book(0xNAME|Combined_RollUp)|Record_Double_Entry|Book_Scrap_Salvage_Food_Rescue(0xSTORE)|Reconcile_Shrinkage_Or_Transit_Insurance(0xTRADE)|Verify_0xNOTARY_FX_Proof|Export_Tax_Pack(HMRC_MTD|TH_RD|EU_SAFT|US_IRS)|SOFTWARE_RENT:0.00%\" ] < \"<-\" > [ \"ACCOUNTING_TRUTH:Isolated_Per_Shopfront_Handle+Client_Side_0xVAULT_Encryption+All_160+_Currencies_At_£0.01+Audit_Ready_Double_Entry\" ] , [ \"LINKS_&_A11Y:ETHOS-STORE(Scrap_&_Sales)|ETHOS-INVENTORY(Stock_Valuation)|ETHOS-TRADE(Transit_Claims)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Isolated Venture Bookkeeper, Scrap-Value & Insurance Journalizer & Statutory Tax Formatter *) ETHOS_Ledger_Core_Backend = GenesisAttributionHeader_LD , VentureBookAndJournalEngine , StatutoryTaxAndAuditExporter ; GenesisAttributionHeader_LD = [ \"MODULE:ETHOS-LEDGER|ANCHOR:0xLEDGER|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-NAME+ETHOS-WALLET+ETHOS-VAULT+ETHOS-NOTARY+ETHOS-STORE+ETHOS-INVENTORY+ETHOS-TRADE+ETHOS-SWAP|FEE:0.00%\" ] ; VentureBookAndJournalEngine = [ \"VENTURE_HANDLE+Journal_Type(SALE|SCRAP_SALVAGE|SHRINKAGE|TRANSIT_INSURANCE|FX_SWAP)+Debit_Credit_Amounts\" ] < \"->\" > [ \"POST_BALANCED_ENTRY:Verify_Debit_Equals_Credit_In_Isolated_Book_And_Seal_0xNOTARY_Hash\" ] ! ; StatutoryTaxAndAuditExporter = [ \"VENTURE_HANDLE+Jurisdiction(UK_MTD|TH_RD|EU_SAFT|US_IRS)+Tax_Period\" ] < \"=>\" > [ \"EMIT_TAX_RETURN_PACK:Format_Audit_Ready_Filing_And_Encrypt_In_0xVAULT|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-cost accounting ledger, stock shrinkage book, and jurisdiction-specific year-end tax filing exporter.",
+      "voice_command": "ETHOS, open the zero-cost double-entry ledger, isolated venture accounting books, scrap-value food rescue log, and tax-filing exporter.",
       "steps": [
-        "Review automated sales, supplier expenses, non-custodial tip exclusions, and ETHOS-INVENTORY stock shrinkage losses in any of the 160+ world currencies.",
-        "Select your tax jurisdiction (UK HMRC MTD/iXBRL, Thailand Revenue Department e-Filing, EU SAF-T, or US IRS) to generate and upload year-end accounts in the required statutory format at £0.00 cost."
+        "Manage isolated double-entry accounting books for every top-level .ethos shopfront handle at £0.00 monthly software rent, with automatic Scrap / Salvage Value food-rescue rebates, spillage/theft adjustments, and transit accident insurance entries.",
+        "Export audit-ready tax packages formatted for UK HMRC Making Tax Digital, Thailand RD e-Filing, EU SAF-T, or US IRS anytime."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "accounting_ledger",
-    "entries": [
-      {
-        "id": "LDG-UK-001",
-        "kind": "SALES_REVENUE",
-        "badge_label": "📈 Verified Direct Sales • UK HMRC MTD & iXBRL Ready • 0.00% Fee",
-        "title": { "en": "Quarterly Direct Storefront & Co-op Sales Revenue (100% Settled via ETHOS-ASSET-FLOW)", "cy": "Refeniw Gwerthiannau Uniongyrchol Chwarterol (100% wedi'i Setlo drwy ETHOS-ASSET-FLOW)" },
-        "account_meta": "Jurisdiction: UK HMRC Making Tax Digital (MTD JSON / iXBRL) • 0xNOTARY Audit Root: 0x71c4...902a",
-        "details": "Net Sales: £14,820.00 • Non-Custodial Staff Tips Excluded: £640.00 (Paid Direct to Staff) • £0.00 Software Fee",
-        "amount_gbp": 14820.0,
-        "step_free": true,
-        "easy_read": "Quarterly Sales Income: £14,820.00 GBP (1,482,000 $ETHOS). Ready to upload directly to UK HMRC Making Tax Digital at £0.00 cost."
-      },
-      {
-        "id": "LDG-UK-002",
-        "kind": "SHRINKAGE_LOSS",
-        "badge_label": "📉 Auto-Synced Stock Shrinkage & Spillage (ETHOS-INVENTORY) • Tax Deductible",
-        "title": { "en": "Physical Shelf Audit Reconciliation — Damaged / Spillage & Unpaid Shrinkage Cost of Goods", "cy": "Cymodi Archwiliad Silff Ffisegol — Cost Nwyddau Difrodedig / Gollwng a Cholledion" },
-        "account_meta": "Source: ETHOS-INVENTORY Shelf Audit (#INV-UK-001 & #INV-UK-002) • Deductible Cost-of-Goods Entry",
-        "details": "Spillage / Spoilage: £114.00 • Unpaid Shelf Shrinkage: £86.00 • Automatically Reduces Taxable Net Profit",
-        "amount_gbp": 200.0,
-        "step_free": true,
-        "easy_read": "Stock Loss & Spillage Expense: £200.00 GBP (20,000 $ETHOS) imported automatically from your shelf count so you do not pay tax on lost stock."
-      },
-      {
-        "id": "LDG-TH-003",
-        "kind": "INTL_FILING_READY",
-        "badge_label": "🌏 Multi-Jurisdiction Year-End Filing • Thailand RD e-Filing / EU SAF-T / US IRS",
-        "title": { "en": "Chon Buri & Bangkok Community Artisan Co-op — Year-End Statutory P.N.D. / P.P.30 & SAF-T Export", "cy": "Allforio Datganiad Treth Diwedd Blwyddyn Aml-Awdurdodaeth (TH RD / EU SAF-T / US IRS)" },
-        "account_meta": "Jurisdiction Format: Thailand Revenue Department e-Filing (P.N.D. / P.P.30 XML/CSV) + Universal ISO-20022",
-        "details": "Converts exact £0.01 = 1 $ETHOS ledger totals into local statutory tax fields with 0xNOTARY receipt proof hashes",
-        "amount_gbp": 8450.0,
-        "step_free": true,
-        "easy_read": "Year-End Tax Upload Package: £8,450.00 GBP (845,000 $ETHOS / 371,800 THB). Formatted for direct upload to your local tax office."
-}
-]
-}
+  }
 }

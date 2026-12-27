@@ -3,46 +3,46 @@
   "module_num": 21,
   "anchor": "0xCLEANSE",
   "name": "ETHOS-CLEANSE",
-  "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 - Input Sanitizer, Prompt-Injection Shield, EXIF/GPS Photo Scrubber & QR Pre-Scanner",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 2 - Zero-Cost Tracker, Ad & EXIF Metadata Scrubber, Web2 Search Sanitizer & Media Anti-Scrape Shield",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
+  "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-CLEANSE is a safety shield that scans every script, message, photo, or link before it runs on your device to strip out hidden viruses, tracking cookies, private GPS photo tags, and sneaky prompt-injection traps. It ensures that nobody can slip hidden instructions or data-stealing code into an app, listing, or document you open.",
-  "plain_english_how_it_works": "1. Strips Hidden Tracking & Malware Scripts: Automatically removes invisible web trackers, external spyware links, and unauthorized code before a screen or file is shown to you. 2. Blocks Prompt-Injection & Fake System Alerts: Detects and neutralizes fake pop-ups or hidden text inside images and documents that try to trick your device or AI assistant into overriding your security settings. 3. Attachment & QR Link Pre-Scan Warning: Scans any QR code (ETHOS-SCAN) or shared link before opening it, warning you in plain English if it points to an external tracking site. 4. Strips Hidden EXIF / GPS Metadata & Logs Blocked Threats: Scrubs private GPS coordinates from uploaded photos before posting to ETHOS-BAZAAR or ETHOS-CLASSIFIED and displays a plain-English summary of anything blocked.",
-  "plain_english_how_to_use": "1. Automatic Always-On Protection: ETHOS-CLEANSE runs silently in the background every time you open a shop, message, photo upload, or script on ETHOS at £0.00 cost. 2. Open the Live Safety Sandbox: To test or inspect it manually, click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 3. Run a Manual Sanitization Check: Paste or type any text, URL, or trigger command and click 'Execute Bounded 64 KB IVM Check' to confirm it passes all safety, metadata-scrubbing, and cleanliness gates.",
+  "plain_english_purpose": "ETHOS-CLEANSE is a zero-cost privacy sanitizer, metadata scrubber, and ad-stripping shield that runs 100% locally inside your browser RAM (£0.00 fee). It strips surveillance tracking pixels and hidden GPS/camera EXIF coordinates from uploaded food photos (ETHOS-MENU) and property media (ETHOS-PROPERTY), sanitizes ads and affiliate redirects from external Web2 databases during universal searches (ETHOS-SEARCH), and keeps QR menus and links free of commercial spyware.",
+  "plain_english_how_it_works": "1. Local Photo EXIF & GPS Coordinate Scrubber (Zero Server Upload): Removes hidden camera serial numbers, timestamps, and exact home/kitchen GPS coordinates locally in browser RAM before dish photos (ETHOS-MENU), property galleries/floorplans/overflights (ETHOS-PROPERTY), or evidence images (ETHOS-NOTARY) are stored. 2. Universal Web2 Search & Link Sanitizer (ETHOS-SEARCH + ETHOS-LINK): Strips sponsored ad slots, affiliate tracking redirects, and behavioral spyware parameters from external Web2 search results and shared URLs before displaying them. 3. Tracker-Free QR Menu & Storefront Hygiene (ETHOS-MENU + ETHOS-STORE): Guarantees that scanning a restaurant tabletop QR code or visiting a shopfront never loads third-party ad networks or fingerprinting scripts. 4. Plain-English Privacy Hygiene Report: Shows exactly how many trackers, hidden GPS tags, and ad scripts were removed from a file or link in one clear summary.",
+  "plain_english_how_to_use": "1. Automatic Always-On Hygiene: ETHOS-CLEANSE runs automatically beneath ETHOS-SEARCH, ETHOS-MENU, ETHOS-PROPERTY, ETHOS-NOTARY, and ETHOS-LINK at £0.00 cost. 2. Open the Live Privacy Sanitizer & Metadata Scrubber Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to drop any photo, document, or web link and strip hidden tracking metadata locally in browser RAM.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces the 64 KB memory boundary and non-recursive execution rules.",
-      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Guarantees that user safety and privacy override any external instruction."
+      "ETHOS-IVM (EBNF-IVM-2026) — Executes local byte-level EXIF stripping and URL/ad sanitization within the 64 KB safety limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Enforces human privacy, anti-surveillance, and ad-free digital dignity."
     ],
     "links_to": [
-      "ETHOS-ERASER (EBNF-ERASER-2930) — Permanently wipes any quarantined or unwanted temporary data from local memory.",
-      "ETHOS-SCAN (EBNF-SCAN-052) — Pre-screens scanned QR codes and barcodes before opening them."
+      "ETHOS-SEARCH (EBNF-SEARCH-2932) & ETHOS-LINK (EBNF-LINK-008) — Strips ads, sponsored overrides, and tracking parameters from external Web2 search results and shared links.",
+      "ETHOS-MENU (EBNF-MENU-104), ETHOS-PROPERTY (EBNF-PROPERTY-121) & ETHOS-NOTARY (EBNF-NOTARY-053) — Scrubs GPS/EXIF metadata from dish photos, property/floorplan/overflight media, and notarized evidence."
     ],
     "linked_by": [
-      "ETHOS-BUNDLE (EBNF-BUNDLE-006), ETHOS-FORM (EBNF-FORM-093), ETHOS-CLASSIFIED (EBNF-CLASSIFIED-110), and every user-facing input screen in ETHOS passes incoming text, uploads, and scripts through ETHOS-CLEANSE first."
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-MENU (EBNF-MENU-104), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-LINK (EBNF-LINK-008), and ETHOS-ERASER (EBNF-ERASER-2930) all rely on ETHOS-CLEANSE for tracker and metadata removal."
     ]
   },
-  "summary": "Deterministic input sanitizer, anti-prompt-injection shield, EXIF/GPS photo metadata scrubber, and QR/link pre-scanner. Enforces bounded 64 KB non-recursive execution, strips tracking scripts and hidden camera coordinates in local browser RAM with 0.00% fee, and emits a plain-English threat quarantine summary.",
+  "summary": "Zero-cost client-side privacy sanitizer, photo EXIF/GPS metadata scrubber, and Web2 ad-stripper at £0.00 fee. Protects dish photos (ETHOS-MENU), owner-bound property/floorplan/overflight media (ETHOS-PROPERTY), notarized evidence (ETHOS-NOTARY), and external Web2 search/academic results (ETHOS-SEARCH) from surveillance trackers and ads.",
   "native_language_triggers": {
-    "en": "ETHOS, open the input sanitizer, prompt-injection shield, photo GPS scrubber, and QR pre-scanner.",
-    "cy": "ETHOS, agorwch y glanhawr mewnbwn, tarian chwistrellu-annog, sgrwbiwr GPS lluniau a rhag-sganiwr QR.",
-    "th": "ETHOS เปิดระบบกรองความปลอดภัย ป้องกันโค้ดแอบแฝง ลบพิกัด GPS จากรูปภาพ และตรวจสอบลิงก์ QR ล่วงหน้า",
-    "fr": "ETHOS, ouvre le nettoyeur d'entrées, le bouclier anti-injection, l'effaceur GPS photo et le pré-scanner QR.",
-    "de": "ETHOS, öffne den Eingabebereiniger, Prompt-Injection-Schutz, Foto-GPS-Löscher und QR-Vorscanner.",
-    "es": "ETHOS, abre el sanitizador de entradas, escudo anti-inyección, limpiador GPS de fotos y pre-escáner QR."
+    "en": "ETHOS, open the zero-cost privacy sanitizer, photo EXIF/GPS scrubber, and Web2 search ad-stripper.",
+    "cy": "ETHOS, agorwch y glanhawr preifatrwydd am ddim, sgwriwr metadata EXIF/GPS lluniau a thynnydd hysbysebion chwilio.",
+    "th": "ETHOS เปิดเครื่องมือล้างข้อมูลติดตามตัวและพิกัด GPS ออกจากรูปภาพและลิงก์ฟรี พร้อมกรองโฆษณาออกจากผลการค้นหา Web2",
+    "fr": "ETHOS, ouvre l'assainisseur de confidentialité gratuit, le nettoyeur EXIF/GPS de photos et le filtre anti-publicité Web2.",
+    "de": "ETHOS, öffne den kostenlosen Datenschutz-Bereiniger, Foto-EXIF/GPS-Entferner und Web2-Werbungsfilter.",
+    "es": "ETHOS, abre el sanitizador gratuito de privacidad, limpiador EXIF/GPS de fotos y eliminador de anuncios Web2."
   },
-  "frontend_ebnf": "(* Deterministic Input Sanitizer, Photo EXIF/GPS Scrubber & QR Pre-Scanner — HIL <= 64 KB *) ETHOS_Cleanse_User_Frontend = [ \"CLEANSE_ACTION:Sanitize_Text_Or_AST|Scrub_Photo_EXIF_GPS|PreScan_QR_Link|Quarantine_Log|FEE:0.00%\" ] < \"<-\" > [ \"SAFETY_REPORT:Plain_English_Threat_Summary+Zero_Trackers+64KB_Bounds_Verified\" ] , [ \"LINKS_&_A11Y:ETHOS-ERASER(Wipe)|ETHOS-SCAN(QR_Guard)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Non-Recursive Prompt-Injection Neutralizer, EXIF Scrubber & Quarantine Logger *) ETHOS_Cleanse_Core_Backend = GenesisAttributionHeader_CLN , PromptAndScriptSanitizer , ExifScrubberAndQuarantineLogger ; GenesisAttributionHeader_CLN = [ \"MODULE:ETHOS-CLEANSE|ANCHOR:0xCLEANSE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-ERASER+ETHOS-SCAN|FEE:0.00%\" ] ; PromptAndScriptSanitizer = [ \"RAW_INPUT_STREAM+Image_Or_Link\" ] < \"->\" > [ \"NEUTRALIZE_INJECTION:Strip_System_UI_Spoofs_Trackers_&_Over_64KB_Payloads\" ] ! ; ExifScrubberAndQuarantineLogger = [ \"MEDIA_OR_LINK_ARTIFACT\" ] < \"=>\" > [ \"SCRUB_EXIF_&_LOG:Remove_GPS_Serials_In_RAM_&_Emit_Plain_English_Log|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Cost Client-Side EXIF/GPS Scrubber, Web2 Ad-Stripper & Tracker Sanitizer — HIL <= 64 KB *) ETHOS_Cleanse_User_Frontend = [ \"CLEANSE_ACTION:Scrub_Photo_EXIF_GPS|Strip_Web2_Search_Ads(0xSEARCH)|Sanitize_Tracking_URL(0xLINK)|Inspect_Metadata_Report|CLEANSE_FEE:0.00%\" ] < \"<-\" > [ \"ZERO_SURVEILLANCE_HYGIENE:Local_Browser_RAM_Only+No_Cloud_Upload+Clean_Dish_And_Property_Media+Ad_Free_Web2_Bridge\" ] , [ \"LINKS_&_A11Y:ETHOS-SEARCH(Ad_Strip)|ETHOS-MENU(Dish_Photos)|ETHOS-PROPERTY(Media_Lock)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Local Byte-Level EXIF/GPS Stripper & Web2 Ad/Tracker Sanitizer *) ETHOS_Cleanse_Core_Backend = GenesisAttributionHeader_CL , LocalMetadataAndExifScrubber , Web2SearchAndUrlSanitizer ; GenesisAttributionHeader_CL = [ \"MODULE:ETHOS-CLEANSE|ANCHOR:0xCLEANSE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-HUMAN-PRIME+ETHOS-SEARCH+ETHOS-MENU+ETHOS-PROPERTY+ETHOS-NOTARY+ETHOS-LINK|FEE:0.00%\" ] ; LocalMetadataAndExifScrubber = [ \"RAW_IMAGE_OR_DOC_BUFFER+Keep_Color_Profile_Flag\" ] < \"->\" > [ \"STRIP_EXIF_GPS_SERIALS:Emit_Clean_Media_Bytes_And_Zero_Tracking_Metadata\" ] ! ; Web2SearchAndUrlSanitizer = [ \"EXTERNAL_WEB2_PAYLOAD_OR_URL\" ] < \"=>\" > [ \"REMOVE_ADS_AND_TRACKERS:Strip_Sponsored_Slots_UTM_Pixels_And_Affiliate_Redirects|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the input sanitizer, prompt-injection shield, photo GPS scrubber, and QR pre-scanner.",
+      "voice_command": "ETHOS, open the zero-cost privacy sanitizer, photo EXIF/GPS scrubber, and Web2 search ad-stripper.",
       "steps": [
-        "ETHOS-CLEANSE runs automatically on every upload, QR scan, and script load to scrub hidden GPS coordinates and block tracking scripts.",
-        "Use 'Execute Bounded 64 KB IVM Check' in the live sandbox to test any input string or trigger command manually."
+        "Drop any photo, document, or URL to strip hidden GPS coordinates, camera serials, and surveillance trackers locally in browser RAM at £0.00 fee.",
+        "Runs automatically beneath ETHOS-SEARCH, ETHOS-MENU, ETHOS-PROPERTY, and ETHOS-NOTARY so external Web2 results and uploaded photos stay ad-free and privacy-safe."
       ]
     }
   }

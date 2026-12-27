@@ -3,90 +3,49 @@
   "module_num": 160,
   "anchor": "0xCONCILIUM",
   "name": "ETHOS-CONCILIUM",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 8 - One-Person-One-Vote Community Governance, Constitutional Guardrails & Amendment Chamber",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Constitutional One-Human-One-Vote Governance, Humagaia & Disenfranchisement Fund Steward & Ratification Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
+  "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-CONCILIUM is the community governance council and public amendment chamber where everyday users, workers, and builders can propose, review, and vote on improvements to ETHOS without wealthy whale investors buying control. Unlike corporate boards or coin-weighted voting systems where the richest wallet wins every vote, ETHOS-CONCILIUM gives every verified person an equal voice (1 Verified Person = 1 Vote) while permanently locking the core rules that protect zero fees, £0.01 fixed parity, and creator attribution.",
-  "plain_english_how_it_works": "1. One Verified Person, One Equal Vote: Connects to ETHOS-IDENTITY so every real person gets one equal vote—preventing wealthy speculators or fake bot accounts from hijacking community decisions. 2. Constitutional Guardrails (Protected Core Rules): Automatically blocks any proposal that tries to introduce platform commissions, break the £0.01 = 1 $ETHOS fixed value, or erase original creator attribution (Section 4.7). 3. Quadratic Priority Signal & Revocable Domain Delegation: Lets members allocate priority points across public-goods grants or optionally delegate technical votes to a trusted specialist with a one-tap instant override anytime. 4. 72-Hour Cooling-Off & Plain-English Impact Preview: Requires every approved rule or grant change to display a clear plain-English summary for 72 hours before taking effect.",
-  "plain_english_how_to_use": "1. Open the live Concilium governance screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Read each open community proposal's plain-English impact summary and confirm that it passes all constitutional safety checks. 3. Cast your equal vote (For, Against, or Abstain), allocate priority points on public-goods grants, or set an instantly revocable technical delegate. 4. Click '+ Submit Community Proposal' to put forward your own improvement or accessibility grant at £0.00 fee.",
+  "plain_english_purpose": "ETHOS-CONCILIUM is the constitutional, one-human-one-vote community governance council and public treasury steward for the entire 162-module ETHOS ecosystem (£0.00 governance fee). Protected against wealth or token-whale capture by strict 1 Real Human = 1 Equal Vote rules (ETHOS-IDENTITY + ETHOS-VOTE), it ratifies community rule upgrades, governs the 900,000,000 $ETHOS (90%) community genesis allocation, and oversees transparent disbursements from the ETHOS Disenfranchisement & Humagaia Relief Funds—including disaster-recovery household vouchers (ETHOS-VOUCHER), anti-food-waste shop salvage rewards (ETHOS-STORE), and community/research grants (ETHOS-BOUNTY).",
+  "plain_english_how_it_works": "1. Constitutional Invariant Guard & One-Human-One-Vote Ratification (Zero Whale Capture): Enforces the unbreakable constitutional rules (0.00% platform fee, £0.01 = 1 $ETHOS parity, 64 KB module ceiling, and human primacy) while ratifying community proposals passed via ETHOS-VOTE secret ballots (1 real human = 1 equal vote). 2. Humagaia & Disenfranchisement Relief Fund Stewardship (Publicly Discoverable via ETHOS-SEARCH): Governs transparent community relief pools in ETHOS-ESCROW—funding regional and single-dwelling disaster household vouchers (ETHOS-VOUCHER), Humagaia anti-food-waste shop salvage rewards (10% + 5 $ETHOS/kg human rescue; 5% + 2 $ETHOS/kg species-safe farm feed via ETHOS-STORE), and community/health bounties (ETHOS-BOUNTY). 3. Open Treasury Ledger & Milestone Escrow Accountability (ETHOS-LEDGER + ETHOS-NOTARY): Publishes every Humagaia and community grant allocation with ETHOS-NOTARY timestamps and milestone escrow proofs so every neighbor can verify where funds went. 4. Multi-Language Plain-English Governance Charters (ETHOS-HUMAN-PRIME): Requires every proposal to pass a plain-English Pros, Cons & Budget Impact review before ratification.",
+  "plain_english_how_to_use": "1. Open the live Constitutional Governance & Humagaia Fund Stewardship Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Inspect active constitutional proposals, view live Humagaia & Disenfranchisement Relief Fund balances and disbursements (also searchable via ETHOS-SEARCH), or vote in open ETHOS-VOTE secret ballots at £0.00 fee. 3. Community chapters and relief coordinators can submit milestone-backed grant proposals for disaster recovery, food-waste rescue pools, or local microgrids.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces the 64 KB code limit and constitutional safety checks on every proposal.",
-      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Guarantees 1 Verified Person = 1 Vote without revealing private personal details.",
-      "ETHOS-GENESIS (EBNF-GENESIS-004) — Protects the unchangeable core rules (zero fees, £0.01 parity, and Section 4.7 creator royalties)."
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-GENESIS (EBNF-GENESIS-004) — Enforces constitutional invariants (0.00% fee, £0.01 parity, 90% community allocation) within the 64 KB limit.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-VOTE (EBNF-VOTE-095) — Guarantees strict 1-human-1-vote equality and coercion-resistant secret ballots.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-NOTARY (EBNF-NOTARY-053) — Mandates plain-English Pros/Cons charters and seals ratified resolutions permanently."
     ],
     "links_to": [
-      "ETHOS-VOTE (EBNF-VOTE-095) — Executes secret-ballot tallying and verifiable quorum counts.",
-      "ETHOS-NOTARY (EBNF-NOTARY-053) — Seals ratified proposals and governance decisions with permanent timestamps.",
-      "ETHOS-BOUNTY (EBNF-BOUNTY-133) — Releases community-approved development grants once a proposal passes."
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-LEDGER (EBNF-LEDGER-136) — Releases ratified Humagaia & community grants in auditable milestones at 0.00% admin cut.",
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036), ETHOS-STORE (EBNF-STORE-2929) & ETHOS-BOUNTY (EBNF-BOUNTY-133) — Funds amalgamated disaster household vouchers, shop anti-food-waste salvage rewards, and community/clinical research pools.",
+      "ETHOS-SEARCH (EBNF-SEARCH-2932) & ETHOS-INDEX (EBNF-INDEX-001) — Indexes all active Humagaia & Disenfranchisement funds and ratified 162-module specifications publicly."
     ],
     "linked_by": [
-      "ETHOS-COURT (EBNF-COURT-033), ETHOS-DISPUTE (EBNF-DISPUTE-032), and the portal's Amend & Upload Improved Version workflow link into ETHOS-CONCILIUM whenever a community-wide rule update or public-goods grant requires ratification."
+      "ETHOS-INDEX (EBNF-INDEX-001), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-STORE (EBNF-STORE-2929), ETHOS-VOUCHER (EBNF-VOUCHER-036), and ETHOS-BOUNTY (EBNF-BOUNTY-133) all link into ETHOS-CONCILIUM for democratic ratification and Humagaia fund governance."
     ]
   },
-  "summary": "One-person-one-vote community governance council and public amendment chamber with constitutional invariant guardrails, quadratic priority signaling for public-goods grants, instantly revocable domain delegation, and a mandatory 72-hour plain-English impact preview at 0.00% fee.",
+  "summary": "Constitutional one-human-one-vote governance council and Humagaia & Disenfranchisement Fund steward across the 162-module ETHOS ecosystem at £0.00 fee. Protects constitutional invariants (0.00% fee, £0.01 = 1 $ETHOS parity, 64 KB cap), ratifies ETHOS-VOTE secret ballots without whale capture, and governs transparent Humagaia grants for disaster household vouchers, shop anti-food-waste salvage rewards, and community bounties.",
   "native_language_triggers": {
-    "en": "ETHOS, open the one-person-one-vote community governance council and public amendment chamber.",
-    "cy": "ETHOS, agorwch gyngor llywodraethu cymunedol un-person-un-bleidlais a'r siambr welliannau gyhoeddus.",
-    "th": "ETHOS เปิดสภาธรรมาภิบาลชุมชนหนึ่งคนหนึ่งเสียงและห้องพิจารณาข้อเสนอปรับปรุงระบบ",
-    "fr": "ETHOS, ouvre le conseil de gouvernance communautaire une-personne-une-voix et la chambre d'amendements.",
-    "de": "ETHOS, öffne den Gemeinschafts-Governance-Rat nach dem Prinzip Eine-Person-eine-Stimme und die Änderungskammer.",
-    "es": "ETHOS, abre el consejo de gobernanza comunitaria de una-persona-un-voto y la cámara pública de enmiendas."
+    "en": "ETHOS, open the constitutional one-human-one-vote council, Humagaia and Disenfranchisement fund ledger, and governance ratification portal.",
+    "cy": "ETHOS, agorwch y cyngor cyfansoddiadol un-person-un-bleidlais, cofrestr cronfeydd Humagaia a Difreinio a phorth cadarnhau.",
+    "th": "ETHOS เปิดสภาธรรมาภิบาลชุมชน 1 คน 1 เสียง ตรวจสอบบัญชีเปิดเผยกองทุน Humagaia และกองทุนช่วยเหลือผู้ด้อยโอกาส และร่วมลงมติรับรองข้อเสนอ",
+    "fr": "ETHOS, ouvre le conseil constitutionnel une-personne-une-voix, le registre des fonds Humagaia et le portail de ratification.",
+    "de": "ETHOS, öffne den verfassungsgebenden Ein-Person-eine-Stimme-Rat, das Humagaia-Fonds-Hauptbuch und das Ratifizierungsportal.",
+    "es": "ETHOS, abre el consejo constitucional una-persona-un-voto, el libro mayor de los fondos Humagaia y el portal de ratificación."
   },
-  "frontend_ebnf": "(* One-Person-One-Vote Governance, Quadratic Grant Priority & Revocable Delegation — HIL <= 64 KB *) ETHOS_Concilium_User_Frontend = [ \"GOVERNANCE_ACTION:Submit_Proposal|Cast_1P1V_Ballot|Quadratic_Grant_Signal|Revocable_Delegate|FEE:0.00%\" ] < \"<-\" > [ \"CONSTITUTIONAL_SHIELD:Protect_Zero_Fees+£0.01_Parity+Section_4_7_Royalties+72h_Impact_Preview\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Tally)|ETHOS-BOUNTY(Grants)|ETHOS-NOTARY(Seal)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Constitutional Invariant Guard, 1P1V Ballot Router & 72-Hour Ratification Enforcer *) ETHOS_Concilium_Core_Backend = GenesisAttributionHeader_CN , ConstitutionalInvariantGuard , RatificationAndGrantRouter ; GenesisAttributionHeader_CN = [ \"MODULE:ETHOS-CONCILIUM|ANCHOR:0xCONCILIUM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-GENESIS+ETHOS-VOTE+ETHOS-BOUNTY+ETHOS-NOTARY|FEE:0.00%\" ] ; ConstitutionalInvariantGuard = [ \"PROPOSAL_AST+Voter_Identity_Proof\" ] < \"->\" > [ \"BLOCK_VIOLATIONS:Reject_If_Fee_Added_Or_Parity_Broken_Or_Attribution_Altered\" ] ! ; RatificationAndGrantRouter = [ \"QUORUM_PASSED+72h_Cooling_Off_Elapsed\" ] < \"=>\" > [ \"SEAL_&_DISBURSE:Notarize_Amendment_&_Release_0xBOUNTY_Grant|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Constitutional 1-Human-1-Vote Council & Humagaia / Disenfranchisement Fund Steward — HIL <= 64 KB *) ETHOS_Concilium_User_Frontend = [ \"CONCILIUM_ACTION:Inspect_Constitutional_Proposals|Audit_Humagaia_And_Disenfranchisement_Funds|Ratify_0xVOTE_Ballot(1_Human_1_Vote)|Submit_Community_Grant_Proposal|GOVERNANCE_FEE:0.00%\" ] < \"<-\" > [ \"STEWARDSHIP_TRUTH:Zero_Whale_Voting+900M_Community_Reserve+Funds_Disaster_Vouchers(0xVOUCHER)_AntiWaste_Salvage(0xSTORE)_And_Bounties(0xBOUNTY)+0xNOTARY_Audit\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Secret_Ballot)|ETHOS-SEARCH(Humagaia_Index)|ETHOS-ESCROW(Milestone_Grant)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Constitutional Invariant Guard, Quorum Ratifier & Humagaia / Disenfranchisement Treasury Allocator *) ETHOS_Concilium_Core_Backend = GenesisAttributionHeader_CN , ConstitutionalInvariantAndQuorumRatifier , HumagaiaTreasuryMilestoneAllocator ; GenesisAttributionHeader_CN = [ \"MODULE:ETHOS-CONCILIUM|ANCHOR:0xCONCILIUM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-GENESIS+ETHOS-IDENTITY+ETHOS-VOTE+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-VOUCHER+ETHOS-STORE+ETHOS-NOTARY|FEE:0.00%\" ] ; ConstitutionalInvariantAndQuorumRatifier = [ \"PROPOSAL_ID+Verified_0xVOTE_Tally+Invariant_Check\" ] < \"->\" > [ \"RATIFY_IF_CONSTITUTIONAL:Verify_0%_Fee_And_£0.01_Parity_Intact_Then_Seal_0xNOTARY_Resolution\" ] ! ; HumagaiaTreasuryMilestoneAllocator = [ \"RATIFIED_GRANT_ID+Pool(HUMAGAIA|DISENFRANCHISEMENT)+Target_Module(0xVOUCHER|0xSTORE|0xBOUNTY)\" ] < \"=>\" > [ \"DISBURSE_AUDITED_TRANCHE:Lock_In_0xESCROW_Log_In_0xLEDGER_And_Publish_Public_Audit|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the one-person-one-vote community governance council and public amendment chamber.",
+      "voice_command": "ETHOS, open the constitutional one-human-one-vote council, Humagaia and Disenfranchisement fund ledger, and governance ratification portal.",
       "steps": [
-        "Review open proposals, verify that constitutional guardrails are intact, and cast your 1-person-1-vote ballot or set an instantly revocable technical delegate.",
-        "Every ratified rule change includes a mandatory 72-hour plain-English impact summary before activation."
+        "Inspect constitutional proposals and vote in strict 1-human-1-vote secret ballots via ETHOS-VOTE with zero whale-buying and £0.00 fees.",
+        "Audit live Humagaia and Disenfranchisement Relief Fund allocations powering disaster household vouchers (ETHOS-VOUCHER), shop anti-food-waste salvage rewards (ETHOS-STORE), and community/research grants (ETHOS-BOUNTY)."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "governance_concilium",
-    "proposals": [
-      {
-        "id": "PRP-UK-001",
-        "kind": "ACCESSIBILITY_GRANT",
-        "badge_label": "♿ Public-Goods Grant • Quadratic Priority Signal • 72h Cooling-Off",
-        "title": { "en": "Fund Offline British Sign Language (BSL) & Easy-Read Audio Packs Across All UK Community Hubs", "cy": "Ariannu Pecynnau Iaith Arwyddion Prydain (BSL) a Sain Hawdd ei Ddarllen All-lein" },
-        "proposer": "Cardiff & Bristol Accessibility Working Group (0xIDENTITY Verified)",
-        "impact_summary": "Plain-English Impact: Allocates 40,000 $ETHOS (£400.00) via ETHOS-BOUNTY to add offline BSL glosses and natural-voice Easy-Read audio across all public hub kiosks. Zero change to fees (0.00%) or £0.01 parity.",
-        "votes_for": 418,
-        "votes_against": 9,
-        "step_free": true,
-        "easy_read": "Proposal 1: Spend £400 from the community grant pool to add offline sign-language and Easy-Read voice guides to local hubs."
-      },
-      {
-        "id": "PRP-UK-002",
-        "kind": "PROTOCOL_AMENDMENT",
-        "badge_label": "🛡 Constitutional Guardrail Passed • 1 Person = 1 Vote",
-        "title": { "en": "Require Automatic EXIF/GPS Metadata Scrubbing by Default on All Public Marketplace Photo Uploads", "cy": "Gofyn am Sgrwbio Metadata EXIF/GPS yn Awtomatig ar Bob Llwytho Lluniau Marchnad Gyhoeddus" },
-        "proposer": "Manchester Digital Privacy & Safety Commons",
-        "impact_summary": "Plain-English Impact: Enables ETHOS-CLEANSE photo GPS removal automatically whenever neighbors upload item photos to ETHOS-BAZAAR or ETHOS-CLASSIFIED so home addresses are never leaked.",
-        "votes_for": 512,
-        "votes_against": 4,
-        "step_free": true,
-        "easy_read": "Proposal 2: Automatically remove private home GPS location tags from photos before they are posted on local marketplaces."
-      },
-      {
-        "id": "PRP-UK-003",
-        "kind": "COOP_INFRASTRUCTURE",
-        "badge_label": "🌱 Regional Hardware Commons • Revocable Delegate Eligible",
-        "title": { "en": "Publish Open-Hardware USB Air-Gap Installer Blueprints for Rural Village & Island Offline Nodes", "cy": "Cyhoeddi Glasbrintiau Gosodwr USB All-lein Agored ar gyfer Pentrefi Gwledig ac Ynysoedd" },
-        "proposer": "Highlands & Islands Community Mesh Co-op",
-        "impact_summary": "Plain-English Impact: Standardizes the ETHOS-BUNDLE offline USB export format so rural villages without reliable broadband can run local shops, ledgers, and medical directories locally.",
-        "votes_for": 389,
-        "votes_against": 11,
-        "step_free": true,
-        "easy_read": "Proposal 3: Create an easy USB stick installer so rural villages with poor internet can run ETHOS shops and tools offline."
-      }
-    ]
   }
 }

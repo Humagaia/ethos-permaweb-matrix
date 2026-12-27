@@ -3,93 +3,88 @@
   "module_num": 100,
   "anchor": "0xWARRANTY",
   "name": "ETHOS-WARRANTY",
-  "category_id": "CAT-G",
-  "dependency_tier": "Tier 6 - Immutable Digital Purchase Receipt, Anti-Counterfeit Serial Hash & Transferable Warranty",
+  "category_id": "CAT-D",
+  "dependency_tier": "Tier 6 - Zero-Cost Transferable Digital Warranty, Right-to-Repair Logbook & Lifetime Circular Replacement Engine",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Immutable digital purchase receipt, anti-counterfeit serial provenance hash, and zero-fee transferable warranty vault across all 160+ world currencies at £0.01 parity. Bans void-upon-resale clauses, transfers remaining warranty coverage atomically to secondary buyers on ETHOS-BAZAAR/AUCTION/MARKET, links to ETHOS-SCAN and ETHOS-REPAIR, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดสมุดรับประกันดิจิทัลถาวร ตรวจสอบเลขเครื่องแท้ และโอนสิทธิ์ประกันให้ผู้ซื้อต่อได้ฟรี 100%",
-    "en": "ETHOS, open the immutable digital purchase receipt, anti-counterfeit serial verifier, and transferable warranty vault.",
-    "pt": "ETHOS, abra o recibo digital imutável, verificador de série antifalsificação e garantia transferível sem taxas.",
-    "es": "ETHOS, abre el recibo digital inmutable, verificador de serie antifalsificación y garantía transferible sin comisiones.",
-    "fr": "ETHOS, ouvre le reçu numérique immuable, vérificateur de série anti-contrefaçon et garantie transférable sans frais.",
-    "de": "ETHOS, öffne den unveränderlichen digitalen Kaufbeleg, Fälschungsschutz-Serienprüfer und übertragbare Garantie."
+  "plain_english_purpose": "ETHOS-WARRANTY is a zero-cost, tamper-proof digital warranty, right-to-repair service log, and lifetime circular replacement guarantee across all 160+ world currencies (£0.01 = 1 $ETHOS) that follows the physical product rather than vanishing when a paper receipt fades. It transfers automatically to the next owner whenever an item is resold (ETHOS-BAZAAR), donated (ETHOS-VOUCHER), or inherited (ETHOS-WILL), protects user right-to-repair, and powers lifetime-guaranteed zero-upfront-cost circular products where damaged units are swapped and recycled to eliminate landfill.",
+  "plain_english_how_it_works": "1. Automatic Checkout Minting & Transferable Serial QR Ownership (£0.00 Fee): Mints an ETHOS-NOTARY timestamped warranty certificate in ETHOS-VAULT automatically on purchase (ETHOS-STORE / ETHOS-CRAFT / ETHOS-VOUCHER) and transfers remaining coverage seamlessly via ETHOS-SCAN serial QR whenever resold on ETHOS-BAZAAR or bequeathed via ETHOS-WILL. 2. Lifetime-Guaranteed Zero-Upfront-Cost Circular Replacement & Recycling Swap: Binds durable manufacturer pledges (ETHOS-VOUCHER) so failed units are swapped at the doorstep via ETHOS-PARCEL and damaged/unusable units are routed straight to repair or material recycling hubs with zero landfill waste. 3. Right-to-Repair Schematics, Local Repair Cafés & Immutable Service Logbook: Links every product to open-source repair manuals (ETHOS-LIT), spare parts (ETHOS-COMPARE), and local technicians (ETHOS-GIG) while recording timestamped service entries that protect user battery/seal replacement rights and boost resale value. 4. Zero-Surveillance Safety Recall Alerts, Fleet Manager & Fair Dispute Escalation: Matches signed manufacturer batch recalls locally in browser RAM without leaking your home address, tracks tool-library/shop fleets (ETHOS-INVENTORY + ETHOS-LEDGER), and exports tamper-proof evidence to ETHOS-COURT if a valid claim is refused.",
+  "plain_english_how_to_use": "1. Open the live Digital Warranty & Right-to-Repair Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Inspect your active warranties, service history logs, open repair manuals (ETHOS-LIT), and local repair-café or technician links (ETHOS-GIG). 3. Click 'Transfer Warranty to New Owner (ETHOS-SCAN)' when selling or gifting an item, 'Start Repair / Lifetime Circular Replacement Swap', or '+ Register Zero-Cost Product Warranty' at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic ownership transfer, coverage-window checks, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-SCAN (EBNF-SCAN-052) — Stamps purchase dates, serial QR codes, service logs, and batch recall notices.",
+      "ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-IDENTITY (EBNF-IDENTITY-010) — Stores private warranty deeds encrypted locally and verifies current item ownership."
+    ],
+    "links_to": [
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) & ETHOS-PARCEL (EBNF-PARCEL-129) — Powers lifetime-guaranteed zero-upfront-cost manufacturer replacements and doorstep damaged-unit recycling pickups.",
+      "ETHOS-GIG (EBNF-GIG-132), ETHOS-LIT (EBNF-LIT-101) & ETHOS-DIRECTORY (EBNF-DIRECTORY-113) — Connects owners to open repair manuals, spare parts, and local repair cafés/technicians.",
+      "ETHOS-BAZAAR (EBNF-BAZAAR-101) & ETHOS-WILL (EBNF-WILL-012) — Transfers active warranties seamlessly upon second-hand resale or family inheritance.",
+      "ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Resolves contested warranty refusals using timestamped evidence."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-VOUCHER (EBNF-VOUCHER-036), ETHOS-BAZAAR (EBNF-BAZAAR-101), ETHOS-CRAFT (EBNF-CRAFT-115), ETHOS-INVENTORY (EBNF-INVENTORY-098), and ETHOS-VAULT (EBNF-VAULT-024) all link into ETHOS-WARRANTY."
+    ]
   },
-  "frontend_ebnf": "(* Immutable Digital Purchase Receipt, Serial Hash & Transferable Warranty — HIL <= 64 KB *) ETHOS_Warranty_User_Frontend = [ \"WARRANTY_VAULT:Verify_Serial_Origin(0xVERACITY)|Transfer_Ownership_Free|Trigger_Repair_Or_Replacement|FEE:0.00%\" ] < \"<-\" > [ \"PARITY_RECEIPT:Original_Purchase_Value_In_160+_Currencies_At_£0.01_Parity+Remaining_Days\" ] , [ \"LINKS_&_A11Y:ETHOS-SCAN(Barcode)|ETHOS-REPAIR(Schematics)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Anti-Counterfeit Serial Binder & Atomic Secondary-Sale Warranty Transferrer *) ETHOS_Warranty_Core_Backend = GenesisAttributionHeader_WR , SerialProvenanceBinder , TransferableWarrantyRouter ; GenesisAttributionHeader_WR = [ \"MODULE:ETHOS-WARRANTY|ANCHOR:0xWARRANTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-VERACITY+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-REPAIR+ETHOS-DISPUTE|FEE:0.00%\" ] ; SerialProvenanceBinder = [ \"PRODUCT_SERIAL:Serial_Hash+Manufacturer_Anchor+Purchase_Receipt_GBP+Coverage_Months\" ] < \"->\" > [ \"SEAL_RECEIPT:Anchor_To_ETHOS-NOTARY_&_Ban_Void_On_Resale_Clauses\" ] ! ; TransferableWarrantyRouter = [ \"TRANSFER_OR_CLAIM:Warranty_ID+New_Owner_Anchor_OR_Claim_Proof\" ] < \"=>\" > [ \"EXECUTE:Reassign_Remaining_Coverage_At_£0.00_Fee_OR_Trigger_0xREPAIR_&_0xDISPUTE\" ] ;",
+  "summary": "Zero-cost transferable digital warranty, right-to-repair service logbook, and lifetime circular replacement guarantee at £0.00 fee. Follows the physical item across second-hand resales (ETHOS-BAZAAR) and inheritance (ETHOS-WILL), links to open repair manuals and local repair cafés, executes doorstep replacement and damaged-unit recycling swaps (ETHOS-PARCEL + ETHOS-VOUCHER), and checks batch safety recalls privately in browser RAM.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost transferable digital warranty vault, right-to-repair service logbook, and lifetime circular replacement engine.",
+    "cy": "ETHOS, agorwch y gladdgell gwarant ddigidol drosglwyddadwy am ddim, llyfr log hawl-i-drwsio ac injan amnewid cylchol oes.",
+    "th": "ETHOS เปิดระบบใบรับประกันดิจิทัลโอนสิทธิ์ตามตัวสินค้าฟรี บันทึกประวัติการซ่อมบำรุง คู่มือซ่อมแซม และระบบเปลี่ยนสินค้าตลอดชีพแบบรีไซเคิลลดขยะ",
+    "fr": "ETHOS, ouvre le coffre-fort de garantie numérique transférable gratuite, le carnet droit-à-la-réparation et le moteur de remplacement circulaire à vie.",
+    "de": "ETHOS, öffne den kostenlosen übertragbaren digitalen Garantietresor, das Recht-auf-Reparatur-Logbuch und den lebenslangen Kreislauf-Austausch.",
+    "es": "ETHOS, abre la bóveda gratuita de garantías digitales transferibles, libro de derecho a reparar y motor de reemplazo circular de por vida."
+  },
+  "frontend_ebnf": "(* Zero-Cost Transferable Digital Warranty, Right-to-Repair Logbook & Lifetime Circular Replacement — HIL <= 64 KB *) ETHOS_Warranty_User_Frontend = [ \"WARRANTY_ACTION:Mint_Serial_Warranty_£0|Transfer_Owner_0xSCAN(0xBAZAAR|0xWILL)|Log_Repair_Service_0xNOTARY|Trigger_Lifetime_Circular_Swap_0xPARCEL|Open_Repair_Manual_0xLIT|Check_Local_Safety_Recall|Escalate_0xCOURT|WARRANTY_FEE:0.00%\" ] < \"<-\" > [ \"PRODUCT_LIFECYCLE_TRUTH:Follows_Physical_Serial+Right_To_Repair_Protected+Zero_Landfill_Damaged_Recycle+Private_RAM_Recall_Match+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-VOUCHER(Lifetime_Circular)|ETHOS-GIG(Local_Repair)|ETHOS-VAULT(Encrypted_Deed)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Serial Warranty Ownership Transferrer, Service Log Sealer & Circular Replacement / Recycling Router *) ETHOS_Warranty_Core_Backend = GenesisAttributionHeader_WR , TransferableWarrantyAndServiceLogger , CircularReplacementAndRecallMatcher ; GenesisAttributionHeader_WR = [ \"MODULE:ETHOS-WARRANTY|ANCHOR:0xWARRANTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-VAULT+ETHOS-VOUCHER+ETHOS-PARCEL+ETHOS-GIG+ETHOS-LIT+ETHOS-COURT|FEE:0.00%\" ] ; TransferableWarrantyAndServiceLogger = [ \"SERIAL_HASH+Current_Owner_0xIDENTITY+New_Owner_Or_Service_Entry\" ] < \"->\" > [ \"TRANSFER_OR_LOG:Bind_Warranty_To_New_Owner_Or_Seal_0xNOTARY_Repair_History\" ] ! ; CircularReplacementAndRecallMatcher = [ \"CLAIM_OR_BATCH_RECALL_HASH+Damaged_Recycle_Flag\" ] < \"=>\" > [ \"DISPATCH_SWAP_OR_ALERT:Trigger_0xPARCEL_Replacement_And_Recycle_Pickup_Or_Local_Recall_Alert|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the immutable digital purchase receipt, anti-counterfeit serial verifier, and transferable warranty vault.",
+      "voice_command": "ETHOS, open the zero-cost transferable digital warranty vault, right-to-repair service logbook, and lifetime circular replacement engine.",
       "steps": [
-        "Inspect your digital purchase receipts, verify authentic manufacturer serial hashes, and check remaining warranty coverage in any world currency.",
-        "Transfer remaining warranty coverage to a new buyer in one tap at £0.00 fee when reselling an item."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, register a new product serial and digital warranty receipt on ETHOS-WARRANTY.",
-      "steps": [
-        "Enter the item name, serial number, original purchase value in any world currency, and warranty duration.",
-        "Bans corporate void-upon-resale restrictions permanently."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional cooperative appliance, solar, or vehicle warranty registry on Arweave.",
-      "steps": [
-        "Links directly with ETHOS-REPAIR (0xREPAIR) for spare parts and ETHOS-DISPUTE (0xDISPUTE) for defective-unit replacement.",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify transferability and anti-counterfeit serial invariants on EBNF-WARRANTY-100.",
-      "steps": [
-        "SerialProvenanceBinder blocks any clause that cancels warranty coverage upon peer-to-peer resale.",
-        "All accessibility modes execute locally in browser RAM."
+        "Store tamper-proof serial QR warranties in your ETHOS-VAULT at £0.00 cost—transferring remaining coverage automatically to the next owner when you resell or gift an item.",
+        "Access open repair manuals and local technicians without voiding your warranty, or trigger a lifetime-guaranteed circular replacement and damaged-unit recycling swap via ETHOS-PARCEL."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "warranty_vault",
+    "app_type": "transferable_digital_warranty",
     "warranties": [
       {
-        "id": "WRN-SAT-001",
-        "serial_hash": "0xVERACITY-LIFEPO4-5KWH-8821",
-        "title": { "native": "แบตเตอรี่ลิเธียมโซลาร์ 5kWh (รับประกันเปลี่ยนใหม่ 60 เดือน โอนสิทธิ์ได้)", "en": "5kWh LiFePO4 Wall-Mount Solar Battery Bank (60-Month Transferable Warranty)" },
-        "maker": "Phlu Ta Luang Solar & Energy Co-op",
-        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
-        "purchase_gbp": 450.0,
-        "coverage_status": "ACTIVE • 54 Months Remaining (Transferable)",
-        "hub": "Phlu Ta Luang Solar Service Bay (Step-Free)",
+        "id": "WRN-UK-001",
+        "kind": "LIFETIME_CIRCULAR_APPLIANCE",
+        "badge_label": "♻️ Lifetime-Guaranteed Zero-Upfront-Cost Circular Product • Free Doorstep Swap & Recycling • Transferable",
+        "title": { "en": "Modular Induction Cooker & Low-Energy Heat-Pump Dryer (Serial #MOD-2026-8841 • Lifetime Guarantee)", "cy": "Popty Anwytho Modiwlaidd a Sychwr Pwmp Gwres Ynni Isel (Gwarant Oes Cylchol)" },
+        "warranty_meta": "Manufacturer Circular Pledge (0xNOTARY #0x91d4) • Owner: owain.ethos • Transferable via ETHOS-SCAN QR",
+        "details": "Guaranteed Lifetime Replacement (Zero Upfront Cost) • Damaged/Unusable Units Collected via ETHOS-PARCEL for Material Recycling (Zero Landfill) • Open Schematic on ETHOS-LIT",
+        "value_gbp": 400.0,
         "step_free": true,
-        "easy_read": "Solar Battery Warranty: 54 months left. Original price £450 GBP (45,000 $ETHOS). Free to transfer if you sell the battery."
+        "easy_read": "Lifetime-Guaranteed Cooker & Dryer: £0.00 fee. Guaranteed free replacement for life, broken units get recycled instead of binned, and warranty transfers if you pass it on."
       },
       {
-        "id": "WRN-SAT-002",
-        "serial_hash": "0xVERACITY-MPPT40A-4419",
-        "title": { "native": "ชุดควบคุมการชาร์จโซลาร์ MPPT 40A (รับประกัน 24 เดือน)", "en": "40A MPPT Solar Charge Controller With Backlit LCD (24-Month Warranty)" },
-        "maker": "Sattahip Off-Grid Hardware Co-op",
-        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
-        "purchase_gbp": 40.0,
-        "coverage_status": "ACTIVE • 21 Months Remaining (Transferable)",
-        "hub": "Sattahip Pier Tech Desk (Step-Free)",
+        "id": "WRN-TH-002",
+        "kind": "SOLAR_MICROGRID_WARRANTY",
+        "badge_label": "☀️ 10-Year Transferable Battery & Inverter Warranty • Right-to-Repair Protected • Service Log Verified",
+        "title": { "en": "5kWh LiFePO4 Solar Battery Pack & Hybrid MPPT Inverter (Serial #SOL-TH-4410 • 9 Yrs 8 Mos Left)", "cy": "Pecyn Batri Solar 5kWh LiFePO4 a Gwrthdröydd Hybrid (Gwarant Trosglwyddadwy 10 Mlynedd)" },
+        "warranty_meta": "Installed & Logged by Accredited Technician (sattahip-solar.ethos • 0xNOTARY #0x52a7) • Zero-Surveillance Batch Recall Check: Clear",
+        "details": "User Fuse/Terminal Maintenance Protected (Right-to-Repair) • 2 Verified Annual Health Logs • Transfers Automatically With Home Sale (ETHOS-PROPERTY)",
+        "value_gbp": 1150.0,
         "step_free": true,
-        "easy_read": "Solar Controller Warranty: 21 months left. Original price £40 GBP (4,000 $ETHOS). Instant replacement if faulty."
-      },
-      {
-        "id": "WRN-SAT-003",
-        "serial_hash": "0xVERACITY-TRIKE1500W-9904",
-        "title": { "native": "รถสามล้อไฟฟ้าบรรทุกสินค้า 1.5kW (รับประกันมอเตอร์และแบต 36 เดือน)", "en": "1.5kW Electric Cargo Utility Trike (36-Month Motor & Battery Warranty)" },
-        "maker": "Eastern Seaboard EV Mobility Collective",
-        "owner_anchor": "0xOWNER_SAT_01 (Original Buyer)",
-        "purchase_gbp": 1000.0,
-        "coverage_status": "ACTIVE • 31 Months Remaining (Transferable)",
-        "hub": "Phlu Ta Luang Vehicle Inspection Bay (Step-Free)",
-        "step_free": true,
-        "easy_read": "Electric Cargo Trike Warranty: 31 months left on motor and battery (£1,000 GBP value). Transfers free to next owner."
-      }
-    ]
-  }
+"easy_read": "10-Year Solar Battery & Inverter Warranty in Sattahip: £0.00 fee. Includes verified service logbook and transfers automatically if you sell your home."
+},
+{
+"id": "WRN-UK-003",
+"kind": "TOOL_LIBRARY_FLEET_ITEM",
+"badge_label": "🔧 Second-Hand Transferable Tool Warranty (ETHOS-BAZAAR Verified) • Repair-Café Parts Linked",
+"title": { "en": "Brushless Cordless Drill, Circular Saw & Battery Kit (Serial #TL-BS3-109 • 22 Months Remaining)", "cy": "Dril Di-frwsh, Llif Gron a Phecyn Batri (Gwarant Ail-law Drosglwyddadwy)" },
+"warranty_meta": "Transferred via ETHOS-SCAN QR on Resale • Spare Carbon/Switch Parts & Repair Café Booked via ETHOS-GIG",
+"details": "Immutable Purchase + 1 Service Log (0xNOTARY) • 30-Day Pre-Expiry Health Check Active • £0.00 Transfer Fee",
+"value_gbp": 145.0,
+"step_free": true,
+"easy_read": "Transferable Power-Tool Warranty: £0.00 fee. Transferred cleanly when bought second-hand, with open repair guides and 22 months of coverage left."
+}
+]
+}
 }

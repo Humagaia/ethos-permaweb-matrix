@@ -3,86 +3,49 @@
   "module_num": 133,
   "anchor": "0xBOUNTY",
   "name": "ETHOS-BOUNTY",
-  "category_id": "CAT-E",
-  "dependency_tier": "Tier 7 - Zero-Commission Open-Source, Security Audit, Crowdfunded & Split-Reward Bounty Pool",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Fee Community Bounties, Health Lab Volunteer Milestone Escrows & Humagaia / Disenfranchisement Grant Pools",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
+  "latest_version": "1.4.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-BOUNTY is a zero-commission reward pool where communities, open-source groups, and researchers can post cash or $ETHOS prizes for solving real problems—like fixing software bugs, running security checks, or building open-hardware tools. Instead of losing 15% to 25% to middleman bounty platforms, 100% of the prize money goes straight to the person or team who solves the challenge.",
-  "plain_english_how_it_works": "1. Locked Prize Money & Multi-Contributor Co-Funding: The sponsor locks the full reward upfront in ETHOS-ESCROW, and other neighbors or cooperatives can chip in extra funds to grow the same bounty pool together. 2. Open Submissions With Cryptographic Proof: Any developer, researcher, or community builder can submit their finished solution along with an ETHOS-NOTARY SHA-256 fingerprint proving when they created it. 3. Single or Split-Reward Payouts (100% To Solvers): Sponsors can release 100% of the prize to one solver or split it across co-solvers (such as 60% coder and 40% security tester) with £0.00 platform fee. 4. Automatic Portfolio Credit: Every paid bounty is automatically recorded on the solver's permanent ETHOS-PORTFOLIO profile.",
-  "plain_english_how_to_use": "1. Open the live bounty screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency from the dropdown—all bounty prizes convert automatically at £0.01 = 1 $ETHOS. 3. Click 'Submit Solution Proof' on an open challenge to attach your handle and proof hash, or click '+ Fund Zero-Commission Bounty' to create or top up a reward pool. 4. Sponsors review the submitted proof and click 'Verify Proof & Release 100%' to pay the solver(s) immediately, credit their ETHOS-PORTFOLIO, and close the bounty.",
+  "plain_english_purpose": "ETHOS-BOUNTY is a zero-fee community grant, open-source engineering bounty, accredited health-laboratory volunteer milestone escrow, and Humagaia / Disenfranchisement Relief Fund disbursement engine across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% administrative overhead. It locks 100% of grant or research funds upfront in ETHOS-ESCROW—releasing $ETHOS stipends automatically to health laboratory volunteers at Inception (upon informed consent & baseline check-in) and at each Clinical Milestone, while funding community disaster vouchers (ETHOS-VOUCHER) and shop anti-waste salvage rewards (ETHOS-STORE).",
+  "plain_english_how_it_works": "1. Accredited Health Laboratory Volunteer Studies (Inception + Milestone $ETHOS Outputs): Connects pre-screened volunteers (ETHOS-SURVEY + ETHOS-FORM informed consent) to 100% pre-funded ETHOS-ESCROW research pools—releasing the Inception stipend + travel allowance immediately upon baseline ETHOS-SCAN clinic check-in and paying each subsequent Clinical Milestone tranche on the spot (protecting the volunteer's right to keep all earned stipends if they withdraw early). 2. Humagaia & Disenfranchisement Relief Fund Grant Pools (Searchable via ETHOS-SEARCH): Houses active community-governed pools (ETHOS-CONCILIUM) that fund amalgamated regional & single-dwelling disaster household vouchers (ETHOS-VOUCHER), GoFundMe/crowdfund relief matches, and shop anti-food-waste salvage rewards (ETHOS-STORE). 3. Zero-Skim Open-Source, Civic & Translation Bounties: Lets communities, cooperatives, and developers lock milestone rewards in ETHOS-ESCROW for accessibility audits, local map surveys (ETHOS-MAP), or native-language translations—paying 100% to contributors on ETHOS-NOTARY delivery proof. 4. Transparent Public Audit & Zero Admin Extraction: Every grant, milestone release, and unused-balance return is recorded on ETHOS-LEDGER and ETHOS-NOTARY at £0.00 platform fee.",
+  "plain_english_how_to_use": "1. Open the live Bounties, Health Volunteer Trials & Humagaia Grants Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS) and filter by 'Health Lab Volunteer Trials (Inception + Milestone $ETHOS)', 'Humagaia & Disenfranchisement Relief Pools', or 'Community & Open-Source Bounties'. 3. Enroll with anonymous eligibility proof (ETHOS-IDENTITY) and signed informed consent (ETHOS-SIGN) to receive Inception and Milestone $ETHOS payouts automatically—or click '+ Lock 100% Pre-Funded Grant / Volunteer Trial Pool in ETHOS-ESCROW' at £0.00 fee.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Runs the bounty rules safely with zero gas fees.",
-      "ETHOS-ESCROW (EBNF-ESCROW-031) — Holds the prize money safely until the solution is verified.",
-      "ETHOS-NOTARY (EBNF-NOTARY-053) — Stamps every submitted solution hash with an unchangeable timestamp."
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces 100% upfront escrow verification, milestone disbursement math, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Locks 100% of grant and clinical-trial budgets upfront and pays 100% directly to volunteers, recipients, and contributors.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-SCAN (EBNF-SCAN-052) — Seals informed consent forms, lab visit QR check-ins, and deliverable proofs."
     ],
     "links_to": [
-      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Records completed bounties onto the solver's self-owned credential profile.",
-      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Delivers 100% of the reward directly to the solver's wallet."
+      "ETHOS-SURVEY (EBNF-SURVEY-094) & ETHOS-FORM (EBNF-FORM-093) — Screens eligible health laboratory volunteers anonymously and captures signed plain-English informed consent.",
+      "ETHOS-VOUCHER (EBNF-VOUCHER-036) & ETHOS-STORE (EBNF-STORE-2929) — Disburses Humagaia & Disenfranchisement funds into amalgamated disaster household vouchers and shop anti-waste salvage rewards.",
+      "ETHOS-CONCILIUM (EBNF-CONCILIUM-160), ETHOS-SEARCH (EBNF-SEARCH-2932) & ETHOS-LEDGER (EBNF-LEDGER-136) — Publishes transparent Humagaia fund ledgers and ratifies community grant allocations."
     ],
     "linked_by": [
-      "ETHOS-GIG (EBNF-GIG-132) and ETHOS-SEARCH (EBNF-SEARCH-2932) link into ETHOS-BOUNTY when contributors look for open-source or prize-based problem-solving challenges."
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-VOUCHER (EBNF-VOUCHER-036), ETHOS-STORE (EBNF-STORE-2929), ETHOS-CONCILIUM (EBNF-CONCILIUM-160), and ETHOS-GIG (EBNF-GIG-132) all link into ETHOS-BOUNTY."
     ]
   },
-  "summary": "Zero-commission open-source code, security audit, localization, and civic problem-solving bounty pool across all 160+ world currencies at £0.01 parity. Supports multi-contributor co-funding, single or team split-reward payouts with 0.00% platform skim, automatic ETHOS-PORTFOLIO credential credits, ETHOS-NOTARY proof hashes, and full sensory & mobility accessibility.",
+  "summary": "Zero-fee community bounty, accredited health-laboratory volunteer milestone escrow, and Humagaia / Disenfranchisement Relief Fund disbursement engine across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Locks 100% of funds upfront in ETHOS-ESCROW, pays health lab volunteers automatically at Inception and each Clinical Milestone, and funds disaster household vouchers and shop anti-waste salvage rewards.",
   "native_language_triggers": {
-    "en": "ETHOS, open the zero-commission open-source, security audit, and civic bounty pool with co-funding and split-reward payouts.",
-    "cy": "ETHOS, agorwch y gronfa wobrwyo cod ffynhonnell agored ac archwilio diogelwch heb gomisiwn gyda chyd-ariannu a thaliadau wedi'u rhannu.",
-    "th": "ETHOS เปิดกองทุนรางวัลโอเพนซอร์สและแก้ปัญหาชุมชน ไร้ค่าคอมมิชชัน รองรับการร่วมลงขันและแบ่งรางวัลทีมผู้พัฒนา",
-    "fr": "ETHOS, ouvre le fonds de primes open-source et d'audit de sécurité sans commission avec cofinancement et partage des récompenses.",
-    "de": "ETHOS, öffne den provisionsfreien Open-Source- und Sicherheitsaudit-Bounty-Pool mit Co-Funding und geteilter Auszahlung.",
-    "es": "ETHOS, abre el fondo de recompensas de código abierto y auditoría de seguridad sin comisiones con cofinanciación y pago dividido."
+    "en": "ETHOS, open the zero-fee bounty board, health laboratory volunteer milestone escrow, and Humagaia and Disenfranchisement grant pools.",
+    "cy": "ETHOS, agorwch y bwrdd gwobrau am ddim, escrow cerrig milltir gwirfoddolwyr labordy iechyd a phyllau grantiau Humagaia a Difreinio.",
+    "th": "ETHOS เปิดระบบทุนสนับสนุนชุมชนไร้ค่าธรรมเนียม ระบบจ่ายค่าตอบแทนอาสาสมัครห้องปฏิบัติการทางการแพทย์ตั้งแต่เริ่มต้นและตามระยะ และกองทุนช่วยเหลือ Humagaia",
+    "fr": "ETHOS, ouvre le portail de primes sans frais, le séquestre par étapes pour volontaires de laboratoire de santé et les fonds Humagaia.",
+    "de": "ETHOS, öffne das gebührenfreie Bounty-Portal, den Meilenstein-Treuhandfonds für Gesundheitslabor-Freiwillige und die Humagaia-Förderpools.",
+    "es": "ETHOS, abre el portal gratuito de recompensas, custodia por hitos para voluntarios de laboratorio de salud y fondos Humagaia."
   },
-  "frontend_ebnf": "(* Zero-Commission Open-Source & Civic Bounty Pool With Co-Funding & Team Split — HIL <= 64 KB *) ETHOS_Bounty_User_Frontend = [ \"BOUNTY_ACTION:Fund_Or_CoFund_Pool|Submit_PR_Or_Audit_SHA256|Single_Or_Team_Split_Release_100%|SKIM:0.00%\" ] < \"<-\" > [ \"PARITY_&_PORTFOLIO:All_160+_Currencies_At_£0.01_Parity+ETHOS-NOTARY_Hash+ETHOS-PORTFOLIO_Credit\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(Pool_Lock)|ETHOS-ASSET-FLOW(Payout)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Co-Funded Bounty Escrow Pool & Single/Split Solver Payout Disburser *) ETHOS_Bounty_Core_Backend = GenesisAttributionHeader_BN , BountyEscrowAndCoFundPool , SolverProofSplitAndPortfolioEmitter ; GenesisAttributionHeader_BN = [ \"MODULE:ETHOS-BOUNTY|ANCHOR:0xBOUNTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-ESCROW+ETHOS-NOTARY+ETHOS-PORTFOLIO+ETHOS-ASSET-FLOW+ETHOS-MATH|SKIM:0.00%\" ] ; BountyEscrowAndCoFundPool = [ \"BOUNTY_ID+Sponsor_Or_CoFunder_GBP\" ] < \"->\" > [ \"ACCUMULATE_POOL:Lock_100%_In_ETHOS-ESCROW|Platform_Fee:£0.00\" ] ! ; SolverProofSplitAndPortfolioEmitter = [ \"VERIFIED_PROOF(0xNOTARY)+Single_Or_Split_Weights\" ] < \"=>\" > [ \"RELEASE_100%_&_CREDIT:Pay_Solvers_100%_&_Append_0xPORTFOLIO_Badge|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Fee Community Bounties, Health Lab Volunteer Milestone Escrows & Humagaia Grant Pools — HIL <= 64 KB *) ETHOS_Bounty_User_Frontend = [ \"BOUNTY_ACTION:Filter_Pool(Health_Lab_Volunteer|Humagaia_Disenfranchisement_Fund|Community_OpenSource_Bounty)|Enroll_Health_Trial_0xSIGN|Claim_Inception_Or_Milestone_$ETHOS(0xSCAN)|Lock_100%_Grant_Pool_0xESCROW|ADMIN_CUT:0.00%\" ] < \"<-\" > [ \"ETHICAL_ESCROW_TRUTH:100%_PreFunded_Upfront+Immediate_Inception_And_Milestone_Release+Volunteer_Early_Exit_Protected+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-SURVEY(Screening)|ETHOS-VOUCHER(Disaster_Relief)|ETHOS-STORE(Anti_Waste_Grant)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Pre-Funded Milestone Trial Escrow, Inception/Visit Disburser & Humagaia Relief Allocator *) ETHOS_Bounty_Core_Backend = GenesisAttributionHeader_BN , HealthTrialAndBountyMilestoneEngine , HumagaiaGrantPoolDisburser ; GenesisAttributionHeader_BN = [ \"MODULE:ETHOS-BOUNTY|ANCHOR:0xBOUNTY|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-SURVEY+ETHOS-FORM+ETHOS-SIGN+ETHOS-SCAN+ETHOS-VOUCHER+ETHOS-STORE|FEE:0.00%\" ] ; HealthTrialAndBountyMilestoneEngine = [ \"STUDY_OR_BOUNTY_ID+Volunteer_0xIDENTITY+Stage(INCEPTION|MILESTONE_1_N|WITHDRAW)+0xSCAN_Proof\" ] < \"->\" > [ \"RELEASE_STAGE_ETHOS:Pay_100%_Inception_Or_Milestone_Immediately_And_Preserve_Earned_Pay_On_Early_Exit\" ] ! ; HumagaiaGrantPoolDisburser = [ \"HUMAGAIA_POOL_ID+Approved_Relief_Or_Salvage_Claim\" ] < \"=>\" > [ \"FUND_100%_DIRECT:Transfer_To_0xVOUCHER_Or_0xSTORE_Salvage_And_Log_0xLEDGER_Audit|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-commission open-source, security audit, and civic bounty pool with co-funding and split-reward payouts.",
+      "voice_command": "ETHOS, open the zero-fee bounty board, health laboratory volunteer milestone escrow, and Humagaia and Disenfranchisement grant pools.",
       "steps": [
-        "Inspect active open-source, security audit, or civic hardware bounties, convert rewards into any of the 160+ world currencies, and submit a verifiable solution hash.",
-        "Sponsors review the submitted PR or SHA-256 audit proof and release 100% of the reward directly to the solver(s) with 0.00% platform skim."
+        "Join accredited health laboratory volunteer studies with 100% pre-funded ETHOS-ESCROW payouts released immediately at Inception and each Clinical Milestone at 0.00% fee.",
+        "Inspect or fund transparent Humagaia & Disenfranchisement Relief Fund pools powering disaster household vouchers, shop anti-food-waste rewards, and community bounties."
       ]
     }
-  },
-  "ui_schema": {
-    "app_type": "bounty_pool",
-    "bounties": [
-      {
-        "id": "BNT-UK-001",
-        "kind": "SECURITY_AUDIT",
-        "kind_label": "🛡 Formal Security & 64 KB Bounds Fuzz-Test (Co-Funded)",
-        "title": { "en": "Deterministic 64 KB AST Stack Boundary & Zero-Recursion Fuzz Suite for ETHOS-IVM", "cy": "Archwiliad Diogelwch Terfyn Stac 64 KB AST ar gyfer ETHOS-IVM" },
-        "sponsor": "ETHOS Open-Source Security Commons + 4 Co-Funders (London, UK)",
-        "criteria": "Provide reproducible test vectors + SHA-256 audit report proving zero stack overflow above 65,536 bytes. Supports 60/40 coder+tester split.",
-        "reward_gbp": 500.0,
-        "step_free": true,
-        "easy_read": "Security Testing Bounty: £500.00 GBP (50,000 $ETHOS). Test the 64 KB code limit and submit your report. 100% paid to solver(s)."
-      },
-      {
-        "id": "BNT-UK-002",
-        "kind": "ACCESSIBILITY_DEV",
-        "kind_label": "♿ Assistive Tech & Screen-Reader Pack",
-        "title": { "en": "Offline Welsh, Gaelic & British Sign Language (BSL) Gloss Tooltip Pack for Civic Hubs", "cy": "Pecyn Cymorth Darllenydd Sgrin Cymraeg, Gaeleg ac Iaith Arwyddion Prydain (BSL)" },
-        "sponsor": "Cardiff & Highlands Accessibility Guild (UK)",
-        "criteria": "Zero-dependency JSON gloss dictionary + ARIA live-region audio cues tested with NVDA & VoiceOver. Auto-credits ETHOS-PORTFOLIO.",
-        "reward_gbp": 250.0,
-        "step_free": true,
-        "easy_read": "Accessibility Bounty: £250.00 GBP (25,000 $ETHOS). Build offline screen-reader and sign-language tooltips. £0.00 fee."
-      },
-      {
-        "id": "BNT-UK-003",
-        "kind": "CIVIC_SCIENCE",
-        "kind_label": "🌊 Open Civic Environmental Hardware",
-        "title": { "en": "Open-Hardware LoRaWAN River Nitrate & Dissolved-Oxygen Sensor Firmware (MIT / Commons)", "cy": "Cadarnwedd Synhwyrydd Ansawdd Dŵr Afon Agored LoRaWAN" },
-        "sponsor": "Thames & Severn Citizen River Watch (UK)",
-        "criteria": "Low-power firmware emitting signed JSON readings directly to ETHOS-NOTARY without proprietary cloud hubs.",
-        "reward_gbp": 350.0,
-        "step_free": true,
-        "easy_read": "River Sensor Coding Bounty: £350.00 GBP (35,000 $ETHOS). Write open firmware for river water-quality sensors."
-      }
-    ]
   }
 }

@@ -4,89 +4,86 @@
   "anchor": "0xVOYAGE",
   "name": "ETHOS-VOYAGE",
   "category_id": "CAT-H",
-  "dependency_tier": "Tier 6 - Zero-Commission Direct Flights, Rail, Lodging & Multi-Leg Itinerary Engine",
+  "dependency_tier": "Tier 6 - Zero-Commission Domestic & International Itinerary Builder, Flight/Cruise/Rail/Coach Timetables & Direct Excursions",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.1.0",
-  "primary_language": "th",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "summary": "Zero-commission direct flights, intercity rail, coastal ferry, and eco-lodging booking engine across all 160+ world currencies at £0.01 parity. Eliminates 15%-25% OTA middleman commissions with 100% carrier/host payout, supports multi-leg itinerary bundling, delegates local buses to ETHOS-TRANSIT and dining to ETHOS-TABLE, and includes full sensory & mobility accessibility.",
-  "native_language_triggers": {
-    "th": "ETHOS เปิดระบบจองตั๋วเครื่องบิน รถไฟ และที่พักตรงกับผู้ให้บริการ ไร้ค่าคอมมิชชัน OTA 100%",
-    "en": "ETHOS, open the zero-commission direct flights, rail, lodging, and multi-leg itinerary engine.",
-    "pt": "ETHOS, abra o motor de reservas diretas de voos, trens, hospedagem e itinerários sem comissão OTA.",
-    "es": "ETHOS, abre el motor de reservas directas de vuelos, trenes, alojamiento e itinerarios sin comisión OTA.",
-    "fr": "ETHOS, ouvre le moteur de réservation directe de vols, trains, hébergements et itinéraires sans commission OTA.",
-    "de": "ETHOS, öffne die provisionsfreie Direktbuchungs-Engine für Flüge, Bahn, Unterkünfte und Mehrstrecken-Reisepläne."
+  "plain_english_purpose": "ETHOS-VOYAGE is a zero-commission domestic and international travel itinerary builder, flight/cruise/train/coach timetable comparator, and direct local excursion exchange across all 160+ world currencies (£0.01 = 1 $ETHOS) with 0.00% agency fees. It generates informed optional itineraries matching criteria entered by individuals or groups (either as one group entry or consolidated individual entries), compares international and internal flight timetables with best direct airline fares and luggage-inclusion advice, and weaves together cruise, sleeper-train, coach, ferry, stay, and local guide bookings in ETHOS-ESCROW.",
+  "plain_english_how_it_works": "1. Criteria-Matched Domestic & International Itinerary Recommender (Individual, Single Group Entry, or Consolidated Individual Entries): Takes dates, budget, interests, dietary/sensory needs, and step-free mobility criteria from individuals or consolidated group members to build ranked optional domestic or international itineraries locally in browser RAM (£0.00 fee). 2. International & Internal Flight Timetables, Best Direct Airline Fares & Luggage Inclusion Advisor: Displays transparent flight schedules and best direct airline fares across all 160+ world currencies (£0.01 = 1 $ETHOS) with zero OTA markup, comparing Light Cabin-Only vs. Checked-Bag (20kg-23kg) fare bundles and confirming £0.00 wheelchair/medical equipment carriage. 3. Cruise, Scenic Rail, Sleeper Train & Intercity Coach Itineraries: Integrates ocean/river/island cruises, national/cross-border trains, and express coaches via ETHOS-TRANSIT and ETHOS-TICKET alongside local stays (ETHOS-STAY) and sightseeing routes (ETHOS-MAP). 4. Zero-Commission Local Tours, Group Boat/Van Cost-Splitting & Storm-Protected Escrow: Delivers 100% of local guide and skipper fares directly via ETHOS-ASSET-FLOW, splits shared boat/van charters fairly, protects weather cancellations via ETHOS-PERTURBATION, and exports offline ETHOS-BUNDLE travel dossiers.",
+  "plain_english_how_to_use": "1. Open the live Voyage & Multi-Modal Itinerary Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pick your preferred world currency (£0.01 = 1 $ETHOS), select 'Domestic Travel' or 'International Travel', and enter criteria as an Individual, a Single Group Entry, or Consolidated Individual Group Entries. 3. Compare optional itineraries featuring international/internal flight timetables, best direct airline fares, luggage-inclusion suggestions, and cruise, train, or coach alternatives—then lock direct bookings in ETHOS-ESCROW or export an offline ETHOS-BUNDLE dossier at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) — Enforces zero-commission guide/operator settlement, group preference consolidation, and bounded 64 KB execution at £0.00 fee.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Protects departure escrows, group charter tipping points, and 100%-direct guide/crew tips.",
+      "ETHOS-PERTURBATION (EBNF-PERTURBATION-003) & ETHOS-NOTARY (EBNF-NOTARY-053) — Automates storm/rough-sea rescheduling or 100% refunds and seals verified guide credentials and escrow-gated traveler reviews."
+    ],
+    "links_to": [
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128) & ETHOS-TICKET (EBNF-TICKET-124) — Connects flight timetables, cruises, sleeper trains, intercity coaches, and direct attraction passes at 0.00% booking markup.",
+      "ETHOS-MAP (EBNF-MAP-127) & ETHOS-STAY (EBNF-STAY-123) — Stitches multi-stop sightseeing loops, stays, and local/foreigner tariff transparency into one itinerary.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-VAULT (EBNF-VAULT-024) — Exports offline island/mountain travel packs, Show-to-Driver cards, and emergency ICE cards."
+    ],
+    "linked_by": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-STAY (EBNF-STAY-123), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into ETHOS-VOYAGE whenever travelers plan domestic or international journeys, cruises, rail tours, or local excursions."
+    ]
   },
-  "frontend_ebnf": "(* Zero-Commission Direct Flights, Rail, Lodging & Multi-Leg Itinerary Engine — HIL <= 64 KB *) ETHOS_Voyage_User_Frontend = [ \"SEARCH_OR_BUNDLE:Direct_Flight|Intercity_Rail|Coastal_Eco_Lodge|Multi_Leg_Itinerary|OTA_CUT:0.00%\" ] < \"<-\" > [ \"PARITY_SETTLEMENT:100%_Direct_Carrier_Or_Host_Payout_In_160+_Currencies_At_£0.01_Parity\" ] , [ \"LINKS_&_A11Y:ETHOS-TRANSIT(Local_Bus)|ETHOS-MAP(Vector_Nav)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-OTA Direct Carrier/Host Settlement & Cryptographic Itinerary Pass Emitter *) ETHOS_Voyage_Core_Backend = GenesisAttributionHeader_VY , DirectCarrierAndHostSettler , MultiLegItineraryPassEmitter ; GenesisAttributionHeader_VY = [ \"MODULE:ETHOS-VOYAGE|ANCHOR:0xVOYAGE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-TICKET+ETHOS-ESCROW+ETHOS-TRANSIT+ETHOS-MAP|OTA_COMMISSION:0.00%\" ] ; DirectCarrierAndHostSettler = [ \"BOOKING_INPUT:Leg_ID+Travelers_Or_Nights+Parity_GBP\" ] < \"->\" > [ \"ROUTE_100%:Direct_To_Airline_Rail_Or_Family_Host_Anchor|Platform_Cut:£0.00\" ] ! ; MultiLegItineraryPassEmitter = [ \"CONFIRMED_ITINERARY\" ] < \"=>\" > [ \"EMIT_PASS:Unified_ETHOS-SCAN_Boarding_&_CheckIn_QR_With_Accessibility_Tags\" ] ;",
+  "summary": "Zero-commission domestic and international itinerary builder, flight/cruise/train/coach timetable comparator, and local excursion exchange across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Matches individual, single-group, or consolidated multi-member criteria to optional itineraries, displays international and internal flight timetables with best airline fares and luggage-inclusion advice, and weaves cruise, rail, coach, stay, and local guide bookings in ETHOS-ESCROW.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission domestic and international itinerary planner with flight timetables, luggage advice, and cruise, train, or coach routes.",
+    "cy": "ETHOS, agorwch y cynlluniwr teithlenni domestig a rhyngwladol heb gomisiwn gydag amserlenni hedfan, cyngor bagiau a llwybrau mordaith, trên neu goets.",
+    "th": "ETHOS เปิดระบบวางแผนทริปในประเทศและต่างประเทศไร้ค่าคอมมิชชัน แนะนำแผนการเดินทางสำหรับบุคคลหรือกลุ่ม พร้อมตารางเที่ยวบิน ราคาสายการบิน คำแนะนำสัมภาระ และเส้นทางเรือสำราญ รถไฟ และรถโค้ช",
+    "fr": "ETHOS, ouvre le planificateur d'itinéraires nationaux et internationaux sans commission avec horaires de vols, conseils bagages et circuits croisière, train ou autocar.",
+    "de": "ETHOS, öffne den gebührenfreien nationalen und internationalen Reiseplaner mit Flugplänen, Gepäckempfehlungen sowie Kreuzfahrt-, Bahn- und Busrouten.",
+    "es": "ETHOS, abre el planificador gratuito de itinerarios nacionales e internacionales con horarios de vuelos, sugerencias de equipaje y rutas en crucero, tren o autocar."
+  },
+  "frontend_ebnf": "(* Zero-Commission Domestic & International Itinerary Builder, Flight/Cruise/Rail/Coach Timetables & Luggage Advisor — HIL <= 64 KB *) ETHOS_Voyage_User_Frontend = [ \"VOYAGE_ACTION:Generate_Optional_Itineraries(Domestic|International)|Input_Mode(Individual|Group_Single|Consolidated_Group_Members)|Compare_Flights_Timetable_And_Best_Fares|Luggage_Inclusion_Advisor(Cabin|Checked_20kg|Wheelchair_Free)|Select_Cruise_Train_Coach_Itinerary|Book_Direct_0xESCROW|Export_Offline_0xBUNDLE|AGENCY_FEE:0.00%\" ] < \"<-\" > [ \"MULTI_MODAL_TRUTH:All_160+_Currencies_At_£0.01+Zero_OTA_Markup+Storm_Reschedule_0xPERTURBATION+100%_Direct_Guide_Payout\" ] , [ \"LINKS_&_A11Y:ETHOS-TRANSIT(Rail_Coach)|ETHOS-STAY(Lodging)|ETHOS-MAP(Sightseeing)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Member Criteria Consolidator, Flight/Cruise/Rail/Coach Timetable Matcher & Luggage/Escrow Settler *) ETHOS_Voyage_Core_Backend = GenesisAttributionHeader_VY , CriteriaItineraryAndFlightMatcher , CruiseRailCoachAndEscrowSettler ; GenesisAttributionHeader_VY = [ \"MODULE:ETHOS-VOYAGE|ANCHOR:0xVOYAGE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-TRANSIT+ETHOS-TICKET+ETHOS-STAY+ETHOS-MAP+ETHOS-PERTURBATION+ETHOS-BUNDLE|FEE:0.00%\" ] ; CriteriaItineraryAndFlightMatcher = [ \"TRAVEL_SCOPE(DOMESTIC|INTERNATIONAL)+Consolidated_Criteria+Dates+Luggage_Needs\" ] < \"->\" > [ \"RANK_OPTIONAL_ITINERARIES:Match_Flight_Timetables_Best_Fares_Luggage_Rules_And_Cruise_Rail_Coach_Options\" ] ! ; CruiseRailCoachAndEscrowSettler = [ \"SELECTED_ITINERARY_OR_CHARTER+Group_Split_Rule\" ] < \"=>\" > [ \"LOCK_AND_BUNDLE:Settle_100%_To_Operators_And_Guides_In_0xESCROW_And_Emit_Offline_0xBUNDLE|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the zero-commission direct flights, rail, lodging, and multi-leg itinerary engine.",
+      "voice_command": "ETHOS, open the zero-commission domestic and international itinerary planner with flight timetables, luggage advice, and cruise, train, or coach routes.",
       "steps": [
-        "Filter direct flights from U-Tapao (UTP), Eastern Line trains from Ban Phlu Ta Luang, or step-free family eco-lodges, or add legs to a unified multi-leg itinerary.",
-        "100% of your fare goes directly to the carrier or host across all 160+ world currencies with 0.00% OTA commission."
-      ]
-    },
-    "how_to_create": {
-      "voice_command": "ETHOS, list a direct carrier route or step-free homestay on ETHOS-VOYAGE.",
-      "steps": [
-        "Click '+ Add Direct Carrier / Host Listing', enter route or lodging details, step-free accessibility notes, and parity rate.",
-        "Eliminates 15%–25% OTA booking markups permanently."
-      ]
-    },
-    "how_to_clone": {
-      "voice_command": "ETHOS, deploy a regional tourism cooperative or island ferry & homestay booking portal on Arweave.",
-      "steps": [
-        "Local transit connections delegate cleanly to ETHOS-TRANSIT (0xTRANSIT) and community dining to ETHOS-TABLE (0xTABLE).",
-        "Section 4.7 creator attribution remains permanently preserved."
-      ]
-    },
-    "how_to_amend": {
-      "voice_command": "ETHOS, verify 0.00% OTA commission and 100% carrier/host payout invariants on EBNF-VOYAGE-125.",
-      "steps": [
-        "DirectCarrierAndHostSettler enforces zero middleman markup and routes 100% of parity settlement directly to the provider.",
-        "All accessibility modes execute locally in browser RAM."
+        "Enter criteria individually or consolidate multiple group members' preferences for domestic or international travel—receiving ranked optional itineraries with flight timetables, best direct airline fares, luggage-inclusion advice, and cruise, train, or coach alternatives.",
+        "Book local guides, boat charters, stays, and transit directly through ETHOS-ESCROW at 0.00% agency markup and export an offline ETHOS-BUNDLE travel pack."
       ]
     }
   },
   "ui_schema": {
-    "app_type": "direct_voyage",
-    "legs": [
+    "app_type": "multi_modal_voyage_planner",
+    "itineraries": [
       {
-        "id": "VYG-SAT-001",
-        "mode": "FLIGHT",
-        "mode_label": "✈️ Direct Regional Flight (0% OTA Markup)",
-        "title": { "native": "เที่ยวบินตรง อู่ตะเภา (UTP) -> เชียงใหม่ (CNX) พร้อมบริการรถเข็นขึ้นเครื่องฟรี", "en": "Direct Flight: U-Tapao Rayong-Pattaya (UTP) -> Chiang Mai (CNX) + Level Jetbridge" },
-        "provider": "Siam Regional Air Direct Desk",
-        "schedule_info": "Daily 10:15 UTP -> 11:40 CNX • Includes 20kg Bag & Free Mobility Aid Hold",
-        "base_gbp": 48.0,
+        "id": "VYG-INT-001",
+        "kind": "INTERNATIONAL_FLIGHT_AND_RAIL",
+        "badge_label": "✈️ International Flight + Internal Flight & Sleeper Rail • Consolidated Group (4 Travellers) • Luggage Guide",
+        "title": { "en": "London Heathrow (LHR) → Bangkok (BKK) Direct + Internal Chiang Mai & Sattahip Coastal Rail/Coach Itinerary (14 Days)", "cy": "Llundain Heathrow (LHR) -> Bangkok (BKK) Uniongyrchol + Teithlen Trên/Coets Chiang Mai a Sattahip (14 Diwrnod)" },
+        "transport_timetable": "Intl Flight: 21:35 LHR -> 16:05+1 BKK (Best Direct Fare: £548 / 54,800 $ETHOS) • Internal Option A: BKK -> CNX 08:15-09:30 (£34) OR Option B: Overnight Sleeper Train #9 18:40-07:15 (£22) + Sattahip Coach",
+        "luggage_and_details": "Luggage Suggestion: Choose Standard Economy (+£45 includes 23kg checked + 7kg cabin; saves £38 vs adding bags at gate; mobility aids/wheelchairs £0.00) • 0.00% OTA Fee",
+        "price_gbp": 582.0,
         "step_free": true,
-        "easy_read": "Direct Flight U-Tapao to Chiang Mai: £48.00 GBP (4,800 $ETHOS). Includes 20kg bag and free wheelchair boarding."
-      },
-      {
-        "id": "VYG-SAT-002",
-        "mode": "RAIL",
-        "mode_label": "🚆 Eastern Line Scenic & Express Rail",
-        "title": { "native": "รถไฟสายตะวันออก บ้านพลูตาหลวง -> กรุงเทพฯ (หัวลำโพง) ตู้โดยสารทางลาดรถเข็น", "en": "Eastern Line Rail: Ban Phlu Ta Luang Station -> Bangkok Hua Lamphong (Accessible Coach)" },
-        "provider": "Eastern Seaboard Community Rail Ticketing",
-        "schedule_info": "06:45 Ban Phlu Ta Luang -> 10:55 Bangkok • Wide-Door Wheelchair Bay",
-        "base_gbp": 4.0,
-        "step_free": true,
-        "easy_read": "Train from Ban Phlu Ta Luang to Bangkok: £4.00 GBP (400 $ETHOS). Wide doors and wheelchair space."
-      },
-      {
-        "id": "VYG-SAT-003",
-        "mode": "LODGING",
-        "mode_label": "🏡 Direct Family Eco-Lodge & Orchard Stay",
-        "title": { "native": "บ้านพักสวนเกษตรอินทรีย์บางเสร่ (ห้องพักชั้นเดียวทางลาดรถเข็น 100% • อาหารเช้าออร์แกนิก)", "en": "Bang Saray Organic Orchard Ground-Floor Eco-Villa (100% Step-Free + Farm Breakfast)" },
-        "provider": "Baan Suan Bang Saray Family Hosts (Direct)",
-        "schedule_info": "Per Night • Zero-Step Roll-In Shower, Solar AC & Orchard Breakfast Included",
-        "base_gbp": 25.0,
-        "step_free": true,
-        "easy_read": "Bang Saray Eco-Villa: £25.00 GBP (2,500 $ETHOS) per night. Ground floor, roll-in shower, breakfast included, zero OTA fees."
-      }
-    ]
-  }
+        "easy_read": "14-Day UK to Thailand Group Itinerary: Direct London-Bangkok flight (£548) plus internal flight or sleeper train (£22-£34), with checked-baggage savings advice and £0.00 booking fees."
+        },
+{
+"id": "VYG-DOM-002",
+"kind": "DOMESTIC_CRUISE_AND_ISLAND_BOAT",
+"badge_label": "🛳️ Domestic Coastal Cruise & Eco-Island Hop • Shared Group Charter Split • Storm-Protected Escrow",
+"title": { "en": "Eastern Seaboard Gulf Cruise & Sattahip 3-Island Coral & Sea-Turtle Sanctuary Voyage (3 Days / 2 Nights)", "cy": "Mordaith Gwlff yr Arfordir Dwyreiniol a Taith 3 Ynys Cwrel a Chrwbanod Môr Sattahip (3 Diwrnod)" },
+"transport_timetable": "Day 1: Laem Chabang / Bali Hai Pier 09:00 Departure -> Koh Sichang • Day 2: Sattahip Khao Ma Jor Pier 08:30 -> Koh Samae San & Koh Kham • Day 3: Bang Saray Sunset Return 17:30",
+"luggage_and_details": "Luggage Suggestion: Soft 10kg cabin duffel recommended for island pier transfers (hard-shell 23kg storage free at pier locker) • Direct Skipper & Guide Payout (100% • 0% Agency Cut)",
+"price_gbp": 68.0,
+"step_free": true,
+"easy_read": "3-Day Gulf Cruise & Sattahip Island Voyage: £68.00 GBP (2,992 THB / 6,800 $ETHOS) paid 100% directly to local skippers and eco-guides, with storm refund protection."
+},
+{
+"id": "VYG-UK-003",
+"kind": "SCENIC_TRAIN_AND_COACH",
+"badge_label": "🚂 Scenic Rail & Express Coach Grand Tour • Step-Free & Companion Pass Ready • 0.00% Markup",
+"title": { "en": "Cardiff → Snowdonia (Eryri) Heritage Rail, North Wales Coast & Edinburgh Scenic Train & Coach Loop (7 Days)", "cy": "Caerdydd -> Rheilffordd Treftadaeth Eryri, Arfordir Gogledd Cymru a Dolen Trên/Coets Caeredin (7 Diwrnod)" },
+"transport_timetable": "Leg 1: Cardiff 08:50 -> Porthmadog (TrawsCymru Accessible Coach + Ffestiniog Steam Rail) • Leg 2: Bangor 10:15 -> Edinburgh Waverley 15:40 (Direct Rail • Quiet Coach)",
+"luggage_and_details": "Luggage Suggestion: 2 medium cases + daypack free on UK rail & express coaches (no airline weight fees; pre-booked wheelchair & cycle spaces via ETHOS-TRANSIT) • 0.00% Fee",
+"price_gbp": 118.0,
+"step_free": true,
+"easy_read": "7-Day Wales & Scotland Scenic Train and Coach Tour: £118.00 GBP (11,800 $ETHOS) total rail and coach fares with no luggage weight fees and £0.00 booking commission."
+}
+]
+}
 }

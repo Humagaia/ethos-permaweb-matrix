@@ -4,48 +4,47 @@
   "anchor": "0xLINK",
   "name": "ETHOS-LINK",
   "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 - Permanent Deep-Link Router, Tracker Stripper, Look-Before-You-Leap Preview & Pay-by-Link",
+  "dependency_tier": "Tier 0 - Zero-Cost Tracker-Free Permanent Deep Links, Pay-by-Link Invoices & QR / 6-Character Shortcodes",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
   "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-LINK is a permanent, unbreakable deep-link and tracker-free shortcut router that connects directly to any ETHOS shop, specific product, invoice, gig listing, or receipt without ever breaking (404 Not Found) or attaching invasive affiliate or ad-tracking tags. Unlike legacy Web2 link shorteners that spy on clicks, inject referral cuts, or go dead when hosting bills go unpaid, ETHOS-LINK points permanently to the exact Arweave bundle and module action at £0.00 cost.",
-  "plain_english_how_it_works": "1. Unbreakable Permanent Deep Links & Tracker Stripping: Creates clean links (such as ethos://bristol-bakery.ethos/item/sourdough or #/app/EBNF-GIG-132) that automatically strip UTM/ad-tracking parameters via ETHOS-CLEANSE and resolve offline on local mesh/USB bundles. 2. Look-Before-You-Leap Plain-English Preview & Anti-Phishing Guard: Displays a calm plain-English preview card showing the verified .ethos owner and exact action before opening, while flagging deceptive homograph look-alike characters. 3. Pre-Filled Pay-by-Link Invoices & Auto-Expiring Private Links: Generates one-tap zero-fee payment links across all 160+ world currencies (£0.01 = 1 $ETHOS) and single-use or 24-hour self-erasing share links via ETHOS-ERASER. 4. Accessibility-Preserving Navigation & Printable QR Kits: Carries active Blind/Deaf/Step-Free/Easy-Read settings across module jumps and emits high-contrast QR codes with 6-character fallback codes via ETHOS-SCAN.",
-  "plain_english_how_to_use": "1. Open the live Deep-Link Router screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Select any target module, .ethos shop, product, or pre-filled Pay-by-Link invoice amount to generate a clean, tracker-free permanent link and printable QR badge—or paste an incoming link to inspect its Look-Before-You-Leap safety preview. 3. Share the link or QR badge anywhere at £0.00 fee, knowing it works both online and on offline local mesh/USB bundles.",
+  "plain_english_purpose": "ETHOS-LINK is a zero-cost, tracker-free permanent deep-link, Pay-by-Link invoice, and QR/6-character shortcode generator (£0.00 fee) across all 160+ world currencies (£0.01 = 1 $ETHOS) that creates unbreakable links to any ETHOS storefront, menu dish, gig offer, survey, or relief voucher—never expiring and never injecting corporate spyware tracking parameters. It includes pre-filled zero-fee payment links, single-use self-destructing handover links (ETHOS-ERASER), and a plain-English Look-Before-You-Open safety card.",
+  "plain_english_how_it_works": "1. Zero-Cost Permanent Deep Links & Automatic Tracker Scrubbing (£0.00 Fee): Anchors permanent content-addressed links to Arweave and ETHOS-DNS while stripping UTM, fbclid, gclid, and affiliate spyware parameters automatically via ETHOS-CLEANSE. 2. Pre-Filled Zero-Fee Pay-by-Link & Escrow Checkout URLs (ETHOS-ASSET-FLOW + ETHOS-ESCROW): Lets merchants, tradespeople, and hosts share a single link that opens the exact agreed amount in the buyer's preferred currency (160+ currencies at £0.01 = 1 $ETHOS parity) with 100% direct payout and 0.00% fee. 3. Single-Use Self-Destructing Handover Links & Look-Before-You-Open Safety Preview: Supports one-time links for homestay gate codes (ETHOS-STAY) or private files that shred automatically in browser RAM via ETHOS-ERASER, plus a plain-English ETHOS-NOTARY owner verification card before opening. 4. Universal Offline 6-Character Shortcodes, Printable QR Badges & Auto-Localization: Pairs every deep link with a bold 6-character code, printable ETHOS-SCAN QR card, and automatic native-language + English opening (ETHOS-HUMAN-PRIME).",
+  "plain_english_how_to_use": "1. Open the live Tracker-Free Deep-Link & Pay-by-Link Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose your target .ethos storefront, menu, voucher, or pre-filled payment amount across all 160+ world currencies (£0.01 = 1 $ETHOS) and click 'Generate Permanent Link + QR + 6-Char Code (£0.00 Fee)'. 3. Paste any link into the Look-Before-You-Open verifier to inspect its ETHOS-NOTARY owner seal and fee-zero status before opening.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic link routing within the 64 KB safety boundary.",
-      "ETHOS-DNS (EBNF-DNS-007) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Resolves .ethos names, detects homograph spoofs, and targets permanent Arweave bundles.",
-      "ETHOS-CLEANSE (EBNF-CLEANSE-021) — Strips tracking parameters and neutralizes malicious redirect URLs."
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Generates and resolves content-addressed deep links locally within the 64 KB safety limit at £0.00 fee.",
+      "ETHOS-DNS (EBNF-DNS-007) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Resolves .ethos targets and strips all tracking parameters from incoming and outgoing links.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Verifies link owner authenticity and renders plain-English Look-Before-You-Open safety cards."
     ],
     "links_to": [
-      "ETHOS-SCAN (EBNF-SCAN-052) — Generates scannable QR badges and 6-character fallback codes for every link.",
-      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Executes direct zero-fee Pay-by-Link settlements.",
-      "ETHOS-ERASER (EBNF-ERASER-2930) — Expires and wipes single-use or time-limited private links.",
-      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Preserves accessibility and language settings across module transitions."
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-ESCROW (EBNF-ESCROW-031) — Executes pre-filled Pay-by-Link and milestone escrow checkouts at 0.00% fee.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-ERASER (EBNF-ERASER-2930) — Pairs every link with printable QR / 6-character codes and shreds single-use handover links after viewing.",
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-STORE (EBNF-STORE-2929), ETHOS-MENU (EBNF-MENU-104) & ETHOS-VOUCHER (EBNF-VOUCHER-036) — Routes deep links directly into live storefronts, menus, and relief vouchers."
     ],
     "linked_by": [
-      "Every cross-module button and deep link across ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-MAP (EBNF-MAP-127), and ETHOS-STORE (EBNF-STORE-2929) uses ETHOS-LINK for unbreakable, tracker-free navigation."
+      "ETHOS-DNS (EBNF-DNS-007), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-STORE (EBNF-STORE-2929), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-VOUCHER (EBNF-VOUCHER-036), and ETHOS-SCAN (EBNF-SCAN-052) all use ETHOS-LINK for unbreakable, tracker-free links."
     ]
   },
-  "summary": "Permanent, tracker-free deep-link router and Pay-by-Link generator across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features Look-Before-You-Leap plain-English destination previews, anti-phishing homograph detection, offline mesh/USB bundle resolution, single-use auto-expiring private links, accessibility-preserving navigation, and printable QR kits at £0.00 fee.",
+  "summary": "Zero-cost, tracker-free permanent deep-link, Pay-by-Link invoice, and QR/6-character shortcode generator across all 160+ world currencies at £0.01 = 1 $ETHOS parity (£0.00 fee). Strips surveillance parameters via ETHOS-CLEANSE, supports 0.00%-fee Pay-by-Link checkouts, single-use self-destructing handover links (ETHOS-ERASER), and plain-English Look-Before-You-Open anti-scam previews.",
   "native_language_triggers": {
-    "en": "ETHOS, open the permanent tracker-free deep-link router, Look-Before-You-Leap previewer, and Pay-by-Link generator.",
-    "cy": "ETHOS, agorwch y llwybrydd dolenni dwfn parhaol heb dracio, rhagolwg Edrych-Cyn-Neidio a generadur Talu-drwy-Ddolen.",
-    "th": "ETHOS เปิดระบบสร้างลิงก์ถาวรไร้ตัวติดตาม ตรวจสอบปลายทางล่วงหน้าอย่างปลอดภัย และสร้างลิงก์รับชำระเงินไร้ค่าธรรมเนียม",
-    "fr": "ETHOS, ouvre le routeur de liens profonds permanents sans pistage, l'aperçu de sécurité et le générateur Payer-par-Lien.",
-    "de": "ETHOS, öffne den permanenten trackerfreien Deep-Link-Router, Sicherheits-Vorschau-Prüfer und Pay-by-Link-Generator.",
-    "es": "ETHOS, abre el enrutador permanente de enlaces profundos sin rastreo, vista previa segura y generador de Pago-por-Enlace."
+    "en": "ETHOS, open the tracker-free permanent deep-link generator, zero-fee Pay-by-Link invoice creator, and QR shortcode verifier.",
+    "cy": "ETHOS, agorwch y generadur dolenni dwfn parhaol heb dracio, crewr anfonebau Talu-drwy-Ddolen am ddim a dilyswr cod byr QR.",
+    "th": "ETHOS เปิดเครื่องมือสร้างลิงก์ถาวรไร้ตัวติดตาม ลิงก์รับชำระเงินไร้ค่าธรรมเนียม และรหัสย่อ QR 6 หลัก พร้อมตรวจสอบความปลอดภัยก่อนเปิดลิงก์",
+    "fr": "ETHOS, ouvre le générateur de liens profonds permanents sans traçage, créateur de liens de paiement sans frais et vérificateur QR.",
+    "de": "ETHOS, öffne den trackerfreien permanenten Deep-Link-Generator, gebührenfreien Pay-by-Link-Ersteller und QR-Kurzcode-Prüfer.",
+    "es": "ETHOS, abre el generador gratuito de enlaces profundos permanentes sin rastreo, enlaces de pago sin comisiones y verificador de códigos QR."
   },
-  "frontend_ebnf": "(* Permanent Tracker-Free Deep-Link Router, Destination Previewer & Pay-by-Link — HIL <= 64 KB *) ETHOS_Link_User_Frontend = [ \"LINK_ACTION:Mint_Permanent_Link|Look_Before_Leap_Preview|Pay_By_Link_Invoice|Auto_Expire_Private_Link(1Click|24h|7d)|Print_QR_And_6Char_Code|FEE:0.00%\" ] < \"<-\" > [ \"SAFE_NAVIGATION:Strip_UTM_Trackers+Homograph_AntiPhish+Offline_Mesh_Resolve+Preserve_A11Y_State\" ] , [ \"LINKS_&_A11Y:ETHOS-DNS(Handle)|ETHOS-SCAN(QR)|ETHOS-ASSET-FLOW(Pay_Link)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Tracker-Stripping Deep-Link Resolver, Homograph Guard & Auto-Expiring Token Engine *) ETHOS_Link_Core_Backend = GenesisAttributionHeader_LK , TrackerStripAndHomographGuard , DeepLinkAndPayLinkResolver ; GenesisAttributionHeader_LK = [ \"MODULE:ETHOS-LINK|ANCHOR:0xLINK|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-DNS+ETHOS-BUNDLE+ETHOS-CLEANSE+ETHOS-SCAN+ETHOS-ASSET-FLOW+ETHOS-ERASER|FEE:0.00%\" ] ; TrackerStripAndHomographGuard = [ \"RAW_LINK_URI+A11Y_Context\" ] < \"->\" > [ \"CLEAN_&_VERIFY_HOST:Strip_Trackers_Detect_Spoof_Chars_&_Emit_Plain_English_Preview\" ] ! ; DeepLinkAndPayLinkResolver = [ \"VERIFIED_TARGET_BUNDLE+Optional_Parity_Amount+Expiry_Rule\" ] < \"=>\" > [ \"ROUTE_OR_EXPIRE:Open_Local_Or_Permaweb_Target_Launch_0xASSET_FLOW_Or_Wipe_Single_Use|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Zero-Cost Tracker-Free Permanent Deep Links, Pay-by-Link Invoices & QR / 6-Char Shortcodes — HIL <= 64 KB *) ETHOS_Link_User_Frontend = [ \"LINK_ACTION:Create_Permanent_Deep_Link|Create_Pay_By_Link_0%(0xASSET_FLOW|0xESCROW)|Create_SingleUse_SelfDestruct_Link(0xERASER)|Look_Before_You_Open_Verify|Emit_QR_And_6Char_0xSCAN|LINK_FEE:0.00%\" ] < \"<-\" > [ \"LINK_SAFETY_&_PARITY:Zero_UTM_Trackers(0xCLEANSE)+0xNOTARY_Owner_Seal+All_160+_Currencies_At_£0.01+Auto_Local_Language\" ] , [ \"LINKS_&_A11Y:ETHOS-DNS(Resolve)|ETHOS-SCAN(QR_Badge)|ETHOS-VOUCHER(Relief_Claim)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Tracker-Stripping Content-Addressed Link Minter, Pay-by-Link Encoder & Ephemeral Shredder *) ETHOS_Link_Core_Backend = GenesisAttributionHeader_LK , TrackerFreeLinkAndPayEncoder , PreOpenSafetyAndEphemeralShredder ; GenesisAttributionHeader_LK = [ \"MODULE:ETHOS-LINK|ANCHOR:0xLINK|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-DNS+ETHOS-CLEANSE+ETHOS-NOTARY+ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-ERASER|FEE:0.00%\" ] ; TrackerFreeLinkAndPayEncoder = [ \"TARGET_HANDLE_OR_BUNDLE+Optional_Amount_GBP+SingleUse_Flag\" ] < \"->\" > [ \"MINT_CLEAN_LINK:Strip_Trackers_Bind_6Char_Shortcode_And_Sign_0xNOTARY_Header\" ] ! ; PreOpenSafetyAndEphemeralShredder = [ \"INCOMING_LINK_OR_SHORTCODE+View_Complete_Flag\" ] < \"=>\" > [ \"PREVIEW_AND_SHRED:Render_Plain_Owner_Check_And_Wipe_SingleUse_RAM_On_Close|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the permanent tracker-free deep-link router, Look-Before-You-Leap previewer, and Pay-by-Link generator.",
+      "voice_command": "ETHOS, open the tracker-free permanent deep-link generator, zero-fee Pay-by-Link invoice creator, and QR shortcode verifier.",
       "steps": [
-        "Generate permanent, tracker-free deep links, pre-filled Pay-by-Link invoices, or auto-expiring single-use private links with printable QR badges at £0.00 cost.",
-        "Paste any incoming link to view a plain-English Look-Before-You-Leap destination preview and anti-phishing homograph check before opening."
+        "Generate permanent, unbreakable deep links, zero-fee Pay-by-Link invoices, or single-use self-destructing handover links paired with QR and 6-character offline shortcodes at £0.00 fee.",
+        "Every link strips surveillance trackers automatically via ETHOS-CLEANSE and displays a plain-English Look-Before-You-Open owner safety check."
       ]
     }
   }

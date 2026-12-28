@@ -4,47 +4,47 @@
   "anchor": "0xDNS",
   "name": "ETHOS-DNS",
   "category_id": "CAT-A",
-  "dependency_tier": "Tier 1 - Sovereign .ethos Naming, Permanent Permaweb Resolver & Offline Mesh DNS",
+  "dependency_tier": "Tier 0 - Decentralized .ethos Domain & Gateway Resolver, Offline Mesh Router & Anti-Phishing Shield",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",
-  "latest_version": "1.2.0",
+  "latest_version": "1.3.0",
   "primary_language": "en-GB",
   "creator": "Charles_Fox_0x00-GENESIS-FOX",
-  "plain_english_purpose": "ETHOS-DNS is the human-readable naming and direct web-address directory that turns long, confusing cryptographic codes into simple, easy-to-remember names like bristol-bakery.ethos or owain-solar.ethos—owned permanently by you with zero annual renewal taxes. Unlike traditional .com or .co.uk domain registrars that charge yearly rent and can seize or expire your web address if you miss a renewal payment, a .ethos name links straight to your permanent ETHOS-BUNDLE storefront or profile forever at £0.00 recurring rent.",
-  "plain_english_how_it_works": "1. Simple Human-Readable Names (.ethos): Connects easy names for people, shops, and cooperatives directly to their permanent Arweave storage bundle (ETHOS-BUNDLE) and payment wallet (ETHOS-WALLET) with £0.00 yearly renewal rent. 2. Offline Local Mesh & LAN Name Resolution: Lets community hubs, village routers, and local offline devices resolve .ethos names directly over local Wi-Fi or mesh networks when the wider internet is down. 3. Printable & Spoken QR Name Cards (ETHOS-SCAN): Generates a high-contrast QR badge and phonetic voice spelling for any .ethos address so market stalls and blind or low-vision users can share and verify addresses effortlessly. 4. Free Sub-Names for Co-op Teams & Branches: Lets a cooperative issue free sub-addresses (such as kitchen.harbour-cafe.ethos) to departments or staff tip pools.",
-  "plain_english_how_to_use": "1. Open the live Name & Directory screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Type any .ethos handle (such as bristol-bakery.ethos) to verify its owner anchor, permanent ETHOS-BUNDLE hash, and active storefront link—or register a new name for £0.00 recurring rent. 3. Generate a printable QR badge or phonetic voice readout, or issue free sub-names for your cooperative team or staff tip pool.",
+  "plain_english_purpose": "ETHOS-DNS is the decentralized, censorship-resistant .ethos domain and gateway resolver that translates human-readable top-level .ethos handles (such as little-corner-bakery.ethos, somchai-orchard.ethos, or harbour-kitchen.ethos) directly into their permanent Arweave bundle and payment endpoint (£0.00 lookup fee). Unlike corporate domain registrars that charge annual renewal rents or seize domains arbitrarily, ETHOS-DNS resolves self-owned .ethos names permanently across online gateways and offline village mesh hubs.",
+  "plain_english_how_it_works": "1. Zero-Cost Decentralized .ethos Resolution (£0.00 Lookup Fee): Translates top-level .ethos shopfront and identity handles (ETHOS-NAME) directly into their permanent Arweave bundle (ETHOS-BUNDLE) and ETHOS-ASSET-FLOW payment address locally in browser RAM. 2. Homograph Anti-Phishing Shield & ETHOS-NOTARY Owner Verification: Checks cryptographic owner signatures via ETHOS-NOTARY and detects visually deceptive lookalike characters before opening a storefront. 3. Offline Village Mesh & USB Local .ethos Resolver + Multi-Gateway Failover: Resolves local shops, clinics, and menus over local village Wi-Fi or USB sticks during internet blackouts (ETHOS-PERTURBATION) and fails over across healthy Arweave gateways in milliseconds. 4. Multi-Language Script Aliases & Printable QR / 6-Char Shortcodes: Pairs native Thai, Welsh, French, German, and Spanish script aliases plus ETHOS-SCAN QR badges to every resolved .ethos handle.",
+  "plain_english_how_to_use": "1. Automatic Always-On Resolution: ETHOS-DNS runs automatically whenever you type or scan any .ethos handle across ETHOS-SEARCH, ETHOS-STORE, ETHOS-WALLET, ETHOS-SCAN, or ETHOS-LINK at £0.00 fee. 2. Open the Live .ethos Domain & Gateway Resolver Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to resolve any .ethos handle, inspect its ETHOS-NOTARY owner seal, or test offline village mesh routing.",
   "plain_english_links": {
     "depends_on": [
-      "ETHOS-IVM (EBNF-IVM-2026) — Enforces deterministic name lookup and prevents duplicate or spoofed registrations.",
-      "ETHOS-IDENTITY (EBNF-IDENTITY-010) — Verifies the rightful human or cooperative owner of each .ethos name.",
-      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Supplies the permanent 64 KB storefront or app package that the .ethos name points to."
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes deterministic local .ethos resolution within the 64 KB safety limit at £0.00 fee.",
+      "ETHOS-NAME (EBNF-NAME-013) & ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies self-owned top-level .ethos handle ownership and SHA-256 bundle authenticity.",
+      "ETHOS-PERTURBATION (EBNF-PERTURBATION-003) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Powers multi-gateway failover and offline village mesh/USB resolution."
     ],
     "links_to": [
-      "ETHOS-NAME (EBNF-NAME-013) — Manages human-friendly alias registration and phonetic spelling rules.",
-      "ETHOS-LINK (EBNF-LINK-008) — Creates deep links that open specific products, gigs, or receipts inside a .ethos storefront.",
-      "ETHOS-SCAN (EBNF-SCAN-052) — Turns any .ethos address into an instant scannable QR badge."
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-LEDGER (EBNF-LEDGER-136) — Routes resolved .ethos handles directly to zero-fee storefronts, payment endpoints, and isolated venture books.",
+      "ETHOS-LINK (EBNF-LINK-008) & ETHOS-SCAN (EBNF-SCAN-052) — Binds permanent deep links, 6-character shortcodes, and countertop QR badges.",
+      "ETHOS-SEARCH (EBNF-SEARCH-2932) — Resolves native ETHOS Web3 search hits directly to verified .ethos destinations."
     ],
     "linked_by": [
-      "ETHOS-WALLET (EBNF-WALLET-011), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-STORE (EBNF-STORE-2929), ETHOS-ECOM (EBNF-ECOM-2927), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) use ETHOS-DNS every time someone types or scans a .ethos name to pay or visit a shop."
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-LINK (EBNF-LINK-008), ETHOS-STORE (EBNF-STORE-2929), ETHOS-WALLET (EBNF-WALLET-011), and ETHOS-INDEX (EBNF-INDEX-001) all rely on ETHOS-DNS for decentralized .ethos resolution."
     ]
   },
-  "summary": "Sovereign human-readable .ethos naming and permanent permaweb resolver with £0.00 annual renewal rent. Supports offline local mesh/LAN resolution, printable and spoken QR name cards via ETHOS-SCAN, free cooperative sub-names, anti-spoof cryptographic owner verification, and full sensory & mobility accessibility.",
+  "summary": "Decentralized, censorship-resistant .ethos domain and gateway resolver across online gateways and offline village mesh hubs (£0.00 lookup fee). Translates top-level .ethos handles and native-script aliases into permanent Arweave bundles and payment endpoints with ETHOS-NOTARY signature verification, lookalike anti-phishing protection, and multi-gateway failover.",
   "native_language_triggers": {
-    "en": "ETHOS, open the sovereign .ethos name resolver, offline mesh directory, and QR name-card generator.",
-    "cy": "ETHOS, agorwch y datrysydd enwau sofran .ethos, cyfeiriadur rhwyll all-lein a generadur cardiau enw QR.",
-    "th": "ETHOS เปิดระบบค้นหาชื่อโดเมนถาวร .ethos ที่ไม่มีค่าต่ออายุรายปี พร้อมรองรับเครือข่ายออฟไลน์และสร้างป้าย QR ประจำร้าน",
-    "fr": "ETHOS, ouvre le résolveur souverain de noms .ethos, l'annuaire local hors ligne et le générateur de cartes QR.",
-    "de": "ETHOS, öffne den souveränen .ethos-Namensauflöser, das Offline-Mesh-Verzeichnis und den QR-Visitenkarten-Generator.",
-    "es": "ETHOS, abre el resolutor soberano de nombres .ethos, directorio local sin conexión y generador de tarjetas QR."
+    "en": "ETHOS, open the decentralized .ethos domain resolver, offline village mesh router, and anti-phishing verifier.",
+    "cy": "ETHOS, agorwch y datryswr parthau datganoledig .ethos, llwybrydd rhwyll pentref all-lein a dilyswr gwrth-we-rwydo.",
+    "th": "ETHOS เปิดระบบแปลงชื่อโดเมน .ethos แบบกระจายศูนย์ ใช้งานได้ทั้งออนไลน์และเครือข่ายออฟไลน์ในชุมชน พร้อมระบบป้องกันเว็บปลอม",
+    "fr": "ETHOS, ouvre le résolveur décentralisé de domaines .ethos, le routeur maillé hors ligne et le bouclier anti-hameçonnage.",
+    "de": "ETHOS, öffne den dezentralen .ethos-Domain-Resolver, Offline-Dorfnetz-Router und Anti-Phishing-Schutz.",
+    "es": "ETHOS, abre el resolutor descentralizado de dominios .ethos, enrutador de malla sin conexión y escudo antiphishing."
   },
-  "frontend_ebnf": "(* Sovereign .ethos Naming, Offline Mesh Resolver & QR Name-Card Generator — HIL <= 64 KB *) ETHOS_Dns_User_Frontend = [ \"DNS_ACTION:Resolve_Handle|Register_Zero_Rent_Name|Issue_Coop_SubName|Emit_QR_Name_Card|RENEWAL_FEE:0.00%\" ] < \"<-\" > [ \"VERIFIED_RECORD:0xIDENTITY_Owner+0xBUNDLE_Hash+Offline_LAN_Cache+Phonetic_Audio\" ] , [ \"LINKS_&_A11Y:ETHOS-NAME(Alias)|ETHOS-LINK(Deep_Link)|ETHOS-SCAN(QR_Badge)|Accessibility(♿👁️👂🧠)\" ] ;",
-  "backend_ebnf": "(* Zero-Rent Sovereign Name Registry, Sub-Name Delegator & Offline Mesh Sync *) ETHOS_Dns_Core_Backend = GenesisAttributionHeader_DN , SovereignHandleAndSubNameRegistry , OfflineMeshAndQrResolver ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DNS|ANCHOR:0xDNS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-IDENTITY+ETHOS-BUNDLE+ETHOS-NAME+ETHOS-LINK+ETHOS-SCAN|FEE:0.00%\" ] ; SovereignHandleAndSubNameRegistry = [ \"HANDLE_STR+Owner_0xIDENTITY+Bundle_Hash\" ] < \"->\" > [ \"BIND_PERMANENT:Lock_Zero_Renewal_Rent_&_Delegate_Free_SubNames\" ] ! ; OfflineMeshAndQrResolver = [ \"QUERY_HANDLE_OR_SUBNAME\" ] < \"=>\" > [ \"RESOLVE_LOCAL_OR_PERMAWEB:Return_Verified_Anchor_Bundle_&_QR_Payload|Fee:£0.00\" ] ;",
+  "frontend_ebnf": "(* Decentralized .ethos Domain & Gateway Resolver, Offline Mesh Router & Anti-Phishing Shield — HIL <= 64 KB *) ETHOS_Dns_User_Frontend = [ \"DNS_ACTION:Resolve_TopLevel_DotEthos|Check_Homograph_AntiPhishing|Verify_0xNOTARY_Owner_Seal|Offline_Mesh_USB_Resolve|Gateway_Failover_Check|Emit_QR_6Char_Domain|LOOKUP_FEE:0.00%\" ] < \"<-\" > [ \"RESOLUTION_TRUTH:Zero_Renewal_Rent+Self_Owned_0xNAME+Native_Script_Alias+Permanent_0xBUNDLE_Target+Isolated_0xLEDGER_Badge\" ] , [ \"LINKS_&_A11Y:ETHOS-NAME(Handles)|ETHOS-BUNDLE(Target)|ETHOS-SCAN(QR_Badge)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Homograph-Safe .ethos Name Resolver, Signature Verifier & Multi-Gateway / Mesh Failover Router *) ETHOS_Dns_Core_Backend = GenesisAttributionHeader_DN , HomographSafeNameResolver , GatewayAndMeshFailoverRouter ; GenesisAttributionHeader_DN = [ \"MODULE:ETHOS-DNS|ANCHOR:0xDNS|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-NAME+ETHOS-NOTARY+ETHOS-PERTURBATION+ETHOS-BUNDLE+ETHOS-LINK+ETHOS-SCAN|FEE:0.00%\" ] ; HomographSafeNameResolver = [ \"QUERY_HANDLE_OR_SCRIPT_ALIAS\" ] < \"->\" > [ \"VERIFY_OWNER_&_HOMOGRAPH:Flag_Lookalikes_Check_0xNOTARY_Signature_And_Return_0xBUNDLE_Hash\" ] ! ; GatewayAndMeshFailoverRouter = [ \"RESOLVED_BUNDLE_HASH+Connectivity_State\" ] < \"=>\" > [ \"ROUTE_TARGET:Connect_Via_Local_Mesh_USB_Or_Fastest_Healthy_Arweave_Gateway|Fee:£0.00\" ] ;",
   "voice_guide": {
     "how_to_use": {
-      "voice_command": "ETHOS, open the sovereign .ethos name resolver, offline mesh directory, and QR name-card generator.",
+      "voice_command": "ETHOS, open the decentralized .ethos domain resolver, offline village mesh router, and anti-phishing verifier.",
       "steps": [
-        "Look up any .ethos name or cooperative sub-name to verify its owner and permanent ETHOS-BUNDLE hash with £0.00 annual renewal rent.",
-        "Generate a printable high-contrast QR badge or spoken phonetic readout for market stalls and offline local mesh hubs."
+        "ETHOS-DNS resolves any top-level .ethos handle or native-script alias automatically at £0.00 fee across online gateways and offline village mesh hubs.",
+        "Open the live Resolver screen anytime to verify ETHOS-NOTARY owner signatures, check lookalike anti-phishing alerts, or bind a countertop QR badge."
       ]
     }
   }

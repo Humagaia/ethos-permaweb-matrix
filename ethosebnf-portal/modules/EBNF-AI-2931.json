@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-AI-2931",
+  "module_num": 2931,
+  "anchor": "0xAI",
+  "name": "ETHOS-AI",
+  "category_id": "CAT-A",
+  "dependency_tier": "Tier 0 - Sovereign Multi-BYO-AI Orchestrator, Local WebGPU Assistant & Citation-Fair $ETHOS Royalty Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-AI is a sovereign, zero-platform-fee, privacy-first local AI orchestrator and multi-provider Bring-Your-Own-AI (BYO-AI) hub (£0.00 app fee) that powers the separate AI Mode Search Box in ETHOS-SEARCH, plain-English Easy-Read translation (ETHOS-HUMAN-PRIME), and spoken voice guidance. Users can connect and switch between multiple personal AI models simultaneously (local WebGPU offline models, Ollama/LM Studio local endpoints, OpenAI, Anthropic, Gemini, Mistral, or open-source APIs) while ETHOS-AI strips tracking via ETHOS-CLEANSE, cites exact sources, and pays automatic $ETHOS citation micropayments to cited ETHOS creators (self-citation exempt).",
+  "plain_english_how_it_works": "1. Multi-Provider 'Use Your Own AI' (Multi-BYO-AI) & Local WebGPU Offline Hub: Lets users register, store encrypted locally in ETHOS-VAULT, and switch between multiple AI engines—or run side-by-side multi-AI consensus checks across local WebGPU models, self-hosted Ollama nodes, and external BYO-AI providers—while keeping the core ETHOS module safely under 64 KB (ETHOS-IVM). 2. Strict Citation-Fair $ETHOS Creator Royalties (Self-Citation Exempt): Whenever any connected AI synthesizes an answer using ETHOS community works (ETHOS-LIT, ETHOS-MENU, ETHOS-STORE, ETHOS-MANUAL), ETHOS-AI attaches clickable source anchors and routes automatic $ETHOS citation micropayments (£0.01 = 1 $ETHOS) via ETHOS-ASSET-FLOW to cited creators, blocking self-citations. 3. Zero Prompt Surveillance, ETHOS-CLEANSE Sanitization & Ephemeral RAM Wipe: Strips user identity, IP headers, and trackers before any external BYO-AI call via ETHOS-CLEANSE and shreds prompt buffers immediately via ETHOS-ERASER. 4. Easy-Read Contract Simplifier, Bilingual Show-to-Chef/Driver Helper & Offline Village Assistant: Translates dense contracts into Easy-Read, assists with bilingual menu allergens and driver cards, and works offline from cached ETHOS-BUNDLE files.",
+  "plain_english_how_to_use": "1. Automatic Integration Inside ETHOS-SEARCH: Open ETHOS-SEARCH (EBNF-SEARCH-2932) and use the Separate AI Mode Search Box to query your chosen local or BYO-AI engine with automatic creator citation royalties. 2. Open the Live Multi-BYO-AI & Citation-Royalty Studio Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to add multiple BYO-AI endpoints or local WebGPU models, compare answers across engines, simplify contracts into Easy-Read, or audit creator citation micropayments at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Keeps the orchestrator under 64 KB and enforces deterministic citation-royalty splits at £0.00 platform fee.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021), ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-ERASER (EBNF-ERASER-2930) — Encrypts user BYO-AI keys locally, strips PII/trackers from prompts, and wipes prompt RAM after use.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-NOTARY (EBNF-NOTARY-053) — Enforces anti-manipulation rules, Easy-Read accessibility, and verifiable source quote anchors."
+    ],
+    "links_to": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932) & ETHOS-BRIDGE (EBNF-BRIDGE-009) — Powers the separate AI Mode Search Box and synthesizes verified ETHOS Web3 + ad-stripped Web2/academic sources.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-LEDGER (EBNF-LEDGER-136) — Disburses automatic $ETHOS citation micropayments to cited ETHOS creators (self-citation exempt) and logs royalty receipts.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006), ETHOS-MENU (EBNF-MENU-104) & ETHOS-TRANSIT (EBNF-TRANSIT-128) — Supports offline village-hub Q&A and bilingual allergen/driver card drafting."
+    ],
+    "linked_by": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-INDEX (EBNF-INDEX-001), ETHOS-LIT (EBNF-LIT-101), ETHOS-SIGN (EBNF-SIGN-054), and ETHOS-MENU (EBNF-MENU-104) all integrate with ETHOS-AI."
+    ]
+  },
+  "summary": "Sovereign multi-provider Bring-Your-Own-AI (Multi-BYO-AI) hub, local WebGPU offline assistant, and citation-fair $ETHOS creator royalty engine (£0.00 platform fee). Connects multiple personal or local AI models simultaneously with ETHOS-VAULT key encryption, ETHOS-CLEANSE privacy stripping, verifiable source quotes, Easy-Read simplification, and automatic $ETHOS payouts to cited ETHOS creators.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the sovereign Multi-BYO-AI hub, local WebGPU offline assistant, Easy-Read simplifier, and citation-fair creator royalty studio.",
+    "cy": "ETHOS, agorwch yr hyb Aml-BYO-AI sofran, cynorthwyydd all-lein WebGPU lleol, symleiddiwr Hawdd-i'w-Ddarllen a stiwdio breindaliadau dyfynnu.",
+    "th": "ETHOS เปิดศูนย์รวม AI ส่วนตัวหลายโมเดล (Multi-BYO-AI) ผู้ช่วยออฟไลน์ในเครื่อง เครื่องมือย่อความเข้าใจง่าย และระบบจ่ายค่าลิขสิทธิ์ $ETHOS เมื่อมีการอ้างอิงผลงาน",
+    "fr": "ETHOS, ouvre le hub souverain Multi-BYO-AI, l'assistant local WebGPU hors ligne, le simplificateur Facile-à-Lire et le moteur de redevances de citation.",
+    "de": "ETHOS, öffne den souveränen Multi-BYO-AI-Hub, lokalen WebGPU-Offline-Assistenten, Leichte-Sprache-Vereinfacher und Zitier-Tantiemen-Engine.",
+    "es": "ETHOS, abre el centro soberano Multi-BYO-AI, asistente local WebGPU sin conexión, simplificador de Lectura Fácil y motor de regalías por citas."
+  },
+  "frontend_ebnf": "(* Sovereign Multi-BYO-AI Orchestrator, Local WebGPU Assistant & Citation-Fair $ETHOS Royalty Engine — HIL <= 64 KB *) ETHOS_Ai_User_Frontend = [ \"AI_ACTION:Select_Or_Combine_BYO_AI(Local_WebGPU|Ollama_Local|Multi_External_BYO_AI)|Encrypt_BYO_Key_0xVAULT|Synthesize_With_Source_Quotes|Simplify_Easy_Read|Disburse_Citation_Royalty($ETHOS_SelfExempt)|Wipe_Prompt_RAM_0xERASER|PLATFORM_FEE:0.00%\" ] < \"<-\" > [ \"SOVEREIGN_AI_TRUTH:Multi_Model_User_Choice+Zero_Prompt_Logging(0xCLEANSE)+0xNOTARY_Source_Quotes+Automatic_Creator_Citation_Pay+Under_64KB\" ] , [ \"LINKS_&_A11Y:ETHOS-SEARCH(AI_Mode_Box)|ETHOS-ASSET-FLOW(Citation_Pay)|ETHOS-VAULT(BYO_Keys)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-BYO-AI Privacy Relay, Verifiable Source Anchor & Self-Exempt Citation Royalty Settler *) ETHOS_Ai_Core_Backend = GenesisAttributionHeader_AI , MultiByoAiPrivacyOrchestrator , CitationRoyaltyAndQuoteVerifier ; GenesisAttributionHeader_AI = [ \"MODULE:ETHOS-AI|ANCHOR:0xAI|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-CLEANSE+ETHOS-VAULT+ETHOS-ERASER+ETHOS-SEARCH+ETHOS-ASSET-FLOW+ETHOS-NOTARY|FEE:0.00%\" ] ; MultiByoAiPrivacyOrchestrator = [ \"USER_PROMPT+Selected_BYO_AI_Profiles(1_To_N)+Context_Bundle\" ] < \"->\" > [ \"SANITIZE_AND_QUERY:Strip_PII_Via_0xCLEANSE_Query_Selected_AIs_And_Wipe_RAM_Via_0xERASER\" ] ! ; CitationRoyaltyAndQuoteVerifier = [ \"SYNTHESIZED_ANSWER+Cited_ETHOS_Handles+Querier_0xIDENTITY\" ] < \"=>\" > [ \"QUOTE_AND_PAY:Attach_0xNOTARY_Quotes_And_Pay_Cited_Creators_Excluding_Self_Citation|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the sovereign Multi-BYO-AI hub, local WebGPU offline assistant, Easy-Read simplifier, and citation-fair creator royalty studio.",
+      "steps": [
+        "Connect and switch between multiple personal AI models (local offline WebGPU, Ollama, or external BYO-AI providers) with keys encrypted locally in ETHOS-VAULT and prompts scrubbed by ETHOS-CLEANSE.",
+        "Every cited ETHOS creator receives clickable source attribution and automatic $ETHOS micropayments (self-citation exempt) at £0.00 platform fee."
+      ]
+    }
+  }
+}

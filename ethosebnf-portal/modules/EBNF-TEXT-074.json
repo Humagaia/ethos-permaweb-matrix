@@ -1,0 +1,52 @@
+{
+  "id": "EBNF-TEXT-074",
+  "module_num": 74,
+  "anchor": "0xTEXT",
+  "name": "ETHOS-TEXT",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Universal Word Processor, Simple Cut-Down Editor Mode, Multi-Format Book Exporter & Plagiarism/Citation Checker",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-TEXT is a zero-cost, full-featured universal word processor, multi-format online/offline book publisher, plagiarism and auto-citation verifier, and instant multi-language translator (£0.00 monthly software rent). It features both a complete worldwide word-processor suite AND a one-click 'Simple / Cut-Down Editor Mode' that strips away overcomplicated menus and formatting keys into a clean, calm interface for younger writers, neurodivergent users, elders, and everyday note-takers—plus a one-click Easy-Read document transformer and exports to EPUB3, MOBI, Print PDF, DOCX, ODT, RTF, offline HTML5 books, Markdown, LaTeX, TXT, and spoken audio.",
+  "plain_english_how_it_works": "1. Two Editor Interfaces in One — Full Worldwide Suite OR One-Click 'Simple / Cut-Down Editor Mode' (£0.00 Rent): Switch in one click between the full worldwide word processor (styles, auto-TOC, tables, footnotes, track changes, mail-merge, embedded ETHOS-SHEET tables and ETHOS-BOARD diagrams) and a distraction-free Cut-Down Editor showing only essential writing, voice dictation, big formatting keys, save, and print buttons for younger, neurodivergent, or non-technical users. 2. Universal Online/Offline Book & Document Exporter: Exports cleanly to EPUB3, MOBI, Print A4/Letter PDF, DOCX, ODT, RTF, self-contained offline HTML5 readers (ETHOS-BUNDLE), Markdown, LaTeX, TXT, and spoken audio (ETHOS-AUDIO). 3. Direct ETHOS-SEARCH Plagiarism Check, Text-Inclusion Suggestions & Auto-Citation Royalties: Scans drafts against ETHOS Web3, ETHOS-LIT, and clean Web2/academic indexes (ETHOS-SEARCH + ETHOS-BRIDGE) to verify originality, suggest verified text inclusions, and auto-insert formatted citations with lifelong $ETHOS creator royalty links (ETHOS-LINEAGE + ETHOS-AI, self-citation exempt). 4. Consistent Grammar/Structure Auditor, One-Click Translation & Easy-Read Output Transformer: Checks grammar and structure locally, translates in one click across English, Welsh, Thai, French, German, and Spanish, converts complex text into a cut-down Easy-Read edition (ETHOS-HUMAN-PRIME), saves encrypted in ETHOS-DRIVE, and publishes to ETHOS-LIT or sends to ETHOS-SIGN / ETHOS-WILL.",
+  "plain_english_how_to_use": "1. Open the live Universal Word Processor & Book Studio Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose 'Simple / Cut-Down Editor Mode' (essential large writing and formatting keys with zero clutter) or 'Full Worldwide Word Processor Mode'—saving encrypted locally in ETHOS-DRIVE at £0.00 rent. 3. Click 'Check Plagiarism, Grammar & Auto-Insert Citations (ETHOS-SEARCH)', 'One-Click Translate (EN / CY / TH / FR / DE / ES)', 'Transform Output to Easy-Read Edition', or 'Export (EPUB3 / PDF / DOCX / ODT / HTML5 / MD / LaTeX) / Publish to ETHOS-LIT' at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Runs both the Simple Cut-Down Editor and Full Word Processor locally within the 64 KB safety limit at £0.00 fee.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-KEY (EBNF-KEY-014) — Encrypts private drafts locally (AES-GCM-256) and signs co-author track-changes.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-LINEAGE (EBNF-LINEAGE-019) — Timestamps prior-art authorship snapshots and binds lifelong Section 4.7 creator and citation royalties."
+    ],
+    "links_to": [
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-BRIDGE (EBNF-BRIDGE-009) & ETHOS-AI (EBNF-AI-2931) — Powers plagiarism checks, text-inclusion suggestions, auto-citations, grammar/structure checks, and one-click translation.",
+      "ETHOS-LIT (EBNF-LIT-101), ETHOS-PUBLISH (EBNF-PUBLISH-090) & ETHOS-AUDIO (EBNF-AUDIO-117) — Publishes online/offline books and spoken audiobooks with lifelong $ETHOS royalties.",
+      "ETHOS-SIGN (EBNF-SIGN-054), ETHOS-WILL (EBNF-WILL-012) & ETHOS-FORM (EBNF-FORM-093) — Converts drafted agreements, mail-merges, and letters into signable documents and jurisdiction paper wills.",
+      "ETHOS-SHEET (EBNF-SHEET-075), ETHOS-BOARD (EBNF-BOARD-079), ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Embeds live spreadsheets/diagrams, packages offline readers, and powers Simple Editor & Easy-Read modes."
+    ],
+    "linked_by": [
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-LIT (EBNF-LIT-101), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-WIKI (EBNF-WIKI-078), ETHOS-PUBLISH (EBNF-PUBLISH-090), and ETHOS-WILL (EBNF-WILL-012) all create, edit, and export documents via ETHOS-TEXT."
+    ]
+  },
+  "summary": "Zero-cost universal word processor with a one-click 'Simple / Cut-Down Editor Mode' (essential uncluttered writing & formatting keys for younger, neurodivergent, and everyday users) alongside full worldwide word-processor tools, multi-format book export (EPUB3, MOBI, PDF, DOCX, ODT, RTF, HTML5, MD, LaTeX, TXT, Audio), plagiarism/citation checking, instant translation, and Easy-Read output transformation (£0.00 rent).",
+  "native_language_triggers": {
+    "en": "ETHOS, open the universal word processor with Simple Cut-Down Editor Mode, multi-format book exporter, plagiarism checker, and instant translator.",
+    "cy": "ETHOS, agorwch y prosesydd geiriau gyda Modd Golygydd Syml, allforiwr llyfrau aml-fformat, gwiriwr llên-ladrad a chyfieithydd gwib.",
+    "th": "ETHOS เปิดโปรแกรมพิมพ์เอกสารฟรี เลือกโหมดปุ่มใช้งานแบบย่อเข้าใจง่ายหรือโหมดมืออาชีพครบชุด ส่งออกหนังสือทุกฟอร์แมต ตรวจการคัดลอกและแปลภาษาในคลิกเดียว",
+    "fr": "ETHOS, ouvre le traitement de texte avec Mode Éditeur Simplifié, exportateur de livres multiformat, vérificateur anti-plagiat et traducteur instantané.",
+    "de": "ETHOS, öffne die Textverarbeitung mit vereinfachtem Editor-Modus, Multiformat-Buchexporter, Plagiatsprüfer und Sofortübersetzer.",
+    "es": "ETHOS, abre el procesador de textos con Modo Editor Simplificado, exportador de libros multiformato, verificador de plagio y traductor instantáneo."
+  },
+  "frontend_ebnf": "(* Universal Word Processor, Simple Cut-Down Editor Mode, Multi-Format Book Exporter & Plagiarism/Citation Checker — HIL <= 64 KB *) ETHOS_Text_User_Frontend = [ \"TEXT_ACTION:Toggle_Editor_UI(Simple_CutDown_Keys|Full_Word_Processor)|Edit_Doc(Voice|Styles|Tables|Footnotes|TrackChanges|Embed_0xSHEET_0xBOARD)|Check_Plagiarism_And_AutoCite(0xSEARCH)|Audit_Grammar_Structure|Instant_Translate(EN|CY|TH|FR|DE|ES)|Transform_EasyRead_Output|Export_Format(EPUB3|MOBI|PDF|DOCX|ODT|RTF|HTML5_Offline|MD|LaTeX|TXT|Audio)|Publish_0xLIT_Or_Sign_0xSIGN|SOFTWARE_RENT:0.00%\" ] < \"<-\" > [ \"AUTHOR_&_SIMPLICITY_TRUTH:Uncluttered_CutDown_Toolbar_Option+Encrypted_0xDRIVE_Save+0xNOTARY_Timestamp+Lifelong_Citation_Royalties(SelfExempt)\" ] , [ \"LINKS_&_A11Y:ETHOS-SEARCH(Plagiarism_&_Citations)|ETHOS-LIT(Book_Publish)|ETHOS-HUMAN-PRIME(Simple_UI_&_EasyRead)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Dual-Mode UI State Switcher, Multi-Format Book Compiler, Plagiarism/Citation Linker & Instant Translator *) ETHOS_Text_Core_Backend = GenesisAttributionHeader_TX , PlagiarismCitationAndGrammarAuditor , TranslatorEasyReadAndFormatExporter ; GenesisAttributionHeader_TX = [ \"MODULE:ETHOS-TEXT|ANCHOR:0xTEXT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-DRIVE+ETHOS-SEARCH+ETHOS-AI+ETHOS-NOTARY+ETHOS-LINEAGE+ETHOS-LIT+ETHOS-SIGN+ETHOS-HUMAN-PRIME|FEE:0.00%\" ] ; PlagiarismCitationAndGrammarAuditor = [ \"DOCUMENT_AST+Scan_Scope(WEB3|ACADEMIC|CLEAN_WEB2)\" ] < \"->\" > [ \"VERIFY_ORIGINALITY_&_CITE:Flag_Matches_Suggest_Inclusions_AutoInsert_0xLINEAGE_Citations_And_Check_Grammar_Structure\" ] ! ; TranslatorEasyReadAndFormatExporter = [ \"DOCUMENT_AST+Ui_Mode(SIMPLE_CUTDOWN|FULL)+Target_Lang_Or_EasyRead+Format(EPUB3|MOBI|PDF|DOCX|ODT|RTF|HTML5|MD|LATEX|TXT|AUDIO)\" ] < \"=>\" > [ \"TRANSFORM_AND_EMIT:Render_Simplified_UI_Or_Output_Seal_0xNOTARY_Hash_And_Emit_File|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the universal word processor with Simple Cut-Down Editor Mode, multi-format book exporter, plagiarism checker, and instant translator.",
+      "steps": [
+        "Switch in one click between 'Simple / Cut-Down Editor Mode' (essential uncluttered writing, voice, and large formatting keys for younger, neurodivergent, or everyday users) and 'Full Worldwide Word Processor Mode' at £0.00 rent.",
+        "Check plagiarism and auto-insert citations via ETHOS-SEARCH, translate across ETHOS languages in one click, transform text to Easy-Read, or export EPUB3, MOBI, PDF, DOCX, ODT, RTF, HTML5, Markdown, LaTeX, or spoken audio."
+      ]
+    }
+  }
+}

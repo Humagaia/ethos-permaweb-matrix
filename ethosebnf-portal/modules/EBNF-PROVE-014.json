@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-PROVE-014",
+  "module_num": 14,
+  "anchor": "0xPROVE",
+  "name": "ETHOS-PROVE",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 1 - Zero-Knowledge Selective Fact Prover, Anonymous Eligibility Gate & Offline QR Verifier",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-PROVE is a zero-cost, zero-knowledge selective fact prover (£0.00 fee) that lets you prove you meet a specific requirement—such as being over 18, being a local ward/district resident, holding an accredited trade or first-aid credential, meeting Paid Survey or Health Lab Volunteer eligibility criteria, or proving rent solvency—without ever revealing your real name, birthdate, home address, or bank balance.",
+  "plain_english_how_it_works": "1. Zero-Knowledge Selective Fact Proofs & Plain-English Pre-Approval Card (£0.00 Fee): Generates local cryptographic yes/no proofs from encrypted ETHOS-IDENTITY and ETHOS-VAULT credentials inside browser RAM—showing two clear columns before signing: Exact Fact Shared vs. Personal Data Kept 100% Hidden (ETHOS-HUMAN-PRIME). 2. Anonymous Survey, Secret Ballot & Clinical Trial Eligibility (ETHOS-SURVEY + ETHOS-VOTE + ETHOS-BOUNTY): Proves demographic, geographic, or clinical criteria plus 1-person-1-action uniqueness via anti-correlation nullifiers without linking your .ethos identity to your answers or ballot. 3. Resident Concession, Rent Solvency & Trade Credential Proofs (ETHOS-TRANSIT + ETHOS-TICKET + ETHOS-PROPERTY + ETHOS-PORTFOLIO): Proves domestic resident tariffs, 3x rent affordability without exposing bank statements, or accredited electrical/food-hygiene/skipper badges sealed by ETHOS-NOTARY. 4. Offline Single-Use QR Proof Badge & 1-Second Verifier (ETHOS-SCAN + ETHOS-PERTURBATION): Issues offline single-use QR proofs for piers, park gates, disaster relief hubs, and village voting stations with zero internet needed.",
+  "plain_english_how_to_use": "1. Automatic Integration Across ETHOS: ETHOS-PROVE runs automatically whenever you enter a Paid Survey (ETHOS-SURVEY), cast a secret ballot (ETHOS-VOTE), enroll in a health volunteer study (ETHOS-BOUNTY), apply for a tenancy (ETHOS-PROPERTY), or claim a disaster voucher (ETHOS-VOUCHER). 2. Open the Live Selective Zero-Knowledge Prover Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to review proof requests in plain English, mint an offline ETHOS-SCAN QR proof badge, or verify a visitor's proof in one tap at £0.00 fee.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Generates and verifies zero-knowledge proofs locally in browser RAM within the 64 KB limit at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-VAULT (EBNF-VAULT-024) — Supplies encrypted underlying attributes without exposing raw documents.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Verifies issuer signatures and enforces plain-English disclosure previews."
+    ],
+    "links_to": [
+      "ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-BOUNTY (EBNF-BOUNTY-133) — Powers anonymous criteria screening, 1-human-1-ballot uniqueness, and clinical volunteer eligibility.",
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-PROPERTY (EBNF-PROPERTY-121) & ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Proves local resident fares, rent affordability, and accredited trade credentials privately.",
+      "ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-ERASER (EBNF-ERASER-2930) — Emits single-use offline QR proof badges and wipes temporary proof RAM immediately."
+    ],
+    "linked_by": [
+      "ETHOS-SURVEY (EBNF-SURVEY-094), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-TICKET (EBNF-TICKET-124), and ETHOS-VOUCHER (EBNF-VOUCHER-036) all use ETHOS-PROVE for privacy-preserving eligibility verification."
+    ]
+  },
+  "summary": "Zero-cost, zero-knowledge selective fact prover (£0.00 fee). Lets individuals prove age, local residency, survey/clinical eligibility, rent solvency, or accredited trade credentials without revealing their real name, address, or bank balance, with offline ETHOS-SCAN QR badges and anti-correlation privacy.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-knowledge selective fact prover, anonymous eligibility verifier, and offline QR proof badge.",
+    "cy": "ETHOS, agorwch y profwr ffeithiau dethol dim-gwybodaeth, dilyswr cymhwysedd dienw a bathodyn prawf QR all-lein.",
+    "th": "ETHOS เปิดเครื่องมือยืนยันคุณสมบัติแบบไม่เปิดเผยข้อมูลส่วนตัว ตรวจสอบสิทธิ์การเข้าร่วมแบบสำรวจและงานวิจัย และสร้างบัตร QR ยืนยันสิทธิ์แบบออฟไลน์ฟรี",
+    "fr": "ETHOS, ouvre le prouveur sélectif à divulgation nulle de connaissance, vérificateur d'éligibilité anonyme et badge QR hors ligne.",
+    "de": "ETHOS, öffne den Zero-Knowledge-Faktenprüfer, anonymen Berechtigungsnachweis und Offline-QR-Nachweis.",
+    "es": "ETHOS, abre el comprobador selectivo de conocimiento cero, verificador anónimo de elegibilidad y pase QR sin conexión."
+  },
+  "frontend_ebnf": "(* Zero-Cost Zero-Knowledge Selective Fact Prover, Anonymous Eligibility Gate & Offline QR Verifier — HIL <= 64 KB *) ETHOS_Prove_User_Frontend = [ \"PROVE_ACTION:Preview_Shared_Vs_Hidden_Facts|Generate_ZK_Proof(Age|Residency|Survey_Criteria|Rent_Solvency|Trade_Credential)|Emit_SingleUse_Offline_QR_0xSCAN|Verify_Visitor_Proof_1Tap|Wipe_Proof_RAM_0xERASER|PROVE_FEE:0.00%\" ] < \"<-\" > [ \"PRIVACY_SHIELD:Zero_Name_Or_Address_Exposed+Unlinkable_Session_Nullifiers+0xNOTARY_Issuer_Check+Offline_Gate_Ready\" ] , [ \"LINKS_&_A11Y:ETHOS-SURVEY(Criteria)|ETHOS-VOTE(1Human_1Vote)|ETHOS-PROPERTY(Solvency)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Local Zero-Knowledge Selective Attribute Prover, Anti-Correlation Nullifier & QR Verifier *) ETHOS_Prove_Core_Backend = GenesisAttributionHeader_PR , SelectiveAttributeZkProver , OfflineProofAndNullifierVerifier ; GenesisAttributionHeader_PR = [ \"MODULE:ETHOS-PROVE|ANCHOR:0xPROVE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-VAULT+ETHOS-NOTARY+ETHOS-HUMAN-PRIME+ETHOS-SCAN+ETHOS-ERASER|FEE:0.00%\" ] ; SelectiveAttributeZkProver = [ \"ENCRYPTED_ATTR_BLOB+Predicate_Claim+Scope_Nonce\" ] < \"->\" > [ \"COMPUTE_LOCAL_ZK_PROOF:Verify_Predicate_In_RAM_And_Emit_Unlinkable_Proof_Without_PII\" ] ! ; OfflineProofAndNullifierVerifier = [ \"ZK_PROOF_OR_0xSCAN_QR+Verifier_Context\" ] < \"=>\" > [ \"VERIFY_AND_WIPE:Confirm_0xNOTARY_Signature_Check_Nullifier_Uniqueness_And_Shred_RAM|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-knowledge selective fact prover, anonymous eligibility verifier, and offline QR proof badge.",
+      "steps": [
+        "Prove you meet age, residency, rent solvency, survey, or clinical eligibility requirements without revealing your real name, home address, or bank balance at £0.00 fee.",
+        "Review the plain-English Shared vs. Kept Hidden preview before generating a single-use offline QR proof badge or verifying a visitor's proof."
+      ]
+    }
+  }
+}

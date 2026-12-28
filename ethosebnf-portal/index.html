@@ -772,7 +772,8 @@ function queryArweaveDynamicScripts(endpoint, appTag) {
 var gqlQuery = {
 query: 'query { transactions(tags: [{ name: "App-Name", values: ["' + appTag + '"] }], first: 25) { edges { node { id tags { name value } } } } }'
 };
-return fetch(endpoint, {
+const gqlUrl = endpoint.replace(/\/+$/, "") + "/graphql";
+return fetch(gqlUrl, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify(gqlQuery)

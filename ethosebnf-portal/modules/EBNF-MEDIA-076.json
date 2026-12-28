@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-MEDIA-076",
+  "module_num": 76,
+  "anchor": "0xMEDIA",
+  "name": "ETHOS-MEDIA",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Zero-Rent Surveillance-Free Media Vault, Camera Veracity Seals & Paid Opt-In ETHOS-AI Training/Reuse Royalties",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.4.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-MEDIA is a zero-monthly-rent, surveillance-free permanent photo, audio, and video vault and gallery (£0.00 monthly cloud rent) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) that preserves family albums, oral histories, field recordings, drone overflights (ETHOS-PROPERTY), and creative portfolios permanently on Arweave or encrypted in ETHOS-DRIVE. Tagged with camera veracity (ETHOS-NOTARY) or Human / Human-AI creative seals, it blocks all external corporate scraping while allowing creators to opt-in specific media as 'Marked for ETHOS-AI Improvement'—paying fair $ETHOS compensation from ETHOS funds for the initial scrape AND ongoing $ETHOS royalties for every subsequent integrated use.",
+  "plain_english_how_it_works": "1. Zero Monthly Cloud Rent, Client-Side Encryption & EXIF/GPS Privacy Scrubbing (£0.00 Rent): Preserves original-quality photos, lossless audio, and video permanently on Arweave or AES-GCM-256 encrypted inside ETHOS-DRIVE, stripping hidden home GPS coordinates and camera serials locally in browser RAM via ETHOS-CLEANSE before public sharing. 2. Opt-In 'Marked for ETHOS-AI Improvement' Fair-Pay License (Initial Scrape + Subsequent Integrated Use Royalties): By default all media is strictly off-limits to scraping, but creators can toggle 'Mark Media Open for ETHOS-AI Improvement'—receiving an automatic fair $ETHOS payment from ETHOS ecosystem funds (ETHOS-CONCILIUM / ETHOS-ASSET-FLOW) when ETHOS-AI ingests the file PLUS recurring $ETHOS royalties for every subsequent integrated use, citation, or synthesis (self-use exempt). 3. Camera Veracity vs. Human / Assisted-Creative Provenance Seals & Direct 100% Licensing: Seals authentic captures with ETHOS-NOTARY SHA-256 timestamps, labels assisted works transparently, binds owner-only anti-scrape locks on property/craft galleries (ETHOS-PROPERTY / ETHOS-CRAFT), and pays 100% of direct tips and commercial licenses to creators. 4. ETHOS-TEXT Tap-to-Expand Embeds, Captions & Offline USB Albums: Embeds page-width responsive media inside ETHOS-TEXT documents that expand to full resolution on tap, pairs multilingual alt-text and captions (ETHOS-CAPTION), and packages offline USB family albums (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Sovereign Media Vault & Gallery Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Upload photos, audio, or video locally in browser RAM—choose 'Private Encrypted (ETHOS-DRIVE)' or 'Permanent Arweave Gallery', toggle 'Scrub Home GPS (ETHOS-CLEANSE)', and choose whether to mark public works 'Open for Paid ETHOS-AI Training & Integrated Reuse' at £0.00 rent. 3. Embed responsive galleries in ETHOS-TEXT, send single-use encrypted share links (ETHOS-LINK + ETHOS-ERASER), or track direct licenses and ETHOS-AI scrape/reuse royalties in ETHOS-LEDGER.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Handles local metadata scrubbing, provenance headers, and sandboxed previews within the 64 KB limit at £0.00 fee.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Encrypts private albums (AES-GCM-256) and strips hidden GPS/EXIF tracking tags before sharing.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-LINEAGE (EBNF-LINEAGE-019) — Seals camera veracity timestamps, opt-in ETHOS-AI license flags, and lifelong Section 4.7 creator royalties."
+    ],
+    "links_to": [
+      "ETHOS-AI (EBNF-AI-2931), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-CONCILIUM (EBNF-CONCILIUM-160) — Disburses fair $ETHOS payments from ETHOS funds for opted-in ETHOS-AI scrapes and every subsequent integrated use.",
+      "ETHOS-TEXT (EBNF-TEXT-074) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Embeds responsive tap-to-expand media inside documents/books and packages offline USB family albums.",
+      "ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-CRAFT (EBNF-CRAFT-115), ETHOS-LINK (EBNF-LINK-008) & ETHOS-ERASER (EBNF-ERASER-2930) — Protects owner-bound galleries and issues single-use self-destructing family share links."
+    ],
+    "linked_by": [
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-AI (EBNF-AI-2931), ETHOS-PROPERTY (EBNF-PROPERTY-121), ETHOS-CRAFT (EBNF-CRAFT-115), ETHOS-AUDIO (EBNF-AUDIO-117), and ETHOS-GALLERY (EBNF-GALLERY-118) all store, embed, or license media through ETHOS-MEDIA."
+    ]
+  },
+  "summary": "Zero-monthly-rent, surveillance-free permanent photo, audio, and video vault (£0.00 rent) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features EXIF/GPS scrubbing, camera veracity seals, ETHOS-TEXT tap-to-expand embeds, 100% direct creator licensing, and an opt-in 'Marked for ETHOS-AI Improvement' license paying creators from ETHOS funds for both the initial scrape and every subsequent integrated use.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-rent media vault, camera veracity sealer, ETHOS-TEXT media embedder, and paid opt-in ETHOS-AI training royalty manager.",
+    "cy": "ETHOS, agorwch y gladdgell gyfryngau heb rent, seliwr gwirionedd camera, mewnosodwr ETHOS-TEXT a rheolwr breindaliadau hyfforddiant ETHOS-AI.",
+    "th": "ETHOS เปิดคลังรูปภาพ เสียง และวิดีโอถาวรไร้ค่าเช่า ลบพิกัด GPS อัตโนมัติ และเปิดสิทธิ์ให้ ETHOS-AI นำผลงานที่อนุญาตไปพัฒนาพร้อมรับค่าตอบแทนทั้งตอนเก็บข้อมูลและทุกครั้งที่นำไปใช้งานต่อ",
+    "fr": "ETHOS, ouvre le coffre-fort média sans loyer, scelleur de véracité caméra, intégrateur ETHOS-TEXT et gestionnaire de redevances opt-in ETHOS-AI.",
+    "de": "ETHOS, öffne den mietfreien Medientresor, Kamera-Echtheitssiegler, ETHOS-TEXT-Einbetter und bezahlten Opt-in-ETHOS-AI-Tantiemenmanager.",
+    "es": "ETHOS, abre la bóveda multimedia sin alquiler, sellador de veracidad de cámara, incrustador ETHOS-TEXT y gestor de regalías opt-in para ETHOS-AI."
+  },
+  "frontend_ebnf": "(* Zero-Rent Media Vault, Camera Veracity Seals & Paid Opt-In ETHOS-AI Scrape/Reuse Royalties — HIL <= 64 KB *) ETHOS_Media_User_Frontend = [ \"MEDIA_ACTION:Store_Media_£0(Encrypted_0xDRIVE|Public_Arweave)|Scrub_EXIF_GPS_0xCLEANSE|Seal_Provenance(Camera_Veracity|Human_Creative)|Toggle_OptIn_ETHOS_AI_Scrape_And_Reuse_Pay|Embed_In_0xTEXT(Tap_Expand)|Direct_License_100%|Export_Offline_USB_0xBUNDLE|STORAGE_RENT:0.00%\" ] < \"<-\" > [ \"CREATOR_MEDIA_RIGHTS:Default_AntiScrape_Lock+Fair_ETHOS_Fund_Payout_For_OptIn_Scrape_And_Subsequent_Integrated_Use+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-AI(Paid_Scrape_&_Reuse)|ETHOS-TEXT(Tap_Expand_Embed)|ETHOS-DRIVE(Encrypted_Vault)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Media Provenance Sealer, Opt-In ETHOS-AI Scrape/Reuse Royalty Settler & Responsive Embed Emitter *) ETHOS_Media_Core_Backend = GenesisAttributionHeader_MD , MediaProvenanceAndExifEngine , OptInAiScrapeAndReuseSettler ; GenesisAttributionHeader_MD = [ \"MODULE:ETHOS-MEDIA|ANCHOR:0xMEDIA|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-DRIVE+ETHOS-CLEANSE+ETHOS-NOTARY+ETHOS-LINEAGE+ETHOS-AI+ETHOS-ASSET-FLOW+ETHOS-TEXT|FEE:0.00%\" ] ; MediaProvenanceAndExifEngine = [ \"MEDIA_BUFFER+Privacy_Mode+Provenance_Tag+OptIn_AI_Flag\" ] < \"->\" > [ \"SCRUB_AND_SEAL:Strip_GPS_Serials_Stamp_0xNOTARY_Hash_And_Encode_OptIn_ETHOS_AI_License_Header\" ] ! ; OptInAiScrapeAndReuseSettler = [ \"MEDIA_HASH+Usage_Event(INITIAL_SCRAPE|SUBSEQUENT_INTEGRATED_USE)+Consumer_0xIDENTITY\" ] < \"=>\" > [ \"PAY_CREATOR_FROM_ETHOS_FUND:Verify_OptIn_Flag_And_Disburse_Fair_$ETHOS_Royalty_Excluding_Self_Use|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-rent media vault, camera veracity sealer, ETHOS-TEXT media embedder, and paid opt-in ETHOS-AI training royalty manager.",
+      "steps": [
+        "Archive photos, audio, and video permanently on Arweave or encrypted in ETHOS-DRIVE at £0.00 monthly rent—with automatic GPS/EXIF scrubbing and ETHOS-NOTARY camera veracity seals.",
+        "Keep media strictly locked against scraping by default, or mark selected works 'Open for ETHOS-AI Improvement' to earn fair $ETHOS payouts from ETHOS funds for both the initial scrape and every subsequent integrated use."
+      ]
+    }
+  }
+}

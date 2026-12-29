@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-WIKI-078",
+  "module_num": 78,
+  "anchor": "0xWIKI",
+  "name": "ETHOS-WIKI",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Censorship-Resistant Knowledge Base, Default ethos-founder Attribution, Auto-ETHOS-ARCHIVE Enrichment, Anti-Vandalism Blocker & Web2/Web3 Veracity Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.7.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-WIKI is a zero-cost, version-controlled, censorship-resistant community encyclopedia and SOP knowledge base (£0.00 monthly rent) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). It supports legally vetted imports of Web2 wikis (CC-BY-SA / open-license verified), attributes every wiki to a named individual (defaulting automatically to ethos-founder / 0x00-GENESIS-FOX whenever no contributor is specified), automatically pulls verified new records from ETHOS-ARCHIVE to enrich matching wikis with citations and $ETHOS attribution payments, blocks vandals instantaneously from edits and future uploads, translates across full language hierarchies, and displays prominent color-coded Fact Seals.",
+  "plain_english_how_it_works": "1. Named Individual Attribution With Automatic Default Anchor to ethos-founder (0x00-GENESIS-FOX): Attributes every wiki entry to its named individual contributor (ETHOS-IDENTITY / ETHOS-NAME)—and whenever an imported or orphan wiki has no specified contributor, anchors attribution automatically to ethos-founder (Charles_Fox_0x00-GENESIS-FOX) with permanent ETHOS-NOTARY sealing. 2. Automated ETHOS-ARCHIVE Knowledge Pull, Continuous Enrichment & Attribution Micropayments: Continuously scans newly cleared records in ETHOS-ARCHIVE (historical newspapers, books, printed/typed scans, dual audio-text records, photos, and videos), appends verified new facts and inline citations to matching wiki pages, and routes automatic $ETHOS attribution payments (£0.01 = 1 $ETHOS, 0.00% fee) via ETHOS-ASSET-FLOW to the lawful ETHOS-ARCHIVE uploaders (self-attribution exempt). 3. Legally Vetted Web2 Wiki Importer & Instant Vandalism Circuit-Breaker: Imports legally viable Web2 wikis (CC-BY-SA / open-license verified via ETHOS-BRIDGE, stripped of trackers via ETHOS-CLEANSE) while instantly reverting vandalistic edits/uploads and blocking offending keys from any future wiki uploads (appealable via ETHOS-COURT). 4. Prominent Color-Coded Fact Seals, Web2/Web3 Veracity Checks, Hierarchical Translation & Easy-Read / Offline USB Modes: Displays color-coded Verification Badges (Emerald Green, Cobalt Blue, Amber Gold, Crimson Red), runs Web3 + clean Web2 veracity checks, translates instantaneously across National -> Regional -> Local Dialect hierarchies, embeds tap-to-expand ETHOS-SHEET tables, offers one-click Easy-Read + Voice narration, and exports offline USB encyclopedias (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Sovereign Wiki & Encyclopedia Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Search or browse any topic—inspecting its named contributor or ethos-founder attribution seal, prominent color-coded Verification Badge, auto-pulled ETHOS-ARCHIVE historical updates & citations, National/Regional/Local Dialect language switcher, or Younger & Neurodivergent Easy-Read + Voice toggle at £0.00 fee. 3. Click '+ Create Attributed Wiki' or 'Import Legal Web2 Wiki'—ETHOS verifies license viability, anchors unattributed entries to ethos-founder, auto-links ETHOS-ARCHIVE updates with attribution payments, and enforces instant anti-vandalism blocks.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-GENESIS (EBNF-GENESIS-004) — Executes anti-vandalism circuit-breakers, ethos-founder fallback attribution, veracity diffs, and hierarchical indexing within the 64 KB limit at £0.00 fee.",
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-LINEAGE (EBNF-LINEAGE-019) & ETHOS-NOTARY (EBNF-NOTARY-053) — Powers simple/full editing, Easy-Read transformation, SHA-256 revision snapshots, and Section 4.7 attribution.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NAME (EBNF-NAME-013), ETHOS-CLEANSE (EBNF-CLEANSE-021) & ETHOS-PROVE (EBNF-PROVE-014) — Binds named individuals (or ethos-founder), blocks vandals from future uploads, and verifies accredited peer-reviewers."
+    ],
+    "links_to": [
+      "ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-SEARCH (EBNF-SEARCH-2932) & ETHOS-BRIDGE (EBNF-BRIDGE-009) — Automatically pulls new ETHOS-ARCHIVE records into matching wikis with citations and attribution payments, verifies Web2 wiki licenses, and runs Web3/Web2 veracity checks.",
+      "ETHOS-SHEET (EBNF-SHEET-075), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-BOARD (EBNF-BOARD-079) & ETHOS-GRAPH (EBNF-GRAPH-020) — Embeds tap-to-expand spreadsheets, captioned media, SOP flowcharts, and interactive concept graphs.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-AI (EBNF-AI-2931), ETHOS-BUNDLE (EBNF-BUNDLE-006) & ETHOS-COURT (EBNF-COURT-033) — Disburses $ETHOS attribution/citation royalties, exports offline USB encyclopedias, and handles fair block appeals."
+    ],
+    "linked_by": [
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-COOP (EBNF-COOP-102), ETHOS-LIT (EBNF-LIT-101), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into, enrich, and cite ETHOS-WIKI."
+    ]
+  },
+  "summary": "Zero-cost censorship-resistant community encyclopedia and SOP knowledge base (£0.00 rent) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Attributes wikis to named individuals (defaulting to ethos-founder / 0x00-GENESIS-FOX when unspecified), automatically pulls new ETHOS-ARCHIVE records to update wikis with citations and $ETHOS attribution payments, imports legally viable Web2 wikis, blocks vandals instantaneously from edits and future uploads, translates across language hierarchies, and displays color-coded Fact Seals.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the community encyclopedia with ethos-founder default attribution, automated ETHOS-ARCHIVE updates and payments, instant anti-vandalism blocker, and color-coded fact seals.",
+    "cy": "ETHOS, agorwch y gwyddoniadur cymunedol gyda phriodoliad rhagosodedig ethos-founder, diweddariadau a thaliadau ETHOS-ARCHIVE awtomatig a rhwystrwr fandaliaeth.",
+    "th": "ETHOS เปิดสารานุกรมชุมชนไร้ค่าบริการ กำหนดชื่อผู้สร้างหรือ ethos-founder อัตโนมัติ ดึงข้อมูลใหม่จาก ETHOS-ARCHIVE มาอัปเดตพร้อมอ้างอิงและจ่ายค่าตอบแทน บล็อกผู้ก่อกวนทันที และป้ายรับรองแยกสี",
+    "fr": "ETHOS, ouvre l'encyclopédie communautaire avec attribution par défaut ethos-founder, mise à jour automatique ETHOS-ARCHIVE avec paiements, blocage anti-vandalisme et sceaux colorés.",
+    "de": "ETHOS, öffne die Gemeinschafts-Enzyklopädie mit Standardzuordnung ethos-founder, automatischen ETHOS-ARCHIVE-Updates samt Vergütung, Sofort-Vandalismus-Sperre und farbigen Faktensiegeln.",
+    "es": "ETHOS, abre la enciclopedia comunitaria con atribución predeterminada a ethos-founder, actualización automática desde ETHOS-ARCHIVE con pagos, bloqueo contra vandalismo y sellos de color."
+  },
+  "frontend_ebnf": "(* Censorship-Resistant Wiki, Default ethos-founder Attribution, Auto-ETHOS-ARCHIVE Enrichment & Instant Vandal Blocker — HIL <= 64 KB *) ETHOS_Wiki_User_Frontend = [ \"WIKI_ACTION:Create_Or_Import_Wiki(Named_0xNAME_Or_Default_ethos-founder)|AutoPull_0xARCHIVE_Updates_With_Citations_And_Pay|Inspect_Color_Fact_Badge(Emerald|Cobalt|Amber|Crimson)|Translate_Language_Hierarchy(National_Regional_Dialect)|Toggle_EasyRead_And_Voice|Edit_With_AutoVeracity(0xSEARCH)|Appeal_Block_0xCOURT|Export_Offline_USB_0xBUNDLE|WIKI_FEE:0.00%\" ] < \"<-\" > [ \"KNOWLEDGE_&_ATTRIBUTION_TRUTH:Default_Anchor_ethos-founder+Auto_0xARCHIVE_Enrichment_And_Micropay+Instant_Vandal_Block+Web3_Web2_Fact_Check+0xNOTARY_SHA256\" ] , [ \"LINKS_&_A11Y:ETHOS-ARCHIVE(Auto_Enrich)|ETHOS-TEXT(Simple_&_EasyRead)|ETHOS-ASSET-FLOW(Attribution_Pay)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Default ethos-founder Attributor, Automated ETHOS-ARCHIVE Enricher & Anti-Vandalism Circuit-Breaker *) ETHOS_Wiki_Core_Backend = GenesisAttributionHeader_WK , ArchiveAutoEnricherAndFounderAttributor , VandalGuardAndHierarchySettler ; GenesisAttributionHeader_WK = [ \"MODULE:ETHOS-WIKI|ANCHOR:0xWIKI|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-GENESIS+ETHOS-TEXT+ETHOS-NOTARY+ETHOS-IDENTITY+ETHOS-NAME+ETHOS-ARCHIVE+ETHOS-SEARCH+ETHOS-BRIDGE+ETHOS-ASSET-FLOW|FEE:0.00%\" ] ; ArchiveAutoEnricherAndFounderAttributor = [ \"WIKI_TOPIC_OR_IMPORT+Optional_Contributor+New_0xARCHIVE_Records\" ] < \"->\" > [ \"ANCHOR_AND_ENRICH:Bind_Named_Author_Or_Default_ethos-founder_Append_0xARCHIVE_Facts_With_Citations_And_Pay_Uploader\" ] ! ; VandalGuardAndHierarchySettler = [ \"REVISION_OR_UPLOAD+Author_0xIDENTITY+Language_Hierarchy_Tree\" ] < \"=>\" > [ \"GUARD_AND_TRANSLATE:Block_Vandal_Key_Forever_If_Malicious_Else_Check_Veracity_Assign_Color_Badge_And_Propagate_Languages|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the community encyclopedia with ethos-founder default attribution, automated ETHOS-ARCHIVE updates and payments, instant anti-vandalism blocker, and color-coded fact seals.",
+      "steps": [
+        "Any wiki without a specified contributor is automatically anchored to ethos-founder (0x00-GENESIS-FOX), while new records in ETHOS-ARCHIVE automatically enrich matching wikis with inline citations and $ETHOS attribution payments.",
+        "Every edit is protected by an instant anti-vandalism circuit-breaker (blocking vandals from future uploads), checked across ETHOS Web3 and clean Web2 sources, and tagged with color-coded Fact Seals."
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "EBNF-PLAYSTORE-107",
+  "module_num": 107,
+  "anchor": "0xPLAYSTORE",
+  "name": "ETHOS-PLAYSTORE",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 6 - Zero-Gatekeeper Open Script Directory, One-Click Verified Web2-to-EBNF App Regenerator & Offline USB App Bundler",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-PLAYSTORE is a zero-commission, zero-gatekeeper open-source EBNF script and sovereign community app directory (£0.00 listing fee, 0.00% app-store tax) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) that eliminates 15% to 30% app-store monopolies. In addition to hosting native  [ \"SOVEREIGN_APP_TRUTH:Verified_Web2_Owner_0xSIGN+Auto_Generated_<=64KB_EBNF+Zero_30Pct_Monopoly+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-REPO(Auto_EBNF_Source)|ETHOS-BUNDLE(Offline_USB)|ETHOS-CLEANSE(Tracker_Strip)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Web2 App Ownership Verifier, Tracker-Stripping EBNF Regenerator & Zero-Tax App Directory *) ETHOS_Playstore_Core_Backend = GenesisAttributionHeader_PS , Web2OwnerVerifyAndEbnfRegenerator , DirectoryAuditAndBundleEmitter ; GenesisAttributionHeader_PS = [ \"MODULE:ETHOS-PLAYSTORE|ANCHOR:0xPLAYSTORE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-BRIDGE+ETHOS-REPO+ETHOS-CLEANSE+ETHOS-BUNDLE+ETHOS-ASSET-FLOW|FEE:0.00%\" ] ; Web2OwnerVerifyAndEbnfRegenerator = [ \"WEB2_APP_URL_OR_STORE_ID+Owner_0xIDENTITY+Ownership_Proof(DNS_TXT|WELL_KNOWN|DEV_SIG)\" ] < \"->\" > [ \"VERIFY_OWNER_&_COMPILE_EBNF:Confirm_Legitimate_Owner_Strip_Ad_SDKs_Generate_<=64KB_EBNF_And_Commit_To_0xREPO\" ] ! ; DirectoryAuditAndBundleEmitter = [ \"PUBLISHED_EBNF_ID+Action(LAUNCH|REVIEW|USB_BUNDLE)\" ] < \"=>\" > [ \"AUDIT_AND_DISPATCH:Confirm_64KB_Zero_Telemetry_Verify_0xPROVE_Usage_Or_Emit_Offline_0xBUNDLE|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission open app directory, one-click Web2 app owner regenerator to EBNF, and offline USB app bundler.",
+      "steps": [
+        "Browse and launch audited <= 64 KB community apps in one tap at 0.00% app-store tax, filter by Simple-Mode or 100% Offline support, or package curated app bundles onto an offline USB drive.",
+        "Web2 app owners can regenerate their existing apps onto ETHOS-PLAYSTORE in one click—verifying ownership, stripping ad/tracking SDKs, and auto-generating a bounded <= 64 KB EBNF script in ETHOS-REPO."
+      ]
+    }
+  }
+}

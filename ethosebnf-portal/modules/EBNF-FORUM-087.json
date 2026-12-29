@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-FORUM-087",
+  "module_num": 87,
+  "anchor": "0xFORUM",
+  "name": "ETHOS-FORUM",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Shadow-Ban-Proof Town Halls, High-Level Harm & Hate-Speech Stopper, Youth Legislation Gate, Updatable Curtailed-Subject List & Member Curtailment Voting",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-FORUM is a zero-cost, shadow-ban-proof community, scientific, and neighborhood town-hall discussion board (£0.00 fee, zero ads, zero rage-bait algorithms) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) designed to be a pleasant, constructive place to interact while protecting genuine ETHOS free speech. It enforces a hardcoded high-level problem stopper (blocking suicide method advice, bomb-making/weapons instructions, doxxing, and exploitation), imposes immediate bans on individuals targeting hate speech or harassment, enforces country-specific youth access legislation (ETHOS-PROLIFERATION + ETHOS-PROVE), maintains an easily updatable Curtailed Subject List, and lets members vote via ETHOS-VOTE on item groups they believe should be curtailed.",
+  "plain_english_how_it_works": "1. High-Level Problem Stopper & Targeted Hate-Speech Banning (ETHOS-HUMAN-PRIME + ETHOS-CLEANSE): Immediately intercepts and blocks severe public harms—such as suicide/self-harm method instructions (displaying calm crisis support links instead), bomb-making/explosives/weapons instructions, child exploitation, doxxing, and targeted hate speech or harassment—imposing an immediate ban on offending ETHOS-IDENTITY keys (appealable via ETHOS-COURT) while protecting good-faith public debate under ETHOS free-speech rules. 2. Jurisdictional Youth Access Gating (ETHOS-PROLIFERATION + ETHOS-PROVE + ETHOS-GATE): Enforces statutory youth-protection age restrictions wherever national legislation applies using zero-knowledge age proofs (ETHOS-PROVE) without invasive ID harvesting. 3. Easily Updatable Curtailed-Subject Registry & Member ETHOS-VOTE Curtailment Polls: Maintains a transparent, easily updatable list of curtailed subjects (ETHOS-NOTARY sealed) and enables verified members to propose and vote (1-human-1-ballot via ETHOS-VOTE) on subject/item groups they think should be curtailed to keep the forum pleasant—firewalled against censoring lawful whistleblowing or Concilium invariants. 4. Chronological & 0xTRUST Sorting, Instant Translation, Color-Coded Attachment Scanner & WIKI/ARCHIVE Promotion: Sorts threads chronologically or by verified 0xTRUST evidence, translates across ETHOS languages (ETHOS-INTERPRET), scans attachments (Emerald Clean / Amber Caution / Crimson Quarantined), routes 100%-direct $ETHOS tips, promotes resolved threads to ETHOS-WIKI, and syncs offline village mesh hubs (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Town Hall & Scientific Forum Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Browse neighborhood wards, cooperative rooms, or open science boards sorted strictly by Chronological Time or Verified 0xTRUST Evidence—with automatic youth-legislation age checks (ETHOS-PROVE) and instant native translation at £0.00 fee. 3. Post constructively by voice or keyboard (screened automatically by the High-Level Harm & Targeted Hate-Speech Stopper), vote in Member Curtailment Polls (ETHOS-VOTE), inspect the live Curtailed Subject List, send 100%-direct $ETHOS tips, or promote resolved threads to ETHOS-WIKI.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces chronological sorting, high-level harm blockers, and zero-algorithm neutrality within the 64 KB limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002), ETHOS-CLEANSE (EBNF-CLEANSE-021), ETHOS-PROLIFERATION (EBNF-PROLIFERATION-023) & ETHOS-GATE (EBNF-GATE-022) — Blocks suicide/bomb-making/hate speech, enforces youth legislation, and updates the curtailed-subject registry.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-PROVE (EBNF-PROVE-014), ETHOS-TRUST (EBNF-TRUST-112) & ETHOS-NOTARY (EBNF-NOTARY-053) — Executes zero-knowledge age/ward checks, enforces individual hate-speech bans, and timestamps posts."
+    ],
+    "links_to": [
+      "ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-COURT (EBNF-COURT-033) — Runs 1-human-1-ballot member votes on curtailing unwanted subject groups and handles fair ban appeals.",
+      "ETHOS-WIKI (EBNF-WIKI-078), ETHOS-ARCHIVE (EBNF-ARCHIVE-077) & ETHOS-INTERPRET (EBNF-INTERPRET-085) — Promotes resolved threads into permanent wiki guides/archives and translates threads across ETHOS languages.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-RELAY (EBNF-RELAY-009) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Routes 100%-direct contributor tips/bounties and syncs offline village mesh threads."
+    ],
+    "linked_by": [
+      "ETHOS-VOTE (EBNF-VOTE-095), ETHOS-WIKI (EBNF-WIKI-078), ETHOS-COOP (EBNF-COOP-102), ETHOS-BOUNTY (EBNF-BOUNTY-133), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into community and scientific discussions in ETHOS-FORUM."
+    ]
+  },
+  "summary": "Zero-cost shadow-ban-proof community and scientific discussion board (£0.00 fee, zero outrage algorithms) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Combines ETHOS free-speech protections with a hardcoded high-level harm stopper (blocking suicide method advice, bomb-making instructions, and exploitation), immediate bans for targeted hate speech, jurisdictional youth age-gating, an easily updatable Curtailed Subject List, and member ETHOS-VOTE polls to curtail disruptive item groups.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the community forum with high-level harm and hate-speech stopper, youth legislation gate, updatable curtailed-subject list, and member curtailment voting.",
+    "cy": "ETHOS, agorwch y fforwm cymunedol gyda rhwystrwr niwed uchel a lleferydd casineb, giât deddfwriaeth ieuenctid, rhestr pynciau wedi'u cyfyngu a phleidleisio aelodau.",
+    "th": "ETHOS เปิดเว็บบอร์ดชุมชนไร้ค่าบริการ คุ้มครองเสรีภาพตามกฎ ETHOS พร้อมระบบสกัดกั้นเนื้อหาอันตรายร้ายแรงและคำพูดสร้างความเกลียดชัง แบนผู้กระทำผิดทันที จำกัดอายุเยาวชนตามกฎหมาย อัปเดตรายการหัวข้อที่จำกัดได้ง่าย และให้สมาชิกโหวตหัวข้อที่ควรจำกัดเพื่อสังคมที่น่าอยู่",
+    "fr": "ETHOS, ouvre le forum communautaire avec bloqueur de contenus graves et discours haineux, contrôle légal de l'âge, liste actualisable des sujets restreints et vote des membres.",
+    "de": "ETHOS, öffne das Gemeinschaftsforum mit Schutzfilter gegen schwere Schäden und Hassrede, Jugendschutz-Altersprüfung, aktualisierbarer Sperrliste und Mitglieder-Abstimmung.",
+    "es": "ETHOS, abre el foro comunitario con bloqueo de daños graves y discurso de odio, control legal de edad juvenil, lista actualizable de temas restringidos y votación de miembros."
+  },
+  "frontend_ebnf": "(* Shadow-Ban-Proof Forum, High-Level Harm & Hate-Speech Stopper, Youth Legislation Gate & Member Curtailment Voting — HIL <= 64 KB *) ETHOS_Forum_User_Frontend = [ \"FORUM_ACTION:Browse_Threads(Chronological|0xTRUST_Verified)|Verify_Youth_Age_Gate(0xPROVE_0xPROLIFERATION)|Post_Or_Reply_Screened(HighLevel_Harm_Stopper|AntiHateSpeech_Ban_Guard|Attachment_ColorScan)|Inspect_Or_Update_Curtailed_Subject_List|Vote_To_Curtail_Subject_Group(0xVOTE)|Send_100%_Tip_Or_Bounty(0xASSET_FLOW|0xBOUNTY)|Promote_To_0xWIKI|Appeal_Ban_0xCOURT|FORUM_FEE:0.00%\" ] < \"<-\" > [ \"PLEASANT_&_FREE_SPEECH_TRUTH:ETHOS_Free_Speech_Protected+Zero_Suicide_Bomb_HateSpeech+Individual_Hate_Ban+Statutory_Youth_Gate+Member_0xVOTE_Curtailment\" ] , [ \"LINKS_&_A11Y:ETHOS-VOTE(Member_Curtailment_Polls)|ETHOS-PROLIFERATION(Youth_Gate)|ETHOS-WIKI(Resolved_Guides)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* High-Level Harm & Hate-Speech Stopper, Youth Legislation Gate, Dynamic Curtailed List & Member Vote Enforcer *) ETHOS_Forum_Core_Backend = GenesisAttributionHeader_FM , HarmAndHateSpeechCircuitBreaker , YouthGateAndMemberCurtailmentSettler ; GenesisAttributionHeader_FM = [ \"MODULE:ETHOS-FORUM|ANCHOR:0xFORUM|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-HUMAN-PRIME+ETHOS-CLEANSE+ETHOS-PROLIFERATION+ETHOS-GATE+ETHOS-IDENTITY+ETHOS-PROVE+ETHOS-VOTE+ETHOS-NOTARY+ETHOS-WIKI|FEE:0.00%\" ] ; HarmAndHateSpeechCircuitBreaker = [ \"POST_DRAFT+Attachments+Author_0xIDENTITY+Curtailed_Subject_List\" ] < \"->\" > [ \"SCREEN_AND_ENFORCE:Block_Suicide_Bomb_Exploitation_And_Curtailed_Topics_Ban_Targeted_HateSpeech_Key_And_Emit_Crisis_Help_If_Needed\" ] ! ; YouthGateAndMemberCurtailmentSettler = [ \"USER_ZONE+0xPROVE_Age_Proof_Or_0xVOTE_Curtailment_Ballot\" ] < \"=>\" > [ \"APPLY_LEGISLATION_&_VOTE:Enforce_Country_Youth_Access_And_Update_Curtailed_Subject_Registry_Under_HumanPrime_Guard|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the community forum with high-level harm and hate-speech stopper, youth legislation gate, updatable curtailed-subject list, and member curtailment voting.",
+      "steps": [
+        "Interact in a pleasant, shadow-ban-proof community and scientific forum sorted chronologically or by verified 0xTRUST evidence at £0.00 fee—with automatic blocks on suicide method advice, bomb-making instructions, and targeted hate speech.",
+        "Enforce country-specific youth legislation via zero-knowledge age proofs, inspect the easily updatable Curtailed Subject List, and vote via ETHOS-VOTE on subject groups members agree should be curtailed."
+      ]
+    }
+  }
+}

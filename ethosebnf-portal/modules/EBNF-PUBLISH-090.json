@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-PUBLISH-090",
+  "module_num": 90,
+  "anchor": "0xPUBLISH",
+  "name": "ETHOS-PUBLISH",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Censorship-Resistant Open Science & Literary Publishing, Mandatory Zero-Paywall Cure Mode, 90/10 Tips & Verified Replication/Non-Replication Ledger",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-PUBLISH is a zero-cost, censorship-resistant open-science, literary, and essay publishing platform (£0.00 publishing fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) featuring a mandatory Zero-Paywall Cure Mode (for life-saving medical, agricultural, water-safety, and open-cure discoveries) and direct 90/10 reader appreciation tipping (90% directly to the author and 10% to the open-knowledge commons). It replaces secret academic gatekeeping with a transparent, signed Open Replication & Non-Replication Ledger (ETHOS-PROVE + ETHOS-NOTARY) that records and rewards both independent labs/reviewers who successfully verify or replicate findings AND those whose rigorous testing fails to replicate or refutes a claim—eliminating publication bias and protecting scientific truth.",
+  "plain_english_how_it_works": "1. Transparent Signed Replication & Non-Replication Ledger (ETHOS-PROVE + ETHOS-NOTARY + ETHOS-BOUNTY): Records cryptographically signed, timestamped peer-reviews and replication attempts directly alongside every published paper—displaying both Verified Replications (Emerald Green) and Rigorous Non-Replications / Refutations (Crimson / Amber Audit Badge) with full ETHOS-SHEET data and ETHOS-ARCHIVE lab logs, while paying fair $ETHOS micro-bounties equally to independent reviewers whether their rigorous test confirms OR fails to replicate the finding. 2. Censorship-Resistant Permanent Publishing & Mandatory Zero-Paywall Cure Mode (£0.00 Fee): Publishes essays, papers, manuals, and books permanently on Arweave directly from ETHOS-TEXT (EPUB3, PDF, HTML5, Markdown, LaTeX)—enforcing Zero-Paywall Cure Mode on all medical, herbal/biomimetic cure (ETHOS-MEDICINE / ETHOS-MEDICINE-CURE), clean-water, and ecological restoration works so humanity can read and test life-saving knowledge freely forever. 3. Voluntary 90/10 Direct Reader Tipping & Lifelong Citation / #Hashtag / Opt-In AI Royalties (£0.01 = 1 $ETHOS): Routes 90% of voluntary reader tips directly to the author and 10% to the open-knowledge commons (ETHOS-ASSET-FLOW + ETHOS-SUBSCRIBE), while paying automatic $ETHOS royalties for citations, cross-media #hashtags, and opted-in ETHOS-AI reuse (self-use exempt). 4. Adaptive Persona Voice Narration, Easy-Read Edition, Instant Translation & Offline USB Reading Packs: Narrates articles via ETHOS-VOICE persona profiles, offers one-click Easy-Read simplification (ETHOS-TEXT), translates across ETHOS languages (ETHOS-INTERPRET), enforces high-level harm/hate-speech safety guards, and packages offline USB bundles (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Open Science, Essays & Literary Publishing Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Import a finished draft from ETHOS-TEXT or compose directly—attaching tap-to-expand ETHOS-SHEET datasets, ETHOS-BOARD diagrams, or ETHOS-ARCHIVE lab evidence, toggling Zero-Paywall Cure Mode (mandatory for medical/cure research) or Open Reader-Supported Mode, and publishing permanently at £0.00 fee. 3. Inspect every paper's Open Replication & Non-Replication Ledger (seeing both successful replications and failed replications), submit a signed replication or non-replication report to earn $ETHOS review bounties, send 90/10 reader tips, or export offline USB reading packs.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces permanent publishing, Zero-Paywall Cure Mode invariants, and 90/10 tip splits within the 64 KB limit at £0.00 fee.",
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-LINEAGE (EBNF-LINEAGE-019) — Supplies multi-format authoring (EPUB3, PDF, HTML5, MD, LaTeX), SHA-256 publication timestamps, and permanent Section 4.7 creator royalties.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-PROVE (EBNF-PROVE-014) — Enforces open-cure non-paywall rules, safety guards, and accredited reviewer/lab verification."
+    ],
+    "links_to": [
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SUBSCRIBE (EBNF-SUBSCRIBE-105), ETHOS-BOUNTY (EBNF-BOUNTY-133) & ETHOS-AI (EBNF-AI-2931) — Disburses 90/10 direct reader tips, equal replication/non-replication review bounties, and automatic citation/opt-in reuse $ETHOS royalties across 160+ currencies.",
+      "ETHOS-SHEET (EBNF-SHEET-075), ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-WIKI (EBNF-WIKI-078) & ETHOS-LIT (EBNF-LIT-101) — Embeds live datasets, links archival replication evidence, and syncs open-knowledge books and encyclopedias.",
+      "ETHOS-VOICE (EBNF-VOICE-089), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Narrates articles using adaptive persona voices, translates across ETHOS languages, and exports offline USB reading packs."
+    ],
+    "linked_by": [
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-LIT (EBNF-LIT-101), ETHOS-MEDICINE-CURE (EBNF-MEDICINE-CURE-069), ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-STREAM (EBNF-STREAM-088), and ETHOS-SEARCH (EBNF-SEARCH-2932) all publish, discover, and cite articles via ETHOS-PUBLISH."
+    ]
+  },
+  "summary": "Zero-cost censorship-resistant open-science, literary, and essay publishing platform (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features mandatory Zero-Paywall Cure Mode, 90/10 direct reader tipping, and a transparent signed Open Replication & Non-Replication Ledger rewarding independent reviewers equally whether they verify or refute findings.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the censorship-resistant publishing platform with Zero-Paywall Cure Mode, 90/10 direct reader tips, and open replication and non-replication verification ledger.",
+    "cy": "ETHOS, agorwch y llwyfan cyhoeddi sy'n gwrthsefyll sensoriaeth gyda Modd Iachâd Heb Wal-Dalu, tipiau darllenwyr 90/10 a chyfriflyfr dilysu ailadrodd neu beidio ag ailadrodd canfyddiadau.",
+    "th": "ETHOS เปิดแพลตฟอร์มเผยแพร่งานวิจัย หนังสือ และบทความฟรีไร้ค่าธรรมเนียม โหมดเปิดอ่านฟรีไม่คิดเงินสำหรับองค์ความรู้ด้านการรักษา ทิปผู้อ่าน 90/10 และสมุดบันทึกตรวจสอบทั้งผลการทดลองที่ทำซ้ำได้และทำซ้ำไม่ได้อย่างโปร่งใส",
+    "fr": "ETHOS, ouvre la plateforme de publication résistante à la censure avec Mode Remède Sans Péage, pourboires lecteurs 90/10 et registre ouvert de réplication et non-réplication.",
+    "de": "ETHOS, öffne die zensurresistente Publikationsplattform mit bezahlschrankenfreiem Heilmittel-Modus, 90/10-Lesertrinkgeldern und offenem Replikations- und Nicht-Replikations-Register.",
+    "es": "ETHOS, abre la plataforma de publicación resistente a la censura con Modo Cura Sin Muro de Pago, propinas directas 90/10 y registro abierto de replicación y no replicación."
+  },
+  "frontend_ebnf": "(* Open Science & Literary Publishing, Mandatory Zero-Paywall Cure Mode, 90/10 Tips & Replication/Non-Replication Ledger — HIL <= 64 KB *) ETHOS_Publish_User_Frontend = [ \"PUBLISH_ACTION:Publish_Work_£0(Zero_Paywall_Cure_Mode|Open_Reader_Supported)|Attach_Live_Data_0xSHEET_And_Evidence_0xARCHIVE|Submit_Signed_Review_Report(Verified_Replicated|Failed_To_Replicate_Refuted|0xPROVE)|Send_90_10_Reader_Tip(0xASSET_FLOW)|Narrate_Persona_Voice_0xVOICE|Export_Offline_USB_0xBUNDLE|PUBLISH_FEE:0.00%\" ] < \"<-\" > [ \"OPEN_SCIENCE_&_TRUTH_GUARANTEE:Zero_Paywall_For_Cures+Equal_Review_Bounty_For_Replication_Or_NonReplication+0xNOTARY_SHA256+Lifelong_Citation_Royalties(SelfExempt)\" ] , [ \"LINKS_&_A11Y:ETHOS-MEDICINE-CURE(Zero_Paywall)|ETHOS-SHEET(Live_Data)|ETHOS-ARCHIVE(Lab_Logs)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Zero-Paywall Cure Enforcer, 90/10 Reader Tip Settler & Equal Replication/Non-Replication Audit Ledger *) ETHOS_Publish_Core_Backend = GenesisAttributionHeader_PB , CurePaywallAndPublishEngine , ReplicationAuditAndTipSettler ; GenesisAttributionHeader_PB = [ \"MODULE:ETHOS-PUBLISH|ANCHOR:0xPUBLISH|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-TEXT+ETHOS-NOTARY+ETHOS-LINEAGE+ETHOS-PROVE+ETHOS-ASSET-FLOW+ETHOS-BOUNTY+ETHOS-ARCHIVE|FEE:0.00%\" ] ; CurePaywallAndPublishEngine = [ \"MANUSCRIPT_BUNDLE+Domain_Tag+Author_0xLINEAGE+Data_0xSHEET\" ] < \"->\" > [ \"ENFORCE_CURE_OPENNESS_&_SEAL:Lock_Zero_Paywall_If_Medical_Or_Cure_And_Stamp_0xNOTARY_Permanent_Record\" ] ! ; ReplicationAuditAndTipSettler = [ \"WORK_ID+Event(TIP_90_10|REPLICATION_CONFIRMED|NON_REPLICATION_REFUTED)+Actor_0xPROVE\" ] < \"=>\" > [ \"DISBURSE_AND_RECORD:Pay_90_10_Reader_Tip_Or_Equal_Review_Bounty_And_Append_Signed_Outcome_Badge|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the censorship-resistant publishing platform with Zero-Paywall Cure Mode, 90/10 direct reader tips, and open replication and non-replication verification ledger.",
+      "steps": [
+        "Publish scientific papers, essays, manuals, and books permanently on Arweave at £0.00 fee—with mandatory Zero-Paywall Cure Mode for medical and life-saving discoveries and 90/10 direct reader tipping.",
+        "Inspect or submit cryptographically signed reports to the Open Replication & Non-Replication Ledger—rewarding independent reviewers equally whether their rigorous testing confirms OR fails to replicate findings."
+      ]
+    }
+  }
+}

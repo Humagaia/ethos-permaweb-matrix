@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-MATH-081",
+  "module_num": 81,
+  "anchor": "0xMATH",
+  "name": "ETHOS-MATH",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Deterministic Fixed-Point Arithmetic Kernel, Large-Key Standard / Scientific Calculator Toggle & Written/Verbalized Workflow Solver",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-MATH is a zero-cost, overflow-safe deterministic fixed-point arithmetic kernel, interactive keypad calculator, and written/verbalized math problem solver (£0.00 fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) that eliminates floating-point rounding drift across every ETHOS module. Users can toggle in one tap between an oversized Large-Key Standard Calculator (for everyday shopping, elders, low-vision, and neurodivergent clarity) and a full Scientific & Engineering Calculator, or enter common and complex math problems in writing or by voice to see a complete step-by-step workflow with every intermediate calculation and the final result—ready to print, transfer into ETHOS-BOARD, or verbalize aloud.",
+  "plain_english_how_it_works": "1. One-Tap Keypad Toggle — Large-Key Standard Calculator vs. Full Scientific Calculator (£0.00 Fee): Switch instantaneously between an oversized, high-contrast Large-Key Standard Calculator (+, -, ×, ÷, %, currency parity, bill split) and a full Scientific & Engineering Calculator (sin, cos, tan, log, ln, powers, roots, factorials, π, e, statistics, and algebraic/calculus evaluation). 2. Written & Verbalized Common-to-Complex Math Evaluator With Full Step-by-Step Workflow: Parses both written equations/word problems and spoken/verbalized math queries (ETHOS-VOICE)—generating a complete, numbered workflow showing every intermediate calculation and the verified final result. 3. One-Tap Print, Transfer to ETHOS-BOARD & Spoken Verbalization: Formats any solved workflow into a clean A4 printable worksheet, transfers the step-by-step calculation tree directly into ETHOS-BOARD as an interactive visual flowchart, or reads every step and intermediate calculation aloud in your chosen language (Blind Voice Mode). 4. Bit-Exact Fixed-Point Currency Parity, ETHOS-SHEET Kernel & ETHOS-NOTARY Seals: Computes integer $ETHOS units across 160+ world currencies (£0.01 = 1 $ETHOS) with zero penny drift, powers 300+ ETHOS-SHEET formulas within the 64 KB ceiling, and seals reproducible calculation receipts in ETHOS-NOTARY.",
+  "plain_english_how_to_use": "1. Open the live Fixed-Point Calculator & Step-by-Step Problem Solver Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Toggle between 'Large-Key Standard Calculator' and 'Scientific Calculator', or type/speak any common or complex math problem and click 'Evaluate & Show Complete Step-by-Step Workflow' at £0.00 fee. 3. Inspect every intermediate calculation and the final result—then click 'Verbalize Workflow Aloud (ETHOS-VOICE)', 'Transfer Step-by-Step Flow to ETHOS-BOARD', 'Print Clean A4 Solution Sheet', or 'Seal Calculation Proof (ETHOS-NOTARY)'.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes fixed-point arithmetic and symbolic/step-by-step evaluation deterministically within the 64 KB limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-VOICE (EBNF-VOICE-089) — Powers the Large-Key Standard keypad, spoken math dictation, step-by-step verbalization, and accessible readouts.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) — Seals reproducible SHA-256 proofs of calculation for audits, tax filings, and dispute resolution."
+    ],
+    "links_to": [
+      "ETHOS-BOARD (EBNF-BOARD-079) — Transfers complete step-by-step calculation workflows and intermediate nodes directly onto visual flowcharts.",
+      "ETHOS-SHEET (EBNF-SHEET-075) & ETHOS-LEDGER (EBNF-LEDGER-136) — Supplies exact fixed-point cell math and double-entry debit/credit reconciliation.",
+      "ETHOS-SWAP (EBNF-SWAP-026), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-COMPARE (EBNF-COMPARE-099) & ETHOS-LIT (EBNF-LIT-101) — Computes £0.01 = 1 $ETHOS parity across 160+ currencies, unit normalizations, and printable educational math worksheets."
+    ],
+    "linked_by": [
+      "ETHOS-SHEET (EBNF-SHEET-075), ETHOS-BOARD (EBNF-BOARD-079), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-SWAP (EBNF-SWAP-026), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-COMPARE (EBNF-COMPARE-099), and ETHOS-LIT (EBNF-LIT-101) all rely on ETHOS-MATH."
+    ]
+  },
+  "summary": "Zero-cost overflow-safe deterministic fixed-point arithmetic kernel, toggleable Large-Key Standard / Scientific Calculator, and written/verbalized math problem solver (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Shows complete step-by-step workflows with every intermediate calculation and final result, ready to print, transfer into ETHOS-BOARD, or verbalize aloud.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the math kernel with Large-Key Standard and Scientific calculator toggle, written or spoken problem solver, intermediate workflow trace, print, and ETHOS-BOARD transfer.",
+    "cy": "ETHOS, agorwch y cnewyllyn mathemateg gyda switsh cyfrifiannell Safonol Allweddi Mawr a Gwyddonol, datryswr ysgrifenedig neu lafar a throsglwyddo i ETHOS-BOARD.",
+    "th": "ETHOS เปิดเครื่องคิดเลขสลับโหมดปุ่มใหญ่มาตรฐานและโหมดวิทยาศาสตร์ พร้อมตัวแก้โจทย์ทั้งแบบพิมพ์และพูด แสดงวิธีทำทุกขั้นตอน สั่งพิมพ์ อ่านออกเสียง และส่งเข้า ETHOS-BOARD",
+    "fr": "ETHOS, ouvre le noyau mathématique avec bascule calculatrice Standard à Grandes Touches et Scientifique, solveur écrit ou vocal, impression et transfert vers ETHOS-BOARD.",
+    "de": "ETHOS, öffne den Mathematik-Kernel mit Umschalter zwischen Großtasten-Standard- und Wissenschaftsrechner, schriftlichem/gesprochenem Problemlöser, Druck und ETHOS-BOARD-Transfer.",
+    "es": "ETHOS, abre el núcleo matemático con selector de calculadora Estándar de Teclas Grandes y Científica, solucionador escrito o hablado, impresión y transferencia a ETHOS-BOARD."
+  },
+  "frontend_ebnf": "(* Deterministic Fixed-Point Kernel, Large-Key Standard / Scientific Calculator Toggle & Written/Verbalized Workflow Solver — HIL <= 64 KB *) ETHOS_Math_User_Frontend = [ \"MATH_ACTION:Toggle_Keypad(LargeKey_Standard_Calc|Scientific_Calc)|Evaluate_Problem(Keypad|Written_Expr|Verbalized_Voice_0xVOICE|Currency_160_Parity)|Show_Complete_Workflow_And_Intermediate_Steps|Verbalize_Steps_Aloud|Transfer_Workflow_To_0xBOARD|Print_A4_Solution_Sheet|Seal_Calculation_Proof_0xNOTARY|MATH_FEE:0.00%\" ] < \"<-\" > [ \"ARITHMETIC_&_ACCESS_TRUTH:LargeKey_Standard_And_Scientific_Modes+Fixed_Point_Zero_Drift+StepByStep_Intermediate_Trace+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-BOARD(Workflow_Diagram)|ETHOS-SHEET(Cell_Kernel)|ETHOS-VOICE(Read_Aloud)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Dual-Keypad Fixed-Point Evaluator, Step-by-Step Intermediate Tracer & Board/Voice/Print Emitter *) ETHOS_Math_Core_Backend = GenesisAttributionHeader_MT , FixedPointAndStepwiseSolver , WorkflowBoardAndVoiceEmitter ; GenesisAttributionHeader_MT = [ \"MODULE:ETHOS-MATH|ANCHOR:0xMATH|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-HUMAN-PRIME+ETHOS-VOICE+ETHOS-BOARD+ETHOS-SHEET+ETHOS-NOTARY|FEE:0.00%\" ] ; FixedPointAndStepwiseSolver = [ \"INPUT_PROBLEM(KEYPAD_STD|KEYPAD_SCI|WRITTEN|VOICE)+Precision_Mode\" ] < \"->\" > [ \"SOLVE_WITH_TRACE:Parse_Expression_Guard_Overflow_Compute_Intermediate_Steps_And_Exact_Final_Result\" ] ! ; WorkflowBoardAndVoiceEmitter = [ \"SOLVED_TRACE+Output_Target(BOARD_0xBOARD|VOICE_0xVOICE|PRINT_A4|NOTARY_SEAL)\" ] < \"=>\" > [ \"EMIT_WORKFLOW:Export_Step_Nodes_To_ETHOS_BOARD_Verbalize_Steps_Or_Render_Printable_Sheet|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the math kernel with Large-Key Standard and Scientific calculator toggle, written or spoken problem solver, intermediate workflow trace, print, and ETHOS-BOARD transfer.",
+      "steps": [
+        "Toggle in one tap between the oversized Large-Key Standard Calculator and the full Scientific Calculator, or enter any common or complex math problem in writing or by voice at £0.00 fee.",
+        "View the complete step-by-step workflow with every intermediate calculation and the final result—then print a clean A4 sheet, transfer the workflow into ETHOS-BOARD, or have every step verbalized aloud."
+      ]
+    }
+  }
+}

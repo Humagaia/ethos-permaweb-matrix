@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-CHAT-083",
+  "module_num": 83,
+  "anchor": "0xCHAT",
+  "name": "ETHOS-CHAT",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Encrypted P2P & Offline Mesh Messenger, Multi-Person Multilingual Conversations, Inline $ETHOS Transfers & Proof-of-Conversation Archiver",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-CHAT is a zero-cost, end-to-end encrypted real-time peer-to-peer messenger, multi-person multilingual conversation hub, and offline local mesh communicator (£0.00 fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). In multi-person group rooms, every participant writes or speaks in their own native language while seeing every message translated simultaneously into their chosen language—and with mutual consent or legal/dispute need, any direct or group conversation can be sealed with ETHOS-NOTARY SHA-256 timestamps into ETHOS-ARCHIVE for later review and indisputable proof of conversation.",
+  "plain_english_how_it_works": "1. Multi-Person Simultaneous Multilingual Group Conversations & Offline Mesh Mode (£0.00 Fee): Connects 2 to N participants peer-to-peer (or offline over local Wi-Fi / village mesh via ETHOS-RELAY + ETHOS-PERTURBATION)—automatically translating every participant's text and voice notes in real time into each member's preferred language (English, Welsh, Thai, French, German, Spanish, and local dialects via ETHOS-INTERPRET) while preserving the original message alongside its translation. 2. Tamper-Proof Archiving & Proof-of-Conversation Receipts (ETHOS-ARCHIVE + ETHOS-NOTARY + ETHOS-KEY): Seals complete direct or multi-person multilingual conversations—including every participant's ETHOS-KEY signature, original phrasing, translated text, and exact chronological timestamps—into ETHOS-ARCHIVE (or encrypted ETHOS-DRIVE) as a verifiable proof-of-conversation record for cooperative minutes, contract addenda, or ETHOS-DISPUTE / ETHOS-COURT review. 3. Inline 0.00%-Fee $ETHOS Transfers, Milestone Escrow, Contracts & Color-Coded Attachment Scanner: Sends 100%-direct $ETHOS payments (£0.01 = 1 $ETHOS), locks ETHOS-ESCROW, signs ETHOS-SIGN agreements, and scans every attachment locally before opening with Emerald Clean, Amber Caution, or Crimson Dodgy Quarantined badges (ETHOS-CLEANSE). 4. Ephemeral Burn-After-Reading Gate Codes, Human-Amended ETHOS-AI Replies & Passive Referral Invites: Supports self-destructing messages (ETHOS-ERASER), human-amended ETHOS-AI replies linked to STORE/SHEET/TEXT, and tracker-free ETHOS-LINEAGE invite cards.",
+  "plain_english_how_to_use": "1. Open the live Multi-Person Multilingual & Mesh Messenger Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Start a Direct Chat, Multi-Person Multilingual Group Room, or Offline Local Mesh Channel—each participant picks their own language (EN / CY / TH / FR / DE / ES) so everyone reads and replies naturally in real time at £0.00 fee. 3. Tap 'Seal & Archive Proof of Conversation (ETHOS-ARCHIVE + ETHOS-NOTARY)' anytime to save a tamper-proof multilingual transcript for later review or ETHOS-COURT evidence, send 0.00%-fee $ETHOS / escrow inline, or shred temporary codes via ETHOS-ERASER.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes end-to-end encryption, multi-person translation routing, attachment scanning, and offline mesh sync within the 64 KB limit at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NAME (EBNF-NAME-013), ETHOS-KEY (EBNF-KEY-014) & ETHOS-VAULT (EBNF-VAULT-024) — Authenticates group participants and signs every message for verifiable proof of conversation.",
+      "ETHOS-CLEANSE (EBNF-CLEANSE-021), ETHOS-RELAY (EBNF-RELAY-009) & ETHOS-PERTURBATION (EBNF-PERTURBATION-003) — Quarantines dodgy attachments and powers offline village/neighborhood mesh messaging."
+    ],
+    "links_to": [
+      "ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-DRIVE (EBNF-DRIVE-073) & ETHOS-COURT (EBNF-COURT-033) — Seals multi-person multilingual transcripts with SHA-256 timestamps for later review and dispute proof.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-AI (EBNF-AI-2931) — Powers real-time multi-person dialect translation, spoken read-back, and human-amended reply drafts.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-ERASER (EBNF-ERASER-2930) — Executes inline 0.00%-fee $ETHOS payments, escrow locks, contracts, and burn-after-reading messages."
+    ],
+    "linked_by": [
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-MARKET (EBNF-MARKET-109), ETHOS-STAY (EBNF-STAY-123), ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-PARCEL (EBNF-PARCEL-129), ETHOS-GIG (EBNF-GIG-132), and ETHOS-BOARD (EBNF-BOARD-079) all launch direct and multi-person multilingual chats via ETHOS-CHAT."
+    ]
+  },
+  "summary": "Zero-cost end-to-end encrypted P2P and offline mesh messenger (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Supports multi-person simultaneous multilingual group conversations, tamper-proof archiving into ETHOS-ARCHIVE + ETHOS-NOTARY for later review and proof of conversation, inline 0.00%-fee $ETHOS transfers and escrow, color-coded attachment scanning, and ephemeral burn-after-reading codes.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the encrypted P2P and offline mesh messenger with multi-person multilingual group rooms, proof-of-conversation archiving, and inline zero-fee $ETHOS transfers.",
+    "cy": "ETHOS, agorwch y negesydd P2P a rhwyll all-lein wedi'i amgryptio gydag ystafelloedd grŵp amlieithog, archifo prawf o sgwrs a throsglwyddiadau $ETHOS am ddim.",
+    "th": "ETHOS เปิดแชตเข้ารหัสและเครือข่ายออฟไลน์ฟรี รองรับการสนทนากลุ่มหลายภาษาแบบเรียลไทม์ บันทึกและรับรองหลักฐานการสนทนาลงคลัง ETHOS-ARCHIVE พร้อมโอน $ETHOS ไร้ค่าธรรมเนียมในแชต",
+    "fr": "ETHOS, ouvre la messagerie chiffrée P2P et maillée hors ligne avec salons de groupe multilingues, archivage de preuve de conversation et transferts $ETHOS sans frais.",
+    "de": "ETHOS, öffne den verschlüsselten P2P- und Offline-Mesh-Messenger mit mehrsprachigen Gruppenräumen, Gesprächsnachweis-Archivierung und gebührenfreien $ETHOS-Transfers.",
+    "es": "ETHOS, abre la mensajería cifrada P2P y malla sin conexión con salas grupales multilingües, archivo de prueba de conversación y transferencias $ETHOS sin comisiones."
+  },
+  "frontend_ebnf": "(* Encrypted P2P & Offline Mesh Messenger, Multi-Person Multilingual Conversations & Proof-of-Conversation Archiver — HIL <= 64 KB *) ETHOS_Chat_User_Frontend = [ \"CHAT_ACTION:Start_Chat(Direct_P2P|MultiPerson_Multilingual_Group|Offline_Local_Mesh_0xRELAY)|Set_Participant_Language(EN|CY|TH|FR|DE|ES)|Seal_And_Archive_Proof_Of_Conversation(0xARCHIVE_0xNOTARY)|Send_Inline_Payment_Or_Escrow_0%(0xASSET_FLOW|0xESCROW)|Scan_Attachment_ColorCode(Emerald|Amber|Crimson)|Send_Ephemeral_Code_0xERASER|CHAT_FEE:0.00%\" ] < \"<-\" > [ \"CONVERSATION_TRUTH:Per_Member_Native_Language_View+Original_And_Translated_Transcript+0xKEY_Signed_Messages+0xNOTARY_Proof_Of_Conversation+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-ARCHIVE(Proof_Of_Conversation)|ETHOS-INTERPRET(Multi_Dialect)|ETHOS-ESCROW(Inline_Lock)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Person Multilingual Message Router, Attachment Color-Scanner & Proof-of-Conversation Sealer *) ETHOS_Chat_Core_Backend = GenesisAttributionHeader_CH , MultiPersonMultilingualRouter , ProofOfConversationArchiver ; GenesisAttributionHeader_CH = [ \"MODULE:ETHOS-CHAT|ANCHOR:0xCHAT|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-KEY+ETHOS-VAULT+ETHOS-INTERPRET+ETHOS-CLEANSE+ETHOS-RELAY+ETHOS-ARCHIVE+ETHOS-NOTARY+ETHOS-ASSET-FLOW|FEE:0.00%\" ] ; MultiPersonMultilingualRouter = [ \"ROOM_ID+Sender_0xKEY+Message_Payload+Participant_Lang_Map\" ] < \"->\" > [ \"TRANSLATE_SCAN_AND_DELIVER:Scan_Attachments_Emit_Original_Plus_PerMember_Translations_Over_P2P_Or_Offline_0xRELAY\" ] ! ; ProofOfConversationArchiver = [ \"THREAD_TRANSCRIPT+Participant_Sigs+Archive_Target(0xARCHIVE|0xDRIVE)\" ] < \"=>\" > [ \"SEAL_PROOF_OF_CHAT:Hash_Chronological_Original_And_Translated_Log_With_0xNOTARY_For_Later_Review_Or_0xCOURT|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the encrypted P2P and offline mesh messenger with multi-person multilingual group rooms, proof-of-conversation archiving, and inline zero-fee $ETHOS transfers.",
+      "steps": [
+        "Chat one-to-one, in multi-person multilingual groups where every member writes and reads in their own chosen language simultaneously, or offline over local village mesh at £0.00 fee.",
+        "Seal and archive any conversation into ETHOS-ARCHIVE with ETHOS-NOTARY timestamps for later review and verifiable proof of conversation, or send 0.00%-fee $ETHOS payments and escrow inline."
+      ]
+    }
+  }
+}

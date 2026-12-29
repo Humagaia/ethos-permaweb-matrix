@@ -1,0 +1,49 @@
+{
+  "id": "EBNF-VOICE-089",
+  "module_num": 89,
+  "anchor": "0xVOICE",
+  "name": "ETHOS-VOICE",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Acoustic Navigation, Spoken Cash-Parity Guard & Adaptive Persona Voices (Male, Female, Small Children, Teen/Adult, Elders & Divergent Individuals)",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-VOICE is a zero-cost, hands-free acoustic voice-macro controller, multi-dialect text-to-speech (TTS) reader, and spoken cash-parity safety guard (£0.00 fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and all ETHOS languages (English, Welsh, Thai, French, German, Spanish, and regional dialects). It automatically adapts and lets users select appropriate, respectful voices tailored to the individual's profile and sensory necessities—offering distinct, natural voices and pacing for males, females, small children (warm, gentle, encouraging cadence), young teenagers and adults (crisp, natural conversational pace), elders (clear, slightly slower, warm resonant articulation), and neurodivergent individuals (calm, steady, low-sensory-spike cadence with clear pauses)—while navigating all 161 modules by voice with zero cloud audio spying.",
+  "plain_english_how_it_works": "1. Adaptive Persona & Sensory-Necessity Voice Profiles (Male, Female, Small Children, Teen/Adult, Elders & Divergent Individuals): Configures distinct acoustic timbre, pitch, cadence, and pause spacing across all ETHOS languages—providing Male and Female voice options, warm child-friendly voices for small children (ETHOS-LEARN / ETHOS-TEXT Simple Mode), natural energetic voices for teenagers and adults, clear resonant slower-paced voices for elders, and calm steady low-overstimulation voices with structured sentence pauses for neurodivergent individuals. 2. Hands-Free Voice-Macro Navigation & Universal Stepper Across All 161 Modules (£0.00 Fee): Executes local browser-RAM voice commands ('ETHOS, open wallet', 'back', 'next', 'repeat', 'slower', 'explain simply') across ETHOS-REPAIR, ETHOS-MATH, ETHOS-TEXT, ETHOS-WIKI, and all 161 modules without streaming microphone audio to corporate servers. 3. Mandatory Spoken Cash-Parity & Passkey Anti-Spoofing Guard (£0.01 = 1 $ETHOS Across 160+ Currencies): Reads aloud exact amounts in both $ETHOS and local currency with 0.00% platform fee before any payment or contract executes, requiring hardware passkey confirmation (ETHOS-KEY) so bystanders or recordings cannot trigger transactions. 4. Offline Regional Pronunciation Dictionary & Ephemeral Voice-Buffer Wipe (ETHOS-ERASER): Includes offline phonetic guidance for local place names (Phlu Ta Luang, Sattahip, Chon Buri, Cardiff, Aberystwyth) via ETHOS-BUNDLE, paired visual transcript mirroring (ETHOS-CAPTION), and instant microphone RAM shredding after each command.",
+  "plain_english_how_to_use": "1. Automatic Always-On Voice Button Across Every Screen ('Read Aloud' / 'Voice Command'): Tap 'Read Aloud' or speak any module's trigger command from anywhere in ETHOS-PORTAL at £0.00 fee. 2. Open the Live Acoustic Navigation & Voice-Profile Studio Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to choose your preferred Voice Profile (Male, Female, Small Child, Young Teen/Adult, Elder Clarity, or Neurodivergent Calm), set speaking speed, or bind 1-phrase personal voice macros. 3. Confirm Financial or Contract Voice Actions Safely: Listen to the spoken £0.01 = 1 $ETHOS local-currency parity readout and confirm with your ETHOS-KEY passkey.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Runs local voice-macro parsing, persona voice cadence profiles, parity readout checks, and buffer wiping within the 64 KB limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-ERASER (EBNF-ERASER-2930) — Enforces Blind Voice Mode and neurodivergent/elder/child accessibility standards and shreds microphone RAM immediately after processing.",
+      "ETHOS-KEY (EBNF-KEY-014) & ETHOS-SWAP (EBNF-SWAP-026) — Binds financial voice commands to passkey verification and exact £0.01 = 1 $ETHOS parity across 160+ currencies."
+    ],
+    "links_to": [
+      "All 160 sister modules across CAT-A through CAT-N, with dedicated voice pipelines into ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-CAPTION (EBNF-CAPTION-086), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-MATH (EBNF-MATH-081), ETHOS-REPAIR (EBNF-REPAIR-153), ETHOS-ARCHIVE (EBNF-ARCHIVE-077), and ETHOS-WALLET (EBNF-WALLET-011)."
+    ],
+    "linked_by": [
+      "Every module in ETHOS-PORTAL uses ETHOS-VOICE for its 'Read Aloud' button, spoken navigation triggers, adaptive persona voices, and spoken cash-parity confirmation guard."
+    ]
+  },
+  "summary": "Zero-cost hands-free acoustic voice-macro controller, multi-dialect TTS reader, and spoken cash-parity guard (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Applies tailored, respectful voices and pacing for males, females, small children, young teenagers/adults, elders, and neurodivergent individuals according to their sensory necessities, with zero cloud audio spying.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the acoustic voice navigator with adaptive voices for male, female, small children, teen/adult, elders, and neurodivergent users plus spoken cash-parity guard.",
+    "cy": "ETHOS, agorwch y llywiwr llais acwstig gyda lleisiau addasol ar gyfer gwrywod, benywod, plant bach, pobl ifanc/oedolion, henoed ac unigolion niwrowahanol.",
+    "th": "ETHOS เปิดระบบนำทางด้วยเสียงและอ่านออกเสียงฟรี ปรับโทนเสียงและความเร็วให้เหมาะสมกับชาย หญิง เด็กเล็ก วัยรุ่นและผู้ใหญ่ ผู้สูงอายุ และผู้มีความหลากหลายทางระบบประสาท พร้อมระบบยืนยันยอดเงินด้วยเสียง",
+    "fr": "ETHOS, ouvre le navigateur vocal acoustique avec voix adaptées aux hommes, femmes, jeunes enfants, adolescents/adultes, aînés et personnes neurodivergentes.",
+    "de": "ETHOS, öffne die akustische Sprachsteuerung mit angepassten Stimmen für Männer, Frauen, Kleinkinder, Jugendliche/Erwachsene, Senioren und neurodivergente Personen.",
+    "es": "ETHOS, abre el navegador acústico por voz con voces adaptadas para hombres, mujeres, niños pequeños, jóvenes/adultos, personas mayores y personas neurodivergentes."
+  },
+  "frontend_ebnf": "(* Acoustic Navigation, Spoken Cash-Parity Guard & Adaptive Persona Voices — HIL <= 64 KB *) ETHOS_Voice_User_Frontend = [ \"VOICE_ACTION:Select_Voice_Persona(Male|Female|Small_Child_Warm|Teen_Adult_Natural|Elder_Clear_Resonant|Neurodivergent_Calm_Steady)|Execute_Voice_Macro_161_Modules|Step_Command(Back|Next|Repeat|Slower|Explain_Simply)|Verify_Spoken_Parity_Guard(£0.01_160_Currencies+0xKEY)|Bind_Custom_1Phrase_Macro|Wipe_Mic_RAM_0xERASER|VOICE_FEE:0.00%\" ] < \"<-\" > [ \"ACOUSTIC_&_INCLUSION_TRUTH:Tailored_Age_Gender_And_Neurodivergent_Cadence+Zero_Cloud_Audio_Spying+Mandatory_Spoken_Parity_And_Passkey_Check\" ] , [ \"LINKS_&_A11Y:ETHOS-INTERPRET(Dialect_Speech)|ETHOS-CAPTION(Visual_Mirror)|ETHOS-KEY(AntiSpoof_Passkey)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Persona-Calibrated TTS Synthesizer, Local Voice-Macro Router & Spoken Cash-Parity Guard *) ETHOS_Voice_Core_Backend = GenesisAttributionHeader_VC , PersonaTtsAndMacroRouter , SpokenParityAndRamShredder ; GenesisAttributionHeader_VC = [ \"MODULE:ETHOS-VOICE|ANCHOR:0xVOICE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-HUMAN-PRIME+ETHOS-ERASER+ETHOS-KEY+ETHOS-SWAP+ETHOS-INTERPRET+ETHOS-CAPTION|FEE:0.00%\" ] ; PersonaTtsAndMacroRouter = [ \"TEXT_OR_MIC_BUFFER+Persona(MALE|FEMALE|CHILD|TEEN_ADULT|ELDER|NEURODIVERGENT)+Lang_Dialect\" ] < \"->\" > [ \"CALIBRATE_AND_ROUTE:Apply_Pitch_Rate_And_Pause_Profile_Parse_Macro_And_Shred_Raw_Mic_RAM_Via_0xERASER\" ] ! ; SpokenParityAndRamShredder = [ \"FINANCIAL_OR_CONTRACT_INTENT+Amount_$ETHOS+Local_Currency\" ] < \"=>\" > [ \"SPEAK_PARITY_&_VERIFY:Read_Exact_£0.01_Local_Equivalent_And_0%_Fee_Require_0xKEY_Confirm_And_Execute|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the acoustic voice navigator with adaptive voices for male, female, small children, teen/adult, elders, and neurodivergent users plus spoken cash-parity guard.",
+      "steps": [
+        "Choose a tailored voice profile suited to your necessities—Male, Female, Small Child (gentle encouraging pace), Young Teen/Adult (natural pace), Elder (clear slower resonant articulation), or Neurodivergent (calm steady cadence with clear pauses)—at £0.00 fee.",
+        "Navigate all 161 ETHOS modules hands-free by voice, listen to mandatory spoken £0.01 = 1 $ETHOS cash-parity confirmations before payments, and keep microphone audio 100% private in local RAM."
+      ]
+    }
+  }
+}

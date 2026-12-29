@@ -1,0 +1,49 @@
+{
+  "id": "EBNF-PORTAL-WEB-2026",
+  "module_num": 161,
+  "anchor": "0xPORTAL",
+  "name": "ETHOS-PORTAL",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 6 - Unified Zero-Abstraction Human Interface Layer, Dynamic Visual-Needs Theme Engine & Sovereign 161-Module Gateway",
+  "nda_gated": false,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-PORTAL is the unified, zero-abstraction Human Interface Layer (HIL) and sovereign web gateway (ethosebnf.com, ethosdepot.com, Arweave permaweb, and offline USB mirrors) that wraps all 161 ETHOS modules across CAT-A through CAT-N into one calm, ad-free, tracker-free browser screen (£0.00 platform fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). It features a Dynamic User-Selectable & Custom Visual-Needs Theme Engine—allowing every individual to switch instantaneously between Midnight Navy & Cyan, Daylight High-Clarity Light, Pure Black/White High Contrast, Warm Cream Dyslexia-Calm, Color-Blind Safe Blue/Amber, or custom background/text/accent color pickers tailored to their exact visual and sensory needs.",
+  "plain_english_how_it_works": "1. Dynamic Visual-Needs Screen Theme & Custom Color-Scheme Engine (£0.00 Fee): Updates CSS color tokens locally in browser RAM across all 161 modules in real time—offering instant visual presets (Midnight Navy & Cyan, Daylight Light, Pure Black/White High Contrast, Warm Cream Dyslexia-Calm, Color-Blind Safe Blue/Amber) plus custom Background, Text, and Accent color pickers with automatic WCAG AAA contrast checks and optional encrypted ETHOS-VAULT persistence. 2. Unified 161-Module Sovereign Web Shell & Multi-Gateway Arweave Discovery: Loads ethosebnf_scripts_registry.json and renders every module as both a plain-English + EBNF specification view and a live full-bleed interactive screen (#/app/...), backed by multi-gateway Arweave GraphQL and offline USB/mesh bundles (ETHOS-DNS + ETHOS-BUNDLE). 3. Global 160+ World Currency Parity (£0.01 = 1 $ETHOS), Multi-Language Switcher & Simple / Cut-Down UI Mode: Sets language (English, Welsh, Thai, French, German, Spanish), home currency, Voice Read-Aloud (ETHOS-VOICE), Step-Free filtering, and Simple / Cut-Down toolbars once at the top bar and propagates them across every module. 4. Role-Based Quick-Launch Dock, Web2-to-ETHOS Regenerator Shortcuts & Ephemeral Session Wipe: Provides one-tap docks for Shopkeepers, Travelers, Disabled/Neurodivergent users, Farmers, Researchers, and Organizers, direct links to .com/Web2 regenerators (ETHOS-STORE / ETHOS-PLAYSTORE), and one-tap session RAM wiping (ETHOS-ERASER).",
+  "plain_english_how_to_use": "1. Open ETHOS-PORTAL in any standard mobile or desktop browser (online via ethosebnf.com / Arweave or offline from an ETHOS-BUNDLE USB drive) at £0.00 cost. 2. Use the top Accessibility & Theme Bar to choose your preferred Visual-Needs Color Scheme (Midnight Navy, Daylight Light, High Contrast, Dyslexia Warm Cream, Color-Blind Safe, or Custom Color Picker), preferred language, home currency (£0.01 = 1 $ETHOS), and Simple or Full UI mode. 3. Browse CAT-A through CAT-N, launch any of the 161 modules in one click, package an offline USB bundle, or click 'Wipe Session RAM (ETHOS-ERASER)' when finished.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-GENESIS (EBNF-GENESIS-004) — Enforces bounded 64 KB execution, 0.00% platform fees, £0.01 = 1 $ETHOS parity, and 161-module creator attribution.",
+      "ETHOS-INDEX (EBNF-INDEX-001), ETHOS-DNS (EBNF-DNS-007) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Loads the master module directory, resolves .ethos handles, and packages offline USB mirrors.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002), ETHOS-CLEANSE (EBNF-CLEANSE-021) & ETHOS-ERASER (EBNF-ERASER-2930) — Powers dynamic visual-needs accessibility themes, zero-tracker hygiene, and one-tap session RAM wipes."
+    ],
+    "links_to": [
+      "All 160 sister modules across CAT-A through CAT-N, with top-bar quick-launchers to ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-SCAN (EBNF-SCAN-052), ETHOS-MAP (EBNF-MAP-127), ETHOS-PLAYSTORE (EBNF-PLAYSTORE-107), and ETHOS-STORE (EBNF-STORE-2929)."
+    ],
+    "linked_by": [
+      "Every module in the ETHOS ecosystem renders inside ETHOS-PORTAL and inherits its active visual-needs color scheme, currency parity, and language settings."
+    ]
+  },
+  "summary": "Unified zero-abstraction Human Interface Layer (HIL) and sovereign web gateway wrapping all 161 ETHOS modules across CAT-A through CAT-N (£0.00 platform fee) at £0.01 = 1 $ETHOS parity. Features a Dynamic User-Selectable & Custom Visual-Needs Theme Engine (Midnight Navy, Daylight Light, High Contrast, Dyslexia Warm Cream, Color-Blind Safe, and Custom Color Pickers), global language/currency selectors, Simple UI mode, and offline USB bundling.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the unified 161-module portal and customize my visual-needs screen color scheme, language, currency parity, and accessibility mode.",
+    "cy": "ETHOS, agorwch y porth unedig 161-modiwl ac addaswch gynllun lliwiau fy sgrin ar gyfer anghenion gweledol, iaith a chydraddoldeb arian.",
+    "th": "ETHOS เปิดพอร์ทัลหลักรวม 161 โมดูล และปรับเปลี่ยนชุดสีหน้าจอตามความต้องการทางสายตา ภาษา อัตราแลกเปลี่ยน และโหมดการเข้าถึงได้ทันที",
+    "fr": "ETHOS, ouvre le portail unifié des 161 modules et personnalise mon thème de couleurs selon mes besoins visuels, ma langue et ma devise.",
+    "de": "ETHOS, öffne das einheitliche 161-Module-Portal und passe mein Farbschema für visuelle Bedürfnisse, Sprache und Währungsparität an.",
+    "es": "ETHOS, abre el portal unificado de 161 módulos y personaliza mi esquema de colores según mis necesidades visuales, idioma y paridad de divisa."
+  },
+  "frontend_ebnf": "(* Unified 161-Module Portal & Dynamic User-Selectable Visual-Needs Theme Engine — HIL <= 64 KB *) ETHOS_Portal_User_Frontend = [ \"PORTAL_ACTION:Select_Visual_Theme(Midnight_Navy|Daylight_Light|High_Contrast_BW|Dyslexia_Warm_Cream|ColorBlind_Blue_Amber|Custom_Color_Picker)|Set_Global_Language_And_Currency_160(£0.01)|Toggle_Simple_CutDown_UI|Launch_Module_1_To_161|Quick_Dock(0xSEARCH|0xWALLET|0xSCAN|0xMAP|0xSTORE|0xPLAYSTORE)|Export_Offline_USB_0xBUNDLE|Wipe_Session_RAM_0xERASER|PORTAL_FEE:0.00%\" ] < \"<-\" > [ \"SOVEREIGN_HIL_TRUTH:User_Controlled_Visual_Palette+WCAG_AAA_Contrast_Check+Zero_Trackers(0xCLEANSE)+All_161_Modules_Live\" ] , [ \"LINKS_&_A11Y:ETHOS-INDEX(All_161)|ETHOS-HUMAN-PRIME(Visual_Needs)|ETHOS-BUNDLE(Offline_USB)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Dynamic CSS Token Theme Engine, Multi-Gateway Registry Loader & Global Session State Propagator *) ETHOS_Portal_Core_Backend = GenesisAttributionHeader_PT , DynamicVisualThemeEngine , UnifiedRegistryAndSessionRouter ; GenesisAttributionHeader_PT = [ \"MODULE:ETHOS-PORTAL|ANCHOR:0xPORTAL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-GENESIS+ETHOS-INDEX+ETHOS-DNS+ETHOS-BUNDLE+ETHOS-HUMAN-PRIME+ETHOS-CLEANSE+ETHOS-ERASER|FEE:0.00%\" ] ; DynamicVisualThemeEngine = [ \"THEME_PRESET_OR_CUSTOM_HEX(Bg|Surface|Text|Accent)+Save_Local_Flag\" ] < \"->\" > [ \"APPLY_TOKENS_&_VERIFY_CONTRAST:Compute_WCAG_Ratio_Warn_If_Low_Contrast_And_Propagate_Across_All_161_Screens\" ] ! ; UnifiedRegistryAndSessionRouter = [ \"ROUTE_HASH+Lang_Code+Currency_Code+Ui_Mode\" ] < \"=>\" > [ \"DISPATCH_MODULE_OR_BUNDLE:Load_Registry_Module_Or_Package_Offline_0xBUNDLE_And_Wipe_On_Exit|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the unified 161-module portal and customize my visual-needs screen color scheme, language, currency parity, and accessibility mode.",
+      "steps": [
+        "Switch the entire portal color scheme instantaneously to match your specific visual needs—choosing Midnight Navy & Cyan, Daylight Light, Pure Black/White High Contrast, Warm Cream Dyslexia-Calm, Color-Blind Safe Blue/Amber, or custom color pickers.",
+        "Browse and launch any of the 161 ETHOS modules across CAT-A through CAT-N, set your language and £0.01 = 1 $ETHOS currency once, or export an offline USB mirror at £0.00 fee."
+      ]
+    }
+  }
+}

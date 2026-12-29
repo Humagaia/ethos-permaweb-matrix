@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-REPAIR-153",
+  "module_num": 153,
+  "anchor": "0xREPAIR",
+  "name": "ETHOS-REPAIR",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 6 - Right-to-Repair Commons, Voice/Typed Back-Next Stepper, 5-Tier Repairability Classifier, Fault Root-Cause Ranker & Map Cost Estimator",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-REPAIR is a zero-cost, open-source Right-to-Repair hardware schematic library, fault-diagnosis engine, spare-parts matcher, and local repair finder (£0.00 platform fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). It features hands-free voice and typed 'back' and 'next' step-by-step navigation across all ETHOS languages, classifies every repair into one of five clear tiers (Household DIY, Local Repair Shop, Specialist Technician, Back to Manufacturer, or Unrepairable) with plain-English reasons, required equipment, and minimum floorspace/workbench area, lists all known faults alongside the most likely root cause, and shows the nearest places to fix with direct ETHOS-MAP links and cost estimates per place.",
+  "plain_english_how_it_works": "1. Hands-Free Multi-Language Step-by-Step Mode ('Back' & 'Next' Verbal or Typed Commands): Translates schematics into English, Welsh, Thai, French, German, and Spanish and advances or rewinds one repair step at a time whenever the user speaks or types 'back' or 'next' (ETHOS-VOICE)—displaying color-coded high-voltage, gas, and battery safety lockouts first. 2. Five-Tier Repairability Classification + Reasons, Equipment & Floorspace Required: Tags every fault clearly as Repairable by Household, Local Repair Shop, Specialised Technician, Back to Manufacturer, or Unrepairable (routing to ETHOS-RECYCLE circular take-back)—listing exact reasons, required tools/safety gear (with ETHOS-COOP tool-library links), and required clear floorspace or workbench dimensions. 3. Complete Known-Faults Directory & Most Likely Root-Cause Ranker: Displays all known faults for any scanned barcode/model (ETHOS-SCAN) or search query, ranks the most likely cause based on symptom match and verified community repair logs, and links compatible spare parts in ETHOS-COMPARE. 4. Nearest Repair Places With Direct ETHOS-MAP Links & Itemized Cost Estimates Per Place: Lists the nearest Repair Cafés, independent repair shops, specialist workshops, and manufacturer service centers with one-tap ETHOS-MAP step-free routing and transparent per-place cost estimates (Parts + Labour across 160+ currencies at £0.01 = 1 $ETHOS, bookable via 0.00%-fee ETHOS-ESCROW).",
+  "plain_english_how_to_use": "1. Open the live Right-to-Repair Commons & Fault-Diagnosis Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Scan your item's barcode/model plate (ETHOS-SCAN) or describe the symptom—inspect all known faults, the ranked Most Likely Cause, its 5-tier Repairability Rating (Household / Local Shop / Specialised / Manufacturer / Unrepairable), required tools, and required floorspace at £0.00 fee. 3. Say or type 'next' and 'back' to walk through hands-free repair steps aloud—or tap any listed local repair place to open ETHOS-MAP directions and compare per-place cost estimates.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Runs fault diagnosis, step-by-step navigation, and cost comparisons within the 64 KB limit at £0.00 fee.",
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-BOARD (EBNF-BOARD-079), ETHOS-REPO (EBNF-REPO-080) & ETHOS-VOICE (EBNF-VOICE-089) — Hosts illustrated manuals, wiring flowcharts, 3D-printable parts, and verbal/typed 'back' and 'next' control.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-LINEAGE (EBNF-LINEAGE-019) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Seals safety-verified guides, preserves Section 4.7 creator royalties, and enforces hazard lockouts."
+    ],
+    "links_to": [
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-DIRECTORY (EBNF-DIRECTORY-113) & ETHOS-GIG (EBNF-GIG-132) — Links nearest Repair Cafés, local shops, specialists, and manufacturer drop-offs with step-free routing and per-place quotes.",
+      "ETHOS-SCAN (EBNF-SCAN-052), ETHOS-COMPARE (EBNF-COMPARE-099), ETHOS-STORE (EBNF-STORE-2929) & ETHOS-ESCROW (EBNF-ESCROW-031) — Matches scanned serials to spare parts and books repairs with 0.00%-fee milestone escrow.",
+      "ETHOS-WARRANTY (EBNF-WARRANTY-100), ETHOS-RECYCLE (EBNF-RECYCLE-066), ETHOS-COOP (EBNF-COOP-102) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Logs completed repairs, triggers circular take-back on unrepairable items, loans tools, and packages offline USB manuals."
+    ],
+    "linked_by": [
+      "ETHOS-WARRANTY (EBNF-WARRANTY-100), ETHOS-SCAN (EBNF-SCAN-052), ETHOS-GIG (EBNF-GIG-132), ETHOS-COOP (EBNF-COOP-102), ETHOS-MAP (EBNF-MAP-127), and ETHOS-SEARCH (EBNF-SEARCH-2932) all link into ETHOS-REPAIR."
+    ]
+  },
+  "summary": "Zero-cost Right-to-Repair schematic library, fault root-cause ranker, and local repair finder (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features hands-free voice and typed 'back' and 'next' step-by-step navigation across ETHOS languages, 5-tier repairability ratings (Household, Local Shop, Specialised, Manufacturer, Unrepairable) with reasons, required equipment, and floorspace, all known faults + most likely cause, and nearest repair places with ETHOS-MAP links and per-place cost estimates.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the Right-to-Repair guide with voice or typed back and next step navigation, repairability rating, fault root-cause ranker, and nearby repair map cost estimates.",
+    "cy": "ETHOS, agorwch y canllaw Hawl-i-Atgyweirio gyda llywio camau yn ôl a nesaf, graddfa atgyweiriadwyedd, prif achos namau ac amcangyfrifon costau map.",
+    "th": "ETHOS เปิดคู่มือซ่อมแซมด้วยตนเองและค้นหาร้านซ่อมใกล้ฉัน สั่งเลื่อนขั้นตอนด้วยคำว่า ถัดไป หรือ ย้อนกลับ แสดงระดับความยาก อุปกรณ์และพื้นที่ที่ต้องใช้ สาเหตุที่พบบ่อยที่สุด และประเมินค่าซ่อมพร้อมแผนที่",
+    "fr": "ETHOS, ouvre le guide Droit-à-la-Réparation avec navigation vocale ou écrite précédent et suivant, indice de réparabilité, causes probables et devis locaux sur carte.",
+    "de": "ETHOS, öffne den Recht-auf-Reparatur-Leitfaden mit Sprach-/Textsteuerung Zurück und Weiter, Reparierbarkeitsstufe, Fehlerursachen-Ranking und lokalen Kostenschätzungen.",
+    "es": "ETHOS, abre la guía Derecho a Reparar con navegación por voz o texto atrás y siguiente, nivel de reparabilidad, causa más probable y presupuestos cercanos en el mapa."
+  },
+  "frontend_ebnf": "(* Right-to-Repair Commons, Voice/Typed Back-Next Stepper, 5-Tier Repairability Classifier, Fault Ranker & Map Cost Estimator — HIL <= 64 KB *) ETHOS_Repair_User_Frontend = [ \"REPAIR_ACTION:Scan_Model_Or_Symptom_0xSCAN|Navigate_Step(Back_Verbal_Or_Typed|Next_Verbal_Or_Typed)|Inspect_Repairability_Tier(Household|Local_Shop|Specialised|Manufacturer|Unrepairable|Reasons|Equipment|Floorspace)|View_All_Faults_And_Most_Likely_Cause|Find_Nearest_Fix_Places_0xMAP_With_Cost_Estimates|Book_Repair_0xESCROW|Trigger_Circular_TakeBack_0xRECYCLE|REPAIR_FEE:0.00%\" ] < \"<-\" > [ \"REPAIR_SOVEREIGNTY:HandsFree_Back_Next_0xVOICE+Clear_Equipment_And_Floorspace_Spec+Transparent_Per_Place_Quotes_At_£0.01+0xLINEAGE_Creator_Royalties\" ] , [ \"LINKS_&_A11Y:ETHOS-MAP(Nearest_Fixers)|ETHOS-COMPARE(Spare_Parts)|ETHOS-RECYCLE(Unrepairable_TakeBack)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Fault Root-Cause Ranker, 5-Tier Repairability Evaluator, Back/Next Stepper & Nearby Map Cost Estimator *) ETHOS_Repair_Core_Backend = GenesisAttributionHeader_RP , FaultDiagnosisAndStepNavigator , NearbyRepairMapAndQuoteMatcher ; GenesisAttributionHeader_RP = [ \"MODULE:ETHOS-REPAIR|ANCHOR:0xREPAIR|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-TEXT+ETHOS-BOARD+ETHOS-REPO+ETHOS-VOICE+ETHOS-SCAN+ETHOS-MAP+ETHOS-COMPARE+ETHOS-ESCROW+ETHOS-RECYCLE|FEE:0.00%\" ] ; FaultDiagnosisAndStepNavigator = [ \"MODEL_ID+Symptom_Query+Command(BACK|NEXT|DIAGNOSE)+Lang_Code\" ] < \"->\" > [ \"RANK_FAULTS_&_STEP:Emit_All_Faults_Most_Likely_Cause_5Tier_Rating_Equipment_Floorspace_And_Current_Step\" ] ! ; NearbyRepairMapAndQuoteMatcher = [ \"DEVICE_FAULT_ID+User_Zone_0xMAP+Currency_Code\" ] < \"=>\" > [ \"LOCATE_AND_QUOTE:Return_Nearest_Shops_With_0xMAP_Links_And_Itemized_Cost_Estimates_At_£0.01_Parity|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the Right-to-Repair guide with voice or typed back and next step navigation, repairability rating, fault root-cause ranker, and nearby repair map cost estimates.",
+      "steps": [
+        "Scan any device or search a fault to see all known faults, the most likely root cause, its 5-tier repairability rating (Household, Local Shop, Specialised, Manufacturer, or Unrepairable), reasons, required equipment, and required floorspace.",
+        "Speak or type 'back' and 'next' for hands-free step-by-step guidance across ETHOS languages, or tap any nearby repair place to open ETHOS-MAP directions and compare itemized cost estimates."
+      ]
+    }
+  }
+}

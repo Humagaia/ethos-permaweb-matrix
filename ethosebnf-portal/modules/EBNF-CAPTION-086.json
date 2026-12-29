@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-CAPTION-086",
+  "module_num": 86,
+  "anchor": "0xCAPTION",
+  "name": "ETHOS-CAPTION",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Sub-Second Multilingual Subtitles, Non-Speech Acoustic Badges, Sign-Language Overlay & Live Room Caption Board",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-CAPTION is a zero-cost, sub-second synchronized live captioning, large-print transcript, non-speech acoustic cue, and regional sign-language visual overlay engine (£0.00 fee) across all ETHOS languages (English, Welsh, Thai, French, German, Spanish, and regional dialects), regional sign languages (BSL, TSL, ASL, IS), and all 160+ world currencies (£0.01 = 1 $ETHOS parity). Running locally in browser RAM across ETHOS-MEET, ETHOS-STREAM, ETHOS-MEDIA, and in-person rooms, it ensures Deaf, hard-of-hearing, neurodivergent, elderly, and second-language participants have equal, instant visual access everywhere.",
+  "plain_english_how_it_works": "1. Sub-Second Live Speech-to-Caption, Bilingual Dual Subtitles & Calm Sentence-Buffer Mode (£0.00 Fee): Transcribes live speech in browser RAM with under-one-second latency across English, Welsh, Thai, French, German, and Spanish—offering dual-language subtitles (Original + Translated), custom font sizes (18px to 48px), high-contrast palettes, and steady sentence-by-sentence cards for neurodivergent and elderly readers. 2. Regional Sign-Language Interpreter Tile & Live Human Booking (BSL, TSL, ASL, IS — 100% Direct Pay): Pins a live human sign-language interpreter (booked directly via ETHOS-GUIDE + ETHOS-ESCROW at 0.00% platform fee) or synchronized sign-language track onto any video call, broadcast, or kiosk screen without blocking slides. 3. Non-Speech Sound & Emergency Acoustic Event Badges (Deaf Visual Mode): Displays clear visual cues for vital non-speech sounds—such as Doorbell/Knock, Smoke/Flood Alarm (ETHOS-ALERT), Applause, Music, and Speaker Changes—plus a local place-name glossary booster (Phlu Ta Luang, Sattahip, Chon Buri, Cardiff, etc.) so local terms spell accurately. 4. In-Person Village Hall Caption Board, SRT/VTT Export & Ephemeral RAM Wipe: Turns any tablet or screen into an offline live room caption board (ETHOS-BUNDLE), exports timestamped SRT/VTT files, seals consent-signed transcripts in ETHOS-ARCHIVE, and shreds private medical/legal buffers on exit via ETHOS-ERASER.",
+  "plain_english_how_to_use": "1. Automatic Always-On Overlay Across ETHOS-MEET, ETHOS-STREAM, ETHOS-MEDIA & ETHOS-INTERPRET: Toggle 'CC / Live Captions & Sign Overlay' inside any video call, broadcast, media player, or face-to-face conversation at £0.00 fee. 2. Open the Live Caption, Transcript & Sign-Language Studio Screen: Click 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud) to customize font size/contrast, launch an offline In-Person Room Caption Board, or pin a BSL/TSL/ASL/IS interpreter. 3. Export Timestamped SRT/VTT Subtitle Tracks, Seal Consent-Signed Transcripts (ETHOS-ARCHIVE), or Wipe Private Session RAM (ETHOS-ERASER).",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Runs sub-second speech-to-caption rendering, acoustic event badges, and SRT/VTT formatting within the 64 KB limit at £0.00 fee.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-VOICE (EBNF-VOICE-089) — Enforces Deaf Visual Mode standards, customizable font/contrast settings, and local speech recognition.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-ERASER (EBNF-ERASER-2930) — Supplies real-time multilingual subtitle translation and wipes confidential caption RAM on exit."
+    ],
+    "links_to": [
+      "ETHOS-MEET (EBNF-MEET-084), ETHOS-STREAM (EBNF-STREAM-088) & ETHOS-MEDIA (EBNF-MEDIA-076) — Overlays live dual-language captions, acoustic badges, and pinned BSL/TSL/ASL/IS interpreter tiles across calls, broadcasts, and archived videos.",
+      "ETHOS-GUIDE (EBNF-GUIDE-126) & ETHOS-ESCROW (EBNF-ESCROW-031) — Connects and pays human sign-language interpreters 100% directly with 0.00% platform fee.",
+      "ETHOS-ARCHIVE (EBNF-ARCHIVE-077), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-ALERT (EBNF-ALERT-159) — Seals consent-signed event transcripts and flashes visual emergency alarm banners."
+    ],
+    "linked_by": [
+      "ETHOS-MEET (EBNF-MEET-084), ETHOS-STREAM (EBNF-STREAM-088), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-CLINIC (EBNF-CLINIC-151), and ETHOS-COURT (EBNF-COURT-033) all render live subtitles and sign-language overlays via ETHOS-CAPTION."
+    ]
+  },
+  "summary": "Zero-cost sub-second synchronized live captioning, large-print transcript, non-speech acoustic cue, and regional sign-language visual overlay engine (£0.00 fee) across all ETHOS languages and BSL/TSL/ASL/IS sign languages. Features dual-language subtitles, calm sentence-buffer mode, offline in-person room caption boards, SRT/VTT export, and ephemeral privacy wipes.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the sub-second live captioning studio, bilingual subtitle overlay, non-speech acoustic cue board, and sign-language interpreter tile.",
+    "cy": "ETHOS, agorwch y stiwdio isdeitlau byw is-eiliad, troshaen dwyieithog, bwrdd ciwiau acwstig a theils dehonglydd iaith arwyddion.",
+    "th": "ETHOS เปิดระบบคำบรรยายสดแบบเรียลไทม์ฟรี ซับไตเติลสองภาษาพร้อมกัน ป้ายแจ้งเตือนเสียงรอบตัวสำหรับผู้พิการทางการได้ยิน และหน้าต่างล่ามภาษามือ TSL/BSL/ASL",
+    "fr": "ETHOS, ouvre le studio de sous-titrage en direct sous la seconde, superposition bilingue, alertes sonores visuelles et tuile d'interprète en langue des signes.",
+    "de": "ETHOS, öffne das Echtzeit-Untertitelstudio, zweisprachige Untertitel-Einblendung, visuelle Geräuschhinweise und Gebärdensprachdolmetscher-Kachel.",
+    "es": "ETHOS, abre el estudio de subtítulos en vivo sub-segundo, superposición bilingüe, alertas visuales de sonido y ventana de intérprete de lengua de señas."
+  },
+  "frontend_ebnf": "(* Sub-Second Multilingual Subtitles, Non-Speech Acoustic Badges, Sign-Language Overlay & Live Room Caption Board — HIL <= 64 KB *) ETHOS_Caption_User_Frontend = [ \"CAPTION_ACTION:Toggle_Live_Captions_£0(Single_Lang|Bilingual_Dual|Calm_Sentence_Buffer)|Configure_Visual_Style(Size_18_48px|HighContrast|Dyslexia_Spacing)|Pin_Sign_Language_Tile(BSL|TSL|ASL|IS|Book_100%_0xGUIDE)|Launch_InPerson_Room_Caption_Board(Offline_0xBUNDLE)|Export_Track(SRT|VTT|TXT|PDF|Seal_0xARCHIVE)|Wipe_Caption_RAM_0xERASER|CAPTION_FEE:0.00%\" ] < \"<-\" > [ \"ACCESSIBILITY_TRUTH:SubSecond_Local_RAM_Transcription+NonSpeech_Acoustic_Badges+Zero_Cloud_Audio_Sniffing+Equal_Deaf_And_Neurodivergent_Access\" ] , [ \"LINKS_&_A11Y:ETHOS-MEET(Call_Captions)|ETHOS-STREAM(Broadcast_CC)|ETHOS-GUIDE(Sign_Interpreters)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Sub-Second Speech-to-Caption Synchronizer, Acoustic Cue Detector & SRT/VTT Track Emitter *) ETHOS_Caption_Core_Backend = GenesisAttributionHeader_CP , RealtimeCaptionAndAcousticEngine , SignOverlayAndTrackExporter ; GenesisAttributionHeader_CP = [ \"MODULE:ETHOS-CAPTION|ANCHOR:0xCAPTION|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-HUMAN-PRIME+ETHOS-VOICE+ETHOS-INTERPRET+ETHOS-MEET+ETHOS-STREAM+ETHOS-MEDIA+ETHOS-ERASER|FEE:0.00%\" ] ; RealtimeCaptionAndAcousticEngine = [ \"AUDIO_STREAM+Primary_Lang+Optional_Dual_Lang+Local_Glossary_Terms\" ] < \"->\" > [ \"TRANSCRIBE_&_DETECT_CUES:Emit_SubSecond_Captions_Translated_Overlay_And_NonSpeech_Event_Badges_In_RAM\" ] ! ; SignOverlayAndTrackExporter = [ \"CAPTION_SESSION+Sign_Lang_Feed_Or_Export_Format(SRT|VTT|ARCHIVE)\" ] < \"=>\" > [ \"DOCK_OR_EXPORT:Composite_Sign_Interpreter_Tile_Emit_Subtitle_File_And_Wipe_RAM_On_Exit|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the sub-second live captioning studio, bilingual subtitle overlay, non-speech acoustic cue board, and sign-language interpreter tile.",
+      "steps": [
+        "Turn on sub-second live captions, dual-language subtitles, and non-speech acoustic alerts across ETHOS-MEET calls, ETHOS-STREAM broadcasts, ETHOS-MEDIA videos, or offline In-Person Room Caption Boards at £0.00 fee.",
+        "Pin a live BSL, TSL, ASL, or International Sign interpreter tile, customize font size and contrast, export SRT/VTT subtitle files, or wipe confidential caption RAM on exit."
+      ]
+    }
+  }
+}

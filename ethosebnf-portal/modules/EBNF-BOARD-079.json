@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-BOARD-079",
+  "module_num": 79,
+  "anchor": "0xBOARD",
+  "name": "ETHOS-BOARD",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Multi-Location Multi-Personnel Brainstorming Canvas, Five-State Idea & Unresolved-Decision Triage, Business System Logic-Flow & EBNF Compiler",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-BOARD is a zero-cost, multi-location, multi-personnel brainstorming whiteboard, voice-to-flowchart studio, and business-system / EBNF programming logic-flow compiler (£0.00 monthly rent) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). Teams across remote locations can capture disparate ideas, reverse-logic challenges, counter-ideas, and tangential sparks—attributing every contribution to named individuals, groups, and sub-groups (ETHOS-IDENTITY / ETHOS-KEY), triaging nodes into Locked (canon), Set-Asides for Unresolved Decisions (where conclusions have not yet been attained), Saved for Later Review (tangential parking lot), or Discarded, synthesizing winning paths plus an explicit Unresolved-Decisions Register into a coordinated final package, and compiling business-system logic directly into executable ETHOS-IVM EBNF code.",
+  "plain_english_how_it_works": "1. Multi-Location, Multi-Personnel Brainstorming & Attribution Engine (Individuals, Groups & Sub-Groups): Connects participants across remote sites peer-to-peer (ETHOS-CHAT + ETHOS-KEY) to post core concepts, reverse-logic inversions, counter-ideas, and tangential branches by voice or keyboard—recording exact attribution against individual ETHOS-IDENTITY handles, project groups, and sub-groups for Section 4.7 credit and $ETHOS royalties. 2. Five-State Triage Including Dedicated 'Set-Asides for Unresolved Decisions': Classifies every node into Locked (accepted canon), Set-Aside for Later Decision (open questions, deadlocked options, or pending evidence where conclusions have not yet been attained—assigned to an owner group/sub-group with a review trigger so unresolved points stay visible), Saved for Later Review (tangential sparks parked in ETHOS-DRIVE), or Discarded (archived with rationale)—then merges Locked nodes alongside an explicit Set-Asides / Open-Decisions Register into a coordinated final package. 3. Business-System Logic-Flow & Executable ETHOS-IVM EBNF Programming Compiler (<= 64 KB): Converts brainstormed decision trees, state machines, and conditional branches directly into business-process logic flows and bounded, dry-run-ready ETHOS-IVM EBNF scripts (ETHOS-REPO / ETHOS-LIT) at £0.00 fee. 4. Simple Cut-Down Mode, ETHOS-TEXT / ETHOS-WIKI Tap-to-Expand Embeds, Instant Translation & Offline Poster Export: Includes a Simple Cut-Down Toolbar Mode, spoken node-by-node graph narration for Blind users, one-click translation across ETHOS languages, page-width tap-to-expand embeds in ETHOS-TEXT and ETHOS-WIKI, ETHOS-NOTARY prior-art timestamps, and vector SVG/PDF poster export.",
+  "plain_english_how_to_use": "1. Open the live Multi-Location Brainstorming & Logic-Flow Whiteboard Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Start a Multi-Location Session (assigning Individuals, Groups, and Sub-Groups via ETHOS-IDENTITY) or pick Simple / Full Canvas Mode—capturing core ideas, reverse-logic critiques, counter-ideas, and tangential notes by voice or text at £0.00 rent. 3. Triage nodes into Locked, Set-Aside for Unresolved Decision (where conclusions have not been attained), Saved for Later Review, or Discarded—then click 'Synthesize Coordinated Final Package (With Open-Decisions Register) & Compile Business/EBNF Logic Flow'.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Compiles visual logic flows into bounded 64 KB EBNF scripts and runs node-by-node voice navigation at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-KEY (EBNF-KEY-014) & ETHOS-DRIVE (EBNF-DRIVE-073) — Attributes every idea to individuals, groups, and sub-groups, signs peer edits, and stores set-aside/parked boards encrypted.",
+      "ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-LINEAGE (EBNF-LINEAGE-019) — Timestamps prior-art inventions and preserves co-creator Section 4.7 attribution across coordinated packages."
+    ],
+    "links_to": [
+      "ETHOS-REPO (EBNF-REPO-080) & ETHOS-LIT (EBNF-LIT-101) — Exports compiled business-system and programming EBNF logic directly into versioned repositories and dry-run simulators.",
+      "ETHOS-TEXT (EBNF-TEXT-074) & ETHOS-WIKI (EBNF-WIKI-078) — Embeds coordinated final packages, unresolved-decision registers, and tap-to-expand flowcharts inside documents, manuals, and wiki SOPs.",
+      "ETHOS-CHAT (EBNF-CHAT-083), ETHOS-SHEET (EBNF-SHEET-075), ETHOS-GRAPH (EBNF-GRAPH-020) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Syncs multi-location P2P sessions, links live spreadsheet metrics, and exports offline SVG/PDF charts."
+    ],
+    "linked_by": [
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-WIKI (EBNF-WIKI-078), ETHOS-REPO (EBNF-REPO-080), ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-LIT (EBNF-LIT-101), and ETHOS-COOP (EBNF-COOP-102) all brainstorm, embed, and compile logic flows via ETHOS-BOARD."
+    ]
+  },
+  "summary": "Zero-cost multi-location, multi-personnel brainstorming whiteboard, voice-to-flowchart studio, and business-system / EBNF programming logic-flow compiler (£0.00 rent) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Captures disparate, reverse-logic, counter-ideas, and tangential sparks attributed to individuals, groups, and sub-groups; triages nodes into Locked, Set-Asides for Unresolved Decisions (where conclusions are not yet attained), Saved for Later Review, or Discarded; synthesizes coordinated final packages; and compiles executable 64 KB EBNF code.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the multi-location brainstorming whiteboard with reverse-logic triage, set-asides for unresolved decisions, final package coordinator, and business/EBNF logic-flow compiler.",
+    "cy": "ETHOS, agorwch y bwrdd gwyn taflu syniadau aml-leoliad gyda didoli gwrth-resymeg, neilltuadau ar gyfer penderfyniadau heb eu datrys a chasglwr llif EBNF.",
+    "th": "ETHOS เปิดกระดานระดมสมองข้ามสถานที่และหลายทีมฟรี บันทึกไอเดียหลัก ไอเดียย้อนตรรกะ และไอเดียต่อยอดแยกตามบุคคล กลุ่ม และกลุ่มย่อย แยกประเด็นที่ยังไม่ได้ข้อสรุปไว้ตัดสินใจภายหลัง พร้อมรวมเป็นแพ็กเกจสรุปและแปลงเป็นโค้ด EBNF",
+    "fr": "ETHOS, ouvre le tableau blanc multi-sites avec tri d'idées inverses, mise en réserve des décisions non résolues, coordinateur final et compilateur logique EBNF.",
+    "de": "ETHOS, öffne das standortübergreifende Brainstorming-Whiteboard mit Reverse-Logic-Triage, Rückstellungen für offene Entscheidungen, Gesamtpaket-Koordinator und EBNF-Compiler.",
+    "es": "ETHOS, abre la pizarra multisitio con clasificación de lógica inversa, reservas para decisiones pendientes sin conclusión, coordinador final y compilador lógico EBNF."
+  },
+  "frontend_ebnf": "(* Multi-Location Multi-Personnel Brainstorming, Set-Asides for Unresolved Decisions & Business/EBNF Logic Compiler — HIL <= 64 KB *) ETHOS_Board_User_Frontend = [ \"BOARD_ACTION:Start_MultiLocation_Session(Individuals|Groups|SubGroups)|Post_Idea_Node(Core|Reverse_Logic|Counter_Idea|Tangential|Voice_To_Node)|Triage_Node(Lock_Canon|Set_Aside_Unresolved_Decision|Save_Later_Review|Discard)|Synthesize_Final_Package_With_SetAsides|Compile_Business_And_EBNF_Logic(<=64KB)|Toggle_Simple_CutDown_UI|Embed_0xTEXT_0xWIKI(Tap_Expand)|Export(EBNF|SVG|PDF|JSON)|BOARD_FEE:0.00%\" ] < \"<-\" > [ \"COLLABORATIVE_&_LOGIC_TRUTH:Named_Individual_Group_SubGroup_Attribution(0xKEY)+Explicit_Unresolved_Decision_SetAsides+0xNOTARY_PriorArt_Seal+Executable_0xIVM_Output\" ] , [ \"LINKS_&_A11Y:ETHOS-REPO(Code_Export)|ETHOS-TEXT(Final_Package_Doc)|ETHOS-CHAT(MultiLocation_Sync)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Location Attribution Graph, Five-State Idea & Unresolved-Decision Triager & Business/EBNF Compiler *) ETHOS_Board_Core_Backend = GenesisAttributionHeader_BD , MultiGroupBrainstormAndTriager , FinalPackageAndEbnfCompiler ; GenesisAttributionHeader_BD = [ \"MODULE:ETHOS-BOARD|ANCHOR:0xBOARD|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-KEY+ETHOS-DRIVE+ETHOS-NOTARY+ETHOS-LINEAGE+ETHOS-REPO+ETHOS-TEXT+ETHOS-CHAT|FEE:0.00%\" ] ; MultiGroupBrainstormAndTriager = [ \"SESSION_ID+Node_Type(CORE|REVERSE|COUNTER|TANGENTIAL)+Author(Individual|Group|SubGroup)+Triage_State(LOCK|SET_ASIDE_UNRESOLVED|PARK_LATER|DISCARD)\" ] < \"->\" > [ \"RECORD_AND_TRIAGE:Bind_0xKEY_Attribution_Seal_0xNOTARY_Timestamp_And_Track_Unresolved_Decision_SetAsides\" ] ! ; FinalPackageAndEbnfCompiler = [ \"LOCKED_CANON_GRAPH+SetAside_Decisions_List+Target_Mode(BUSINESS_LOGIC_FLOW|EXECUTABLE_EBNF_64KB|TEXT_EMBED)\" ] < \"=>\" > [ \"SYNTHESIZE_AND_COMPILE:Emit_Coordinated_Package_With_Open_Decisions_Register_And_Bounded_EBNF_Script|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the multi-location brainstorming whiteboard with reverse-logic triage, set-asides for unresolved decisions, final package coordinator, and business/EBNF logic-flow compiler.",
+      "steps": [
+        "Collaborate across multiple locations and teams—capturing core ideas, reverse-logic critiques, counter-ideas, and tangential sparks attributed to individuals, groups, and sub-groups at £0.00 rent.",
+        "Triage nodes into Locked, Set-Asides for Unresolved Decisions (where conclusions are not yet attained), Saved for Later Review, or Discarded—then synthesize a coordinated final package and compile business-system logic flows or executable 64 KB EBNF scripts."
+      ]
+    }
+  }
+}

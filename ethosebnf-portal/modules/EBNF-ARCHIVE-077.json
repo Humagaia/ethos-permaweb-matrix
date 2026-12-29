@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-ARCHIVE-077",
+  "module_num": 77,
+  "anchor": "0xARCHIVE",
+  "name": "ETHOS-ARCHIVE",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Permanent Historical Archive, Pre-Attestation Legal Clearance Gate, Dual Audio-Text Records, Sequential Bundles & Extraction Micropayments",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-ARCHIVE is a zero-cost, permanent historical, scientific, and web preservation vault (£0.00 monthly rent) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) designed to safeguard reported local, regional, national, and international history. Before any attestation statement is made available for signing, ETHOS performs an automated pre-attestation legal and copyright clearance check (verifying publication dates, 50/70/75+ year post-mortem public-domain rules, open licenses, ISBN/ISSN registries, and existing ETHOS-NOTARY rights claims)—unlocking the signed Legality & Micropayment Attestation only once lawful uploader eligibility is verified.",
+  "plain_english_how_it_works": "1. Mandatory Pre-Attestation Legal & Copyright Clearance Gate (Runs Before Signing Is Unlocked): Prior to displaying or unlocking any attestation statement for signature, ETHOS-ARCHIVE queries ETHOS-SEARCH, ETHOS-BRIDGE, and ETHOS-NOTARY to verify publication year, author post-mortem term (such as 50, 70, or 75+ year copyright expiration thresholds by jurisdiction), public-domain/open-license status, ISBN/ISSN rights registries, and duplicate claims—blocking paid uploader binding if active third-party copyright applies without a verified rights-holder grant. 2. Explicit Signed Legality + Micropayment Charter Statement: Once cleared, unlocks the uploader's ETHOS-SIGN declaration binding the item to their ETHOS-IDENTITY handle so lawful $ETHOS micropayments (£0.01 = 1 $ETHOS, 0.00% fee) are paid whenever material is used or extracted later (self-extraction exempt). 3. All Printed, Typed, Photographic & Video/Movie Sources + Atomic Verbal Audio-Text Records: Preserves web snapshots (ETHOS-CLEANSE), optical scans + OCR of newspapers, magazines, books, and typed documents (ETHOS-SCAN), article photos, and personal/corporate videos (ETHOS-MEDIA)—recording and textualizing any verbal update together as one single combined ETHOS-NOTARY record. 4. Chronological Research Sequence Bundles: Groups daily/chronological newspaper and media sequences into retrievable ETHOS-BUNDLE collections across local, regional, national, and international history.",
+  "plain_english_how_to_use": "1. Open the live Historical & Scientific Archive Studio Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Upload a newspaper/magazine article, book chapter, printed/typed scan, article photo, personal/corporate video, or web snapshot and enter title, author/publisher, publication year, and jurisdiction—ETHOS runs the automated Pre-Attestation Legal & Copyright Clearance Check first (50/70/75+ year rules, open licenses, ISBN/ISSN). 3. Once cleared, sign the unlocked Legality & Micropayment Attestation (ETHOS-SIGN), optionally add a verbal update (automatically recorded and textualized as one single record), and retrieve daily sequences as Research Bundles at £0.00 rent.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces the pre-attestation clearance gate, bundle retrieval, and micropayment splits within the 64 KB limit at £0.00 fee.",
+      "ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-BRIDGE (EBNF-BRIDGE-009) & ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies 50/70/75+ year copyright terms, ISBN/ISSN public-domain status, and existing rights hashes before unlocking attestation.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-CLEANSE (EBNF-CLEANSE-021), ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-MEDIA (EBNF-MEDIA-076) — Signs cleared declarations, runs OCR, and preserves photos and videos."
+    ],
+    "links_to": [
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006) — Packages daily newspaper and media sequences into retrievable research bundles across local, regional, national, and international history.",
+      "ETHOS-TEXT (EBNF-TEXT-074), ETHOS-SHEET (EBNF-SHEET-075) & ETHOS-VOICE (EBNF-VOICE-089) — Combines verbal recordings with synchronized transcripts into one single record and feeds extracted research into documents and spreadsheets.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-LINEAGE (EBNF-LINEAGE-019) & ETHOS-COURT (EBNF-COURT-033) — Disburses lawful $ETHOS extraction/citation micropayments and supplies tamper-proof evidence bundles."
+    ],
+    "linked_by": [
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-SEARCH (EBNF-SEARCH-2932), ETHOS-PRESS (EBNF-PRESS-091), ETHOS-WIKI (EBNF-WIKI-078), and ETHOS-COURT (EBNF-COURT-033) all archive, bundle, and retrieve historical and scientific records via ETHOS-ARCHIVE."
+    ]
+  },
+  "summary": "Zero-cost permanent historical, scientific, and web archive (£0.00 rent) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Runs a mandatory Pre-Attestation Legal & Copyright Clearance Check (verifying 50/70/75+ year copyright terms, public-domain/open licenses, and ISBN/ISSN registries) before unlocking any attestation statement for signing, preserves print/typed OCR, photos, videos, and unified audio+transcript verbal updates, and pays lawful $ETHOS micropayments on later extraction.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the permanent historical archive with pre-attestation copyright clearance check, dual audio-text recorder, and sequential research bundles.",
+    "cy": "ETHOS, agorwch yr archif hanesyddol barhaol gyda gwiriad clirio hawlfraint cyn-ardystio, recordydd sain-testun deuol a chasgliadau ymchwil.",
+    "th": "ETHOS เปิดคลังจดหมายเหตุประวัติศาสตร์ถาวรฟรี พร้อมระบบตรวจสอบสิทธิ์และอายุลิขสิทธิ์ 50/70/75 ปีอัตโนมัติก่อนปลดล็อกคำรับรอง บันทึกเสียงพร้อมข้อความเป็นชุดเดียว และชุดข้อมูลวิจัยรายวัน",
+    "fr": "ETHOS, ouvre les archives historiques permanentes avec vérification préalable du droit d'auteur, enregistreur audio-texte unifié et faisceaux de recherche.",
+    "de": "ETHOS, öffne das permanente historische Archiv mit Vorab-Urheberrechtsprüfung, Audio-Text-Kombi-Rekorder und Forschungsbündeln.",
+    "es": "ETHOS, abre el archivo histórico permanente con verificación previa de derechos de autor, grabador dual audio-texto y paquetes de investigación."
+  },
+  "frontend_ebnf": "(* Permanent Historical Archive, Pre-Attestation Copyright Clearance Gate, Dual Audio-Text Records & Sequential Bundles — HIL <= 64 KB *) ETHOS_Archive_User_Frontend = [ \"ARCHIVE_ACTION:Run_PreAttestation_Copyright_Check(50_70_75Yr_Term|ISBN_ISSN|Open_License|0xNOTARY_DupCheck)|Unlock_And_Sign_Legality_Statement(0xSIGN)|Upload_Cleared_Source(Newspaper|Magazine|Book|Print_Typed_OCR|Photo|Video|Web)|Record_Verbal_Plus_Transcript_Single_Record|Retrieve_Sequential_Bundle|Extract_With_Lawful_Micropay($ETHOS_SelfExempt)|STORAGE_RENT:0.00%\" ] < \"<-\" > [ \"PRE_CLEARANCE_&_LEGAL_TRUTH:Automated_Term_And_Rights_Check_Before_Signing_Unlocked+Atomic_Audio_Text_Pair+0xNOTARY_SHA256+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-SEARCH(Rights_Lookup)|ETHOS-BUNDLE(Daily_Sequences)|ETHOS-ASSET-FLOW(Extraction_Pay)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Pre-Attestation Copyright Term & Rights Gate, Atomic Audio-Transcript Binder & Sequential Bundle Settler *) ETHOS_Archive_Core_Backend = GenesisAttributionHeader_AR , PreAttestationCopyrightClearanceGate , DualRecordAndExtractionSettler ; GenesisAttributionHeader_AR = [ \"MODULE:ETHOS-ARCHIVE|ANCHOR:0xARCHIVE|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-SEARCH+ETHOS-BRIDGE+ETHOS-NOTARY+ETHOS-IDENTITY+ETHOS-SIGN+ETHOS-SCAN+ETHOS-MEDIA+ETHOS-TEXT+ETHOS-BUNDLE+ETHOS-ASSET-FLOW|FEE:0.00%\" ] ; PreAttestationCopyrightClearanceGate = [ \"WORK_METADATA(Pub_Year|Author_Death_Year|Jurisdiction|ISBN_ISSN|License_Proof)+Uploader_0xIDENTITY\" ] < \"->\" > [ \"CHECK_ELIGIBILITY_FIRST:Verify_50_70_75Yr_PublicDomain_Or_RightsHolder_Grant_And_Unlock_Or_Block_0xSIGN_Attestation\" ] ! ; DualRecordAndExtractionSettler = [ \"CLEARED_PAYLOAD+Signed_Attestation+Optional_Verbal_Audio_Or_Sequence_Query\" ] < \"=>\" > [ \"SEAL_DUAL_OR_EXTRACT_BUNDLE:Bind_Audio_Plus_Transcript_As_Single_Record_Or_Emit_0xBUNDLE_With_Lawful_Micropay|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the permanent historical archive with pre-attestation copyright clearance check, dual audio-text recorder, and sequential research bundles.",
+      "steps": [
+        "Submit source details first so ETHOS runs an automated pre-attestation legal and copyright check (50/70/75+ year terms, public domain, open licenses, ISBN/ISSN) before unlocking the attestation statement for signature.",
+        "Archive newspapers, magazines, books, printed/typed scans, photos, videos, and unified audio+transcript verbal updates at £0.00 rent—retrieving daily sequences as research bundles with lawful $ETHOS extraction micropayments."
+      ]
+    }
+  }
+}

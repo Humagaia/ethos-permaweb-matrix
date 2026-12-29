@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-MAIL-2933",
+  "module_num": 2933,
+  "anchor": "0xMAIL",
+  "name": "ETHOS-MAIL",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - End-to-End Encrypted Email, Web2 & Bulk Mailer, Auto-Referral Footer, Color-Coded Attachment Scanner & Human-Gated ETHOS-AI Drafter",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-MAIL is a zero-cost, end-to-end enclave-encrypted email and verified correspondence system (£0.00 monthly fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) supporting both encrypted .ethos recipients and external non-ETHOS Web2 email addresses, plus consent-gated bulk emailing. It automatically scans every attachment locally in browser RAM and color-codes dodgy or risky files before opening, attaches an amendable personal footer with a one-click ETHOS-LINEAGE onboarding referral link to passively grow the community, keeps inboxes isolated per top-level .ethos handle while allowing a merged chronological view with origin badges, lets users redesignate spam freely, and uses human-gated ETHOS-AI linked to TEXT, SHEET, BOARD, and STORE to draft replies for user amendment before sending.",
+  "plain_english_how_it_works": "1. Automated Pre-Open Attachment Scanner With Prominent Color-Coded Safety Badges (ETHOS-CLEANSE + ETHOS-KERNEL): Scans every incoming and outgoing attachment locally in browser RAM for malware signatures, hidden macros, spoofed double extensions, phishing links, and spyware tracking pixels before opening—stamping each file with an unmistakable color-coded badge (Emerald Green: Verified Clean & Safe; Amber Gold: Caution — Macro/Script/Unverified Web2 File; Crimson Red: Dodgy / Quarantined — Threat Blocked With Plain-English Reason). 2. Automatic Amendable Personal Footer + ETHOS-LINEAGE Onboarding Referral Link: Appends a customizable personal signature and one-click ETHOS-LINK + ETHOS-LINEAGE onboarding referral link to every outgoing email so every message passively recruits new ETHOS members and binds perpetual 20% Ecosystem Incentives yield. 3. End-to-End Encrypted .ethos Mail, Non-ETHOS Web2 Delivery & Consent-Gated Bulk Email: Encrypts .ethos mail client-side in browser RAM (ETHOS-VAULT + ETHOS-KEY), bridges seamlessly to external non-ETHOS email addresses (ETHOS-BRIDGE), and sends zero-fee bulk emails to opted-in ETHOS-CRM lists. 4. Isolated Venture Inboxes With Optional Chronological Merge, Spam Redesignation & Human-Gated ETHOS-AI Drafter: Maintains separate inboxes per top-level .ethos venture handle with a one-tap Merged Chronological Sequence View showing color-coded origin-handle badges, allows one-tap spam redesignation (Trust Sender <-> Mark Spam), and uses ETHOS-AI linked to ETHOS-TEXT, ETHOS-SHEET, ETHOS-BOARD, and ETHOS-STORE to draft replies for user amendment before sending.",
+  "plain_english_how_to_use": "1. Open the live Sovereign Encrypted & Web2 Email Studio Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Check the Color-Coded Attachment Safety Badge (Emerald Green, Amber Gold, or Crimson Red Dodgy Alert) on any received file before opening, customize your Personal Amendable Footer & ETHOS-LINEAGE Referral Link once, and switch between isolated .ethos handles or Merged Chronological View at £0.00 fee. 3. Compose single or bulk emails to .ethos or non-ETHOS recipients, click 'Draft Reply With ETHOS-AI (TEXT / SHEET / BOARD / STORE) & Amend Before Sending', or redesignate any quarantined spam item in one tap.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes client-side encryption, sandboxed attachment scanning, inbox merging, and spam redesignation within the 64 KB limit at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NAME (EBNF-NAME-013), ETHOS-KEY (EBNF-KEY-014) & ETHOS-VAULT (EBNF-VAULT-024) — Provides isolated top-level .ethos handles, end-to-end encryption, and verified sender signatures.",
+      "ETHOS-LINEAGE (EBNF-LINEAGE-019), ETHOS-LINK (EBNF-LINK-008) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Powers the automatic amendable referral footer, tracker-free links, and dodgy-attachment quarantine scanner."
+    ],
+    "links_to": [
+      "ETHOS-AI (EBNF-AI-2931), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-SHEET (EBNF-SHEET-075), ETHOS-BOARD (EBNF-BOARD-079), ETHOS-STORE (EBNF-STORE-2929) & ETHOS-ARCHIVE (EBNF-ARCHIVE-077) — Pulls user-authorized facts across modules to draft AI replies for user amendment before sending.",
+      "ETHOS-BRIDGE (EBNF-BRIDGE-009) & ETHOS-CRM (EBNF-CRM-137) — Delivers messages to non-ETHOS Web2 email recipients and sends consent-gated bulk mailings.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-ERASER (EBNF-ERASER-2930) — Attaches clean encrypted files, embeds 0.00%-fee invoices/contracts, certifies legal notices, and shreds ephemeral mail."
+    ],
+    "linked_by": [
+      "ETHOS-NAME (EBNF-NAME-013), ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-CRM (EBNF-CRM-137), ETHOS-PROPERTY (EBNF-PROPERTY-121), and ETHOS-COURT (EBNF-COURT-033) all send and receive correspondence via ETHOS-MAIL."
+    ]
+  },
+  "summary": "Zero-cost end-to-end encrypted email and Web2/bulk mailer (£0.00 fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Scans all attachments locally and color-codes dodgy or risky files (Emerald Clean, Amber Caution, Crimson Dodgy Quarantined), attaches an amendable personal footer with a one-click ETHOS-LINEAGE referral link, sends to .ethos and non-ETHOS recipients, supports bulk mail, merges venture inboxes chronologically with origin badges, allows spam redesignation, and drafts human-amended ETHOS-AI replies.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the encrypted and Web2 email studio with color-coded dodgy attachment scanner, auto-referral footer, bulk mailer, merged venture inboxes, and human-amended ETHOS-AI drafter.",
+    "cy": "ETHOS, agorwch y stiwdio e-bost gyda sganiwr atodiadau amheus lliw, troedyn atgyfeirio awtomatig, swmp-bostio, blychau unedig a drafftiwr ETHOS-AI.",
+    "th": "ETHOS เปิดระบบอีเมลเข้ารหัสและส่งถึงอีเมลทั่วไปฟรี สแกนไฟล์แนบทุกไฟล์และติดแถบสีเตือนไฟล์อันตราย แนบลิงก์แนะนำสมาชิกท้ายอีเมลอัตโนมัติ ส่งอีเมลกลุ่ม รวมกล่องจดหมายหลายธุรกิจ และให้ ETHOS-AI ร่างคำตอบแก้ไขก่อนส่ง",
+    "fr": "ETHOS, ouvre le studio de messagerie avec scanner coloré de pièces jointes suspectes, pied de page de parrainage automatique, envoi groupé, boîtes fusionnées et brouillons ETHOS-AI.",
+    "de": "ETHOS, öffne das E-Mail-Studio mit farbcodiertem Anhangs-Scanner für verdächtige Dateien, Empfehlungs-Fußzeile, Massenversand, zusammengeführten Postfächern und ETHOS-AI-Entwürfen.",
+    "es": "ETHOS, abre el estudio de correo con escáner codificado por colores para adjuntos sospechosos, pie de referido automático, envío masivo, bandejas fusionadas y borradores ETHOS-AI."
+  },
+  "frontend_ebnf": "(* Encrypted & Web2 Email, Color-Coded Dodgy Attachment Scanner, Auto-Referral Footer, Bulk Mailer & Human-Amended ETHOS-AI Drafter — HIL <= 64 KB *) ETHOS_Mail_User_Frontend = [ \"MAIL_ACTION:Scan_Attachments_ColorCode(Emerald_Safe|Amber_Caution|Crimson_Dodgy_Quarantined)|Compose_Mail(Ethos_0xNAME|NonEthos_Web2|Bulk_OptIn_0xCRM)|Edit_Auto_Referral_Footer(0xLINEAGE_0xLINK)|Toggle_Inbox_View(Isolated_TopLevel|Merged_Chronological_With_Origin_Badge)|Redesignate_Spam(Trust_Sender|Mark_Spam)|Draft_AI_Reply_And_Amend(0xAI|0xTEXT|0xSHEET|0xBOARD|0xSTORE)|Embed_Invoice_Or_Sign(0xASSET_FLOW|0xSIGN)|MAIL_FEE:0.00%\" ] < \"<-\" > [ \"COMMS_&_SAFETY_TRUTH:PreOpen_Attachment_Color_Guard+Passive_Referral_Footer+Web2_Interoperability+Origin_Tagged_Merged_Sequence+User_Controlled_Spam+Mandatory_Human_Amendment_Before_AI_Send\" ] , [ \"LINKS_&_A11Y:ETHOS-CLEANSE(Dodgy_File_Scan)|ETHOS-AI(Amended_Replies)|ETHOS-LINEAGE(Referral_Footer)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Sandboxed Attachment Threat Scanner, Auto-Referral Footer Injector, Inbox Merger & Human-Gated AI Drafter *) ETHOS_Mail_Core_Backend = GenesisAttributionHeader_ML , AttachmentScannerAndReferralRelay , InboxMergerAndHumanAiDrafter ; GenesisAttributionHeader_ML = [ \"MODULE:ETHOS-MAIL|ANCHOR:0xMAIL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-NAME+ETHOS-KEY+ETHOS-VAULT+ETHOS-LINEAGE+ETHOS-LINK+ETHOS-CLEANSE+ETHOS-BRIDGE+ETHOS-AI+ETHOS-TEXT+ETHOS-SHEET+ETHOS-BOARD|FEE:0.00%\" ] ; AttachmentScannerAndReferralRelay = [ \"MESSAGE_PAYLOAD+Attachments+Personal_Footer+0xLINEAGE_Link+Recipients(ETHOS|WEB2|BULK_CRM)\" ] < \"->\" > [ \"SCAN_ATTACHMENTS_&_DISPATCH:Inspect_Bytes_ColorCode_Emerald_Amber_Crimson_Quarantine_Dodgy_And_Send_With_Footer\" ] ! ; InboxMergerAndHumanAiDrafter = [ \"HANDLE_LIST+Merge_Flag+Spam_Override_Or_AI_Context_Modules\" ] < \"=>\" > [ \"SORT_AND_DRAFT:Render_Origin_Badged_Sequence_Apply_Spam_Redesignation_Or_Emit_AI_Draft_Locked_Until_User_Amends|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the encrypted and Web2 email studio with color-coded dodgy attachment scanner, auto-referral footer, bulk mailer, merged venture inboxes, and human-amended ETHOS-AI drafter.",
+      "steps": [
+        "Every attachment is scanned locally before opening and stamped with a prominent color-coded badge (Emerald Green Safe, Amber Gold Caution, or Crimson Red Dodgy/Quarantined) at £0.00 fee.",
+        "Send encrypted .ethos mail, non-ETHOS Web2 email, and consent-gated bulk mailings with your amendable referral footer, merge isolated venture inboxes chronologically with origin badges, redesignate spam, and amend ETHOS-AI reply drafts before sending."
+      ]
+    }
+  }
+}

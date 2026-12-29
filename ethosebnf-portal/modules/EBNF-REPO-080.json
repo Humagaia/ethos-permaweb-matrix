@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-REPO-080",
+  "module_num": 80,
+  "anchor": "0xREPO",
+  "name": "ETHOS-REPO",
+  "category_id": "CAT-B",
+  "dependency_tier": "Tier 5 - Censorship-Resistant EBNF & Open-Source Code Repository, 64 KB Constitutional Linter & Section 4.7 Royalty Preserver",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.3.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-REPO is a zero-cost, censorship-resistant EBNF and open-source software repository (£0.00 monthly rent) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) that stores, versions, forks, and dry-run validates ETHOS modules (<= 64 KB) and community software permanently on Arweave or offline USB mirrors (ETHOS-BUNDLE)—while locking in permanent Section 4.7 creator and contributor royalties (ETHOS-LINEAGE) so corporate platforms can never take down your code, lock it behind paywalls, or strip attribution when others fork or deploy it.",
+  "plain_english_how_it_works": "1. Censorship-Resistant Permanent Source Hosting & Offline USB Mirrors (£0.00 Rent): Hosts EBNF scripts, JSON module manifests, HTML/JS micro-apps, and open hardware firmware permanently on Arweave and local village/USB mirrors (ETHOS-BUNDLE) without subscription fees or arbitrary account bans. 2. Permanent Section 4.7 Creator & Co-Author Royalty Preservation (ETHOS-LINEAGE + ETHOS-ASSET-FLOW + ETHOS-AI): Preserves cryptographic attribution trees across commits, merges, and forks—automatically routing $ETHOS royalties and opt-in ETHOS-AI code-citation/training payouts (self-use exempt) across original authors and contributors. 3. Automated 64 KB Byte-Ceiling, Zero-Telemetry & Constitutional Invariant Linter (ETHOS-KERNEL + ETHOS-NOTARY): Verifies before publishing that every module stays within the 65,536-byte (<= 64 KB) ceiling, blocks hidden telemetry beacons, enforces 0.00% platform fees, emits a plain-English What-Changed changelog (ETHOS-HUMAN-PRIME), and seals releases with ETHOS-KEY signatures and ETHOS-NOTARY SHA-256 hashes. 4. Direct ETHOS-BOARD Logic Import & Instant ETHOS-BOUNTY Pull-Request Settlement: Imports compiled logic flows from ETHOS-BOARD with full individual/group/sub-group attribution and releases 100% of pre-funded ETHOS-BOUNTY rewards upon verified merge proof.",
+  "plain_english_how_to_use": "1. Open the live Sovereign Code & EBNF Repository Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Import compiled EBNF logic from ETHOS-BOARD, push commits, or fork any public module—running the Automated 64 KB & Constitutional Dry-Run Check and reviewing the plain-English changelog at £0.00 rent. 3. Sign releases via ETHOS-KEY, toggle optional Paid ETHOS-AI Code-Training Royalties, claim funded ETHOS-BOUNTY issues, or export an offline USB code mirror via ETHOS-BUNDLE.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes bounded 64 KB dry-runs, deterministic bytecode checks, and zero-telemetry linting at £0.00 fee.",
+      "ETHOS-LINEAGE (EBNF-LINEAGE-019), ETHOS-KEY (EBNF-KEY-014) & ETHOS-NOTARY (EBNF-NOTARY-053) — Signs commits, seals SHA-256 release hashes, and preserves Section 4.7 creator royalties across forks.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Enforces plain-English changelogs and accessibility compliance."
+    ],
+    "links_to": [
+      "ETHOS-BOARD (EBNF-BOARD-079) & ETHOS-LIT (EBNF-LIT-101) — Receives compiled EBNF logic flows from brainstorming boards and publishes verified modules to the interactive curriculum and simulator.",
+      "ETHOS-BOUNTY (EBNF-BOUNTY-133), ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Settles 100% direct pull-request bounties and lifelong $ETHOS royalty splits.",
+      "ETHOS-BUNDLE (EBNF-BUNDLE-006), ETHOS-PLAYSTORE (EBNF-PLAYSTORE-107) & ETHOS-AI (EBNF-AI-2931) — Packages offline USB code mirrors, lists vetted open apps, and routes opt-in ETHOS-AI code-citation royalties."
+    ],
+    "linked_by": [
+      "ETHOS-BOARD (EBNF-BOARD-079), ETHOS-LIT (EBNF-LIT-101), ETHOS-PLAYSTORE (EBNF-PLAYSTORE-107), ETHOS-BOUNTY (EBNF-BOUNTY-133), and ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) all publish, verify, and credit authored code via ETHOS-REPO."
+    ]
+  },
+  "summary": "Zero-cost censorship-resistant EBNF and open-source code repository (£0.00 monthly rent) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Enforces the 64 KB byte ceiling and zero-telemetry constitutional linter, preserves permanent Section 4.7 creator royalties across forks, imports logic from ETHOS-BOARD, settles ETHOS-BOUNTY pull requests 100% directly, and exports offline USB mirrors.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the censorship-resistant code and EBNF repository, 64 KB constitutional linter, fork royalty preserver, and offline USB mirror.",
+    "cy": "ETHOS, agorwch y storfa cod ac EBNF sy'n gwrthsefyll sensoriaeth, gwiriwr cyfansoddiadol 64 KB, cadw breindaliadau fforch a drych USB all-lein.",
+    "th": "ETHOS เปิดคลังโค้ดโอเพนซอร์สและสคริปต์ EBNF ถาวรไร้ค่าเช่า ตรวจสอบขีดจำกัด 64 KB อัตโนมัติ รักษาค่าลิขสิทธิ์ผู้สร้างถาวรเมื่อมีการฟอร์ก และส่งออกชุดออฟไลน์ลง USB",
+    "fr": "ETHOS, ouvre le dépôt de code et EBNF résistant à la censure, le vérificateur constitutionnel 64 Ko, le préservateur de redevances et le miroir USB hors ligne.",
+    "de": "ETHOS, öffne das zensurresistente Code- und EBNF-Repository, den 64-KB-Verfassungsprüfer, Fork-Tantiemen-Bewahrer und Offline-USB-Spiegel.",
+    "es": "ETHOS, abre el repositorio de código y EBNF resistente a la censura, verificador constitucional de 64 KB, preservador de regalías y espejo USB sin conexión."
+  },
+  "frontend_ebnf": "(* Censorship-Resistant EBNF & Code Repository, 64 KB Constitutional Linter & Section 4.7 Royalty Preserver — HIL <= 64 KB *) ETHOS_Repo_User_Frontend = [ \"REPO_ACTION:Commit_Or_Fork_Module_£0|Import_From_0xBOARD|Run_64KB_And_ZeroTelemetry_Linter|Generate_Plain_English_Changelog|Sign_Release_0xKEY|Toggle_OptIn_ETHOS_AI_Code_Pay|Claim_0xBOUNTY_PR|Export_Offline_USB_0xBUNDLE|REPO_RENT:0.00%\" ] < \"<-\" > [ \"CODE_SOVEREIGNTY:Permanent_Arweave_Host+0xLINEAGE_Royalty_Lock+0xNOTARY_SHA256_Release+Zero_Gatekeeper_Takedowns\" ] , [ \"LINKS_&_A11Y:ETHOS-BOARD(Logic_Import)|ETHOS-BOUNTY(PR_Payouts)|ETHOS-PLAYSTORE(App_Listing)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Bounded-64KB Constitutional Linter, Fork Lineage Royalty Preserver & Bounty Merge Settler *) ETHOS_Repo_Core_Backend = GenesisAttributionHeader_RP , ConstitutionalCodeLinterAndSigner , ForkRoyaltyAndBountySettler ; GenesisAttributionHeader_RP = [ \"MODULE:ETHOS-REPO|ANCHOR:0xREPO|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-LINEAGE+ETHOS-KEY+ETHOS-NOTARY+ETHOS-BOARD+ETHOS-BOUNTY+ETHOS-ASSET-FLOW+ETHOS-BUNDLE|FEE:0.00%\" ] ; ConstitutionalCodeLinterAndSigner = [ \"SOURCE_TREE+Author_0xKEY+Upstream_0xLINEAGE\" ] < \"->\" > [ \"VERIFY_64KB_&_SEAL:Confirm_<=65536_Bytes_Zero_Telemetry_And_0%_Fee_Then_Stamp_0xNOTARY_Release\" ] ! ; ForkRoyaltyAndBountySettler = [ \"MERGED_PR_OR_FORK_EVENT+Optional_0xBOUNTY_Id\" ] < \"=>\" > [ \"DISBURSE_100%_&_PRESERVE_LINEAGE:Release_Bounty_To_Contributor_And_Enforce_Section_4_7_Splits|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the censorship-resistant code and EBNF repository, 64 KB constitutional linter, fork royalty preserver, and offline USB mirror.",
+      "steps": [
+        "Store, fork, and dry-run validate EBNF modules and open-source software permanently on Arweave or offline USB mirrors at £0.00 monthly rent.",
+        "Every commit and fork passes automated 64 KB and zero-telemetry checks while permanently preserving Section 4.7 creator royalties and 100%-direct ETHOS-BOUNTY pull-request payouts."
+      ]
+    }
+  }
+}

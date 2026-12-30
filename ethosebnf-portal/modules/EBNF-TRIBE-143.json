@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-TRIBE-143",
+  "module_num": 143,
+  "anchor": "0xTRIBE",
+  "name": "ETHOS-TRIBE",
+  "category_id": "CAT-J",
+  "dependency_tier": "Tier 7 - Rotating Savings & Credit Circles (ROSCA / Len Share / Chama / Susu), Family/Clan Treasuries & Heritage Stewardship Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-TRIBE is a zero-skim rotating savings and credit association (ROSCA — Len Share, Chama, Susu, Tanda, Arisan, Partnerhand), family/clan mutual treasury, and Indigenous/community stewardship circle (£0.00 platform fee — 100% of every pot and mutual-aid distribution goes directly to members) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It locks round contributions non-custodially in ETHOS-ESCROW to prevent organizer walk-aways, automates rotation schedules (ETHOS-CHRONOS + ETHOS-VOTE) with zero-dust ETHOS-MATH, supports consent-based emergency turn swaps, and bridges into ETHOS-COOP and ETHOS-DISENFRANCHISE.",
+  "plain_english_how_it_works": "1. Non-Custodial Rotating Savings & Credit Circles (ROSCA / Len Share / Chama / Susu / Tanda — £0.00 Platform Fee): Pools regular contributions (weekly, bi-weekly, or monthly) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) in non-custodial 0.00%-fee ETHOS-ESCROW—disbursing 100% of each round's pot automatically to members on their scheduled, voted, or bidding-discount turn via fixed-point ETHOS-MATH with instant 1:1 local cash-out (ETHOS-SWAP). 2. Consent-Based Emergency Turn Swaps, Anti-Default Turn Ordering & Compassionate Grace Buffers (ETHOS-SIGN + ETHOS-AMNESTY + ETHOS-PROVE): Lets members swap payout turns bilaterally (ETHOS-SIGN) when a fellow member faces an urgent medical, storm, or family need, protects circles via reputation-weighted turn ordering or refundable escrow buffers, and provides penalty-free hardship grace buffers (ETHOS-POOL / ETHOS-AMNESTY). 3. Family, Clan & Indigenous Cultural/Land Stewardship Treasuries (ETHOS-CULTURE + ETHOS-HABITAT + ETHOS-KEY): Governs multi-generational education, elder-care, and customary community land/heritage treasuries under M-of-N multi-signature steward approvals (ETHOS-KEY + ETHOS-NOTARY) with full ETHOS-LEDGER auditability. 4. Cross-Border Diaspora Circles, Co-Op Venture Launchpad, Disenfranchisement Seed-Matching & Offline QR Passbooks: Connects overseas family contributors (ETHOS-DIASPORA), lets mature circles convert into registered cooperatives (ETHOS-COOP + ETHOS-REGISTRY), accepts ETHOS-DISENFRANCHISE matching grants, prints offline QR passbooks (ETHOS-SCAN + ETHOS-BUNDLE), and narrates round schedules via ETHOS-VOICE.",
+  "plain_english_how_to_use": "1. Open the live Rotating Savings Circle (ROSCA / Len Share) & Mutual Kinship Treasury Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Create or join a savings circle (Fixed Rotation, Voted Need-Priority, or Bidding-Discount) or family/heritage treasury at £0.00 platform fee—setting contribution cadence, currency (£0.01 = 1 $ETHOS across 160+ currencies), plain-English charter (ETHOS-SIGN), and M-of-N stewards (ETHOS-KEY). 3. Contribute in one tap (0.00% fee), swap turns with mutual consent (ETHOS-SIGN), receive 100% direct pot payouts (ETHOS-SWAP 1:1 local cash-out), or print offline QR passbooks.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005), ETHOS-MATH (EBNF-MATH-081) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Executes zero-drift ROSCA round math, turn-rotation schedules, and 0.00% platform fees within the 64 KB limit.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-KEY (EBNF-KEY-014) — Holds round pots non-custodially across 160+ currencies (£0.01 = 1 $ETHOS), enforces M-of-N steward approvals, and enables 1:1 local cash-out.",
+      "ETHOS-SIGN (EBNF-SIGN-054), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-PROVE (EBNF-PROVE-014) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Seals plain-English circle charters, bilateral turn-swap agreements, and privacy-preserving member standing."
+    ],
+    "links_to": [
+      "ETHOS-POOL (EBNF-POOL-146), ETHOS-COOP (EBNF-COOP-102), ETHOS-DIASPORA (EBNF-DIASPORA-144) & ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057) — Bridges rotating savings into cooperative ventures, cross-border family remittances, and matching equity grants.",
+      "ETHOS-CULTURE (EBNF-CULTURE-116), ETHOS-HABITAT (EBNF-HABITAT-120), ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-AMNESTY (EBNF-AMNESTY-028) — Supports Indigenous/customary heritage treasuries, democratic turn voting, and compassionate hardship grace buffers.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089), ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Audits every round, translates into any language, speaks turn schedules aloud, and prints QR passbooks."
+    ],
+    "linked_by": [
+      "ETHOS-POOL (EBNF-POOL-146), ETHOS-DIASPORA (EBNF-DIASPORA-144), ETHOS-COOP (EBNF-COOP-102), ETHOS-CULTURE (EBNF-CULTURE-116), ETHOS-HABITAT (EBNF-HABITAT-120), and ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057) all organize rotating savings and kinship/community treasuries via ETHOS-TRIBE."
+    ]
+  },
+  "summary": "Zero-skim rotating savings and credit circle (ROSCA / Len Share / Chama / Susu / Tanda), family/clan mutual treasury, and Indigenous/community stewardship circle (£0.00 platform fee — 100% direct member payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Automates non-custodial ETHOS-ESCROW pot rotation, emergency turn swaps, and heritage treasuries.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim rotating savings circle (ROSCA) and mutual kinship treasury with non-custodial escrow pots and emergency turn swaps.",
+    "cy": "ETHOS, agorwch y cylch cynilo cylchdroi (ROSCA) a thrysorfa cydweithredol teuluol heb sgym gyda photiau escrow a chyfnewidiadau tro brys.",
+    "th": "ETHOS เปิดวงแชร์ออมทรัพย์หมุนเวียนและกองทุนครอบครัว/ชุมชนปลอดภัยไร้ค่าธรรมเนียม 0% คุ้มครองเงินกองกลางด้วยเอสโครว์ป้องกันท้าวแชร์หนี สลับมือรับเงินฉุกเฉินได้ตามความยินยอม และโอนเงินเต็ม 100%",
+    "fr": "ETHOS, ouvre le cercle d'épargne rotative (tontine / ROSCA) et trésorerie mutuelle sans commission avec pots sous escrow et échange de tour d'urgence.",
+    "de": "ETHOS, öffne den gebührenfreien rotierenden Spar- und Kreditkreis (ROSCA) und Gemeinschaftsfonds mit nicht-verwahrendem Escrow und Notfall-RUNDENTAUSCH.",
+    "es": "ETHOS, abre el círculo de ahorro rotatorio (tanda / ROSCA) y tesorería mutua sin comisiones con fondos en custodia y cambio de turno de emergencia."
+  },
+  "frontend_ebnf": "(* Rotating Savings & Credit Circles (ROSCA / Len Share / Chama / Susu), Family/Clan Treasuries & Heritage Stewardship — HIL <= 64 KB *) ETHOS_Tribe_User_Frontend = [ 'TRIBE_ACTION:Create_Or_Join_Circle_£0(Fixed_Rotation|Voted_Priority|Bidding_ROSCA|Family_Clan_Heritage_0xCULTURE|All_160+_Currencies_£0.01)|Lock_Round_Escrow_0%(0xESCROW|0xCHRONOS|0xMATH|0xSIGN)|Swap_Turn_With_Consent(0xSIGN|Emergency_Priority|0xAMNESTY_Grace)|Bridge_To_Coop_Or_Match(0xCOOP|0xDISENFRANCHISE|0xDIASPORA)|Print_QR_Passbook(0xSCAN|0xBUNDLE)|Read_Schedule_0xVOICE|Translate_Any_Language_0xINTERPRET|TRIBE_FEE:0.00%' ] <=> [ 'MUTUAL_CIRCLE_&_TRUST_TRUTH:100%_Direct_Member_Pot_Pay+NonCustodial_0xESCROW_AntiWalkAway_Guard+Consent_Emergency_Turn_Swaps+Zero_Predatory_Interest+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-POOL(Mutual_Treasury)|ETHOS-ESCROW(Safe_Pot_Lock)|ETHOS-DIASPORA(CrossBorder_Family)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Non-Custodial ROSCA Pot Rotator, Bilateral Turn-Swap Verifier & Heritage Treasury Settler *) ETHOS_Tribe_Core_Backend = GenesisAttributionHeader_TR , RoscaPotAndTurnEngine , HeritageTreasuryAndAuditSettler ; GenesisAttributionHeader_TR = [ 'MODULE:ETHOS-TRIBE|ANCHOR:0xTRIBE|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-CHRONOS+ETHOS-ESCROW+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-VOTE+ETHOS-CULTURE+ETHOS-INTERPRET|FEE:0.00%' ] ; RoscaPotAndTurnEngine = [ 'CIRCLE_ID+Round_Num+Member_Contributions+Turn_Order_Or_Swap_0xSIGN+Optional_0xDISENFRANCHISE_Match' ] ==> [ 'COMPUTE_AND_DISBURSE_100%:Verify_Round_Pool_Via_0xMATH_Execute_Valid_Turn_Swap_And_Pay_100%_Pot_At_£0.01|Fee:£0.00' ] ! ; HeritageTreasuryAndAuditSettler = [ 'TREASURY_ID+Disbursement_Proposal+MultiSig_0xKEY_Approvals+Target_Any_Lang' ] ==> [ 'SETTLE_AND_SEAL:Verify_Steward_Quorum_Disburse_100%_Stamp_0xNOTARY_Audit_And_Translate_Any_Language|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim rotating savings circle (ROSCA) and mutual kinship treasury with non-custodial escrow pots and emergency turn swaps.",
+      "steps": [
+        "Run rotating savings circles (ROSCA / Len Share / Chama / Susu / Tanda) and family or heritage treasuries at £0.00 platform fee—locking round pots safely in non-custodial ETHOS-ESCROW across 160+ currencies (£0.01 = 1 $ETHOS).",
+        "Swap payout turns with mutual consent during emergencies, bridge mature circles into registered cooperatives (ETHOS-COOP), and translate charters into any language worldwide."
+      ]
+    }
+  }
+}

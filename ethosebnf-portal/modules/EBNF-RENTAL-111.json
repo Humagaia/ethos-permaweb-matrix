@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-RENTAL-111",
+  "module_num": 111,
+  "anchor": "0xRENTAL",
+  "name": "ETHOS-RENTAL",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 6 - Zero-Commission Equipment & Space Leasing, P2P Damage-% Escrow Negotiation & Anti-Ghosting Deposit Release",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-RENTAL is a zero-commission peer-to-peer tool, machinery, vehicle, mobility-aid, and shared-space leasing platform (£0.00 platform fee — 100% of rental fees go directly to the owner) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) with non-custodial ETHOS-ESCROW deposit protection. Before any dispute goes to arbitration, it provides a direct peer-to-peer negotiation channel to agree on a fair percentage (%) of escrow to withhold for minor damage; if an item is genuinely not returned past its deadline, timestamped escrow release compensates the lender—whereas if the borrower has uploaded verified check-out evidence of an undamaged return and the lender simply fails or refuses to sign off, the lender is strictly blocked from claiming the deposit and escrow releases automatically back to the borrower.",
+  "plain_english_how_it_works": "1. Direct Peer-to-Peer Damage-% Escrow Negotiation Before Arbitration (ETHOS-CHAT + ETHOS-MATH + ETHOS-ESCROW): When minor wear or damage occurs, owner and borrower can negotiate an agreed percentage (%) of the security deposit to withhold directly peer-to-peer (e.g., 15% repair contribution, 85% instant borrower refund)—settling in 0.00%-fee ETHOS-ESCROW with zero arbitration delay unless they choose to escalate to ETHOS-DISPUTE / ETHOS-COURT. 2. Timestamped Non-Return Escrow Release vs. Anti-Ghosting Undamaged-Return Borrower Protection (ETHOS-CHRONOS + ETHOS-VERACITY + ETHOS-NOTARY): If the borrower fails to return the item past the agreed deadline with no verified return proof, timestamped escrow release compensates the lender; conversely, if the borrower submits hardware-verified check-out photos/videos (ETHOS-VERACITY + ETHOS-SCAN) proving an undamaged return and the lender merely fails or delays signing the release, the lender cannot claim the deposit and escrow auto-releases 100% back to the borrower after the confirmation window. 3. Zero-Commission 100% Owner Rental Payout, Digital Contracts & License Verification (£0.00 Fee): Routes 100% of hourly, daily, or weekly rental fees to the owner (£0.01 = 1 $ETHOS across 160+ currencies), generates plain-English multilingual contracts (ETHOS-SIGN), and verifies required licenses anonymously via zero-knowledge ETHOS-PROVE. 4. Neighborhood Tool Libraries, Mutual Cover & Maintenance History: Supports free/cost-recovery ETHOS-COOP tool pools, peer-to-peer mutual damage cover (ETHOS-INSURE), step-free venue badges (ETHOS-MAP), and linked ETHOS-REPAIR maintenance logs.",
+  "plain_english_how_to_use": "1. Open the live Peer-to-Peer Equipment & Shared-Space Leasing Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Browse local tools, vehicles, mobility aids, and spaces (ETHOS-MAP) or list your idle gear at £0.00 platform fee—signing the plain-English ETHOS-SIGN rental contract and locking the rental fee + refundable deposit in 0.00%-fee ETHOS-ESCROW. 3. Capture check-in and check-out photos/videos (ETHOS-SCAN + ETHOS-VERACITY)—negotiating any minor damage-% directly peer-to-peer if needed, or letting undamaged returns auto-refund the borrower even if the lender forgets or declines to sign.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces 0.00% platform fees, anti-ghosting borrower deposit protection, and deterministic escrow splits within the 64 KB limit.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-MATH (EBNF-MATH-081) — Holds deposits non-custodially and computes exact damage-% splits with zero penny drift.",
+      "ETHOS-SCAN (EBNF-SCAN-052), ETHOS-VERACITY (EBNF-VERACITY-041), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Seals before-and-after condition photos/videos and enforces timestamped non-return vs. undamaged-return deadlines."
+    ],
+    "links_to": [
+      "ETHOS-CHAT (EBNF-CHAT-083), ETHOS-DISPUTE (EBNF-DISPUTE-032) & ETHOS-COURT (EBNF-COURT-033) — Hosts peer-to-peer damage-% negotiation before escalating unresolved claims to parametric arbitration.",
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-BOOK (EBNF-BOOK-122) & ETHOS-PROVE (EBNF-PROVE-014) — Locates nearby gear/spaces with step-free badges, prevents double-bookings, and verifies licenses anonymously.",
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-INSURE (EBNF-INSURE-140), ETHOS-REPAIR (EBNF-REPAIR-153) & ETHOS-ARCHIVE (EBNF-ARCHIVE-077) — Powers neighborhood tool pools, mutual damage cover, maintenance histories, and sealed handover evidence."
+    ],
+    "linked_by": [
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-REPAIR (EBNF-REPAIR-153), ETHOS-BOOK (EBNF-BOOK-122), ETHOS-DIRECTORY (EBNF-DIRECTORY-113), and ETHOS-SEARCH (EBNF-SEARCH-2932) all list and book tools, vehicles, and spaces via ETHOS-RENTAL."
+    ]
+  },
+  "summary": "Zero-commission peer-to-peer tool, machinery, vehicle, mobility-aid, and shared-space leasing platform (£0.00 fee — 100% direct owner payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Features direct P2P negotiation over damage-% escrow withholding before arbitration, timestamped escrow release if an item is not returned, and strict anti-ghosting protection auto-refunding the borrower whenever verified undamaged return evidence is submitted even if the lender fails to sign.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission equipment and space rental platform with P2P damage-percentage escrow negotiation and undamaged-return borrower deposit protection.",
+    "cy": "ETHOS, agorwch y llwyfan rhentu offer a gofod heb gomisiwn gyda negodi canran iawndal escrow P2P ac amddiffyniad adneuon benthyciwr ar ôl dychwelyd heb ddifrod.",
+    "th": "ETHOS เปิดแพลตฟอร์มเช่าอุปกรณ์ ยานพาหนะ และพื้นที่ฟรีค่าธรรมเนียม 0% เจรจาหักเปอร์เซ็นต์ค่าเสียหายในเอสโครว์ได้โดยตรงก่อนเข้าสู่การไกล่เกลี่ย และคืนเงินมัดจำผู้เช่าอัตโนมัติเมื่อมีหลักฐานคืนของสภาพสมบูรณ์แม้ผู้ให้เช่าไม่กดลงนาม",
+    "fr": "ETHOS, ouvre la plateforme de location d'équipements et d'espaces sans commission avec négociation P2P du pourcentage de retenue escrow et protection automatique de la caution.",
+    "de": "ETHOS, öffne die gebührenfreie Geräte- und Raumvermietung mit P2P-Schadensprozent-Verhandlung vor Schlichtung und automatischer Kautionsrückgabe bei unbeschädigtem Rückgabenachweis.",
+    "es": "ETHOS, abre la plataforma de alquiler de equipos y espacios sin comisiones con negociación P2P del porcentaje de retención en depósito y devolución automática si se prueba entrega sin daños."
+  },
+  "frontend_ebnf": "(* Zero-Commission Equipment & Space Leasing, P2P Damage-% Escrow Negotiation & Anti-Ghosting Deposit Release — HIL <= 64 KB *) ETHOS_Rental_User_Frontend = [ \"RENTAL_ACTION:List_Or_Book_Item_£0(Hourly|Daily|Weekly|Tool_Coop_0xCOOP)|Sign_Contract_And_Lock_Escrow_0%(0xSIGN|0xESCROW)|Capture_CheckIn_CheckOut_Proof(0xSCAN|0xVERACITY)|Negotiate_Damage_Pct_P2P_Before_Arbitration(0xCHAT|0xMATH)|Enforce_Timestamped_NonReturn_Vs_AutoRefund_On_Undamaged_Proof(0xCHRONOS|0xNOTARY)|Escalate_Unresolved_0xDISPUTE|RENTAL_FEE:0.00%\" ] < \"<-\" > [ \"FAIR_DEPOSIT_&_OWNER_TRUTH:100%_Owner_Rental_Fee+PreArbitration_P2P_Damage_Pct_Split+Timestamped_NonReturn_Claim_Only_When_No_Undamaged_Proof_Exists+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-ESCROW(AntiGhosting_Deposit)|ETHOS-CHAT(Damage_%_Negotiation)|ETHOS-MAP(StepFree_Gear_Locator)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* P2P Damage-% Negotiator, Timestamped Non-Return Verifier & Anti-Ghosting Undamaged-Return Escrow Settler *) ETHOS_Rental_Core_Backend = GenesisAttributionHeader_RN , PreArbitrationDamageNegotiator , AntiGhostingDepositSettler ; GenesisAttributionHeader_RN = [ \"MODULE:ETHOS-RENTAL|ANCHOR:0xRENTAL|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-ESCROW+ETHOS-ASSET-FLOW+ETHOS-SIGN+ETHOS-MATH+ETHOS-SCAN+ETHOS-VERACITY+ETHOS-NOTARY+ETHOS-CHRONOS+ETHOS-DISPUTE|FEE:0.00%\" ] ; PreArbitrationDamageNegotiator = [ \"BOOKING_ID+Proposed_Damage_Pct(0_To_100)+Counter_Pct+CheckIn_CheckOut_Hashes\" ] < \"->\" > [ \"NEGOTIATE_SPLIT_FIRST:Compute_FixedPoint_Damage_And_Refund_Shares_Via_0xMATH_And_Settle_If_Agreed_Else_Queue_0xDISPUTE\" ] ! ; AntiGhostingDepositSettler = [ \"BOOKING_ID+Due_Timestamp_0xCHRONOS+Lender_Sig_Flag+Borrower_Undamaged_0xVERACITY_Proof\" ] < \"=>\" > [ \"GUARD_DEPOSIT_RELEASE:Block_Lender_Claim_And_AutoRefund_Borrower_If_Undamaged_Proof_Verified_Else_Release_To_Lender_On_Confirmed_NonReturn|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission equipment and space rental platform with P2P damage-percentage escrow negotiation and undamaged-return borrower deposit protection.",
+      "steps": [
+        "Lease tools, vehicles, mobility aids, and shared spaces at 0.00% platform fee with 100% direct owner payout and non-custodial ETHOS-ESCROW deposit protection.",
+        "Negotiate any minor damage percentage directly peer-to-peer before arbitration—while timestamped non-return protection compensates lenders only when an item is not returned, and verified undamaged return evidence auto-refunds the borrower even if the lender fails to sign."
+      ]
+    }
+  }
+}

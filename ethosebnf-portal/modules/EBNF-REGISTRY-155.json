@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-REGISTRY-155",
+  "module_num": 155,
+  "anchor": "0xREGISTRY",
+  "name": "ETHOS-REGISTRY",
+  "category_id": "CAT-F",
+  "dependency_tier": "Tier 6 - Tamper-Proof Cooperative, Business, Vessel & Public-Asset Incorporation and Ownership Registry",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-REGISTRY is a zero-cost, tamper-proof cooperative, business, vessel, vehicle, and public-asset incorporation and ownership registry (£0.00 platform fee) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It seals plain-English governance charters (ETHOS-SIGN), multi-signature steward seats (ETHOS-KEY), and scannable QR asset provenance certificates (ETHOS-SCAN + ETHOS-NOTARY) under top-level .ethos handles—enforcing zero-shell-company beneficial-ownership accountability while shielding personal home addresses via zero-knowledge proofs (ETHOS-PROVE).",
+  "plain_english_how_it_works": "1. Zero-Cost Cooperative, Social-Enterprise & Business Incorporation (£0.00 Fee — Zero Shell-Company Opacity): Registers worker cooperatives (ETHOS-COOP), community land trusts (ETHOS-HABITAT), sole traders, partnerships, and social enterprises under their top-level .ethos handle (ETHOS-NAME) using customizable charter templates translated into any language—sealing bylaws, profit-sharing rules, and M-of-N multi-signature steward seats with ETHOS-NOTARY timestamps. 2. Beneficial-Ownership Accountability With Zero-Knowledge Home-Address Privacy (ETHOS-PROVE + ETHOS-IDENTITY): Proves real human beneficial owners and accredited directors (1 human = 1 verified identity, blocking anonymous shell-company laundering) while shielding private home addresses from public scraping via zero-knowledge ETHOS-PROVE. 3. Tamper-Proof Vessel, Vehicle, Machinery & Public-Asset Provenance Ledger + Clean-Title Escrow Gate: Issues scannable ETHOS-SCAN QR provenance seals for boats, commercial vehicles, solar microgrids, and community assets—linking ETHOS-INSPECT safety passes, ETHOS-REPAIR maintenance logs, and ETHOS-WARRANTY history while blocking transfers on stolen, recalled, or lien-encumbered items via 0.00%-fee ETHOS-ESCROW. 4. AGM Resolution Sealing, Any-Language Certificates & Offline Legal Packs: Links cooperatives to ETHOS-VOTE AGM resolutions and ETHOS-ARCHIVE minutes, reads records aloud via ETHOS-VOICE persona profiles, and exports printable A4 QR certificates or offline USB legal packs (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Cooperative, Business & Asset Provenance Registry Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Select an entity or asset template (Cooperative, Enterprise, Vessel, Vehicle, Solar/Water Asset, or Community Trust), attach plain-English bylaws or ETHOS-INSPECT / ETHOS-VERACITY proofs, assign single or M-of-N stewards (ETHOS-KEY), and seal permanently with ETHOS-NOTARY at £0.00 fee. 3. Scan any registered entity or vessel QR code (ETHOS-SCAN) to verify active standing in any language, execute clean-title transfers via 0.00%-fee ETHOS-ESCROW, or export printable A4 / offline USB certificates.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Enforces immutable ownership lineage, zero-shell-company transparency, and renewal timestamps within the 64 KB limit at £0.00 fee.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NAME (EBNF-NAME-013), ETHOS-KEY (EBNF-KEY-014), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-NOTARY (EBNF-NOTARY-053) — Binds entities to top-level .ethos handles, enforces M-of-N steward signatures, and seals SHA-256 charters.",
+      "ETHOS-PROVE (EBNF-PROVE-014), ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Verifies human beneficial ownership while shielding private home addresses and generates public QR verification seals."
+    ],
+    "links_to": [
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-ARCHIVE (EBNF-ARCHIVE-077) — Connects cooperative governance, member votes, audited accounts, and AGM minutes.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-WARRANTY (EBNF-WARRANTY-100), ETHOS-INSPECT (EBNF-INSPECT-042) & ETHOS-PERMIT (EBNF-PERMIT-156) — Powers clean-title asset transfers, links safety inspections, and issues operating permits.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates charters and certificates into any language, reads records aloud, and exports offline legal packs."
+    ],
+    "linked_by": [
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-PERMIT (EBNF-PERMIT-156), ETHOS-CARGO (EBNF-CARGO-131), ETHOS-TRADE (EBNF-TRADE-130), ETHOS-HABITAT (EBNF-HABITAT-120), and ETHOS-DIRECTORY (EBNF-DIRECTORY-113) all verify entity standing and asset titles via ETHOS-REGISTRY."
+    ]
+  },
+  "summary": "Zero-cost tamper-proof cooperative, business, vessel, vehicle, and public-asset incorporation and ownership registry (£0.00 platform fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Seals governance charters, multi-sig steward seats, and scannable QR asset provenance certificates while enforcing beneficial-ownership transparency with zero-knowledge home-address privacy.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-cost cooperative, business, and asset provenance registry with QR title verification and clean-title escrow transfers.",
+    "cy": "ETHOS, agorwch y gofrestrfa ymgorffori a pherchnogaeth cydweithfeydd, busnesau ac asedau am ddim gyda dilysu teitl QR a throsglwyddiadau escrow glân.",
+    "th": "ETHOS เปิดทะเบียนจัดตั้งสหกรณ์ ธุรกิจ เรือ ยานพาหนะ และทรัพย์สินสาธารณะฟรี 0% ตรวจสอบกรรมสิทธิ์และประวัติความปลอดภัยผ่านคิวอาร์โค้ด และโอนกรรมสิทธิ์อย่างปลอดภัยผ่านเอสโครว์",
+    "fr": "ETHOS, ouvre le registre gratuit de constitution et de propriété des coopératives, entreprises, navires et actifs publics avec vérification QR et transfert sous escrow.",
+    "de": "ETHOS, öffne das gebührenfreie Genossenschafts-, Unternehmens- und Vermögensregister mit QR-Eigentumsnachweis und sicherer Escrow-Übertragung.",
+    "es": "ETHOS, abre el registro gratuito de constitución y propiedad de cooperativas, empresas, embarcaciones y activos públicos con verificación QR y transferencia con depósito en garantía."
+  },
+  "frontend_ebnf": "(* Cooperative, Business, Vessel & Public-Asset Incorporation and Ownership Registry — HIL <= 64 KB *) ETHOS_Registry_User_Frontend = [ 'REGISTRY_ACTION:Incorporate_Entity_Or_Asset_£0(Coop_0xCOOP|Enterprise|Vessel|Vehicle|Community_Asset|0xNAME)|Seal_Charter_And_Stewards(0xSIGN|MultiSig_0xKEY|0xNOTARY)|Verify_Beneficial_Owner_ZK(0xPROVE_Zero_Shell_Opacity)|Scan_And_Verify_QR_Title(0xSCAN|0xINSPECT|0xWARRANTY)|Transfer_Clean_Title_0%(0xESCROW)|Translate_Any_Language(0xINTERPRET)|Export_A4_Or_USB(0xBUNDLE)|REGISTRY_FEE:0.00%' ] <=> [ 'OWNERSHIP_&_ACCOUNTABILITY_TRUTH:Zero_Shell_Company_Opacity+ZK_HomeAddress_Privacy+CleanTitle_AntiTheft_Gate+0xNOTARY_Permanent_Lineage+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-COOP(Coop_Governance)|ETHOS-ESCROW(CleanTitle_Transfer)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Entity/Asset Incorporation Sealer, Beneficial-Owner ZK Verifier & Clean-Title Escrow Transfer Guard *) ETHOS_Registry_Core_Backend = GenesisAttributionHeader_RG , IncorporationAndBeneficialVerifier , CleanTitleTransferGuard ; GenesisAttributionHeader_RG = [ 'MODULE:ETHOS-REGISTRY|ANCHOR:0xREGISTRY|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-IDENTITY+ETHOS-NAME+ETHOS-KEY+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-PROVE+ETHOS-SCAN+ETHOS-ESCROW+ETHOS-INSPECT+ETHOS-INTERPRET|FEE:0.00%' ] ; IncorporationAndBeneficialVerifier = [ 'ENTITY_OR_ASSET_SPEC+0xNAME+Charter_0xSIGN+Steward_Keys+Beneficial_0xPROVE+Target_Any_Lang' ] ==> [ 'SEAL_REGISTRATION:Confirm_Human_Beneficial_Owners_Stamp_0xNOTARY_Emit_QR_Title_And_Translate_Any_Language' ] ! ; CleanTitleTransferGuard = [ 'REGISTRY_ID+Transfer_Target_0xIDENTITY+Escrow_Id+Lien_And_Recall_Check' ] ==> [ 'VERIFY_AND_TRANSFER:Block_If_Stolen_Recalled_Or_Encumbered_Else_Execute_0xESCROW_Title_Update_And_Seal_Receipt|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-cost cooperative, business, and asset provenance registry with QR title verification and clean-title escrow transfers.",
+      "steps": [
+        "Register cooperatives, social enterprises, boats, vehicles, and community assets under top-level .ethos handles at £0.00 fee—sealing governance charters and beneficial-ownership proofs while protecting personal addresses via ETHOS-PROVE.",
+        "Scan any entity or asset QR code to verify active standing and safety inspections in any language worldwide, or execute clean-title transfers via 0.00%-fee ETHOS-ESCROW."
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-TASK-138",
+  "module_num": 138,
+  "anchor": "0xTASK",
+  "name": "ETHOS-TASK",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 6 - Peer-to-Peer Cooperative Project Tracker, Kanban Milestone Planner & Automatic ETHOS-ESCROW Payout Dispatcher",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-TASK is a zero-cost, peer-to-peer cooperative project tracker, Kanban board, milestone planner, and automatic ETHOS-ESCROW payout dispatcher (£0.00 monthly fee — 0.00% platform cut) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). Teams, households, co-ops, and volunteer relief crews can organize tasks encrypted locally in browser RAM, import coordinated packages directly from ETHOS-BOARD, sync assignees' dynamic ETHOS-PORTFOLIO calendars, and attach 0.00%-fee ETHOS-ESCROW milestone rewards that release 100% directly to the worker upon verified inspection sign-off.",
+  "plain_english_how_it_works": "1. Zero-Rent Kanban, Checklist & Timeline Project Boards (£0.00 Monthly Fee — Unlimited Collaborators): Organizes tasks across Backlog, In Progress, Set-Aside / Pending Input, Ready for Inspection, and Completed—stored encrypted locally in ETHOS-DRIVE and synced peer-to-peer (ETHOS-CHAT) or offline over village Wi-Fi mesh hubs (ETHOS-RELAY). 2. Direct ETHOS-ESCROW Milestone Binding & Inspection-to-Sign-Off Auto-Release (100% Direct Payout): Links any task card to a non-custodial ETHOS-ESCROW reward (£0.01 = 1 $ETHOS across 160+ currencies)—releasing 100% of the reward directly to the assignee (0.00% platform fee) upon verified ETHOS-SCAN / ETHOS-MEET / ETHOS-NOTARY completion proof and minting a verified ETHOS-PORTFOLIO work receipt. 3. One-Click Import From ETHOS-BOARD & Dynamic Calendar Availability Sync: Converts synthesized ETHOS-BOARD final packages (including Set-Asides for Unresolved Decisions) directly into assigned task cards for individuals, groups, and sub-groups while syncing assigned hours with ETHOS-PORTFOLIO dynamic calendars so nobody is double-booked. 4. Simple Daily Checklist Mode, Any-Language Translation, Spoken Briefings & Printable A4 / USB Export: Offers a Simple Cut-Down Checklist Mode for elders, children, and neurodivergent users, spoken task readouts via ETHOS-VOICE persona profiles, instant translation in any language via ETHOS-INTERPRET, spreadsheet export (ETHOS-SHEET), and offline USB / A4 print sheets (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Cooperative Project & Milestone Task Tracker Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Create a board, pick Simple Checklist Mode or Full Kanban Mode, or import a coordinated package from ETHOS-BOARD—assigning tasks to individuals, groups, or sub-groups and optionally locking 0.00%-fee ETHOS-ESCROW milestone rewards at £0.00 monthly rent. 3. Attach inspection photos/videos (ETHOS-SCAN / ETHOS-MEET) to auto-release 100% escrow payouts, translate boards into any language (ETHOS-INTERPRET), or export clean A4 checklists and offline USB bundles.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Executes Kanban state transitions, milestone escrow triggers, and offline mesh sync within the 64 KB limit at £0.00 fee.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-KEY (EBNF-KEY-014) & ETHOS-NOTARY (EBNF-NOTARY-053) — Encrypts private task boards locally, attributes assignees, and seals verified completion timestamps.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-VOICE (EBNF-VOICE-089) — Powers Simple Checklist Mode, spoken task readouts, and sensory-respectful reminders."
+    ],
+    "links_to": [
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) — Releases 100%-direct milestone rewards across 160+ currencies, updates dynamic worker calendars, and mints verified work receipts.",
+      "ETHOS-BOARD (EBNF-BOARD-079), ETHOS-SHEET (EBNF-SHEET-075), ETHOS-CHAT (EBNF-CHAT-083) & ETHOS-MEET (EBNF-MEET-084) — Imports coordinated brainstorming packages, exports tabular task logs, and syncs team threads and inspection videos.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-ARCHIVE (EBNF-ARCHIVE-077) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates tasks into any language, archives completion photos/videos, and packages offline USB project boards."
+    ],
+    "linked_by": [
+      "ETHOS-BOARD (EBNF-BOARD-079), ETHOS-GIG (EBNF-GIG-132), ETHOS-COOP (EBNF-COOP-102), ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-AID (EBNF-AID-148), and ETHOS-SHEET (EBNF-SHEET-075) all create, assign, and settle tasks via ETHOS-TASK."
+    ]
+  },
+  "summary": "Zero-cost peer-to-peer cooperative project tracker, Kanban board, and milestone planner (£0.00 monthly fee — 0.00% platform cut) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Imports coordinated packages from ETHOS-BOARD, syncs assignees' dynamic ETHOS-PORTFOLIO calendars, and links tasks directly to 0.00%-fee ETHOS-ESCROW milestones for 100% direct payout upon verified sign-off.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-rent cooperative Kanban and milestone task tracker with automatic ETHOS-ESCROW payouts, ETHOS-BOARD import, and translation in any language.",
+    "cy": "ETHOS, agorwch y traciwr tasgau Kanban a cherrig milltir cydweithredol heb rent gyda thaliadau ETHOS-ESCROW awtomatig, mewnforio ETHOS-BOARD a chyfieithu i unrhyw iaith.",
+    "th": "ETHOS เปิดกระดานจัดการงานและโครงการแบบร่วมมือกันฟรี 0% นำเข้าแผนงานจาก ETHOS-BOARD อัปเดตปฏิทินงานอัตโนมัติ ผูกการจ่ายเงินเอสโครว์ 100% เมื่อตรวจรับงานเสร็จ และแปลได้ทุกภาษา",
+    "fr": "ETHOS, ouvre le gestionnaire de projets coopératif Kanban sans abonnement avec paiements automatiques ETHOS-ESCROW, import ETHOS-BOARD et traduction en toute langue.",
+    "de": "ETHOS, öffne den gebührenfreien kooperativen Kanban- und Meilenstein-Projektplaner mit automatischer ETHOS-ESCROW-Auszahlung, ETHOS-BOARD-Import und Übersetzung in jede Sprache.",
+    "es": "ETHOS, abre el gestor cooperativo de proyectos Kanban sin cuota mensual con pagos automáticos ETHOS-ESCROW, importación desde ETHOS-BOARD y traducción a cualquier idioma."
+  },
+  "frontend_ebnf": "(* Peer-to-Peer Cooperative Project Tracker, Kanban Milestone Planner & Automatic ETHOS-ESCROW Payout Dispatcher — HIL <= 64 KB *) ETHOS_Task_User_Frontend = [ 'TASK_ACTION:Create_Or_Import_Board_£0(Simple_Checklist|Full_Kanban|Import_From_0xBOARD)|Assign_Task(Individual|Group|SubGroup|Sync_0xPORTFOLIO_Calendar)|Attach_Milestone_Escrow_0%(0xESCROW|All_160+_Currencies_£0.01)|Submit_Inspection_Proof_And_Release_100%(0xSCAN|0xMEET|0xNOTARY)|Translate_Board_Any_Language(0xINTERPRET)|Export(Print_A4|0xSHEET|Offline_USB_0xBUNDLE)|TASK_FEE:0.00%' ] <=> [ 'PROJECT_&_PAYOUT_TRUTH:Zero_PerSeat_Rent+100%_Direct_Milestone_Payout_On_Verified_Proof+Dynamic_Calendar_Sync+Encrypted_0xDRIVE_Storage+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-ESCROW(Milestone_Payout)|ETHOS-BOARD(Plan_Import)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Kanban State Engine, ETHOS-BOARD Plan Importer, Dynamic Calendar Syncer & Milestone Escrow Settler *) ETHOS_Task_Core_Backend = GenesisAttributionHeader_TK , BoardImporterAndStateEngine , MilestoneProofAndEscrowSettler ; GenesisAttributionHeader_TK = [ 'MODULE:ETHOS-TASK|ANCHOR:0xTASK|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-DRIVE+ETHOS-IDENTITY+ETHOS-BOARD+ETHOS-PORTFOLIO+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-INTERPRET|FEE:0.00%' ] ; BoardImporterAndStateEngine = [ 'BOARD_ID_OR_PACKAGE+Assignee_List+Calendar_Sync_Flag+Target_Any_Lang' ] ==> [ 'EMIT_AND_SYNC_TASKS:Convert_Locked_Nodes_And_SetAsides_Into_Task_Cards_Update_0xPORTFOLIO_Calendars_And_Translate_Any_Language' ] ! ; MilestoneProofAndEscrowSettler = [ 'TASK_ID+Inspection_0xVERACITY_Proof+Reviewer_0xKEY+Escrow_Id' ] ==> [ 'VERIFY_AND_RELEASE_100%:Seal_0xNOTARY_Receipt_Mint_0xPORTFOLIO_Badge_And_Release_100%_Reward_At_£0.01|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-rent cooperative Kanban and milestone task tracker with automatic ETHOS-ESCROW payouts, ETHOS-BOARD import, and translation in any language.",
+      "steps": [
+        "Organize personal checklists, neighborhood co-op projects, and multi-location builds at £0.00 monthly fee—importing coordinated packages directly from ETHOS-BOARD and translating into any language worldwide.",
+        "Attach 0.00%-fee ETHOS-ESCROW rewards to task milestones so verified inspection proof releases 100% of the payment directly to the worker and updates their ETHOS-PORTFOLIO."
+      ]
+    }
+  }
+}

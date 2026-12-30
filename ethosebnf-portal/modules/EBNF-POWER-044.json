@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-POWER-044",
+  "module_num": 44,
+  "anchor": "0xPOWER",
+  "name": "ETHOS-POWER",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 7 - Transparent Electricity Tariffs, Itemized Standing-Charge Allocation Breakdown, Solar Feed-In & Anti-Disconnection Lifeline",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-POWER is a zero-skim, transparent electricity tariff, rooftop solar feed-in export, peer-to-peer neighborhood energy trading, and anti-disconnection lifeline settlement engine (£0.00 platform fee — 100% of energy payments and solar export credits go directly to producers and households) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). Every bill displays an itemized Standing Charge Transparency & Allocation Breakdown—showing exact daily/monthly standing charges, how and why every penny/satang is allocated (physical grid lines, transformer/meter maintenance, lifeline anti-disconnection buffer, or statutory levies), and blocking hidden corporate profit padding.",
+  "plain_english_how_it_works": "1. Itemized Standing Charge Transparency & How/Why Allocation Breakdown (ETHOS-MATH + ETHOS-LEDGER + ETHOS-VOTE): Displays every standing charge separately from unit kWh rates in plain English and any language worldwide—breaking down the exact fixed-point amount and rationale for each component (physical distribution upkeep, meter servicing, storm/blackout islanding reserve, lifeline protection, and statutory taxes), banning hidden shareholder-dividend markups, and letting cooperative members audit and vote on standing-charge budgets via ETHOS-VOTE. 2. Direct Peer-to-Peer Solar & Battery Feed-In Settlement + Equal Pre/Post-Paid Tariffs (£0.00 Platform Fee): Credits rooftop solar, wind, and home-battery exports (ETHOS-METER verified) directly to the household (£0.01 = 1 $ETHOS across 160+ currencies, 0.00% cut), enforces equal unit rates and standing charges for pre-payment and post-payment meters, and connects directly to ETHOS-METER's up/down adjustable direct debits and instant overfunded rebates. 3. Medical-Device & Extreme-Weather Anti-Disconnection Shield (ETHOS-HUMAN-PRIME + ETHOS-PROVE + ETHOS-ALERT): Flags households relying on home oxygen, dialysis, or refrigerated insulin via zero-knowledge ETHOS-PROVE (without exposing medical diagnoses), blocking supply shut-offs and routing emergency relief via ETHOS-UTILITY-POOL, ETHOS-AMNESTY, and ETHOS-DISENFRANCHISE. 4. Neighborhood EV/Marina Shore-Power Sharing, Storm Islanding & Any-Language Accessibility: Supports QR scan-to-charge EV chargers and boat shore-power outlets (ETHOS-SCAN + ETHOS-MAP), prioritizes medical/clinic/shelter power during blackouts (ETHOS-GRID), speaks usage and standing-charge breakdowns aloud via ETHOS-VOICE, and exports offline USB/print statements (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Electricity Tariff, Standing-Charge Breakdown & Solar Feed-In Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Connect your ETHOS-METER (Smart Telemetry or Optical Camera Dial Scan) at £0.00 platform fee—inspecting your exact unit kWh rate alongside the itemized 'Standing Charges: How & Why Allocated' card in your local currency (£0.01 = 1 $ETHOS) and any language worldwide. 3. Claim 100% solar feed-in export credits, adjust up/down direct debits or claim instant overfunded rebates via ETHOS-METER, register zero-knowledge medical priority (ETHOS-PROVE), or audit cooperative grid allocations.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, equal pre/post-paid tariffs, and bit-exact standing-charge and kWh allocation math within the 64 KB limit.",
+      "ETHOS-METER (EBNF-METER-043), ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-NOTARY (EBNF-NOTARY-053) — Supplies verified kWh readings, handles up/down adjustable direct debits and instant overfunded rebates, and seals renewable and allocation audits.",
+      "ETHOS-PROVE (EBNF-PROVE-014), ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-ALERT (EBNF-ALERT-159) — Verifies zero-knowledge medical/vulnerable priority status anonymously and coordinates outage/surge alerts."
+    ],
+    "links_to": [
+      "ETHOS-GRID (EBNF-GRID-045), ETHOS-TESLA (EBNF-TESLA-061), ETHOS-CLIMATE (EBNF-CLIMATE-065) & ETHOS-GAIA (EBNF-GAIA-060) — Balances local solar/wind microgrids, battery storage, and clean-energy provenance.",
+      "ETHOS-AMNESTY (EBNF-AMNESTY-028), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-CLINIC (EBNF-CLINIC-151) & ETHOS-SANCTUARY (EBNF-SANCTUARY-150) — Protects vulnerable households from shut-offs and prioritizes power to medical devices and community shelters.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-MAP (EBNF-MAP-127), ETHOS-SCAN (EBNF-SCAN-052), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-VOICE (EBNF-VOICE-089) — Audits standing-charge budgets, enables QR EV/shore-power charging, translates bills into any language, and reads breakdowns aloud."
+    ],
+    "linked_by": [
+      "ETHOS-METER (EBNF-METER-043), ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-GRID (EBNF-GRID-045), ETHOS-CLINIC (EBNF-CLINIC-151), ETHOS-VOYAGE (EBNF-VOYAGE-125), and ETHOS-LEDGER (EBNF-LEDGER-136) all settle electricity tariffs, standing-charge allocations, solar exports, and priority power via ETHOS-POWER."
+    ]
+  },
+  "summary": "Zero-skim electricity tariff, rooftop solar feed-in export, P2P neighborhood energy trading, and anti-disconnection lifeline settlement engine (£0.00 platform fee — 100% direct payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Itemizes every standing charge with exact how-and-why allocation breakdowns, enforces equal pre/post-paid tariffs, and protects vulnerable households from shut-offs.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the electricity tariff and solar feed-in hub with itemized standing-charge allocation transparency and anti-disconnection lifeline protection.",
+    "cy": "ETHOS, agorwch yr hyb tariffau trydan a thaliadau solar gyda thryloywder dyraniad taliadau sefydlog ac amddiffyniad rhag datgysylltu.",
+    "th": "ETHOS เปิดระบบค่าไฟฟ้าและเครดิตโซลาร์เซลล์ฟรี 0% แสดงรายละเอียดค่าบริการคงที่ว่าจัดสรรไปใช้ส่วนใดและเพราะเหตุใดอย่างโปร่งใส และระบบป้องกันการตัดไฟสำหรับครัวเรือนเปราะบาง",
+    "fr": "ETHOS, ouvre le hub des tarifs électriques et crédits solaires avec transparence détaillée de l'allocation des frais fixes et protection anti-coupure.",
+    "de": "ETHOS, öffne den Stromtarif- und Solar-Einspeise-Hub mit transparenter Aufschlüsselung der Grundgebühren-Verwendung und Abschaltschutz.",
+    "es": "ETHOS, abre el centro de tarifas eléctricas y créditos solares con desglose transparente de cómo y por qué se asignan los cargos fijos y protección contra cortes."
+  },
+  "frontend_ebnf": "(* Transparent Electricity Tariffs, Itemized Standing-Charge Allocation Breakdown, Solar Feed-In & Lifeline Protection — HIL <= 64 KB *) ETHOS_Power_User_Frontend = [ 'POWER_ACTION:Inspect_Tariff_And_Standing_Charges_£0(Unit_kWh_Rate|Itemized_Standing_Charge_How_And_Why_Allocation|Equal_Pre_Post_Paid|All_160+_Currencies_£0.01)|Claim_Solar_Or_Battery_Export_Credit(0xMETER|0xGRID|0xASSET_FLOW)|Register_Medical_Lifeline_Priority_ZK(0xPROVE|0xCLINIC|0xAMNESTY)|Scan_QR_EV_Or_ShorePower(0xSCAN|0xMAP)|Audit_Or_Vote_Grid_Allocation(0xLEDGER|0xVOTE)|Read_Breakdown_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|POWER_FEE:0.00%' ] <=> [ 'ENERGY_TRANSPARENCY_&_LIFELINE_TRUTH:Itemized_Standing_Charge_How_And_Why_Proof+Zero_Hidden_Profit_Padding+100%_Direct_Solar_Export_Pay+Zero_Medical_Or_Weather_Shutoffs+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-METER(Direct_Debit_&_Rebates)|ETHOS-GRID(Solar_Microgrid)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Itemized Standing-Charge Allocator, Solar Feed-In Settler & Medical/Lifeline Shutoff Guard *) ETHOS_Power_Core_Backend = GenesisAttributionHeader_PW , TariffAndStandingChargeAllocator , LifelineAndSolarExportSettler ; GenesisAttributionHeader_PW = [ 'MODULE:ETHOS-POWER|ANCHOR:0xPOWER|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-METER+ETHOS-UTILITY-POOL+ETHOS-GRID+ETHOS-PROVE+ETHOS-NOTARY+ETHOS-LEDGER+ETHOS-INTERPRET|FEE:0.00%' ] ; TariffAndStandingChargeAllocator = [ 'ACCOUNT_ID+0xMETER_kWh+Standing_Charge_Buckets(Grid_Upkeep|Meter_Service|Reserve|Statutory_Levy)+Target_Any_Lang' ] ==> [ 'EMIT_TRANSPARENT_BILL:Compute_ZeroDrift_kWh_And_Itemized_Standing_Charge_How_Why_Breakdown_Via_0xMATH_And_Translate_Any_Language' ] ! ; LifelineAndSolarExportSettler = [ 'ACCOUNT_ID+Solar_Export_kWh+Medical_0xPROVE_Flag+0xALERT_Weather' ] ==> [ 'CREDIT_AND_PROTECT:Pay_100%_Solar_FeedIn_At_£0.01_Block_Shutoff_If_Vulnerable_And_Seal_0xLEDGER_Audit|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the electricity tariff and solar feed-in hub with itemized standing-charge allocation transparency and anti-disconnection lifeline protection.",
+      "steps": [
+        "Inspect exact kWh unit rates alongside a plain-English breakdown of every standing charge—showing how and why each penny/satang is allocated across physical grid upkeep, meter servicing, reserves, and statutory levies in any language at £0.00 fee.",
+        "Claim 100% direct rooftop solar/battery feed-in credits across 160+ world currencies (£0.01 = 1 $ETHOS), enforce equal pre/post-paid tariffs, and protect medical or vulnerable households from disconnections."
+      ]
+    }
+  }
+}

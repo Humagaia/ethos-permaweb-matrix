@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-METER-043",
+  "module_num": 43,
+  "anchor": "0xMETER",
+  "name": "ETHOS-METER",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 7 - Smart & Optical Utility Metering, Auto-True Up/Down Direct Debits & Actionable Overfunded Balance Rebate Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-METER is a zero-cost, tamper-evident smart utility telemetry, optical meter-photo verification, and instant ETHOS-UTILITY-POOL / ETHOS-ESCROW settlement engine (£0.00 platform fee — 0.00% billing surcharge) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). Alongside digital smart-meter telemetry and smartphone optical dial-scanning (ETHOS-SCAN + ETHOS-VERACITY), it calculates auto-true monthly or weekly direct-debit amounts from real usage—freely adjustable both up AND down by the user—and displays any true overfunded balance prominently with a one-tap, actionable 'Claim Instant Rebate' button returning 100% of excess credit directly to the user's wallet.",
+  "plain_english_how_it_works": "1. Auto-True Monthly/Weekly Direct Debit Calculator (Freely Adjustable Up & Down) + Actionable Overfunded Balance Rebates (ETHOS-MATH + ETHOS-ASSET-FLOW + ETHOS-SWAP): Computes true monthly or weekly direct-debit payments directly from verified meter readings and seasonal usage via fixed-point ETHOS-MATH—allowing households to adjust direct debits both UP and DOWN anytime with zero corporate lock-in, while surfacing exact, verified overfunded totals prominently with an immediate one-tap 'Claim Rebate Now' button that returns 100% of excess funds to ETHOS-WALLET or 1:1 local currency (ETHOS-SWAP) at £0.00 fee. 2. Dual Smart-Meter Telemetry & Optical Smartphone Dial-Scan (ETHOS-SCAN + ETHOS-VERACITY — £0.00 Fee): Supports both digital smart meters and hardware-verified camera dial-scans for electricity (kWh), water (m3), gas (m3/kg), and telecom data (GB)—eliminating estimated-bill shocks even offline during blackouts (ETHOS-BUNDLE + ETHOS-PERTURBATION). 3. Zero-Drift Solar Export Credits, Equal Pre/Post-Paid Rates & Tenant Handover Proofs: Credits rooftop solar exports (ETHOS-GRID / ETHOS-POWER) accurately, enforces equal unit tariffs for pre-paid and post-paid meters, and seals timestamped move-in/move-out meter readings (ETHOS-PROPERTY / ETHOS-STAY / ETHOS-NOTARY). 4. Privacy-Preserving Usage Shield, Leak/Surge Early Warnings & Any-Language Voice Accessibility: Keeps granular appliance curves encrypted locally in ETHOS-DRIVE (transmitting only verified totals via ETHOS-PROVE), fires gentle leak/surge alerts (ETHOS-ALERT), speaks meter digits aloud via ETHOS-VOICE persona profiles, and translates statements into any language (ETHOS-INTERPRET).",
+  "plain_english_how_to_use": "1. Open the live Smart Utility Metering, Auto-True Direct Debit & Instant Rebate Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Pair a digital smart meter or snap a hardware-verified photo of any analog meter (ETHOS-SCAN + ETHOS-VERACITY) at £0.00 fee—or inspect your Auto-True Monthly/Weekly Direct Debit recommendation and slide it up or down to suit your budget. 3. Check the prominent 'True Overfunded Balance & Instant Rebate' banner anytime to claim 100% of excess credit back to your ETHOS-WALLET or local currency (ETHOS-SWAP) in one tap, split shared bills (ETHOS-MATH), or export ETHOS-LEDGER tax logs.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005), ETHOS-MATH (EBNF-MATH-081) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Executes optical digit parsing, auto-true direct-debit math, overfunded rebate calculations, and tamper-evident timestamps within the 64 KB limit at £0.00 fee.",
+      "ETHOS-SCAN (EBNF-SCAN-052), ETHOS-VERACITY (EBNF-VERACITY-041), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-ARCHIVE (EBNF-ARCHIVE-077) — Captures hardware-verified meter dial photos and seals immutable reading receipts.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-PROVE (EBNF-PROVE-014) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Keeps granular usage private on device, proves billing totals without surveillance, and powers Blind Voice Mode meter reading."
+    ],
+    "links_to": [
+      "ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-POWER (EBNF-POWER-044), ETHOS-GRID (EBNF-GRID-045), ETHOS-GAS (EBNF-GAS-046), ETHOS-AQUA (EBNF-AQUA-047), ETHOS-WATER (EBNF-WATER-048), ETHOS-SANITATION (EBNF-SANITATION-049) & ETHOS-TELECOM (EBNF-TELECOM-050) — Feeds verified consumption and solar export readings into all CAT-I utility modules.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-SWAP (EBNF-SWAP-026), ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-PROPERTY (EBNF-PROPERTY-121) — Disburses instant 100% overfunded rebates across 160+ currencies (£0.01 = 1 $ETHOS) and locks tenant move-in/move-out meter handovers.",
+      "ETHOS-ALERT (EBNF-ALERT-159), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Triggers leak/surge alerts, logs utility expenses, translates statements into any language, speaks meter numbers aloud, and supports offline logging."
+    ],
+    "linked_by": [
+      "ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-POWER (EBNF-POWER-044), ETHOS-GRID (EBNF-GRID-045), ETHOS-GAS (EBNF-GAS-046), ETHOS-WATER (EBNF-WATER-048), and ETHOS-PROPERTY (EBNF-PROPERTY-121) all verify consumption, direct debits, solar exports, and overfunded rebates via ETHOS-METER."
+    ]
+  },
+  "summary": "Zero-cost tamper-evident smart utility telemetry and optical meter-photo verification engine (£0.00 platform fee) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Computes auto-true monthly or weekly direct-debit amounts freely adjustable up and down by the user, and displays true overfunded balances prominently with one-tap actionable instant rebates.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the smart and optical utility meter hub with auto-true monthly or weekly direct debits adjustable up and down and instant overfunded balance rebates.",
+    "cy": "ETHOS, agorwch yr hyb mesuryddion cyfleustodau clyfar ac optegol gyda debydau uniongyrchol misol neu wythnosol y gellir eu haddasu i fyny ac i lawr ac ad-daliadau gor-ariannu ar unwaith.",
+    "th": "ETHOS เปิดระบบมิเตอร์อัจฉริยะและสแกนมิเตอร์ด้วยกล้องฟรี 0% คำนวณยอดหักบัญชีรายเดือนหรือรายสัปดาห์ตามจริงที่ปรับเพิ่มหรือลดได้เอง และแสดงยอดเงินชำระเกินพร้อมปุ่มกดรับเงินคืนทันที",
+    "fr": "ETHOS, ouvre le hub de compteurs intelligents et optiques avec prélèvements mensuels ou hebdomadaires ajustables à la hausse comme à la baisse et remboursement immédiat des trop-perçus.",
+    "de": "ETHOS, öffne den Smart- und Optik-Zähler-Hub mit nach oben und unten anpassbaren monatlichen oder wöchentlichen Lastschriften und sofortiger Rückerstattung von Überzahlungen.",
+    "es": "ETHOS, abre el centro de medidores inteligentes y ópticos con débitos directos mensuales o semanales ajustables hacia arriba y hacia abajo y reembolso inmediato de saldos sobrepagados."
+  },
+  "frontend_ebnf": "(* Smart & Optical Utility Metering, Auto-True Up/Down Direct Debits & Actionable Overfunded Rebates — HIL <= 64 KB *) ETHOS_Meter_User_Frontend = [ 'METER_ACTION:Read_Or_Scan_Meter_£0(Smart_Telemetry|Optical_Camera_Scan_0xSCAN_0xVERACITY|Offline_Queue_0xBUNDLE)|Configure_AutoTrue_DirectDebit(Monthly|Weekly|Adjust_Up_Or_Down_Freely_0xMATH)|Claim_Overfunded_Balance_Rebate_Now(True_Overpaid_Total|100%_Instant_To_0xWALLET_Or_0xSWAP|All_160+_Currencies_£0.01)|Seal_Tenant_Handover(0xPROPERTY|0xNOTARY)|Read_Digits_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|METER_FEE:0.00%' ] <=> [ 'BILLING_FAIRNESS_&_REBATE_TRUTH:Zero_Estimated_Bill_Traps+User_Adjustable_Up_And_Down_DirectDebits+Prominent_Actionable_100%_Overfunded_Rebates+Granular_0xDRIVE_Privacy+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-UTILITY-POOL(Tariff_Settle)|ETHOS-ASSET-FLOW(Instant_Rebate)|ETHOS-VOICE(Blind_Meter_Reader)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Optical & Smart Meter Verifier, Auto-True Direct-Debit Adjuster & Overfunded Rebate Settler *) ETHOS_Meter_Core_Backend = GenesisAttributionHeader_MT , MeterReadingAndDirectDebitEngine , OverfundedRebateAndHandoverSettler ; GenesisAttributionHeader_MT = [ 'MODULE:ETHOS-METER|ANCHOR:0xMETER|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-SCAN+ETHOS-VERACITY+ETHOS-NOTARY+ETHOS-UTILITY-POOL+ETHOS-ASSET-FLOW+ETHOS-SWAP+ETHOS-DRIVE+ETHOS-INTERPRET|FEE:0.00%' ] ; MeterReadingAndDirectDebitEngine = [ 'METER_ID+Reading(TELEMETRY|OPTICAL_PHOTO)+Cadence(MONTHLY|WEEKLY)+User_UpDown_Adjustment' ] ==> [ 'COMPUTE_TRUE_DEBIT:Verify_Reading_Seal_0xNOTARY_Calculate_AutoTrue_Debit_And_Apply_User_UpDown_Override_Via_0xMATH' ] ! ; OverfundedRebateAndHandoverSettler = [ 'ACCOUNT_ID+Verified_Payments_Total+True_Consumption_Cost+Action(CLAIM_REBATE|TENANT_HANDOVER)' ] ==> [ 'EMIT_AND_REFUND_100%:Surface_True_Overfunded_Balance_And_Route_100%_Rebate_To_0xWALLET_Or_0xSWAP_At_£0.01|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the smart and optical utility meter hub with auto-true monthly or weekly direct debits adjustable up and down and instant overfunded balance rebates.",
+      "steps": [
+        "Verify digital smart meters or scan analog meters by camera at £0.00 fee—computing auto-true monthly or weekly direct-debit payments that you can adjust freely both up and down anytime.",
+        "View your exact, verified overfunded balance prominently at the top of the screen and tap 'Claim Rebate Now' to return 100% of excess funds to your ETHOS-WALLET or local currency."
+]
+}
+}
+}

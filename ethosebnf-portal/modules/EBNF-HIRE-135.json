@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-HIRE-135",
+  "module_num": 135,
+  "anchor": "0xHIRE",
+  "name": "ETHOS-HIRE",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 6 - Zero-Skim Bias-Blind Talent Matching, Language-Requirement Filters, Cross-Border Remote Time-Zone Matcher & Discreet Career-Movement Hub",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-HIRE is a zero-skim, bias-blind talent matching, job board, and career-movement opportunity engine (£0.00 listing fee, 0.00% recruiter/agency skim — 100% of agreed pay goes directly to the worker) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). Recruiters and employers can specify exact spoken, written, or sign-language requirements, match candidates across borders using live time-zone overlap and remote working hours (synced with ETHOS-PORTFOLIO dynamic calendars), review verified performance videos and self-produced video resumes, and send discreet encrypted career-movement offers to individuals marked 'Currently Employed — Open to Career Movement Offers'.",
+  "plain_english_how_it_works": "1. Zero-Skim Direct Hiring, Recruiter Language-Requirement Filters & Cross-Border Remote Time-Zone Matcher (£0.00 Fee): Employers and recruiters post roles at £0.00 listing fee with mandatory transparent pay bands (£0.01 = 1 $ETHOS across 160+ currencies), specify required spoken/written/sign languages and proficiency levels (matched via ETHOS-PORTFOLIO + ETHOS-PROVE), and define remote working time-zone windows and core overlap hours across borders so global teams and workers align schedules cleanly. 2. Bias-Blind Skill Matching, Performance Videos & Self-Produced Video Resumes (ETHOS-PORTFOLIO + ETHOS-MEDIA): Matches candidates first on verified ETHOS-NOTARY completions, zero-knowledge licenses (ETHOS-PROVE), transparent Hourly/Gig/Day rate cards, written/audio references, and optional performance videos or self-produced video resumes (with ETHOS-CAPTION subtitles and opt-in blind audio-only screening mode to prevent unconscious bias). 3. Discreet 'Currently Employed — Open to Career Movement Offers' Outreach (ETHOS-MAIL + ETHOS-VAULT): Lets recruiters filter for talent signaling 'Currently Employed — Open to Career Movement Offers' in ETHOS-PORTFOLIO and send end-to-end encrypted career-movement proposals without leaking inquiries to current employers. 4. Workplace Accessibility Badges, Paid Trial Apprenticeships & 100%-Direct Payroll: Tags step-free (♿) and sensory-friendly workplaces (ETHOS-HUMAN-PRIME + ETHOS-MAP), supports escrow-backed paid trial shifts (ETHOS-ESCROW), hosts captioned interviews in any language (ETHOS-MEET + ETHOS-INTERPRET), executes plain-English contracts (ETHOS-SIGN), and settles 100% direct wages via ETHOS-PAYROLL.",
+  "plain_english_how_to_use": "1. Open the live Zero-Skim Talent Matching, Remote Time-Zone & Career-Movement Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Employers and recruiters specify role skills, language requirements, cross-border remote working time zones/overlap hours, workplace accessibility tags, and transparent £0.01 = 1 $ETHOS pay bands at £0.00 fee. 3. Candidates apply in one tap with verified ETHOS-PORTFOLIO credentials, dynamic calendar slots, performance videos, or self-produced video resumes—or receive discreet encrypted career-movement offers while currently employed.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces 0.00% agency skim, blind skill matching, time-zone overlap logic, and deterministic pay parity within the 64 KB limit.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-PROVE (EBNF-PROVE-014), ETHOS-IDENTITY (EBNF-IDENTITY-010) & ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies candidate skills, language proficiencies, performance/video resumes, dynamic calendars, and currently-employed signals.",
+      "ETHOS-CHRONOS (EBNF-CHRONOS-056), ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Computes cross-border remote working time-zone overlap, enforces accessibility tags, and prevents tracking."
+    ],
+    "links_to": [
+      "ETHOS-PAYROLL (EBNF-PAYROLL-139), ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-SIGN (EBNF-SIGN-054) — Executes 100%-direct wage/contract payouts across 160+ currencies and signs plain-English employment agreements.",
+      "ETHOS-MAIL (EBNF-MAIL-2933), ETHOS-CHAT (EBNF-CHAT-083), ETHOS-MEET (EBNF-MEET-084) & ETHOS-CAPTION (EBNF-CAPTION-086) — Routes encrypted recruiter career-movement offers and hosts live captioned interviews in any language.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089), ETHOS-MAP (EBNF-MAP-127) & ETHOS-MEDIA (EBNF-MEDIA-076) — Translates listings into any language, plays captioned video resumes, narrates roles aloud, and maps commute routes."
+    ],
+    "linked_by": [
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-PAYROLL (EBNF-PAYROLL-139), ETHOS-GIG (EBNF-GIG-132), ETHOS-COOP (EBNF-COOP-102), ETHOS-LEARN (EBNF-LEARN-071), and ETHOS-SEARCH (EBNF-SEARCH-2932) all match workers, employers, and cross-border remote roles via ETHOS-HIRE."
+    ]
+  },
+  "summary": "Zero-skim, bias-blind talent matching, job board, and career-movement engine (£0.00 listing fee, 0.00% agency skim — 100% direct pay to workers) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Lets recruiters specify language requirements and cross-border remote working time-zone overlap hours, review performance videos and self-produced video resumes via ETHOS-PORTFOLIO, and send discreet offers to currently employed talent.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim hiring hub with language requirement filters, cross-border remote working time-zone matcher, video resumes, and discreet career-movement offers.",
+    "cy": "ETHOS, agorwch yr hyb cyflogi heb sgym gyda hidlyddion gofynion iaith, paru parthau amser gwaith o bell trawsffiniol, CV fideo a chynigion symud gyrfa disylw.",
+    "th": "ETHOS เปิดศูนย์สรรหางานไร้ค่านายหน้า 0% ระบุเงื่อนไขภาษาที่ต้องการ จับคู่เวลาทำงานทางไกลข้ามเขตเวลาทั่วโลก ดูวิดีโอผลงานและวิดีโอแนะนำตัว และส่งข้อเสนอเปลี่ยนงานแบบเป็นความลับ",
+    "fr": "ETHOS, ouvre le hub de recrutement sans commission avec filtres d'exigences linguistiques, appariement des fuseaux horaires en télétravail transfrontalier, CV vidéo et offres de mobilité discrètes.",
+    "de": "ETHOS, öffne das gebührenfreie Einstellungs-Portal mit Sprachanforderungsfiltern, grenzüberschreitendem Remote-Zeitzonen-Abgleich, Video-Lebensläufen und diskreten Karriereangeboten.",
+    "es": "ETHOS, abre el centro de contratación sin comisiones con filtros de requisitos de idiomas, emparejamiento de zonas horarias para trabajo remoto transfronterizo, currículums en video y ofertas laborales discretas."
+  },
+  "frontend_ebnf": "(* Zero-Skim Bias-Blind Hiring, Language-Requirement Filters, Cross-Border Remote Time-Zone Matcher & Video Resumes — HIL <= 64 KB *) ETHOS_Hire_User_Frontend = [ 'HIRE_ACTION:Post_Or_Search_Role_£0(Skill_Proofs|Language_Requirements|CrossBorder_Remote_TimeZones_And_Overlap|Workplace_A11Y_♿|Pay_Band_160_£0.01)|Inspect_Portfolio_Media(Performance_Videos|Video_Resume_0xCAPTION|Rate_Card|References)|Send_Discreet_Career_Offer(Currently_Employed_0xMAIL)|Interview_And_Sign_100%(0xMEET|0xSIGN|0xPAYROLL)|HIRE_SKIM:0.00%' ] <=> [ 'FAIR_HIRING_&_GLOBAL_WORK_TRUTH:100%_Direct_Worker_Pay+Explicit_Language_And_TimeZone_Overlap+Verified_Video_Resumes+Discreet_Currently_Employed_Outreach+All_160+_Currencies_At_£0.01' ] , [ 'LINKS_&_A11Y:ETHOS-PORTFOLIO(Video_Resumes_&_Calendar)|ETHOS-PAYROLL(100%_Direct_Wages)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Language-Requirement Filter, Cross-Border Remote Time-Zone Overlap Engine & Discreet Career-Offer Router *) ETHOS_Hire_Core_Backend = GenesisAttributionHeader_HR , LanguageAndTimeZoneMatcher , CareerOfferAndContractSettler ; GenesisAttributionHeader_HR = [ 'MODULE:ETHOS-HIRE|ANCHOR:0xHIRE|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-PORTFOLIO+ETHOS-PROVE+ETHOS-CHRONOS+ETHOS-INTERPRET+ETHOS-MAIL+ETHOS-MEET+ETHOS-SIGN+ETHOS-PAYROLL|FEE:0.00%' ] ; LanguageAndTimeZoneMatcher = [ 'ROLE_SPEC(Skills|Required_Languages|Remote_TZ_Window_And_Overlap_Hrs)+Candidate_0xPORTFOLIO' ] ==> [ 'MATCH_AND_SCORE:Verify_Language_Proficiency_Compute_CrossBorder_TimeZone_Overlap_Via_0xCHRONOS_And_Emit_Blind_Match' ] ! ; CareerOfferAndContractSettler = [ 'MATCH_ID+Action(DISCREET_CAREER_OFFER|INTERVIEW|SIGN_HIRE_100%)+Employer_0xKEY' ] ==> [ 'ROUTE_OFFER_OR_HIRE:Deliver_Encrypted_Offer_To_Currently_Employed_Talent_Or_Bind_0xSIGN_Contract_With_0xPAYROLL|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim hiring hub with language requirement filters, cross-border remote working time-zone matcher, video resumes, and discreet career-movement offers.",
+      "steps": [
+        "Specify exact language requirements, cross-border remote working time zones and overlap hours, and transparent £0.01 = 1 $ETHOS pay bands at 0.00% recruiter skim.",
+        "Review verified ETHOS-PORTFOLIO skills, performance videos, self-produced video resumes, and dynamic calendars—or send discreet encrypted career-movement offers to currently employed professionals."
+      ]
+    }
+  }
+}

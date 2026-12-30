@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-PAYROLL-139",
+  "module_num": 139,
+  "anchor": "0xPAYROLL",
+  "name": "ETHOS-PAYROLL",
+  "category_id": "CAT-E",
+  "dependency_tier": "Tier 6 - Zero-Fee Multi-Currency Streaming & Batch Payroll, Double-Entry Ledger Sync & Automatic Personal Income Tax Ledger",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-PAYROLL is a zero-fee, real-time streaming and scheduled multi-currency wage, salary, and contractor disbursement engine (£0.00 monthly fee, 0.00% payroll processing cut) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It routes 100% of wages directly into workers' self-custodial ETHOS-WALLET accounts, generates tamper-proof itemized payslips, posts balanced entries to the employer's ETHOS-LEDGER, and automatically logs every wage, gig, bounty, tip, royalty, and cooperative payout into the recipient's private Personal Income Tax Ledger (ETHOS-LEDGER + ETHOS-SHEET + ETHOS-DRIVE) categorized by tax year and jurisdiction for effortless tax filing.",
+  "plain_english_how_it_works": "1. Automatic Personal Income Tax Ledger Logging & Categorization (ETHOS-LEDGER + ETHOS-SHEET + ETHOS-DRIVE + ETHOS-MATH): Automatically records every incoming payment (salaried wages, hourly streams, ETHOS-GIG / ETHOS-TASK payouts, ETHOS-BOUNTY rewards, creator royalties, and ETHOS-COOP profit shares) into the individual's encrypted Personal Income Tax Ledger—categorized by tax year, jurisdiction, gross income, tax withheld, allowable deductions, and £0.01 = 1 $ETHOS local-currency parity using fixed-point ETHOS-MATH arithmetic so annual tax returns are ready in one click. 2. Zero-Fee Batch & Real-Time Streaming Wage Disbursement (0.00% Cut — 100% Direct to Workers): Pays individuals or full cooperative/company rosters in a single signed batch or continuous per-hour/per-shift stream (ETHOS-ASSET-FLOW) with instant 1:1 local currency cash-out via ETHOS-SWAP and worker-controlled earned-wage drawdown. 3. Tamper-Proof Itemized Payslips, Employer Double-Entry Bookkeeping & Zero-Knowledge Income Proofs: Seals itemized payslips with ETHOS-NOTARY timestamps, posts balanced debit/credit entries to employer ETHOS-LEDGER accounts, and lets workers generate zero-knowledge income proofs (ETHOS-PROVE) for rentals or visas without exposing bank history. 4. Multi-Sig Treasury Approval, Any-Language Payslips, Spoken Readouts & Offline Backup: Supports M-of-N multi-signature treasury sign-off (ETHOS-KEY), translates payslips into any language (ETHOS-INTERPRET), reads earnings aloud via ETHOS-VOICE persona profiles, and exports offline USB backups (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Zero-Fee Multi-Currency Payroll & Personal Income Tax Ledger Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Employers add workers/contractors (ETHOS-IDENTITY / ETHOS-HIRE) and run Real-Time Shift Streaming, Weekly/Monthly Batch Payroll, or Cooperative Profit-Share Splits across all 160+ currencies (£0.01 = 1 $ETHOS) at £0.00 fee. 3. Workers inspect their automatically updated Personal Income Tax Ledger (grouped by tax year, gross pay, tax withheld, and local currency parity), download/print sealed ETHOS-NOTARY payslips in any language, or cash out 1:1 locally via ETHOS-SWAP.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Executes batch/streaming wage disbursements, statutory deductions, and zero-drift personal income tax ledgers within the 64 KB limit at £0.00 fee.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-SWAP (EBNF-SWAP-026) — Routes 100% of wages directly to workers across 160+ world currencies (£0.01 = 1 $ETHOS) with instant 1:1 local cash-out.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-KEY (EBNF-KEY-014), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-PROVE (EBNF-PROVE-014) — Signs payroll runs, seals payslips, and enables zero-knowledge income proofs."
+    ],
+    "links_to": [
+      "ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-SHEET (EBNF-SHEET-075) & ETHOS-DRIVE (EBNF-DRIVE-073) — Automatically logs all worker income into an encrypted Personal Income Tax Ledger and posts employer double-entry journals.",
+      "ETHOS-HIRE (EBNF-HIRE-135), ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-TASK (EBNF-TASK-138) & ETHOS-COOP (EBNF-COOP-102) — Syncs employment contracts, approved hours, task milestones, and cooperative surplus splits.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates payslips and tax summaries into any language, reads earnings aloud, and packages offline backups."
+    ],
+    "linked_by": [
+      "ETHOS-HIRE (EBNF-HIRE-135), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-COOP (EBNF-COOP-102), ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-PROPERTY (EBNF-PROPERTY-121), and ETHOS-WALLET (EBNF-WALLET-011) all disburse, record, and verify wages and personal tax ledgers via ETHOS-PAYROLL."
+    ]
+  },
+  "summary": "Zero-fee real-time streaming and scheduled multi-currency payroll engine (£0.00 monthly fee, 0.00% payroll cut) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Routes 100% of wages directly to workers, issues sealed ETHOS-NOTARY payslips, and automatically logs all earned income into a private Personal Income Tax Ledger (ETHOS-LEDGER + ETHOS-SHEET + ETHOS-DRIVE) categorized by tax year and jurisdiction.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-fee multi-currency payroll engine with real-time wage streaming, sealed payslips, and automatic personal income tax ledger.",
+    "cy": "ETHOS, agorwch y peiriant cyflogres aml-arian heb ffi gyda ffrydio cyflogau amser real, slipiau cyflog wedi'u selio a chyfriflyfr treth incwm personol awtomatig.",
+    "th": "ETHOS เปิดระบบจ่ายเงินเดือนและค่าจ้างหลายสกุลเงินฟรี 0% โอนเข้ากระเป๋าผู้รับ 100% ออกสลิปเงินเดือนรับรองความถูกต้อง และบันทึกรายได้ทั้งหมดลงสมุดบัญชีรายได้ส่วนบุคคลเพื่อการยื่นภาษีอัตโนมัติ",
+    "fr": "ETHOS, ouvre le moteur de paie multi-devises sans frais avec versement de salaire en continu, fiches de paie scellées et grand livre personnel automatique pour les impôts.",
+    "de": "ETHOS, öffne die gebührenfreie Mehrwährungs-Lohnabrechnung mit Echtzeit-Lohnstreaming, versiegelten Gehaltsabrechnungen und automatischem persönlichem Einkommensteuerbuch.",
+    "es": "ETHOS, abre el motor de nóminas multidivisa sin comisiones con pago de salarios en tiempo real, recibos sellados y libro mayor automático de ingresos personales para impuestos."
+  },
+  "frontend_ebnf": "(* Zero-Fee Multi-Currency Payroll, Real-Time Wage Streaming & Automatic Personal Income Tax Ledger — HIL <= 64 KB *) ETHOS_Payroll_User_Frontend = [ 'PAYROLL_ACTION:Disburse_Wages_0%(Streaming_Hourly|Batch_Schedule|Coop_ProfitShare_0xCOOP|All_160+_Currencies_£0.01)|AutoLog_Personal_Income_Tax_Ledger(Tax_Year|Jurisdiction|Gross|Withheld|Net|0xLEDGER|0xSHEET|0xDRIVE)|Generate_Sealed_Payslip(0xNOTARY|Any_Language_0xINTERPRET)|Prove_Income_ZK(0xPROVE)|CashOut_Local_1to1(0xSWAP)|Narrate_Earnings_0xVOICE|PAYROLL_FEE:0.00%' ] <=> [ 'WAGE_&_TAX_CLARITY_TRUTH:100%_Direct_Worker_Payout+Automatic_Encrypted_Personal_Income_Tax_Ledger+Zero_Drift_0xMATH+0xNOTARY_Payslips+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-LEDGER(Personal_Tax_Ledger)|ETHOS-SWAP(1to1_CashOut)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Streaming & Batch Wage Dispatcher, Double-Entry Employer Settler & Personal Income Tax Ledger Recorder *) ETHOS_Payroll_Core_Backend = GenesisAttributionHeader_PY , WageStreamAndBatchDispatcher , PersonalTaxLedgerAndPayslipSealer ; GenesisAttributionHeader_PY = [ 'MODULE:ETHOS-PAYROLL|ANCHOR:0xPAYROLL|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-ASSET-FLOW+ETHOS-WALLET+ETHOS-LEDGER+ETHOS-SHEET+ETHOS-DRIVE+ETHOS-NOTARY+ETHOS-PROVE+ETHOS-INTERPRET|FEE:0.00%' ] ; WageStreamAndBatchDispatcher = [ 'ROSTER_OR_STREAM+Gross_Rate+Deduction_Rules+Currency_160+Approval_0xKEY' ] ==> [ 'COMPUTE_AND_PAY_100%:Calculate_ZeroDrift_Net_Via_0xMATH_Route_100%_To_Worker_0xWALLET_And_Post_Employer_0xLEDGER' ] ! ; PersonalTaxLedgerAndPayslipSealer = [ 'COMPLETED_PAYOUT+Worker_0xIDENTITY+Tax_Year+Jurisdiction' ] ==> [ 'RECORD_TAX_LEDGER_&_SEAL:Append_Categorized_Income_Entry_To_Personal_0xLEDGER_And_0xSHEET_And_Stamp_0xNOTARY_Payslip|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-fee multi-currency payroll engine with real-time wage streaming, sealed payslips, and automatic personal income tax ledger.",
+      "steps": [
+        "Disburse real-time streaming wages, scheduled payroll batches, or cooperative profit shares across all 160+ world currencies (£0.01 = 1 $ETHOS) with 100% direct payout to workers at £0.00 fee.",
+        "Every wage, gig, bounty, tip, and royalty is automatically logged into your encrypted Personal Income Tax Ledger (ETHOS-LEDGER + ETHOS-SHEET) by tax year and jurisdiction alongside sealed ETHOS-NOTARY payslips."
+      ]
+    }
+  }
+}

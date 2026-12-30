@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-ATHLETE-145",
+  "module_num": 145,
+  "anchor": "0xATHLETE",
+  "name": "ETHOS-ATHLETE",
+  "category_id": "CAT-J",
+  "dependency_tier": "Tier 7 - Zero-Skim Grassroots Athlete Patronage, Supporter Clubs, Para-Sport Equipment Equity & Tournament Prize Escrow Hub",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-ATHLETE is a zero-skim grassroots athlete patronage, supporter club, training/travel sponsorship, and adaptive-sport funding hub (£0.00 platform fee — 100% of every fan pledge, match-day ticket share, equipment sponsorship, and prize/stipend payout goes directly to the athlete, para-athlete, or community club) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It links ETHOS-PORTFOLIO training/match videos and official competition records, enforces youth safeguarding against predatory agent contracts, funds para-athlete adaptive gear via ETHOS-DISENFRANCHISE and ETHOS-INFRA-ACCESS, and locks tournament prize pools non-custodially in ETHOS-ESCROW.",
+  "plain_english_how_it_works": "1. Direct 100% Fan Patronage, Supporter Clubs & Equipment/Travel Sponsorships (£0.00 Platform Fee): Lets fans, families, local shops, and diaspora supporters pledge one-off or recurring support (ETHOS-POOL / ETHOS-DONATE / ETHOS-SUBSCRIPTION) across all 160+ world currencies (£0.01 = 1 $ETHOS)—routing 100% directly to the athlete or grassroots club (0.00% platform cut) for coaching, tournament travel, gear, or racing wheelchairs. 2. Verified Athlete & Club Profiles + Performance Videos & Youth Safeguarding (ETHOS-PORTFOLIO + ETHOS-VERACITY + ETHOS-KEY): Links directly to ETHOS-PORTFOLIO hardware-verified training/match videos, competition receipts (ETHOS-NOTARY), and live coaching calendars (ETHOS-BOOK), while enforcing M-of-N guardian/steward multi-sig oversight (ETHOS-KEY) to block predatory agent contracts on youth athletes. 3. Para-Athlete Adaptive Sport Equipment Equity & Post-Career Transition (ETHOS-DISENFRANCHISE + ETHOS-INFRA-ACCESS + ETHOS-MORAVEC): Connects para-athletes directly to ETHOS-DISENFRANCHISE and ETHOS-INFRA-ACCESS grants for adaptive wheelchairs, prosthetics, boats, and step-free gyms (♿), and supports retiring athletes transitioning into accredited coaching (ETHOS-LEARN). 4. Supporter-Owned Community Clubs, Anti-Scalping Match Tickets & Guaranteed Prize Escrow: Runs 1-member-1-vote supporter trusts (ETHOS-COOP + ETHOS-VOTE), zero-scalping QR match tickets (ETHOS-TICKET + ETHOS-SCAN), non-custodial tournament prize escrow (ETHOS-ESCROW), any-language translation (ETHOS-INTERPRET), and spoken readouts via ETHOS-VOICE.",
+  "plain_english_how_to_use": "1. Open the live Grassroots Athlete Patronage & Supporter Club Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Browse verified athletes, para-athletes, and community clubs—or launch your athlete/club page at £0.00 platform fee linked to your ETHOS-PORTFOLIO videos and competition records across 160+ currencies (£0.01 = 1 $ETHOS). 3. Pledge 100% direct support, book private or shared coaching sessions (ETHOS-BOOK), buy zero-scalping QR match tickets (ETHOS-TICKET), or lock tournament prize pools in 0.00%-fee ETHOS-ESCROW in any language.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, 100% direct athlete/club payouts, and zero-drift prize/pledge splits within the 64 KB limit.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-VERACITY (EBNF-VERACITY-041), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-PROVE (EBNF-PROVE-014) — Verifies competition records, training/match videos, club standing, and youth safeguarding rules.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-KEY (EBNF-KEY-014) — Settles pledges, milestone sponsorships, and tournament prizes across 160+ currencies (£0.01 = 1 $ETHOS) with M-of-N club/guardian controls."
+    ],
+    "links_to": [
+      "ETHOS-POOL (EBNF-POOL-146), ETHOS-DONATE (EBNF-DONATE-149), ETHOS-CROWD (EBNF-CROWD-147) & ETHOS-SUBSCRIPTION (EBNF-SUBSCRIPTION-105) — Powers recurring fan patronage and equipment/travel campaigns.",
+      "ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-INFRA-ACCESS (EBNF-INFRA-ACCESS-059), ETHOS-MORAVEC (EBNF-MORAVEC-058) & ETHOS-WELLNESS (EBNF-WELLNESS-017) — Funds para-athlete adaptive equipment, step-free gyms, and post-career transitions.",
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-BOOK (EBNF-BOOK-122), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-VOICE (EBNF-VOICE-089) — Runs supporter-owned clubs, match tickets, coaching bookings, any-language translation, and spoken readouts."
+    ],
+    "linked_by": [
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-POOL (EBNF-POOL-146), ETHOS-CROWD (EBNF-CROWD-147), ETHOS-TICKET (EBNF-TICKET-124), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), and ETHOS-COOP (EBNF-COOP-102) all fund and support athletes and community clubs via ETHOS-ATHLETE."
+    ]
+  },
+  "summary": "Zero-skim grassroots athlete patronage, supporter club, training/travel sponsorship, and adaptive-sport funding hub (£0.00 platform fee — 100% direct athlete/club payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Links ETHOS-PORTFOLIO training/match videos, protects youth athletes from predatory agents, funds para-sport equipment via ETHOS-DISENFRANCHISE, and locks tournament prizes in ETHOS-ESCROW.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim grassroots athlete patronage and supporter club hub with 100% direct fan pledges, para-sport grants, and tournament prize escrow.",
+    "cy": "ETHOS, agorwch yr hyb nawdd athletwyr llawr gwlad a chlybiau cefnogwyr heb sgym gydag addewidion cefnogwyr 100% uniongyrchol, grantiau para-chwaraeon ac escrow gwobrau.",
+    "th": "ETHOS เปิดศูนย์สนับสนุนนักกีฬารากหญ้า นักกีฬาพารา และสโมสรชุมชนฟรี 0% ส่งเงินสนับสนุนจากแฟนกีฬาให้นักกีฬาโดยตรง 100% จองคอร์สฝึกซ้อม และคุ้มครองเงินรางวัลการแข่งขันในเอสโครว์",
+    "fr": "ETHOS, ouvre le hub de mécénat sportif et clubs de supporters sans commission avec dons directs à 100%, subventions handisport et escrow des prix.",
+    "de": "ETHOS, öffne den gebührenfreien Breitensportler-Förder- und Fanclub-Hub mit 100% direkter Fan-Unterstützung, Para-Sport-Zuschüssen und Preisgeld-Escrow.",
+    "es": "ETHOS, abre el centro de patrocinio de atletas y clubes de aficionados sin comisiones con aportes directos del 100%, subvenciones paradeportivas y custodia de premios."
+  },
+  "frontend_ebnf": "(* Zero-Skim Grassroots Athlete Patronage, Supporter Clubs, Para-Sport Equity & Tournament Prize Escrow — HIL <= 64 KB *) ETHOS_Athlete_User_Frontend = [ 'ATHLETE_ACTION:Pledge_Or_Sponsor_100%_£0(Athlete_0xPORTFOLIO|ParaAthlete_0xDISENFRANCHISE_0xINFRA_ACCESS|Grassroots_Club_0xCOOP|All_160+_Currencies_£0.01)|Verify_Performance_And_Safeguarding(0xVERACITY|0xNOTARY|Youth_MultiSig_0xKEY)|Book_Coaching_Or_Match_Ticket(0xBOOK|0xTICKET|0xSCAN)|Lock_Tournament_Prize_Escrow_0%(0xESCROW|0xMATH)|Vote_Supporter_Trust_0xVOTE|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|ATHLETE_SKIM:0.00%' ] <=> [ 'SPORT_FAIRNESS_&_PATRONAGE_TRUTH:100%_Direct_Athlete_And_Club_Pay+Zero_Predatory_Agent_Contracts+ParaSport_Equipment_Equity+Guaranteed_Prize_Escrow+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-PORTFOLIO(Training_&_Match_Videos)|ETHOS-ESCROW(Prize_&_Gear_Escrow)|ETHOS-DISENFRANCHISE(ParaSport_Grants)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Direct Athlete/Club Pledge Router, Youth Safeguarding Guard & Tournament Prize Escrow Settler *) ETHOS_Athlete_Core_Backend = GenesisAttributionHeader_AT , PledgeAndSafeguardingEngine , PrizeAndSupporterClubSettler ; GenesisAttributionHeader_AT = [ 'MODULE:ETHOS-ATHLETE|ANCHOR:0xATHLETE|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-PORTFOLIO+ETHOS-VERACITY+ETHOS-NOTARY+ETHOS-ESCROW+ETHOS-KEY+ETHOS-DISENFRANCHISE+ETHOS-COOP+ETHOS-INTERPRET|FEE:0.00%' ] ; PledgeAndSafeguardingEngine = [ 'ATHLETE_OR_CLUB_0xNAME+Pledge_Amount_£0.01+Age_Safeguard_0xKEY+Optional_0xDISENFRANCHISE_Match+Target_Any_Lang' ] ==> [ 'VERIFY_AND_ROUTE_100%:Enforce_Youth_Guardian_MultiSig_Route_100%_Pledge_At_£0.01_And_Translate_Profile_Any_Language' ] ! ; PrizeAndSupporterClubSettler = [ 'TOURNAMENT_OR_CLUB_ID+Action(RELEASE_PRIZE|SUPPORTER_VOTE|TICKET_SETTLE)+0xNOTARY_Result+Escrow_Id' ] ==> [ 'DISBURSE_AND_SEAL_100%:Compute_ZeroDrift_Prizes_Via_0xMATH_Pay_100%_Winners_And_Seal_0xLEDGER_Audit|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim grassroots athlete patronage and supporter club hub with 100% direct fan pledges, para-sport grants, and tournament prize escrow.",
+      "steps": [
+        "Support grassroots athletes, para-athletes, and community clubs directly at £0.00 platform fee—routing 100% of pledges, coaching bookings, and match tickets across 160+ world currencies (£0.01 = 1 $ETHOS) and any language.",
+        "Verify competition records and performance videos via ETHOS-PORTFOLIO, protect youth athletes from predatory agent contracts, and lock tournament prize pools safely in 0.00%-fee ETHOS-ESCROW."
+      ]
+    }
+  }
+}

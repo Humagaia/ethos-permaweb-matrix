@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-CARGO-131",
+  "module_num": 131,
+  "anchor": "0xCARGO",
+  "name": "ETHOS-CARGO",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Skim Maritime, Road, Rail & Air Freight Manifest, Electronic Bill of Lading (eBL) & Milestone Escrow Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-CARGO is a zero-skim, tamper-proof maritime, road, rail, and air freight & container logistics manifest, electronic Bill of Lading (eBL), and milestone ETHOS-ESCROW settlement engine (£0.00 platform fee — 100% of freight rates go directly to carriers and operators) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It links shared LCL backhaul container/truck consolidation, QR seal verification (ETHOS-SCAN + ETHOS-INSPECT), customs and port permit packets (ETHOS-TRADE + ETHOS-PERMIT), and automated 0.00%-fee ETHOS-ESCROW payouts upon verified handover.",
+  "plain_english_how_it_works": "1. Tamper-Proof Electronic Bill of Lading (eBL), Container Manifest & Chain-of-Custody (£0.00 Platform Fee): Issues cryptographically signed, transferable ETHOS-NOTARY + ETHOS-SIGN electronic Bills of Lading and manifests across sea, road, rail, and air legs—recording QR seal scans (ETHOS-SCAN), cold-chain sensor logs, and port/warehouse handovers in any language worldwide (ETHOS-INTERPRET), even offline at sea or dead zones (ETHOS-BUNDLE + ETHOS-PERTURBATION). 2. Zero-Broker-Skim Freight Matching & Shared LCL / Backhaul Space Consolidation (100% Direct Carrier Pay): Connects farmers, cooperatives (ETHOS-COOP), and traders directly with verified vessels and lorries (ETHOS-REGISTRY + ETHOS-PROVE)—allowing shared LCL/backhaul space at commensurate pro-rata rates (ETHOS-MATH) while routing 100% of freight fees directly to the carrier (£0.01 = 1 $ETHOS across 160+ currencies). 3. Automated Milestone ETHOS-ESCROW Release, Pre-Arbitration P2P Damage Negotiation & Customs Packets: Releases milestone tranches automatically upon loading, customs clearance (ETHOS-TRADE + ETHOS-PERMIT), and intact ETHOS-INSPECT sign-off, supports direct P2P damage-% negotiation (ETHOS-CHAT) before arbitration, and enforces ETHOS-PROLIFERATION hazardous/contraband screening. 4. Driver/Dockworker Simple Mode, Spoken Readouts, Mutual Cargo Cover & Tax Ledger Sync: Offers one-tap Simple Handover Mode, spoken manifest readouts via ETHOS-VOICE persona profiles, optional ETHOS-INSURE cargo cover, and automatic ETHOS-LEDGER tax logging.",
+  "plain_english_how_to_use": "1. Open the live Maritime, Road & Air Freight Manifest & eBL Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Create a shipment manifest (Full Container/Truckload or Shared LCL Backhaul Space), link ETHOS-INSPECT and ETHOS-PERMIT certificates, lock 0.00%-fee ETHOS-ESCROW, and issue the ETHOS-NOTARY electronic Bill of Lading at £0.00 platform fee. 3. Scan QR seals offline or online (ETHOS-SCAN) at pickup, customs, and delivery—releasing 100% direct carrier payouts across 160+ currencies and syncing ETHOS-LEDGER records automatically.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Executes eBL state transitions, shared LCL pro-rata math, and 0.00%-fee milestone escrow releases within the 64 KB limit.",
+      "ETHOS-REGISTRY (EBNF-REGISTRY-155), ETHOS-INSPECT (EBNF-INSPECT-042), ETHOS-PERMIT (EBNF-PERMIT-156) & ETHOS-PROLIFERATION (EBNF-PROLIFERATION-023) — Verifies vessel/vehicle titles, safety/hygiene inspections, export/import permits, and blocks prohibited contraband.",
+      "ETHOS-SIGN (EBNF-SIGN-054), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-ARCHIVE (EBNF-ARCHIVE-077) — Seals transferable electronic Bills of Lading, QR checkpoints, and inspection photo/video evidence."
+    ],
+    "links_to": [
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-INSURE (EBNF-INSURE-140) & ETHOS-DISPUTE (EBNF-DISPUTE-032) — Releases 100%-direct carrier payments across 160+ currencies (£0.01 = 1 $ETHOS), links mutual cargo cover, and resolves damage claims.",
+      "ETHOS-TRADE (EBNF-TRADE-130), ETHOS-MAP (EBNF-MAP-127), ETHOS-VOYAGE (EBNF-VOYAGE-125) & ETHOS-PARCEL (EBNF-PARCEL-129) — Coordinates cross-border customs packets, sea/road routing, and last-mile parcel handoffs.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089), ETHOS-LEDGER (EBNF-LEDGER-136) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates manifests into any language, reads driver checklists aloud, logs freight income, and exports offline waybills."
+    ],
+    "linked_by": [
+      "ETHOS-TRADE (EBNF-TRADE-130), ETHOS-INSPECT (EBNF-INSPECT-042), ETHOS-REGISTRY (EBNF-REGISTRY-155), ETHOS-PERMIT (EBNF-PERMIT-156), ETHOS-HARVEST (EBNF-HARVEST-107), and ETHOS-COOP (EBNF-COOP-102) all ship, track, and settle freight via ETHOS-CARGO."
+    ]
+  },
+  "summary": "Zero-skim maritime, road, rail, and air freight manifest, electronic Bill of Lading (eBL), and milestone ETHOS-ESCROW settlement engine (£0.00 platform fee — 100% direct carrier payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Supports shared LCL backhaul consolidation, offline QR seal scanning, customs/permit packets, and automated milestone payouts.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim freight manifest and electronic Bill of Lading system with shared backhaul consolidation and milestone escrow release.",
+    "cy": "ETHOS, agorwch y system maniffest cludo nwyddau a Bil Llwytho electronig heb sgym gyda chydgrynhoi llwythi ôl a rhyddhau escrow cerrig milltir.",
+    "th": "ETHOS เปิดระบบใบตราส่งสินค้าอิเล็กทรอนิกส์และขนส่งทางเรือ ทางบก และทางอากาศไร้ค่านายหน้า 0% รวมตู้สินค้าขากลับประหยัดต้นทุน สแกนซีลคิวอาร์โค้ด และปล่อยเงินเอสโครว์ 100% ตามจุดส่งมอบ",
+    "fr": "ETHOS, ouvre le système de manifeste de fret et connaissement électronique sans commission avec groupage retour et libération d'escrow par étape.",
+    "de": "ETHOS, öffne das gebührenfreie Frachtmanifest- und elektronische Konnossement-System mit Beiladungs-Konsolidierung und Meilenstein-Escrow-Freigabe.",
+    "es": "ETHOS, abre el sistema de manifiesto de carga y conocimiento de embarque electrónico sin comisiones con consolidación compartida y liberación de depósito por hitos."
+  },
+  "frontend_ebnf": "(* Zero-Skim Maritime, Road, Rail & Air Freight Manifest, eBL & Milestone Escrow Engine — HIL <= 64 KB *) ETHOS_Cargo_User_Frontend = [ 'CARGO_ACTION:Create_Manifest_And_eBL_£0(Full_Load|Shared_LCL_Backhaul_0xMATH|0xSIGN|0xNOTARY)|Verify_Vessel_And_Clearance(0xREGISTRY|0xINSPECT|0xPERMIT|0xPROLIFERATION)|Scan_Seal_Checkpoint(Online|Offline_0xBUNDLE|0xSCAN)|Negotiate_Minor_Damage_P2P(0xCHAT)|Release_Milestone_Escrow_100%(0xESCROW|All_160+_Currencies_£0.01)|Translate_Customs_Any_Language(0xINTERPRET|0xTRADE)|CARGO_SKIM:0.00%' ] <=> [ 'FREIGHT_&_CUSTODY_TRUTH:100%_Direct_Carrier_Pay+TamperProof_eBL_Chain+Shared_LCL_Savings+Offline_Port_And_Sea_Resilient+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-ESCROW(Milestone_Release)|ETHOS-INSPECT(Cargo_QA)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Electronic Bill of Lading Sealer, Shared LCL Pro-Rata Calculator & Milestone Escrow Settler *) ETHOS_Cargo_Core_Backend = GenesisAttributionHeader_CG , ManifestAndContrabandGuard , CheckpointAndEscrowSettler ; GenesisAttributionHeader_CG = [ 'MODULE:ETHOS-CARGO|ANCHOR:0xCARGO|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-REGISTRY+ETHOS-INSPECT+ETHOS-PERMIT+ETHOS-PROLIFERATION+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-SCAN+ETHOS-ESCROW+ETHOS-INTERPRET|FEE:0.00%' ] ; ManifestAndContrabandGuard = [ 'SHIPMENT_SPEC(Full|Shared_LCL)+Carrier_0xREGISTRY+0xPERMIT+0xINSPECT+Target_Any_Lang' ] ==> [ 'VERIFY_AND_MINT_EBL:Screen_Contraband_Compute_LCL_Shares_Via_0xMATH_Stamp_0xNOTARY_eBL_And_Translate_Any_Language' ] ! ; CheckpointAndEscrowSettler = [ 'EBL_ID+Checkpoint_0xSCAN_Hash+0xINSPECT_SignOff+Escrow_Tranche' ] ==> [ 'VERIFY_AND_DISBURSE_100%:Log_Custody_Archive_Proof_And_Release_100%_Carrier_Tranche_At_£0.01_Syncing_0xLEDGER|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim freight manifest and electronic Bill of Lading system with shared backhaul consolidation and milestone escrow release.",
+      "steps": [
+        "Issue tamper-proof electronic Bills of Lading (eBL) and freight manifests across sea, road, rail, and air at £0.00 platform fee—with shared LCL backhaul consolidation and 100% direct carrier payout across 160+ currencies.",
+        "Scan QR seals online or offline at ports and checkpoints, link ETHOS-INSPECT and ETHOS-PERMIT clearances in any language, and auto-release milestone ETHOS-ESCROW tranches upon intact handover."
+      ]
+    }
+  }
+}

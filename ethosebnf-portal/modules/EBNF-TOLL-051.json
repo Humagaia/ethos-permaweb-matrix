@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-TOLL-051",
+  "module_num": 51,
+  "anchor": "0xTOLL",
+  "name": "ETHOS-TOLL",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 7 - Zero-Skim Automated Highway, Bridge, Ferry & Marina Toll Engine With Zero-Knowledge Privacy & Anti-Penalty Protection",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-TOLL is a zero-skim automated highway, bridge, tunnel, ferry, marina-berth, and clean-air/congestion-zone micro-toll engine (£0.00 platform fee — 100% of every toll goes directly to the public road/bridge authority, municipal transport trust, or cooperative ferry operator) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It settles crossings instantaneously via QR pass, NFC/RFID tag, or ETHOS-WALLET auto-pay with zero movement-surveillance logs (ETHOS-PROVE + ETHOS-ERASER), itemizes road/bridge maintenance allocations and toll sunset dates transparently, honors Disabled/Blue-Badge, EV, and local resident exemptions, suspends tolls automatically during disaster evacuations, and eliminates predatory late-fine traps.",
+  "plain_english_how_it_works": "1. Instant Gantry, QR-Pass & Multi-Currency Toll Settlement + Itemized Maintenance Transparency (£0.00 Platform Fee): Settles highway, bridge, tunnel, ferry (ETHOS-VOYAGE), and marina-berth crossings across all 160+ world currencies (£0.01 = 1 $ETHOS) via scannable ETHOS-SCAN QR passes, NFC/RFID vehicle tags, or pre-authorized ETHOS-WALLET auto-pay—routing 100% directly to the public authority or ferry co-op (ETHOS-STATE / ETHOS-ASSET-FLOW) while itemizing exact road/bridge maintenance allocations and construction debt sunset dates in any language worldwide (ETHOS-INTERPRET). 2. Zero-Surveillance Ephemeral Crossing Receipts & Zero-Knowledge Exemptions (ETHOS-PROVE + ETHOS-ERASER + ETHOS-NOTARY): Verifies toll payment, vehicle class, Disabled/Blue-Badge exemptions, EV discounts, and local island/bridge resident passes via zero-knowledge ETHOS-PROVE proofs—shredding raw gantry movement telemetry immediately after issuing the ETHOS-NOTARY receipt so no centralized tracking database exists. 3. Anti-Penalty-Trap Grace Reminders, Up/Down Auto-Top-Up & Actionable Unused Balance Rebates: Replaces predatory late-fine ambushes with calm user-chosen reminders (sound, vibration, visual flash, or spoken ETHOS-VOICE), ETHOS-AMNESTY offline grace protection, user-adjustable up/down auto-top-up thresholds, and one-tap 100% rebates on unused toll balances. 4. Cross-Border Freight Toll Passes, Offline Rural/Ferry QR Vouchers & Evacuation Toll Suspension: Supports multi-currency freight corridors (ETHOS-CARGO / ETHOS-TRADE), caches offline-verifiable QR crossing vouchers for cellular dead zones (ETHOS-BUNDLE), and automatically waives all tolls (£0.00) along emergency evacuation routes when ETHOS-ALERT declares a storm, flood, or wildfire.",
+  "plain_english_how_to_use": "1. Open the live Automated Highway, Bridge, Ferry & Marina Toll Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Link your vehicle/vessel tag (ETHOS-REGISTRY) or generate an instant online/offline QR crossing pass (ETHOS-SCAN) at £0.00 platform fee—configuring Auto-Pay or Remind-Before-Charge across 160+ currencies (£0.01 = 1 $ETHOS) and registering zero-knowledge Disabled/Blue-Badge, EV, or Local Resident exemptions (ETHOS-PROVE). 3. Cross without barriers or late-fine traps, inspect itemized road/bridge maintenance allocations in any language, reclaim unused balances in one tap, or export ETHOS-LEDGER business/tax receipts.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, zero-fine grace rules, and exact multi-currency toll math within the 64 KB limit.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-NOTARY (EBNF-NOTARY-053) — Settles 100% directly to road/bridge/ferry operators across 160+ currencies (£0.01 = 1 $ETHOS) and seals immutable crossing receipts.",
+      "ETHOS-PROVE (EBNF-PROVE-014), ETHOS-ERASER (EBNF-ERASER-2930), ETHOS-SCAN (EBNF-SCAN-052) & ETHOS-ALERT (EBNF-ALERT-159) — Verifies Disabled/EV/Resident exemptions anonymously, shreds tracking telemetry after receipt issuance, generates offline QR passes, and suspends tolls during evacuations."
+    ],
+    "links_to": [
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-CARGO (EBNF-CARGO-131) & ETHOS-MAP (EBNF-MAP-127) — Integrates toll routing, ferry crossings, and freight corridors cleanly.",
+      "ETHOS-STATE (EBNF-STATE-037), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-AMNESTY (EBNF-AMNESTY-028) & ETHOS-REGISTRY (EBNF-REGISTRY-155) — Routes public infrastructure funds transparently, logs business travel expenses, waives unfair late penalties, and verifies vehicle classes.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates toll rules into any language, reads crossing alerts aloud, and caches offline QR toll vouchers."
+    ],
+    "linked_by": [
+      "ETHOS-TRANSIT (EBNF-TRANSIT-128), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-CARGO (EBNF-CARGO-131), ETHOS-MAP (EBNF-MAP-127), ETHOS-STATE (EBNF-STATE-037), and ETHOS-ALERT (EBNF-ALERT-159) all settle crossings and emergency toll suspensions via ETHOS-TOLL."
+    ]
+  },
+  "summary": "Zero-skim automated highway, bridge, tunnel, ferry, marina-berth, and clean-air/congestion-zone micro-toll engine (£0.00 platform fee — 100% direct authority/operator payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Enforces zero-knowledge crossing privacy (ETHOS-PROVE + ETHOS-ERASER), itemizes maintenance allocations, eliminates predatory late-fine traps, honors Disabled/EV/Resident exemptions, and waives tolls during evacuations.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim highway, bridge, and ferry toll hub with zero-surveillance QR passes, Disabled and resident exemptions, and anti-penalty protection.",
+    "cy": "ETHOS, agorwch yr hyb tollau priffyrdd, pontydd a fferi heb sgym gyda phasys QR dim gwyliadwriaeth, eithriadau anabledd a phreswylwyr ac amddiffyniad rhag dirwyon.",
+    "th": "ETHOS เปิดระบบชำระค่าผ่านทาง สะพาน ท่าเรือ และเรือข้ามฟากฟรี 0% ผ่านด่านอัตโนมัติด้วยคิวอาร์โค้ดแบบไม่เก็บประวัติติดตามการเดินทาง ยกเว้นค่าผ่านทางผู้พิการและช่วงอพยพฉุกเฉิน และไม่มีค่าปรับแอบแฝง",
+    "fr": "ETHOS, ouvre le hub de péages autoroutiers, ponts et ferries sans commission avec pass QR sans surveillance, exemptions handicap/résidents et protection anti-amendes.",
+    "de": "ETHOS, öffne den gebührenfreien Autobahn-, Brücken- und Fähr-Maut-Hub mit überwachungsfreien QR-Pässen, Behinderten-/Anwohner-Befreiungen und Schutz vor Bußgeldfallen.",
+    "es": "ETHOS, abre el centro de peajes de autopistas, puentes y ferris sin comisiones con pases QR sin vigilancia, exenciones por discapacidad o residencia y protección contra multas."
+  },
+  "frontend_ebnf": "(* Automated Highway, Bridge, Ferry & Marina Micro-Toll Engine With Zero-Knowledge Privacy & Anti-Penalty Protection — HIL <= 64 KB *) ETHOS_Toll_User_Frontend = [ 'TOLL_ACTION:Settle_Or_Pass_Crossing_£0(AutoPay_0xWALLET|Online_Offline_QR_0xSCAN_0xBUNDLE|CrossBorder_Freight_0xCARGO|All_160+_Currencies_£0.01)|Verify_Exemption_ZK(Disabled_BlueBadge|EV_CleanAir|Local_Resident|0xPROVE)|Inspect_Maintenance_Allocation_And_Sunset_Date(0xSTATE|0xLEDGER)|Manage_AutoTopUp_And_Claim_Unused_Rebate(Up_Down_Threshold|100%_Refund_0xSWAP)|Evacuation_Toll_Suspension_Check(0xALERT)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|TOLL_FEE:0.00%' ] <=> [ 'INFRASTRUCTURE_&_PRIVACY_TRUTH:100%_Direct_Authority_Pay+Zero_Movement_Tracking_0xERASER+Zero_Predatory_Late_Fines+Itemized_Maintenance_And_Sunset_Dates+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-TRANSIT(Route_Tolls)|ETHOS-VOYAGE(Ferry_Crossings)|ETHOS-ALERT(Evacuation_Bypass)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Zero-Surveillance Gantry/QR Toll Settler, ZK Exemption Verifier & Evacuation Suspension Guard *) ETHOS_Toll_Core_Backend = GenesisAttributionHeader_TL , PrivacyCrossingAndExemptionEngine , MaintenanceAllocationAndRebateSettler ; GenesisAttributionHeader_TL = [ 'MODULE:ETHOS-TOLL|ANCHOR:0xTOLL|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-ASSET-FLOW+ETHOS-PROVE+ETHOS-ERASER+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-ALERT+ETHOS-STATE+ETHOS-INTERPRET|FEE:0.00%' ] ; PrivacyCrossingAndExemptionEngine = [ 'GANTRY_OR_QR_EVENT+Vehicle_0xPROVE_Class_Or_Exemption+0xALERT_Evacuation_State+Target_Any_Lang' ] ==> [ 'SETTLE_AND_SHRED_TRACE:Waive_If_Exempt_Or_Evacuating_Else_Settle_100%_At_£0.01_Issue_0xNOTARY_Receipt_And_Wipe_Tracking_Via_0xERASER' ] ! ; MaintenanceAllocationAndRebateSettler = [ 'CORRIDOR_OR_ACCOUNT_ID+Maintenance_Buckets+Sunset_Timestamp+Unused_Balance_£0.01' ] ==> [ 'EMIT_BREAKDOWN_OR_REFUND:Display_Itemized_Upkeep_And_Sunset_Date_Or_Refund_100%_Unused_Balance_To_0xWALLET_Or_0xSWAP|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim highway, bridge, and ferry toll hub with zero-surveillance QR passes, Disabled and resident exemptions, and anti-penalty protection.",
+      "steps": [
+        "Settle highway, bridge, tunnel, ferry, and marina tolls at £0.00 platform fee across 160+ world currencies (£0.01 = 1 $ETHOS) using zero-surveillance QR passes or auto-pay—shredding movement telemetry immediately after receipt issuance.",
+        "Honor Disabled/Blue-Badge, EV, and local resident exemptions via ETHOS-PROVE, inspect itemized road/bridge maintenance allocations and toll sunset dates in any language, and suspend tolls automatically during evacuations."
+]
+}
+}
+}

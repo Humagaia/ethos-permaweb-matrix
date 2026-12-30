@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-GUIDE-126",
+  "module_num": 126,
+  "anchor": "0xGUIDE",
+  "name": "ETHOS-GUIDE",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Local Guides, Interpreters & Accessible Companions With Shared-Group Co-Booking Discounts & Private Exclusivity",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-GUIDE is a zero-commission local guide, heritage storyteller, boat/island excursion host, accredited interpreter, and accessible companion booking network (£0.00 platform fee — 100% of the guide's fee goes directly to the guide) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It supports both Shared Open-Capacity Co-Booking—allowing disparate individuals, pairs, and small groups to join the same tour or boat up to verified physical logistics capacity with automatic commensurate per-person discounts via ETHOS-MATH—and a 'No Other Participants (Private Exclusive)' toggle when a booker wants the guide exclusively.",
+  "plain_english_how_it_works": "1. Shared Open-Capacity Co-Booking With Commensurate Discounts vs. 'No Other Participants' Private Exclusivity (ETHOS-BOOK + ETHOS-MATH): Lets disparate solo travelers, pairs, and groups book onto the same guide, boat, or walking tour up to the guide's verified logistics capacity (boat seats, lifejackets, vehicle seats, or walking group limit)—automatically applying commensurate tiered per-person discounts (with pro-rata rebate credits back to early joiners via ETHOS-MATH fixed-point parity) as seats fill, OR lets any booker select 'No Other Participants (Private Exclusive)' to lock the entire session privately. 2. Zero-Commission 100% Direct Guide, Interpreter & Accessible Companion Payout (£0.00 Platform Fee): Connects travelers, clinics (ETHOS-CLINIC), courts (ETHOS-COURT), and Deaf participants (BSL/TSL/ASL/IS) directly with verified local experts, marine guides, and mobility companions via 0.00%-fee ETHOS-ESCROW across 160+ world currencies (£0.01 = 1 $ETHOS). 3. Zero-Knowledge License, First-Aid & Marine Safety Verification (ETHOS-PROVE + ETHOS-PORTFOLIO + ETHOS-PERMIT): Verifies tour-guide licenses, boat-skipper permits, first-aid credentials, intro videos, rate cards, and written/audio references without exposing home addresses. 4. Marine/Weather Safety Gates, Self-Guided Offline GPS Audio Trails & Any-Language Translation: Checks storm/sea alerts (ETHOS-ALERT / ETHOS-OCEAN) for penalty-free weather rescheduling, offers offline GPS audio trails (ETHOS-AUDIO / ETHOS-BUNDLE), translates into any language (ETHOS-INTERPRET), and issues ETHOS-SCAN QR meet-up passes.",
+  "plain_english_how_to_use": "1. Open the live Local Guides, Interpreters & Accessible Companions Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Filter verified guides, boat hosts, interpreters, or step-free companions by Language Spoken (Any Language), Step-Free Accessibility (♿), Area (ETHOS-MAP), and Live Availability (ETHOS-BOOK) at £0.00 platform fee. 3. Choose 'Shared Open Tour (Disparate Solo/Pair/Group Co-Booking With Commensurate Discount)' or tick 'No Other Participants (Private Exclusive Booking)', lock 0.00%-fee ETHOS-ESCROW, and check in via ETHOS-SCAN QR pass.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, logistics capacity limits, and commensurate shared-booking discount math within the 64 KB limit.",
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-PROVE (EBNF-PROVE-014), ETHOS-PERMIT (EBNF-PERMIT-156) & ETHOS-NOTARY (EBNF-NOTARY-053) — Verifies guide/skipper/interpreter credentials, video introductions, rate cards, and references.",
+      "ETHOS-BOOK (EBNF-BOOK-122), ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-SCAN (EBNF-SCAN-052) — Locks shared or private slots atomically, holds 0.00%-fee deposits across 160+ currencies, and issues QR check-in passes."
+    ],
+    "links_to": [
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-MEET (EBNF-MEET-084), ETHOS-CAPTION (EBNF-CAPTION-086) & ETHOS-VOICE (EBNF-VOICE-089) — Delivers on-demand live spoken/sign-language interpretation in any language and narrates offline audio trails.",
+      "ETHOS-MAP (EBNF-MAP-127), ETHOS-VOYAGE (EBNF-VOYAGE-125), ETHOS-OCEAN (EBNF-OCEAN-063) & ETHOS-ALERT (EBNF-ALERT-159) — Provides step-free waypoint routing, marine/weather safety gates, and penalty-free storm rescheduling.",
+      "ETHOS-CULTURE (EBNF-CULTURE-116), ETHOS-DINE (EBNF-DINE-103), ETHOS-STORE (EBNF-STORE-2929) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Connects authentic local heritage, eateries, artisans, and offline GPS audio packs."
+    ],
+    "linked_by": [
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-CAPTION (EBNF-CAPTION-086), ETHOS-BOOK (EBNF-BOOK-122), ETHOS-MAP (EBNF-MAP-127), ETHOS-VOYAGE (EBNF-VOYAGE-125), and ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) all book local guides, interpreters, and accessible companions via ETHOS-GUIDE."
+    ]
+  },
+  "summary": "Zero-commission local guide, heritage storyteller, boat/excursion host, accredited interpreter, and accessible companion booking network (£0.00 platform fee — 100% direct guide payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Supports shared open-capacity co-booking for disparate individuals, pairs, and groups with commensurate discounts—or a 'No Other Participants' private exclusive option.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-commission local guide and interpreter network with shared group co-booking discounts and private 'no other participants' option.",
+    "cy": "ETHOS, agorwch y rhwydwaith tywyswyr lleol a dehonglwyr heb gomisiwn gyda gostyngiadau cyd-archebu grŵp ac opsiwn preifat 'dim cyfranogwyr eraill'.",
+    "th": "ETHOS เปิดระบบจองไกด์ท้องถิ่น ล่าม และผู้ดูแลการเดินทางฟรี 0% เลือกจอยทัวร์ร่วมกับผู้เดินทางคนอื่นหรือกลุ่มย่อยเพื่อรับส่วนลดตามจำนวนที่นั่ง หรือเลือกแบบส่วนตัวไม่รับผู้ร่วมเดินทางอื่น",
+    "fr": "ETHOS, ouvre le réseau sans commission de guides locaux et d'interprètes avec réductions pour réservation partagée et option privée 'aucun autre participant'.",
+    "de": "ETHOS, öffne das gebührenfreie Netzwerk für lokale Guides und Dolmetscher mit Gruppen-Mitbuchungsrabatten und privater Option 'keine weiteren Teilnehmer'.",
+    "es": "ETHOS, abre la red sin comisiones de guías locales e intérpretes con descuentos por reserva compartida y opción privada 'sin otros participantes'."
+  },
+  "frontend_ebnf": "(* Zero-Commission Local Guides, Interpreters & Companions With Shared-Group Co-Booking Discounts & Private Exclusivity — HIL <= 64 KB *) ETHOS_Guide_User_Frontend = [ 'GUIDE_ACTION:Browse_Verified_Guides_£0(Tour_Host|Boat_Skipper|Live_Interpreter_0xINTERPRET|Sign_Lang_0xCAPTION|Accessible_Companion_♿)|Choose_Booking_Mode(Shared_Open_Capacity_Solo_Pair_Group_With_Commensurate_Discount|No_Other_Participants_Private_Exclusive)|Verify_Creds_And_Weather(0xPORTFOLIO|0xPROVE|0xALERT)|Lock_Escrow_0%(0xESCROW|0xBOOK|0xMATH|All_160+_Currencies_£0.01)|CheckIn_QR_0xSCAN|Offline_Audio_Trail_0xBUNDLE|GUIDE_FEE:0.00%' ] <=> [ 'FAIR_TOURISM_&_CAPACITY_TRUTH:100%_Direct_Guide_Pay+Zero_Kickback_Traps+Shared_CoBooking_Commensurate_Discounts_Or_Private_NoOthers_Lock+Marine_Weather_Safety+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-BOOK(Shared_Or_Private_Slot)|ETHOS-INTERPRET(Live_Interpreters)|ETHOS-MAP(StepFree_Trails)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Shared-Capacity Co-Booking Discount Engine, Private Exclusivity Locker & Marine/Weather Safety Gate *) ETHOS_Guide_Core_Backend = GenesisAttributionHeader_GD , CapacityAndBookingModeEngine , WeatherGateAndEscrowSettler ; GenesisAttributionHeader_GD = [ 'MODULE:ETHOS-GUIDE|ANCHOR:0xGUIDE|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-PORTFOLIO+ETHOS-PROVE+ETHOS-BOOK+ETHOS-ESCROW+ETHOS-ALERT+ETHOS-SCAN+ETHOS-INTERPRET|FEE:0.00%' ] ; CapacityAndBookingModeEngine = [ 'GUIDE_0xNAME+Slot_Id+Max_Logistics_Seats+Party_Size+Mode(SHARED_OPEN|NO_OTHER_PARTICIPANTS)+Target_Any_Lang' ] ==> [ 'ALLOCATE_AND_PRICE:Lock_Exclusive_Slot_Or_Fill_Shared_Seats_Up_To_Logistics_Limit_And_Compute_Commensurate_Discount_Via_0xMATH' ] ! ; WeatherGateAndEscrowSettler = [ 'BOOKING_ID+0xALERT_Marine_Weather_Telemetry+0xSCAN_CheckIn_Hash' ] ==> [ 'VERIFY_AND_SETTLE:Allow_PenaltyFree_Storm_Reschedule_Or_Release_100%_Direct_Fee_At_£0.01_On_Completion|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-commission local guide and interpreter network with shared group co-booking discounts and private 'no other participants' option.",
+      "steps": [
+        "Book verified local guides, boat hosts, accredited spoken/sign-language interpreters, and accessible companions at £0.00 platform fee with 100% direct payout across 160+ currencies and any language.",
+        "Join an open shared tour as an individual, pair, or group up to verified logistics capacity for automatic commensurate discounts—or specify 'No Other Participants' for a private exclusive booking."
+      ]
+    }
+  }
+}

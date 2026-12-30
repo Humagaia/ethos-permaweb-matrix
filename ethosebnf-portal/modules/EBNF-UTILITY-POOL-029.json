@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-UTILITY-POOL-029",
+  "module_num": 29,
+  "anchor": "0xUTILITY-POOL",
+  "name": "ETHOS-UTILITY-POOL",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 7 - Cooperative Utility Pool, Neighborhood Solar & Water Commons Treasury & Anti-Disconnection Lifeline Buffer",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-UTILITY-POOL is a zero-skim cooperative utility pool, neighborhood solar-and-water commons treasury, and crisis mutual-aid buffer (£0.00 platform fee — 100% of pooled funds stay inside the local utility/community pool) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It enables households, villages, and cooperative utilities (ETHOS-COOP) to co-fund shared solar microgrids and clean-water systems, settle smart-meter tariffs and solar feed-in credits with zero-dust fixed-point math (ETHOS-MATH), and automatically protect vulnerable households from utility shut-offs during emergencies.",
+  "plain_english_how_it_works": "1. Cooperative Utility Pool & Zero-Dust Fixed-Point Tariff / Solar Surplus Settlement (£0.00 Fee — 100% Pool Retention): Pools member contributions, rooftop solar feed-in exports (ETHOS-GRID / ETHOS-POWER), and community infrastructure grants across all 160+ world currencies (£0.01 = 1 $ETHOS) under M-of-N steward signatures (ETHOS-KEY)—settling pre-paid and post-paid smart meters (ETHOS-METER) at the exact same fair unit rate with zero standing-charge gouging. 2. Lifeline Anti-Disconnection Buffer, Crisis Mutual-Aid & Disenfranchisement Grant Bridge (ETHOS-AMNESTY + ETHOS-DISENFRANCHISE + ETHOS-PROVE): Automatically covers essential electricity, clean water, cooking gas, and basic telecom during verified medical crises, storms/floods (ETHOS-ALERT), or elder/infant vulnerability—using privacy-preserving zero-knowledge hardship proofs (ETHOS-PROVE) so households receive dignified help without exposing private medical or bank details. 3. Democratic Shared Solar, Battery & Clean-Water Co-Investment (ETHOS-VOTE + ETHOS-LEDGER): Lets neighborhood members vote (1-member-1-vote via ETHOS-VOTE) on shared solar arrays, community batteries, and water filtration (ETHOS-WATER / ETHOS-AQUA), auditing every penny on ETHOS-LEDGER and ETHOS-NOTARY. 4. Storm Islanding Reserve, Consumer Rights Reader & Any-Language Accessibility: Keeps clinics (ETHOS-CLINIC), community shelters (ETHOS-SANCTUARY), and village mesh routers (ETHOS-RELAY) powered during blackouts, displays local utility consumer protections in any language (ETHOS-INTERPRET), and narrates statements via ETHOS-VOICE.",
+  "plain_english_how_to_use": "1. Open the live Cooperative Utility Pool & Lifeline Buffer Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Join or create a neighborhood, apartment, or village utility pool (ETHOS-COOP + ETHOS-REGISTRY), link your smart meter (ETHOS-METER), and top up or pay bills across all 160+ currencies (£0.01 = 1 $ETHOS) at £0.00 platform fee. 3. Vote on shared solar/water upgrades (ETHOS-VOTE), claim automatic solar export credits, apply anonymously via ETHOS-PROVE for lifeline or ETHOS-DISENFRANCHISE support, or audit live pool ledgers.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, zero-dust pro-rata splits, and anti-disconnection lifeline rules within the 64 KB limit.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-WALLET (EBNF-WALLET-011), ETHOS-KEY (EBNF-KEY-014) & ETHOS-NOTARY (EBNF-NOTARY-053) — Holds pooled funds under M-of-N steward signatures across 160+ currencies (£0.01 = 1 $ETHOS) and seals every disbursement.",
+      "ETHOS-PROVE (EBNF-PROVE-014), ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Protects vulnerable applicants' privacy via zero-knowledge proofs and enforces lifeline accessibility."
+    ],
+    "links_to": [
+      "ETHOS-METER (EBNF-METER-043), ETHOS-POWER (EBNF-POWER-044), ETHOS-GRID (EBNF-GRID-045), ETHOS-GAS (EBNF-GAS-046), ETHOS-AQUA (EBNF-AQUA-047), ETHOS-WATER (EBNF-WATER-048), ETHOS-SANITATION (EBNF-SANITATION-049) & ETHOS-TELECOM (EBNF-TELECOM-050) — Settles household bills, solar feed-in credits, and shared utility infrastructure across all CAT-I modules.",
+      "ETHOS-AMNESTY (EBNF-AMNESTY-028), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-ALERT (EBNF-ALERT-159) & ETHOS-SANCTUARY (EBNF-SANCTUARY-150) — Waives punitive late fees, brings disenfranchisement relief funds into play, and powers emergency community shelters.",
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Governs pool upgrades democratically, audits double-entry accounts, translates into any language, and exports offline statements."
+    ],
+    "linked_by": [
+      "ETHOS-METER (EBNF-METER-043), ETHOS-POWER (EBNF-POWER-044), ETHOS-GRID (EBNF-GRID-045), ETHOS-WATER (EBNF-WATER-048), ETHOS-AMNESTY (EBNF-AMNESTY-028), and ETHOS-COOP (EBNF-COOP-102) all settle utility bills, solar rebates, and lifeline buffers via ETHOS-UTILITY-POOL."
+    ]
+  },
+  "summary": "Zero-skim cooperative utility pool, neighborhood solar-and-water commons treasury, and crisis mutual-aid buffer (£0.00 platform fee — 100% pool retention) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Settles smart meters and solar export credits with zero-dust math, co-funds shared solar/water infrastructure, and prevents vulnerable household utility disconnections.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the cooperative utility pool with solar feed-in rebates, shared infrastructure voting, and anti-disconnection lifeline protection.",
+    "cy": "ETHOS, agorwch y gronfa cyfleustodau cydweithredol gydag ad-daliadau solar, pleidleisio seilwaith a rennir ac amddiffyniad rhag datgysylltu.",
+    "th": "ETHOS เปิดกองทุนสาธารณูปโภคชุมชนฟรี 0% บริหารไฟฟ้าโซลาร์เซลล์และน้ำประปาร่วมกัน รับเครดิตคืนค่าไฟโซลาร์เซลล์ และกองทุนฉุกเฉินป้องกันการตัดน้ำตัดไฟสำหรับครัวเรือนเปราะบาง",
+    "fr": "ETHOS, ouvre le fonds coopératif des services publics avec crédits solaires, vote d'infrastructures partagées et protection anti-coupure.",
+    "de": "ETHOS, öffne den genossenschaftlichen Versorgungs-Pool mit Solar-Einspeisevergütung, gemeinsamer Infrastruktur-Abstimmung und Abschaltschutz.",
+    "es": "ETHOS, abre el fondo cooperativo de servicios públicos con reembolsos solares, votación de infraestructura compartida y protección contra cortes de suministro."
+  },
+  "frontend_ebnf": "(* Cooperative Utility Pool, Neighborhood Solar & Water Commons Treasury & Anti-Disconnection Lifeline Buffer — HIL <= 64 KB *) ETHOS_Utility_Pool_User_Frontend = [ 'UTILITY_POOL_ACTION:Join_Or_Create_Pool_£0(0xCOOP|MultiSig_0xKEY)|Settle_Meter_Or_Claim_Solar_Rebate(0xMETER|0xGRID|0xPOWER|0xWATER|All_160+_Currencies_£0.01)|Request_Lifeline_AntiShutoff_Buffer(0xPROVE_ZK_Hardship|0xAMNESTY|0xDISENFRANCHISE)|Vote_Shared_Solar_Water_Upgrade(0xVOTE)|Read_Utility_Consumer_Rights_Any_Language(0xINTERPRET)|Audit_Pool_Ledger(0xLEDGER|0xNOTARY)|POOL_FEE:0.00%' ] <=> [ 'COMMONS_&_LIFELINE_TRUTH:100%_Pool_Retention+Equal_PrePaid_And_PostPaid_Tariff+Zero_Inhumane_Shutoffs+ZeroDust_0xMATH_Solar_Credits+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-METER(Smart_Meter_Settle)|ETHOS-GRID(Solar_Microgrid)|ETHOS-AMNESTY(Arrears_Relief)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Cooperative Utility Treasury, Solar Feed-In Rebate Distributor & Anti-Disconnection Lifeline Settler *) ETHOS_Utility_Pool_Core_Backend = GenesisAttributionHeader_UP , TariffAndSolarCreditEngine , LifelineProtectionAndAuditSettler ; GenesisAttributionHeader_UP = [ 'MODULE:ETHOS-UTILITY-POOL|ANCHOR:0xUTILITY-POOL|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-ASSET-FLOW+ETHOS-KEY+ETHOS-METER+ETHOS-GRID+ETHOS-PROVE+ETHOS-AMNESTY+ETHOS-LEDGER+ETHOS-NOTARY|FEE:0.00%' ] ; TariffAndSolarCreditEngine = [ 'POOL_ID+0xMETER_Reading+Solar_Export_kWh+Unit_Parity_£0.01' ] ==> [ 'SETTLE_TARIFF_&_REBATE:Apply_Equal_Fair_Unit_Rate_Credit_Solar_Exports_ZeroDust_Via_0xMATH_And_Post_0xLEDGER' ] ! ; LifelineProtectionAndAuditSettler = [ 'HOUSEHOLD_0xPROVE_Hardship_Or_0xALERT_Crisis+Arrears_Balance' ] ==> [ 'PROTECT_LIFELINE_&_SEAL:Disburse_Lifeline_Grant_From_Pool_Or_0xDISENFRANCHISE_Waive_Penalties_Via_0xAMNESTY_And_Stamp_0xNOTARY|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the cooperative utility pool with solar feed-in rebates, shared infrastructure voting, and anti-disconnection lifeline protection.",
+      "steps": [
+        "Co-fund neighborhood solar microgrids, batteries, and clean-water systems at £0.00 platform fee—settling smart meters and solar export credits fairly across 160+ world currencies (£0.01 = 1 $ETHOS).",
+        "Protect vulnerable households from inhumane utility disconnections through privacy-preserving lifeline buffers, ETHOS-AMNESTY fee waivers, and ETHOS-DISENFRANCHISE relief grants."
+      ]
+    }
+  }
+}

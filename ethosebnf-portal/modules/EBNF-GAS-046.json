@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-GAS-046",
+  "module_num": 46,
+  "anchor": "0xGAS",
+  "name": "ETHOS-GAS",
+  "category_id": "CAT-I",
+  "dependency_tier": "Tier 7 - Piped Gas, LPG Cylinder Deposit Escrow, Community Biogas Metering & Heating/Cooking Lifeline Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-GAS is a zero-skim piped natural gas, liquefied petroleum gas (LPG cooking cylinder), and community biodigester/biogas metering, cylinder-deposit escrow, safety-inspection, and anti-disconnection lifeline settlement engine (£0.00 platform fee — 100% of gas and cylinder payments go directly to the local gas cooperative, supplier, or refill depot) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It verifies m3 and kg usage via ETHOS-METER, itemizes standing charges with transparent how-and-why maintenance allocations, tracks LPG cylinder hydro-test safety and refundable deposits via ETHOS-SCAN + ETHOS-ESCROW, and protects winter heating and cooking fuel for vulnerable households.",
+  "plain_english_how_it_works": "1. Transparent Piped Gas (m3), Community Biogas & LPG Cylinder (kg) Settlement + Itemized Standing Charges (£0.00 Platform Fee): Calculates exact piped gas (m3 / kWh) or LPG cylinder refill weights (kg) via ETHOS-METER and fixed-point ETHOS-MATH across all 160+ world currencies (£0.01 = 1 $ETHOS)—displaying itemized standing-charge allocations (pipeline upkeep, regulator/valve servicing, winter reserve, and statutory levies) in any language worldwide (ETHOS-INTERPRET) and connecting directly to ETHOS-METER up/down direct debits and instant overfunded rebates. 2. QR-Scanned LPG Cylinder Deposit Escrow, Safety Hydro-Test & Anti-Short-Fill Verification (ETHOS-SCAN + ETHOS-ESCROW + ETHOS-INSPECT): Tracks every LPG cylinder via scannable ETHOS-SCAN QR tags—holding refundable cylinder deposits safely in 0.00%-fee ETHOS-ESCROW (auto-refunding 100% on intact return), blocking cylinders with expired hydro-test dates (ETHOS-INSPECT + ETHOS-NOTARY), and adjusting payment automatically if net weight arrives under-filled. 3. Winter Heating & Essential Cooking-Fuel Anti-Disconnection Lifeline (ETHOS-HUMAN-PRIME + ETHOS-UTILITY-POOL + ETHOS-AMNESTY): Prohibits winter heating or lifeline cooking-fuel shut-offs for elders, infants, disabled residents, and medical households (ETHOS-PROVE zero-knowledge priority badge)—routing emergency fuel vouchers (ETHOS-VOUCHER) and arrears relief via ETHOS-UTILITY-POOL, ETHOS-AMNESTY, and ETHOS-DISENFRANCHISE. 4. Leak & Carbon-Monoxide (CO) Emergency Alarms, Biodigester Feed-In Credits & Any-Language Voice Accessibility: Fires urgent multilingual leak/CO alerts with evacuation instructions and dispatches certified gas-safe engineers (ETHOS-ALERT + ETHOS-REPAIR), credits farm/village biodigester biogas exports (ETHOS-HARVEST + ETHOS-RECYCLE), speaks readings aloud via ETHOS-VOICE, and exports offline USB/print statements (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Piped Gas, LPG Cylinder & Community Biogas Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Connect your ETHOS-METER (Piped Gas) or scan an LPG Cylinder QR tag (ETHOS-SCAN) at £0.00 platform fee—verifying cylinder hydro-test safety (ETHOS-INSPECT), inspecting unit rates and itemized standing-charge allocations in any language, and ordering a 100%-payout refill or locking a refundable cylinder deposit in 0.00%-fee ETHOS-ESCROW. 3. Adjust up/down direct debits or claim instant overfunded rebates via ETHOS-METER, register winter/cooking lifeline priority (ETHOS-PROVE), or log farm biodigester exports (ETHOS-HARVEST).",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, winter/cooking lifeline invariants, and zero-drift m3/kg tariff math within the 64 KB limit.",
+      "ETHOS-METER (EBNF-METER-043), ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-ESCROW (EBNF-ESCROW-031) & ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) — Verifies gas usage, handles adjustable direct debits and instant rebates, and holds refundable LPG cylinder deposits non-custodially across 160+ currencies (£0.01 = 1 $ETHOS).",
+      "ETHOS-SCAN (EBNF-SCAN-052), ETHOS-INSPECT (EBNF-INSPECT-042), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-ALERT (EBNF-ALERT-159) — Verifies cylinder hydro-test safety dates, prevents short-fills, and fires leak/CO emergency alerts."
+    ],
+    "links_to": [
+      "ETHOS-REPAIR (EBNF-REPAIR-153), ETHOS-HARVEST (EBNF-HARVEST-107), ETHOS-RECYCLE (EBNF-RECYCLE-066) & ETHOS-CLIMATE (EBNF-CLIMATE-065) — Dispatches certified gas-safe engineers and credits farm/village biodigester biogas exports.",
+      "ETHOS-AMNESTY (EBNF-AMNESTY-028), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-PROVE (EBNF-PROVE-014) & ETHOS-VOUCHER (EBNF-VOUCHER-096) — Protects vulnerable households from winter heating or cooking-fuel shut-offs and issues emergency fuel vouchers.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-DINE (EBNF-DINE-103), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Audits kitchen/business fuel costs, translates safety instructions into any language, speaks readings aloud, and supports offline logging."
+    ],
+    "linked_by": [
+      "ETHOS-METER (EBNF-METER-043), ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-DINE (EBNF-DINE-103), ETHOS-HARVEST (EBNF-HARVEST-107), ETHOS-REPAIR (EBNF-REPAIR-153), and ETHOS-LEDGER (EBNF-LEDGER-136) all settle piped gas, LPG cylinders, and biogas via ETHOS-GAS."
+    ]
+  },
+  "summary": "Zero-skim piped natural gas, LPG cooking cylinder, and community biodigester/biogas metering, deposit escrow, and anti-disconnection lifeline engine (£0.00 platform fee — 100% direct supplier/co-op payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Verifies m3/kg usage, itemizes standing charges, tracks LPG cylinder hydro-test safety and refundable deposits, and protects heating and cooking fuel.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the piped gas, LPG cylinder, and community biogas hub with QR cylinder deposit escrow, hydro-test safety checks, and heating/cooking lifeline protection.",
+    "cy": "ETHOS, agorwch yr hyb nwy pibellog, silindrau LPG a bio-nwy cymunedol gydag escrow adneuon QR, gwiriadau diogelwch ac amddiffyniad gwresogi a choginio.",
+    "th": "ETHOS เปิดระบบก๊าซหุงต้ม ถังแก๊ส LPG และก๊าซชีวภาพชุมชนฟรี 0% ตรวจสอบวันหมดอายุความปลอดภัยของถังแก๊สด้วยคิวอาร์โค้ด คุ้มครองเงินมัดจำถังในเอสโครว์ และป้องกันการตัดพลังงานสำหรับครัวเรือนเปราะบาง",
+    "fr": "ETHOS, ouvre le hub gaz de ville, bouteilles GPL et biogaz communautaire avec dépôt de garantie QR sous escrow, contrôles de sécurité et protection anti-coupure.",
+    "de": "ETHOS, öffne den Erdgas-, LPG-Gasflaschen- und Biogas-Hub mit QR-Flaschenpfand-Escrow, Sicherheitsprüfung und Heiz-/Koch-Abschaltschutz.",
+    "es": "ETHOS, abre el centro de gas canalizado, cilindros de GLP y biogás comunitario con depósito de garantía QR en custodia, controles de seguridad y protección contra cortes."
+  },
+  "frontend_ebnf": "(* Piped Gas, LPG Cylinder Deposit Escrow, Community Biogas Metering & Heating/Cooking Lifeline — HIL <= 64 KB *) ETHOS_Gas_User_Frontend = [ 'GAS_ACTION:Settle_Piped_Or_Biogas_£0(0xMETER_m3|Itemized_Standing_Charge_How_And_Why|Biodigester_FeedIn_0xHARVEST|All_160+_Currencies_£0.01)|Scan_And_Order_LPG_Cylinder(0xSCAN_QR|0xINSPECT_HydroTest|Net_Weight_Check|0xESCROW_Deposit_0%)|Trigger_Leak_Or_CO_Alarm(0xALERT|Dispatch_GasSafe_0xREPAIR)|Protect_Heating_Cooking_Lifeline(0xPROVE|0xUTILITY_POOL|0xAMNESTY|0xVOUCHER)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|GAS_FEE:0.00%' ] <=> [ 'FUEL_SAFETY_&_FAIRNESS_TRUTH:100%_Direct_Supplier_Pay+Verified_LPG_HydroTest_And_Weight+AntiGhosting_Cylinder_Deposit_Refund+Zero_Heating_Or_Cooking_Shutoffs+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-METER(m3_&_Rebates)|ETHOS-ESCROW(Cylinder_Deposit)|ETHOS-ALERT(Leak_CO_Emergency)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Piped/LPG/Biogas Tariff & Standing-Charge Allocator, Cylinder Hydro-Test & Deposit Escrow Engine, and Leak/Lifeline Guard *) ETHOS_Gas_Core_Backend = GenesisAttributionHeader_GS , GasTariffAndCylinderSafetyEngine , LeakAlarmAndLifelineSettler ; GenesisAttributionHeader_GS = [ 'MODULE:ETHOS-GAS|ANCHOR:0xGAS|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-METER+ETHOS-UTILITY-POOL+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-INSPECT+ETHOS-ALERT+ETHOS-REPAIR+ETHOS-INTERPRET|FEE:0.00%' ] ; GasTariffAndCylinderSafetyEngine = [ 'ACCOUNT_OR_CYLINDER_QR+0xMETER_m3_Or_kg+0xINSPECT_HydroTest+Standing_Charge_Buckets+Target_Any_Lang' ] ==> [ 'VERIFY_AND_COMPUTE:Block_Expired_Cylinders_Verify_Net_Weight_Compute_ZeroDrift_Tariff_And_Standing_Charges_And_Translate_Any_Language' ] ! ; LeakAlarmAndLifelineSettler = [ 'EVENT(LEAK_CO_ALARM|LIFELINE_PROTECT|CYLINDER_RETURN)+Sensor_Or_0xPROVE_Flag+Deposit_Escrow_Id' ] ==> [ 'EMERGENCY_OR_REFUND:Fire_0xALERT_Dispatch_0xREPAIR_Block_Shutoff_Or_AutoRefund_100%_Cylinder_Deposit_At_£0.01|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the piped gas, LPG cylinder, and community biogas hub with QR cylinder deposit escrow, hydro-test safety checks, and heating/cooking lifeline protection.",
+      "steps": [
+        "Settle piped natural gas, community biodigester biogas, and LPG cooking cylinder refills at £0.00 platform fee with itemized standing-charge transparency across 160+ world currencies (£0.01 = 1 $ETHOS).",
+        "Scan LPG cylinder QR tags to verify hydro-test safety dates and net weight, hold refundable cylinder deposits safely in 0.00%-fee ETHOS-ESCROW, and protect winter heating and cooking fuel for vulnerable households."
+]
+}
+}
+}

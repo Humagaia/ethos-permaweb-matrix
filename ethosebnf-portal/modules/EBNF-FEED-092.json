@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-FEED-092",
+  "module_num": 92,
+  "anchor": "0xFEED",
+  "name": "ETHOS-FEED",
+  "category_id": "CAT-C",
+  "dependency_tier": "Tier 5 - Multi-Medium (Video, Audio, Textual) User-Owned Aggregator, Importance Tiers, Top-Level Sound/Vibration Alerts & Category/Random/#Hashtag Switcher",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.6.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-FEED is a zero-cost, user-owned multi-medium subscription feed and personal reader/player (£0.00 fee, zero ads, zero rage-bait ranking algorithms) across all 160+ world currencies (£0.01 = 1 $ETHOS parity). It aggregates video, audio, and textual feeds from every user-created medium across ETHOS (streams, videos, podcasts, lossless audio, photos, books, essays, investigative dispatches, wikis, forums, and diagrams) alongside tracker-stripped Web2 video/podcast/RSS feeds—letting users assign Importance Tiers with sound or vibration alerts on Top-Level updates and switch in one tap between Chronological, Medium (Video / Audio / Textual / Mixed), Category (News, Science, Humour, and custom), #Hashtag, or Random Discovery feeds.",
+  "plain_english_how_it_works": "1. Unified Video, Audio & Textual Feeds From All User-Created Mediums (£0.00 Fee): Renders video streams and clips (ETHOS-STREAM / ETHOS-MEDIA / ETHOS-GALLERY), lossless music, podcasts, and audiobooks (ETHOS-AUDIO / ETHOS-VOICE), and textual books, papers, dispatches, wikis, diagrams, and threads (ETHOS-TEXT / ETHOS-PUBLISH / ETHOS-PRESS / ETHOS-WIKI / ETHOS-BOARD / ETHOS-FORUM) plus clean Web2 RSS/podcast/video feeds (ETHOS-BRIDGE + ETHOS-CLEANSE)—filterable by Video Only, Audio/Podcast Only, Textual Only, or Mixed Chronological. 2. User-Applied Importance Categorization + Sound/Vibration Alert on Top-Level Updates: Lets each user tag every video, audio, or textual subscription with their own Importance Tier (Top-Level Important, Standard, Quiet Digest)—triggering a gentle audio chime and/or haptic vibration alert (with visual flash badge for Deaf Visual Mode) only when a Top-Level Important feed posts an update. 3. Instant Feed View Switcher — Chronological, Category (News, Science, Humour & Custom), #Hashtag, or Random Discovery: Switches cleanly in one tap between strict chronological order (ETHOS-NOTARY timestamped), category-filtered streams (News, Science, Humour, Local Ward, Open Cures, Music/Art, or custom tags), specific #hashtag streams (honoring ETHOS-STREAM cross-media #hashtag creator micropayments), or an opt-in Random Discovery Feed. 4. Direct 90/10 Creator Tips, Adaptive Persona Voice Reader, Live Captions & Offline USB Digests: Sends 90/10 direct tips across 160+ currencies (ETHOS-ASSET-FLOW), overlays live captions on video/audio feeds (ETHOS-CAPTION), narrates textual feeds via ETHOS-VOICE persona profiles, translates in one click (ETHOS-INTERPRET), and exports offline USB bundles (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Multi-Medium Subscription & Category Feed Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Subscribe to video, audio, or textual creators across any ETHOS module, #hashtag, or clean Web2 RSS/podcast feed—assigning each your chosen Importance Tier (Top-Level Important with Sound/Vibration Alert, Standard, or Quiet Digest) and Category (News, Science, Humour, Local, or custom) at £0.00 fee. 3. Filter by Medium (Video / Audio / Textual / Mixed) and switch instantaneously between All Chronological, Top-Priority Alerts, Category Feeds, #Hashtag Streams, or Random Discovery.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026) & ETHOS-KERNEL (EBNF-KERNEL-005) — Enforces chronological ordering, multi-medium playback, user-defined importance alerts, and zero-ad neutrality within the 64 KB limit at £0.00 fee.",
+      "ETHOS-DRIVE (EBNF-DRIVE-073), ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Encrypts your subscription and importance tiers locally (AES-GCM-256), strips Web2 RSS/media trackers, and color-codes attachments.",
+      "ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) & ETHOS-PROLIFERATION (EBNF-PROLIFERATION-023) — Powers Calm Catch-Up Mode, sensory-respectful alert controls, and statutory youth age gating (ETHOS-PROVE)."
+    ],
+    "links_to": [
+      "ETHOS-PRESS (EBNF-PRESS-091), ETHOS-PUBLISH (EBNF-PUBLISH-090), ETHOS-STREAM (EBNF-STREAM-088), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-AUDIO (EBNF-AUDIO-117), ETHOS-TEXT (EBNF-TEXT-074), ETHOS-WIKI (EBNF-WIKI-078), ETHOS-BOARD (EBNF-BOARD-079) & ETHOS-FORUM (EBNF-FORUM-087) — Aggregates video, audio, and textual feeds from all user-created mediums.",
+      "ETHOS-BRIDGE (EBNF-BRIDGE-009), ETHOS-ARCHIVE (EBNF-ARCHIVE-077) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Pulls tracker-stripped Web2 video/podcast/RSS feeds, saves key items permanently, and exports offline reading/listening packs.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-CAPTION (EBNF-CAPTION-086), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-INTERPRET (EBNF-INTERPRET-085) — Disburses 90/10 creator tips and #hashtag micropayments, overlays live subtitles, narrates textual feeds, and translates posts in one click."
+    ],
+    "linked_by": [
+      "ETHOS-PRESS (EBNF-PRESS-091), ETHOS-PUBLISH (EBNF-PUBLISH-090), ETHOS-STREAM (EBNF-STREAM-088), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-AUDIO (EBNF-AUDIO-117), ETHOS-FORUM (EBNF-FORUM-087), and ETHOS-SUBSCRIBE (EBNF-SUBSCRIBE-105) all syndicate video, audio, and textual updates into ETHOS-FEED."
+    ]
+  },
+  "summary": "Zero-cost user-owned multi-medium subscription feed (£0.00 fee, zero ads, zero rage-bait algorithms) across all 160+ world currencies at £0.01 = 1 $ETHOS parity. Aggregates video, audio, and textual feeds from every user-created ETHOS medium, triggers sound or vibration alerts when Top-Level Important feeds update, and switches in one tap between Chronological, Medium (Video/Audio/Textual), Category (News, Science, Humour, and custom), #Hashtag, or Random Discovery feeds.",
+  "native_language_triggers": {
+    "en": "ETHOS, open my multi-medium video, audio, and textual feed with custom importance alerts and category, #hashtag, or random feed switcher.",
+    "cy": "ETHOS, agorwch fy ffrwd aml-gyfrwng fideo, sain a thestun gyda rhybuddion pwysigrwydd personol a switsh categorïau, #hashnodau neu ffrwd ar hap.",
+    "th": "ETHOS เปิดฟีดติดตามวิดีโอ เสียง และข้อความจากทุกสื่อของผู้สร้างสรรค์ฟรี ตั้งค่าระดับความสำคัญพร้อมเสียงหรือสั่นเตือน และสลับดูตามหมวดหมู่ (ข่าว วิทยาศาสตร์ อารมณ์ขัน) #แฮชแท็ก หรือฟีดสุ่ม",
+    "fr": "ETHOS, ouvre mon fil multimédia vidéo, audio et textuel avec alertes d'importance personnalisées et sélecteur par catégorie, #hashtag ou aléatoire.",
+    "de": "ETHOS, öffne meinen multimedialen Video-, Audio- und Text-Feed mit benutzerdefinierten Wichtigkeitsalarmen sowie Kategorie-, #Hashtag- und Zufalls-Umschalter.",
+    "es": "ETHOS, abre mi feed multimedia de video, audio y texto con alertas de importancia personalizadas y selector por categoría, #hashtag o aleatorio."
+  },
+  "frontend_ebnf": "(* Multi-Medium Video/Audio/Textual Feed, Importance Tiers, Top-Level Sound/Vibration Alerts & Category/Random/#Hashtag Switcher — HIL <= 64 KB *) ETHOS_Feed_User_Frontend = [ \"FEED_ACTION:Filter_Medium(All_Mixed|Video|Audio_Podcast|Textual)|Assign_Feed_Importance(Top_Level_Important|Standard|Quiet_Digest)|Configure_TopLevel_Alert(Sound_Chime|Vibration|Visual_Flash|Mute)|Switch_Feed_Mode(Chronological_All|Top_Priority_Only|Category(News|Science|Humour|Local|Custom)|Hashtag_Stream|Random_Discovery)|Subscribe_Source(All_ETHOS_Mediums|Web2_RSS_0xBRIDGE)|Send_90_10_Tip(0xASSET_FLOW)|Narrate_Or_Caption(0xVOICE|0xCAPTION)|Export_Offline_USB_0xBUNDLE|FEED_FEE:0.00%\" ] < \"<-\" > [ \"FEED_SOVEREIGNTY_TRUTH:All_User_Created_Video_Audio_Text_Mediums+Sound_Vibration_Alert_On_TopLevel_Update+Zero_Corporate_Ad_Injection+Encrypted_0xDRIVE_Graph+All_160+_Currencies_At_£0.01\" ] , [ \"LINKS_&_A11Y:ETHOS-STREAM(Video_Audio)|ETHOS-MEDIA(Media_Vault)|ETHOS-PUBLISH(Textual_Works)|Accessibility(♿👁️👂🧠)\" ] ;",
+  "backend_ebnf": "(* Multi-Medium Video/Audio/Textual Aggregator, Importance Alert Dispatcher & Category/#Hashtag/Random Stream Router *) ETHOS_Feed_Core_Backend = GenesisAttributionHeader_FD , MultiMediumImportanceAndStreamRouter , EncryptedSubscriptionAndTipSettler ; GenesisAttributionHeader_FD = [ \"MODULE:ETHOS-FEED|ANCHOR:0xFEED|CREATOR:Charles_Fox_0x00-GENESIS-FOX\" ] < \"<-\" > [ \"SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-DRIVE+ETHOS-CLEANSE+ETHOS-BRIDGE+ETHOS-STREAM+ETHOS-MEDIA+ETHOS-AUDIO+ETHOS-TEXT+ETHOS-PUBLISH+ETHOS-PRESS+ETHOS-ASSET-FLOW|FEE:0.00%\" ] ; MultiMediumImportanceAndStreamRouter = [ \"SUBSCRIPTION_GRAPH+Medium_Filter(VIDEO|AUDIO|TEXT|MIXED)+Importance_Map+View_Mode(CHRONO|TOP_ONLY|CATEGORY|HASHTAG|RANDOM)+Alert_Pref(SOUND|VIBRATE|VISUAL)\" ] < \"->\" > [ \"FILTER_AND_NOTIFY:Trigger_Sound_Or_Vibration_On_TopLevel_Update_And_Render_Selected_Medium_And_Stream_Mode\" ] ! ; EncryptedSubscriptionAndTipSettler = [ \"FOLLOW_LIST_OR_TIP_EVENT+User_0xVAULT+Target_Creator_Or_Hashtag\" ] < \"=>\" > [ \"PERSIST_OR_PAY:Store_Encrypted_Graph_In_0xDRIVE_Or_Disburse_90_10_And_Hashtag_Royalties|Fee:£0.00\" ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open my multi-medium video, audio, and textual feed with custom importance alerts and category, #hashtag, or random feed switcher.",
+      "steps": [
+        "Follow video, audio, and textual feeds from every user-created medium across ETHOS—assigning your own Importance Tier with a sound or vibration alert whenever a Top-Level Important feed updates at £0.00 fee.",
+        "Filter by Video, Audio, Textual, or Mixed, and switch in one tap between Chronological, Category (News, Science, Humour, Local, or custom tags), #Hashtag, or Random Discovery feeds."
+      ]
+    }
+    }
+}

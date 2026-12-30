@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-BOOK-122",
+  "module_num": 122,
+  "anchor": "0xBOOK",
+  "name": "ETHOS-BOOK",
+  "category_id": "CAT-H",
+  "dependency_tier": "Tier 6 - Zero-Commission Collision-Free Reservation Calendar, Cross-Border Time-Zone Sync & Map-Linked Travel-Time Auto-Reminders",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-BOOK is a zero-commission, collision-free universal appointment, table, room, equipment, and cross-border time-zone reservation calendar (£0.00 platform fee — 100% of any booking fee or deposit goes directly to the provider) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It locks slots atomically via ETHOS-CHRONOS to eliminate double-bookings, encrypts private schedules locally in ETHOS-DRIVE, and delivers automatic pre-appointment reminders—either at a user-specified lead time (such as 2 hours before) or dynamically calculated from real-world travel distance, transit timescale, and step-free route data linked directly with ETHOS-MAP and ETHOS-TRANSIT.",
+  "plain_english_how_it_works": "1. Automatic Pre-Time & Map-Linked Travel-Distance / Transit-Timescale Reminders (ETHOS-MAP + ETHOS-TRANSIT + ETHOS-CHRONOS): Fires an automatic reminder (sound chime, vibration, visual flash, or spoken ETHOS-VOICE prompt according to user sensory preferences) either at an exact user-specified lead time (e.g., 2 hours or 30 minutes before) OR auto-calculated dynamically from your device-only GPS position, travel distance, traffic/ferry/transit timescale, and step-free accessibility route via ETHOS-MAP so you always leave on time without rushing. 2. Collision-Free Deterministic Slot Locking & Cross-Border Time-Zone Sync (£0.00 Platform Fee): Uses ETHOS-CHRONOS atomic slot locking so two people can never double-book the same table (ETHOS-DINE), room (ETHOS-STAY), clinic slot (ETHOS-CLINIC), rented item (ETHOS-RENTAL), or specialist (ETHOS-PORTFOLIO), while converting local and remote time zones automatically. 3. Optional 0.00%-Fee ETHOS-ESCROW Deposit, Fair Cancellation & Weather Rescheduling: Holds optional deposits non-custodially across 160+ world currencies (£0.01 = 1 $ETHOS), enforces clear pre-agreed cancellation windows (ETHOS-SIGN / ETHOS-NOTARY), and supports penalty-free storm/ferry-delay rescheduling via ETHOS-ALERT. 4. Isolated Venture Schedules, Pseudonymous Clinic/Legal Bookings & Offline USB/.ics Export: Keeps top-level .ethos venture calendars isolated for clients while preventing owner self-overlap, allows zero-knowledge pseudonymous bookings via ETHOS-PROVE, translates confirmations into any language (ETHOS-INTERPRET), and issues scannable ETHOS-SCAN QR check-in passes.",
+  "plain_english_how_to_use": "1. Open the live Zero-Commission Universal Booking & Travel-Aware Reminder Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose a service, room, table, clinic, tool, or specialist—filtering by Step-Free Access (♿), Language Spoken, Date/Time, and Cross-Border Time Zone—and lock your slot atomically at £0.00 platform fee. 3. Select 'Specified Pre-Time Reminder (e.g., 2 Hours Before)' or 'Auto Travel-Distance & Transit-Timescale Reminder (ETHOS-MAP)', receive your scannable ETHOS-SCAN QR pass, and tap 'Launch Route in ETHOS-MAP' when your departure alert arrives.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Executes atomic collision-free slot locking, cross-border time-zone math, and departure-countdown triggers within the 64 KB limit at £0.00 fee.",
+      "ETHOS-MAP (EBNF-MAP-127) & ETHOS-TRANSIT (EBNF-TRANSIT-128) — Computes real-world distance, transit/ferry timescales, and step-free routes locally on device to auto-schedule departure reminders.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NAME (EBNF-NAME-013), ETHOS-DRIVE (EBNF-DRIVE-073) & ETHOS-NOTARY (EBNF-NOTARY-053) — Encrypts private calendars locally (AES-GCM-256), isolates venture schedules, and stamps immutable booking receipts."
+    ],
+    "links_to": [
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-STAY (EBNF-STAY-123), ETHOS-DINE (EBNF-DINE-103), ETHOS-CLINIC (EBNF-CLINIC-151), ETHOS-RENTAL (EBNF-RENTAL-111) & ETHOS-GUIDE (EBNF-GUIDE-126) — Synchronizes live availability slots across professionals, rooms, tables, tools, clinics, and tours.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030) & ETHOS-SCAN (EBNF-SCAN-052) — Holds optional 0.00%-fee deposits across 160+ currencies (£0.01 = 1 $ETHOS) and issues scannable QR check-in passes.",
+      "ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089), ETHOS-ALERT (EBNF-ALERT-159) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Translates bookings into any language, speaks departure reminders aloud, handles weather/ferry rescheduling, and exports offline .ics / USB calendars."
+    ],
+    "linked_by": [
+      "ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134), ETHOS-STAY (EBNF-STAY-123), ETHOS-DINE (EBNF-DINE-103), ETHOS-RENTAL (EBNF-RENTAL-111), ETHOS-CLINIC (EBNF-CLINIC-151), and ETHOS-GUIDE (EBNF-GUIDE-126) all schedule, lock reservations, and trigger map-linked departure reminders via ETHOS-BOOK."
+    ]
+  },
+  "summary": "Zero-commission, collision-free universal appointment, table, room, equipment, and cross-border time-zone reservation calendar (£0.00 platform fee — 100% direct provider payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Features atomic slot locking (zero double-bookings) and automatic pre-appointment reminders at a user-specified lead time (e.g., 2 hours before) or auto-calculated from distance and transit timescale via ETHOS-MAP.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the collision-free booking calendar with cross-border time-zone sync and automatic specified or ETHOS-MAP travel-time departure reminders.",
+    "cy": "ETHOS, agorwch y calendr archebu heb wrthdrawiad gyda chysoni parthau amser trawsffiniol a nodiadau atgoffa gadael awtomatig wedi'u cysylltu â map.",
+    "th": "ETHOS เปิดปฏิทินจองคิว ห้องพัก โต๊ะ และบริการฟรี 0% ป้องกันการจองซ้อน และตั้งเตือนล่วงหน้าอัตโนมัติตามเวลาที่กำหนดหรือคำนวณตามระยะทางและเวลาเดินทางจริงจาก ETHOS-MAP",
+    "fr": "ETHOS, ouvre le calendrier de réservation sans conflit avec synchronisation des fuseaux horaires et rappels automatiques calculés selon la distance et le trajet ETHOS-MAP.",
+    "de": "ETHOS, öffne den kollisionsfreien Buchungskalender mit Zeitzonen-Abgleich und automatischen Erinnerungen nach fester Vorlaufzeit oder ETHOS-MAP-Reisedauer.",
+    "es": "ETHOS, abre el calendario de reservas sin conflictos con sincronización de zonas horarias y recordatorios automáticos según tiempo fijo o distancia y trayecto de ETHOS-MAP."
+  },
+  "frontend_ebnf": "(* Collision-Free Universal Reservation Calendar, Cross-Border Time-Zone Sync & Map-Linked Travel-Time Auto-Reminders — HIL <= 64 KB *) ETHOS_Book_User_Frontend = [ 'BOOK_ACTION:Lock_Slot_Atomic_£0(Table_0xDINE|Room_0xSTAY|Clinic_0xCLINIC|Gear_0xRENTAL|Pro_0xPORTFOLIO|StepFree_♿)|Configure_Auto_Reminder(Specified_PreTime_e.g._2Hrs|Auto_Distance_And_Transit_Timescale_0xMAP_0xTRANSIT|Sound_Vibrate_Visual_0xVOICE)|Sync_CrossBorder_TimeZone(0xCHRONOS)|Optional_Deposit_0%(0xESCROW|All_160+_Currencies_£0.01)|Issue_QR_Pass(0xSCAN|0xNOTARY)|Translate_Any_Language(0xINTERPRET)|Export_Offline_ICS_USB(0xBUNDLE)|BOOK_FEE:0.00%' ] <=> [ 'RESERVATION_&_PUNCTUALITY_TRUTH:Zero_DoubleBookings+Map_Linked_Travel_Timescale_Departure_Reminders+100%_Direct_Provider_Pay+Encrypted_0xDRIVE_Calendar+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-MAP(Distance_&_Transit_Time)|ETHOS-PORTFOLIO(Live_Slots)|ETHOS-INTERPRET(Any_Language)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Atomic Slot Locker, Cross-Border Time-Zone Resolver & Map-Linked Travel-Time Reminder Scheduler *) ETHOS_Book_Core_Backend = GenesisAttributionHeader_BK , AtomicSlotAndTimezoneEngine , MapLinkedReminderScheduler ; GenesisAttributionHeader_BK = [ 'MODULE:ETHOS-BOOK|ANCHOR:0xBOOK|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-CHRONOS+ETHOS-MAP+ETHOS-TRANSIT+ETHOS-DRIVE+ETHOS-PORTFOLIO+ETHOS-ESCROW+ETHOS-SCAN+ETHOS-NOTARY+ETHOS-INTERPRET|FEE:0.00%' ] ; AtomicSlotAndTimezoneEngine = [ 'PROVIDER_0xNAME+Slot_Window+User_TimeZone+Optional_Escrow_£0.01' ] ==> [ 'LOCK_SLOT_ATOMICALLY:Verify_Zero_Overlap_Across_Ventures_Convert_TimeZones_And_Emit_0xNOTARY_QR_Pass' ] ! ; MapLinkedReminderScheduler = [ 'BOOKING_ID+Venue_Coords+Reminder_Mode(SPECIFIED_PRETIME|AUTO_MAP_DISTANCE_TIMESCALE)+Device_GPS_Local' ] ==> [ 'SCHEDULE_DEPARTURE_ALERT:Query_0xMAP_0xTRANSIT_Duration_Or_Fixed_Offset_And_Trigger_Local_Reminder_With_Route_Link|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the collision-free booking calendar with cross-border time-zone sync and automatic specified or ETHOS-MAP travel-time departure reminders.",
+      "steps": [
+        "Book appointments, tables, rooms, clinics, equipment, or specialists atomically with zero double-bookings and £0.00 platform fee across 160+ world currencies and any language.",
+        "Set automatic pre-appointment reminders either at a fixed lead time (such as 2 hours before) or auto-calculated from real-world travel distance and transit timescale via ETHOS-MAP."
+      ]
+    }
+  }
+}

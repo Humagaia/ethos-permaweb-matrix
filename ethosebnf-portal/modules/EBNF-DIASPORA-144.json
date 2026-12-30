@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-DIASPORA-144",
+  "module_num": 144,
+  "anchor": "0xDIASPORA",
+  "name": "ETHOS-DIASPORA",
+  "category_id": "CAT-J",
+  "dependency_tier": "Tier 7 - Zero-Skim Cross-Border Family Remittances, Direct Hometown Bill Settlement & Diaspora Solidarity Hub",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-DIASPORA is a zero-skim cross-border family remittance, hometown infrastructure matching, and overseas worker/expat mutual-aid hub (£0.00 platform fee — 100% of every remittance, family bill payment, and hometown grant goes directly to recipients and local merchants) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It eliminates wire-transfer FX gouging, enables direct earmarked settlement of hometown clinic, utility, school, and store bills via 0.00%-fee ETHOS-ESCROW, supports offline QR cash-out vouchers for unbanked rural elders, and connects diaspora solidarity pools to ETHOS-INFRA-ACCESS and ETHOS-TRIBE.",
+  "plain_english_how_it_works": "1. Zero-Fee Cross-Border Family Remittances & Instant 1:1 Local Cash-Out (£0.00 Platform Fee — £0.01 = 1 $ETHOS Parity): Sends money instantaneously across any of the 160+ world currencies using fixed-point ETHOS-MATH parity—giving recipients 100% of the value with 0.00% FX spread, instant 1:1 local currency cash-out (ETHOS-SWAP), or printable/SMS offline QR cash-out vouchers (ETHOS-VOUCHER + ETHOS-SCAN) for unbanked relatives in rural villages. 2. Direct Earmarked Hometown Clinic, Utility, School & Merchant Settlement (ETHOS-ESCROW + ETHOS-INSPECT): Lets overseas workers pay a hometown clinic (ETHOS-CLINIC), pharmacy (ETHOS-MEDICINE), smart utility meter (ETHOS-METER / ETHOS-UTILITY-POOL), school (ETHOS-LEARN), or local store (ETHOS-STORE) directly—releasing 100% via 0.00%-fee ETHOS-ESCROW upon verified receipt. 3. Hometown Infrastructure Matching, Cross-Border Savings Circles & Return-Home Co-Op Ventures (ETHOS-INFRA-ACCESS + ETHOS-TRIBE + ETHOS-COOP): Connects diaspora associations to hometown water, solar, mesh-telecom, and step-free accessibility buildouts, cross-border ETHOS-TRIBE savings circles, and milestone-inspected co-op micro-investments. 4. Migrant Crisis Protection, Sealed Tax Support Proofs & Any-Language Voice Accessibility: Links overseas workers to emergency legal/repatriation mutual aid (ETHOS-INSURE + ETHOS-COURT + ETHOS-ALERT), issues ETHOS-NOTARY tax-support summaries (ETHOS-LEDGER + ETHOS-PROVE), speaks parity and receipts aloud via ETHOS-VOICE, and translates into any language (ETHOS-INTERPRET).",
+  "plain_english_how_to_use": "1. Open the live Zero-Skim Cross-Border Remittance & Hometown Solidarity Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Choose a family recipient, an unbanked relative offline QR cash-out voucher (ETHOS-VOUCHER), a direct hometown bill/merchant (Clinic, Utility Meter, School, Store), or a hometown ETHOS-INFRA-ACCESS project at £0.00 platform fee across 160+ currencies (£0.01 = 1 $ETHOS). 3. Send 100% directly with instant 1:1 local redemption (ETHOS-SWAP), join a cross-border ETHOS-TRIBE family circle, or export sealed ETHOS-NOTARY family-support summaries in any language.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% transfer/FX fees, £0.01 = 1 $ETHOS parity across 160+ currencies, and zero-drift conversion math within the 64 KB limit.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SWAP (EBNF-SWAP-026), ETHOS-WALLET (EBNF-WALLET-011) & ETHOS-ESCROW (EBNF-ESCROW-031) — Executes instant 100%-direct cross-border transfers, 1:1 local currency cash-outs, and earmarked bill/merchant escrow releases.",
+      "ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-NOTARY (EBNF-NOTARY-053), ETHOS-PROVE (EBNF-PROVE-014) & ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002) — Seals transfer receipts, protects recipient privacy, and enforces plain-English family accessibility."
+    ],
+    "links_to": [
+      "ETHOS-INFRA-ACCESS (EBNF-INFRA-ACCESS-059), ETHOS-POOL (EBNF-POOL-146), ETHOS-TRIBE (EBNF-TRIBE-143) & ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057) — Powers hometown infrastructure matching, cross-border savings circles, and unbanked family inclusion.",
+      "ETHOS-CLINIC (EBNF-CLINIC-151), ETHOS-METER (EBNF-METER-043), ETHOS-LEARN (EBNF-LEARN-071), ETHOS-STORE (EBNF-STORE-2929) & ETHOS-VOUCHER (EBNF-VOUCHER-096) — Enables direct payment of family medical, utility, school, and grocery bills plus offline QR cash-out vouchers.",
+      "ETHOS-INSURE (EBNF-INSURE-140), ETHOS-COURT (EBNF-COURT-033), ETHOS-COOP (EBNF-COOP-102), ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-VOICE (EBNF-VOICE-089) — Supports migrant crisis protection, return-home co-op investments, tax summaries, any-language translation, and spoken readouts."
+    ],
+    "linked_by": [
+      "ETHOS-TRIBE (EBNF-TRIBE-143), ETHOS-INFRA-ACCESS (EBNF-INFRA-ACCESS-059), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-POOL (EBNF-POOL-146), ETHOS-SWAP (EBNF-SWAP-026), and ETHOS-VOUCHER (EBNF-VOUCHER-096) all coordinate cross-border remittances and hometown solidarity via ETHOS-DIASPORA."
+    ]
+  },
+  "summary": "Zero-skim cross-border family remittance, hometown infrastructure matching, and overseas worker/expat mutual-aid hub (£0.00 platform fee — 100% direct payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Eliminates FX gouging, supports direct earmarked clinic/utility/school payments and offline QR cash-out vouchers for unbanked relatives, and funds hometown ETHOS-INFRA-ACCESS projects.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim cross-border family remittance and diaspora solidarity hub with direct hometown bill pay and offline QR cash-out vouchers.",
+    "cy": "ETHOS, agorwch yr hyb traddodiadau teuluol trawsffiniol a chydgefnogaeth diaspora heb sgym gyda thalu biliau cartref yn uniongyrchol a thalebau arian parod QR all-lein.",
+    "th": "ETHOS เปิดศูนย์โอนเงินกลับบ้านและกองทุนช่วยเหลือคนไทยในต่างแดนฟรี 0% อัตราแลกเปลี่ยนเต็มจำนวนไม่หักส่วนต่าง จ่ายค่ารักษาพยาบาล ค่าน้ำไฟ หรือค่าเล่าเรียนที่บ้านได้โดยตรง และออกคิวอาร์โค้ดรับเงินสดสำหรับญาติที่ไม่มีบัญชีธนาคาร",
+    "fr": "ETHOS, ouvre le hub de transferts familiaux transfrontaliers et de solidarité diaspora sans frais avec paiement direct des factures locales et bons QR hors ligne.",
+    "de": "ETHOS, öffne den gebührenfreien grenzüberschreitenden Familienüberweisungs- und Diaspora-Hub mit direkter Rechnungszahlung und Offline-QR-Bargeldgutscheinen.",
+    "es": "ETHOS, abre el centro de remesas familiares transfronterizas y solidaridad de la diáspora sin comisiones con pago directo de facturas locales y vales QR sin conexión."
+  },
+  "frontend_ebnf": "(* Zero-Skim Cross-Border Family Remittances, Direct Hometown Bill Settlement & Diaspora Solidarity Hub — HIL <= 64 KB *) ETHOS_Diaspora_User_Frontend = [ 'DIASPORA_ACTION:Send_CrossBorder_Remittance_0%(Family_0xWALLET|Unbanked_Offline_QR_Voucher_0xVOUCHER_0xSCAN|All_160+_Currencies_£0.01|1to1_CashOut_0xSWAP)|Pay_Hometown_Bill_Direct_0%(Clinic_0xCLINIC|Utility_0xMETER|School_0xLEARN|Store_0xSTORE|0xESCROW)|CoFund_Hometown_Or_Circle(0xINFRA_ACCESS|0xTRIBE|0xCOOP)|Activate_Migrant_Crisis_Aid(0xINSURE|0xCOURT|0xALERT)|Export_Tax_Support_Proof(0xNOTARY|0xLEDGER|0xPROVE)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|DIASPORA_FEE:0.00%' ] <=> [ 'REMITTANCE_&_SOLIDARITY_TRUTH:100%_Direct_Recipient_Value+Zero_FX_Spread_At_£0.01+Unbanked_Rural_QR_Redemption+Direct_Earmarked_Bill_Pay+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-SWAP(1to1_Local_CashOut)|ETHOS-INFRA-ACCESS(Hometown_Projects)|ETHOS-TRIBE(CrossBorder_Circles)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Zero-Spread Multi-Currency Remittance Router, Earmarked Bill Escrow & Unbanked QR Voucher Settler *) ETHOS_Diaspora_Core_Backend = GenesisAttributionHeader_DS , ZeroSpreadRemittanceAndVoucherEngine , EarmarkedBillAndSolidaritySettler ; GenesisAttributionHeader_DS = [ 'MODULE:ETHOS-DIASPORA|ANCHOR:0xDIASPORA|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-ASSET-FLOW+ETHOS-SWAP+ETHOS-ESCROW+ETHOS-VOUCHER+ETHOS-SCAN+ETHOS-INFRA-ACCESS+ETHOS-TRIBE+ETHOS-NOTARY+ETHOS-INTERPRET|FEE:0.00%' ] ; ZeroSpreadRemittanceAndVoucherEngine = [ 'SENDER_0xWALLET+Recipient_Or_Unbanked_Tag+Source_Currency+Target_Currency_160+Amount_£0.01' ] ==> [ 'CONVERT_AND_SEND_100%:Compute_Exact_£0.01_Parity_Via_0xMATH_Deliver_100%_Funds_Or_Mint_Offline_0xVOUCHER_QR_And_Stamp_0xNOTARY' ] ! ; EarmarkedBillAndSolidaritySettler = [ 'TARGET(HOMETOWN_BILL|INFRA_PROJECT|TRIBE_CIRCLE)+Proof_Hash+Amount_£0.01+Target_Any_Lang' ] ==> [ 'SETTLE_AND_TRANSLATE:Release_100%_To_Verified_Merchant_Or_Project_Pool_And_Emit_Translated_0xLEDGER_Receipt|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim cross-border family remittance and diaspora solidarity hub with direct hometown bill pay and offline QR cash-out vouchers.",
+      "steps": [
+        "Send cross-border family remittances across all 160+ world currencies at £0.01 = 1 $ETHOS parity and £0.00 platform fee—with instant 1:1 local cash-out or printable offline QR cash-out vouchers for unbanked relatives.",
+        "Pay hometown clinic, utility, school, and store bills directly via 0.00%-fee ETHOS-ESCROW, or co-fund hometown ETHOS-INFRA-ACCESS projects and cross-border ETHOS-TRIBE savings circles."
+      ]
+    }
+  }
+}

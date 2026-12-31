@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-CROWD-147",
+  "module_num": 147,
+  "anchor": "0xCROWD",
+  "name": "ETHOS-CROWD",
+  "category_id": "CAT-J",
+  "dependency_tier": "Tier 7 - Zero-Skim Milestone-Escrowed Crowdfunding, Community Buyouts & Direct ETHOS-HUMAGAIA Fund-Project Co-Funding Hub",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-CROWD is a zero-skim, milestone-escrowed grassroots crowdfunding, creative/civic backing, and all-or-nothing / flexible community campaign engine (£0.00 platform fee — 100% of every backer pledge goes directly to creators, inventors, cooperatives, and community organizers, or refunds 100% automatically if an all-or-nothing goal is missed) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It locks pledges non-custodially in 0.00%-fee ETHOS-ESCROW until hardware-verified milestones (ETHOS-INSPECT + ETHOS-VERACITY) are met, and links directly to ETHOS-HUMAGAIA (EBNF-HUMAGAIA-068) both to receive 100%-direct matching co-funding for ecological, biospheric, and community-resilience fund projects and to channel backer pledges straight into ETHOS-HUMAGAIA fund pools.",
+  "plain_english_how_it_works": "1. Direct Two-Way Funding Bridge With ETHOS-HUMAGAIA Fund Projects (EBNF-HUMAGAIA-068 + ETHOS-INSPECT + ETHOS-VERACITY): Enables ecological, mangrove/reef, clean-water, regenerative-farming, and community-resilience campaigns on ETHOS-CROWD to unlock 100%-direct matching grants from ETHOS-HUMAGAIA upon verified milestone proofs (ETHOS-INSPECT + ETHOS-NOTARY)—while also allowing backers to pledge directly into ETHOS-HUMAGAIA global and regional regeneration fund pools at £0.00 platform fee (£0.01 = 1 $ETHOS across 160+ currencies). 2. Non-Custodial Milestone-Escrowed Crowdfunding & All-or-Nothing Refunds (£0.00 Platform Fee): Supports All-or-Nothing Goal Campaigns (100% automatic refund via ETHOS-MATH + ETHOS-SWAP if missed by the ETHOS-CHRONOS deadline), Flexible Community Appeals (including GoFundMe-style layoff rehabilitation via ETHOS-MORAVEC and emergency relief via ETHOS-DISENFRANCHISE), and Staged Buildout Tranches released only upon backer quorum sign-off (ETHOS-VOTE). 3. Community Co-Op Buyouts, Pre-Order Rewards, 105% Backer Vouchers & Open-Source Bounties: Lets local shops, boats, or bakeries run community buyouts into registered cooperatives (ETHOS-COOP + ETHOS-REGISTRY), fulfill pre-orders (ETHOS-STORE / ETHOS-CARGO), issue 105% vouchers (ETHOS-VOUCHER), or fund open-source cures/code (ETHOS-MEDICINE-CURE / ETHOS-REPO). 4. Multi-Language Captioned Video Pitches, Proportional Unspent Refunds & Voice Accessibility: Translates campaign pages and milestone updates into any language worldwide (ETHOS-INTERPRET) with synchronized ETHOS-CAPTION subtitles (ETHOS-MEDIA), returns unspent surplus proportionally via zero-dust ETHOS-MATH, and reads pitches aloud via ETHOS-VOICE.",
+  "plain_english_how_to_use": "1. Open the live Zero-Skim Milestone Crowdfunding & ETHOS-HUMAGAIA Fund-Project Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Launch a campaign (All-or-Nothing, Flexible Appeal, Community Co-Op Buyout, or ETHOS-HUMAGAIA-Linked Regeneration Project) at £0.00 platform fee—defining clear milestones (ETHOS-SIGN + ETHOS-NOTARY), attaching subtitled video pitches (ETHOS-MEDIA + ETHOS-CAPTION), and accepting pledges across 160+ currencies (£0.01 = 1 $ETHOS). 3. Back campaigns or fund ETHOS-HUMAGAIA projects directly with 100% impact (0.00% fee), verify milestone proofs (ETHOS-INSPECT / ETHOS-VOTE), or claim automatic 100% refunds on missed goals.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005), ETHOS-MATH (EBNF-MATH-081) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Enforces 0.00% platform fees, all-or-nothing deadline refunds, and zero-dust proportional splits within the 64 KB limit.",
+      "ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-NOTARY (EBNF-NOTARY-053) — Locks pledges non-custodially across 160+ currencies (£0.01 = 1 $ETHOS), releases verified tranches, and seals milestone hashes.",
+      "ETHOS-INSPECT (EBNF-INSPECT-042), ETHOS-VERACITY (EBNF-VERACITY-041), ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-PROVE (EBNF-PROVE-014) — Verifies physical/digital milestone delivery, runs backer sign-off votes, and confirms organizer accountability anonymously."
+    ],
+    "links_to": [
+      "ETHOS-HUMAGAIA (EBNF-HUMAGAIA-068) — Connects crowdfunding campaigns directly to ETHOS-HUMAGAIA matching co-funding for ecological/biospheric fund projects and channels backer pledges into ETHOS-HUMAGAIA fund pools.",
+      "ETHOS-MORAVEC (EBNF-MORAVEC-058), ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-INFRA-ACCESS (EBNF-INFRA-ACCESS-059) & ETHOS-COOP (EBNF-COOP-102) — Powers worker rehabilitation appeals, emergency relief, infrastructure crowdfunding, and community buyout co-ops.",
+      "ETHOS-STORE (EBNF-STORE-2929), ETHOS-VOUCHER (EBNF-VOUCHER-096), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-CAPTION (EBNF-CAPTION-086), ETHOS-INTERPRET (EBNF-INTERPRET-085) & ETHOS-VOICE (EBNF-VOICE-089) — Fulfills backer rewards, hosts captioned video pitches, translates into any language, and speaks summaries aloud."
+    ],
+    "linked_by": [
+      "ETHOS-HUMAGAIA (EBNF-HUMAGAIA-068), ETHOS-MORAVEC (EBNF-MORAVEC-058), ETHOS-INFRA-ACCESS (EBNF-INFRA-ACCESS-059), ETHOS-ATHLETE (EBNF-ATHLETE-145), ETHOS-AMNESTY (EBNF-AMNESTY-028), and ETHOS-POOL (EBNF-POOL-146) all raise, match, and escrow project funds via ETHOS-CROWD."
+    ]
+  },
+  "summary": "Zero-skim, milestone-escrowed grassroots crowdfunding, community buyout, and civic campaign engine (£0.00 platform fee — 100% direct payout or 100% automatic refund) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Links directly to ETHOS-HUMAGAIA to co-fund verified ecological and biospheric fund projects and channel backer contributions straight into ETHOS-HUMAGAIA pools.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim milestone crowdfunding hub with non-custodial escrow, automatic missed-goal refunds, and ETHOS-HUMAGAIA fund-project co-funding.",
+    "cy": "ETHOS, agorwch yr hyb cyllido torfol cerrig milltir heb sgym gydag escrow, ad-daliadau awtomatig a chyd-ariannu prosiectau cronfa ETHOS-HUMAGAIA.",
+    "th": "ETHOS เปิดระบบระดมทุนสาธารณะแบบคุ้มครองเงินด้วยเอสโครว์ตามความคืบหน้าของงานฟรี 0% คืนเงินอัตโนมัติ 100% หากไม่ถึงเป้าหมาย และเชื่อมโยงกองทุน ETHOS-HUMAGAIA เพื่อร่วมสมทบทุนโครงการฟื้นฟูระบบนิเวศและชุมชน",
+    "fr": "ETHOS, ouvre le hub de financement participatif par jalons sans commission avec escrow, remboursement automatique et cofinancement des projets du fonds ETHOS-HUMAGAIA.",
+    "de": "ETHOS, öffne den gebührenfreien Meilenstein-Crowdfunding-Hub mit Escrow-Schutz, automatischer Rückerstattung und ETHOS-HUMAGAIA-Fonds-Kofinanzierung.",
+    "es": "ETHOS, abre el centro de micromecenazgo por hitos sin comisiones con custodia, reembolso automático y cofinanciación de proyectos del fondo ETHOS-HUMAGAIA."
+  },
+  "frontend_ebnf": "(* Zero-Skim Milestone-Escrowed Crowdfunding, Community Buyouts & Direct ETHOS-HUMAGAIA Fund-Project Co-Funding — HIL <= 64 KB *) ETHOS_Crowd_User_Frontend = [ 'CROWD_ACTION:Launch_Or_Back_Campaign_£0(AllOrNothing|Flexible_Appeal|Coop_Buyout_0xCOOP|Humagaia_Fund_Project_0xHUMAGAIA|All_160+_Currencies_£0.01)|Bridge_Humagaia_CoFunding(Request_0xHUMAGAIA_Match|Donate_Directly_To_0xHUMAGAIA_Pool)|Lock_Escrow_And_Verify_Milestone(0xESCROW|0xINSPECT|0xVERACITY|0xVOTE|0xNOTARY)|Refund_Missed_Or_Unspent_100%(0xMATH|0xSWAP)|Watch_Captioned_Pitch(0xMEDIA|0xCAPTION)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|CROWD_FEE:0.00%' ] <=> [ 'CROWDFUND_&_BIOSPHERE_TRUTH:100%_Direct_Project_Pay+100%_AutoRefund_If_Missed+Verified_Milestone_Tranches+Direct_0xHUMAGAIA_Fund_CoFunding+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-HUMAGAIA(Fund_Project_CoFunding)|ETHOS-ESCROW(Milestone_Lock)|ETHOS-MORAVEC(Transition_Appeals)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Non-Custodial Milestone Escrow Campaign Engine, All-or-Nothing Refunder & ETHOS-HUMAGAIA Fund-Project Bridge *) ETHOS_Crowd_Core_Backend = GenesisAttributionHeader_CW , CampaignEscrowAndRefundEngine , HumagaiaCoFundingAndMilestoneSettler ; GenesisAttributionHeader_CW = [ 'MODULE:ETHOS-CROWD|ANCHOR:0xCROWD|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-CHRONOS+ETHOS-ESCROW+ETHOS-HUMAGAIA+ETHOS-INSPECT+ETHOS-VERACITY+ETHOS-VOTE+ETHOS-NOTARY+ETHOS-INTERPRET|FEE:0.00%' ] ; CampaignEscrowAndRefundEngine = [ 'CAMPAIGN_ID+Mode(ALL_OR_NOTHING|FLEXIBLE|HUMAGAIA_PROJECT)+Pledges_£0.01+Deadline_0xCHRONOS+Target_Any_Lang' ] ==> [ 'ESCROW_OR_REFUND_100%:Lock_Pledges_In_0xESCROW_AutoRefund_100%_Via_0xMATH_If_Goal_Missed_And_Translate_Pitch_Any_Language' ] ! ; HumagaiaCoFundingAndMilestoneSettler = [ 'CAMPAIGN_ID+Milestone_Num+0xINSPECT_0xVERACITY_Proof+0xVOTE_Quorum+0xHUMAGAIA_Match_Amount_£0.01' ] ==> [ 'MATCH_AND_RELEASE_100%:Pull_100%_0xHUMAGAIA_CoFunding_Release_Verified_Tranche_At_£0.01_And_Stamp_0xNOTARY_Audit|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim milestone crowdfunding hub with non-custodial escrow, automatic missed-goal refunds, and ETHOS-HUMAGAIA fund-project co-funding.",
+      "steps": [
+        "Launch or back all-or-nothing, flexible, community buyout, or ecological campaigns at £0.00 platform fee across 160+ world currencies (£0.01 = 1 $ETHOS) with non-custodial milestone escrow and automatic 100% refunds if goals are missed.",
+        "Connect directly with ETHOS-HUMAGAIA to unlock 100%-direct matching co-funding for verified ecological and biospheric fund projects or contribute straight into ETHOS-HUMAGAIA pools in any language."
+]
+}
+}
+}

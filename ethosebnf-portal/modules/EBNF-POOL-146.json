@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-POOL-146",
+  "module_num": 146,
+  "anchor": "0xPOOL",
+  "name": "ETHOS-POOL",
+  "category_id": "CAT-J",
+  "dependency_tier": "Tier 7 - Zero-Skim Community Mutual-Aid Treasury, Democratic Collective Purchasing & Multi-Sig Shared Pool Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-POOL is a zero-skim community mutual-aid treasury, neighborhood savings and emergency relief pool, and democratic collective-purchasing engine (£0.00 platform fee — 100% of every member contribution stays inside the member-owned pool) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). It replaces single-treasurer walk-away risks and middleman processing cuts with M-of-N multi-signature steward governance (ETHOS-KEY), 1-member-1-vote disbursement approvals (ETHOS-VOTE), zero-dust fixed-point surplus rebates (ETHOS-MATH), and privacy-preserving emergency hardship support (ETHOS-PROVE).",
+  "plain_english_how_it_works": "1. Member-Owned Mutual Treasury & M-of-N Multi-Signature Steward Governance (£0.00 Platform Fee — 100% Pool Retention): Enables neighbors, apartment blocks, workplaces, fishing/farming villages, schools, and clubs to pool funds across all 160+ world currencies (£0.01 = 1 $ETHOS parity)—requiring M-of-N steward signatures (ETHOS-KEY) or 1-member-1-vote ballots (ETHOS-VOTE) before any payout leaves the treasury. 2. Democratic Wholesale Group-Buys & Zero-Dust Proportional Change Rebates (ETHOS-COOP + ETHOS-ESCROW + ETHOS-MATH): Pools member funds for bulk food/harvest purchases (ETHOS-HARVEST), solar/water upgrades (ETHOS-GRID / ETHOS-UTILITY-POOL), shared tools (ETHOS-RENTAL), or group events—automatically calculating exact pro-rata change via fixed-point ETHOS-MATH and returning 100% of unspent surplus to contributors' ETHOS-WALLET or 1:1 local currency (ETHOS-SWAP). 3. Privacy-Preserving Rapid Emergency Aid, 0%-Interest Micro-Advances & Earmarked Bill Payouts (ETHOS-PROVE + ETHOS-AMNESTY + ETHOS-SCAN): Allows members facing hospitalization (ETHOS-CLINIC), bereavement, storm damage (ETHOS-ALERT), or job loss (ETHOS-MORAVEC) to request rapid mutual aid anonymously via zero-knowledge ETHOS-PROVE, routing funds either directly to the member or to a verified clinic, utility meter, or merchant via 0.00%-fee ETHOS-ESCROW. 4. Sister-Pool Disaster Federation, Grant Co-Funding & Any-Language Voice Accessibility: Bridges matching grants from ETHOS-DISENFRANCHISE, ETHOS-MORAVEC, and ETHOS-HUMAGAIA, federates regional pools during storms/floods (ETHOS-AID), audits double-entry books on ETHOS-LEDGER, speaks balances aloud via ETHOS-VOICE, and translates into any language (ETHOS-INTERPRET).",
+  "plain_english_how_to_use": "1. Open the live Community Mutual-Aid Treasury & Collective Pool Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Launch or join a pool (Neighborhood Mutual Aid, Wholesale Group-Buy, School/Club Fund, Disaster Reserve, or Shared Household Pot) at £0.00 platform fee—setting plain-English rules (ETHOS-SIGN), M-of-N stewards (ETHOS-KEY), and quorum rules (ETHOS-VOTE) across 160+ currencies (£0.01 = 1 $ETHOS). 3. Contribute in one tap (0.00% fee), vote on disbursement proposals, request anonymous emergency support (ETHOS-PROVE), or claim automatic zero-dust surplus refunds in any language.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces 0.00% platform fees, 100% pool retention, and zero-dust proportional refund math within the 64 KB limit.",
+      "ETHOS-KEY (EBNF-KEY-014), ETHOS-VOTE (EBNF-VOTE-095), ETHOS-SIGN (EBNF-SIGN-054) & ETHOS-NOTARY (EBNF-NOTARY-053) — Enforces M-of-N steward signatures, 1-member-1-vote ballots, plain-English charters, and immutable audit trails.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-ESCROW (EBNF-ESCROW-031), ETHOS-SWAP (EBNF-SWAP-026) & ETHOS-PROVE (EBNF-PROVE-014) — Settles payouts across 160+ currencies (£0.01 = 1 $ETHOS) with 1:1 local cash-out and privacy-preserving hardship verification."
+    ],
+    "links_to": [
+      "ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057), ETHOS-MORAVEC (EBNF-MORAVEC-058), ETHOS-HUMAGAIA (EBNF-HUMAGAIA-068) & ETHOS-AMNESTY (EBNF-AMNESTY-028) — Bridges matching grants and compassionate debt relief into neighborhood pools.",
+      "ETHOS-COOP (EBNF-COOP-102), ETHOS-TRIBE (EBNF-TRIBE-143), ETHOS-DIASPORA (EBNF-DIASPORA-144), ETHOS-AID (EBNF-AID-148) & ETHOS-CROWD (EBNF-CROWD-147) — Coordinates cooperative group-buys, rotating savings, diaspora matching, and disaster relief.",
+      "ETHOS-LEDGER (EBNF-LEDGER-136), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Audits double-entry pool books, translates into any language, speaks balances aloud, and supports offline village meetings."
+    ],
+    "linked_by": [
+      "ETHOS-TRIBE (EBNF-TRIBE-143), ETHOS-DIASPORA (EBNF-DIASPORA-144), ETHOS-INSURE (EBNF-INSURE-140), ETHOS-UTILITY-POOL (EBNF-UTILITY-POOL-029), ETHOS-AID (EBNF-AID-148), and ETHOS-COOP (EBNF-COOP-102) all pool and govern shared community treasuries via ETHOS-POOL."
+    ]
+  },
+  "summary": "Zero-skim community mutual-aid treasury, neighborhood savings and emergency relief pool, and democratic collective-purchasing engine (£0.00 platform fee — 100% pool retention) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Enforces M-of-N steward signatures and 1-member-1-vote approvals, automates zero-dust surplus rebates, and protects emergency hardship privacy via ETHOS-PROVE.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the zero-skim community mutual-aid treasury and collective pool with multi-sig governance, democratic voting, and zero-dust surplus rebates.",
+    "cy": "ETHOS, agorwch drysorfa cyd-gymorth cymunedol a chronfa gyfunol heb sgym gyda llywodraethu aml-lofnod, pleidleisio democrataidd ac ad-daliadau gwarged.",
+    "th": "ETHOS เปิดกองทุนช่วยเหลือเกื้อกูลชุมชนและกองทุนรวมซื้อของราคาส่งฟรี 0% อนุมัติการเบิกจ่ายด้วยมติสมาชิกหรือผู้ดูแลหลายลายเซ็น คืนเงินทอนส่วนเกินอัตโนมัติ และคุ้มครองความเป็นส่วนตัวผู้ขอรับความช่วยเหลือฉุกเฉิน",
+    "fr": "ETHOS, ouvre la trésorerie d'entraide communautaire et cagnotte collective sans commission avec gouvernance multi-signatures, vote démocratique et remboursement des excédents.",
+    "de": "ETHOS, öffne den gebührenfreien Gemeinschafts-Hilfsfonds und Sammel-Pool mit Multi-Sig-Steuerung, demokratischer Abstimmung und exakter Überschuss-Rückerstattung.",
+    "es": "ETHOS, abre la tesorería de ayuda mutua comunitaria y fondo colectivo sin comisiones con gobernanza multifirma, votación democrática y reembolso exacto de excedentes."
+  },
+  "frontend_ebnf": "(* Zero-Skim Community Mutual-Aid Treasury, Democratic Collective Purchasing & Multi-Sig Shared Pool Engine — HIL <= 64 KB *) ETHOS_Pool_User_Frontend = [ 'POOL_ACTION:Create_Or_Join_Pool_£0(Mutual_Aid|Wholesale_GroupBuy_0xCOOP|Disaster_Reserve_0xAID|School_Club|All_160+_Currencies_£0.01)|Govern_And_Approve(MultiSig_0xKEY|1Member1Vote_0xVOTE|Plain_Charter_0xSIGN)|Request_Or_Route_Aid(ZK_Hardship_0xPROVE|Direct_Member_Or_Earmark_0xESCROW|Grant_Match_0xDISENFRANCHISE)|Refund_ZeroDust_Surplus_100%(0xMATH|0xSWAP)|Audit_Ledger(0xLEDGER|0xNOTARY)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|POOL_FEE:0.00%' ] <=> [ 'TREASURY_&_SOLIDARITY_TRUTH:100%_Pool_Retention+MultiSig_And_Democratic_Quorum+ZeroDust_Surplus_Rebates+ZK_Hardship_Dignity+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-TRIBE(Savings_Circles)|ETHOS-AID(Disaster_Relief)|ETHOS-DISENFRANCHISE(Grant_Matching)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Multi-Sig & Democratic Pool Treasury Engine, Zero-Dust Rebate Splitter & ZK Hardship Disbursement Settler *) ETHOS_Pool_Core_Backend = GenesisAttributionHeader_PL , PoolGovernanceAndRebateEngine , HardshipAndEarmarkDisbursementSettler ; GenesisAttributionHeader_PL = [ 'MODULE:ETHOS-POOL|ANCHOR:0xPOOL|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-KEY+ETHOS-VOTE+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-ASSET-FLOW+ETHOS-ESCROW+ETHOS-PROVE+ETHOS-INTERPRET|FEE:0.00%' ] ; PoolGovernanceAndRebateEngine = [ 'POOL_ID+Action(CONTRIBUTE|PROPOSE|VOTE|REFUND_SURPLUS)+Member_Shares+Quorum_Or_MultiSig_0xKEY+Target_Any_Lang' ] ==> [ 'EXECUTE_POOL_LOGIC:Verify_Quorum_Or_Stewards_Compute_ZeroDust_Shares_Via_0xMATH_Refund_100%_Surplus_And_Translate_Any_Language' ] ! ; HardshipAndEarmarkDisbursementSettler = [ 'APPROVED_PROPOSAL_ID+Recipient_Or_Earmark_0xESCROW+0xPROVE_Flag+Amount_£0.01' ] ==> [ 'DISBURSE_100%_AND_SEAL:Route_100%_Funds_At_£0.01_Parity_And_Append_0xNOTARY_Audit_To_0xLEDGER|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the zero-skim community mutual-aid treasury and collective pool with multi-sig governance, democratic voting, and zero-dust surplus rebates.",
+      "steps": [
+        "Create or join neighborhood mutual-aid treasuries, wholesale group-buy pools, and disaster reserves at £0.00 platform fee—governed by M-of-N stewards and 1-member-1-vote approvals across 160+ currencies (£0.01 = 1 $ETHOS).",
+        "Request rapid emergency aid privately via zero-knowledge ETHOS-PROVE, route earmarked payments safely via ETHOS-ESCROW, and receive automatic zero-dust refunds on unspent group-buy balances."
+      ]
+    }
+  }
+}

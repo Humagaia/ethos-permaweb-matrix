@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-BIOMETRIC-016",
+  "module_num": 16,
+  "anchor": "0xBIOMETRIC",
+  "name": "ETHOS-BIOMETRIC",
+  "category_id": "CAT-K",
+  "dependency_tier": "Tier 8 - Empathy-First Device-Locked Biometric Passkeys, Zero-Knowledge Liveness & User-Owned Health Telemetry Vault",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-BIOMETRIC is an Empathy-First, strictly local hardware-enclave biometric authentication, zero-knowledge liveness-proofing, and personal health-telemetry vault (£0.00 platform fee — Zero Raw Biometric Upload • 100% device-locked inside the user's own Secure Enclave / WebAuthn / TPM and local ETHOS-VAULT encrypted storage) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-INTERPRET). Guided by Empathy First across all of ETHOS, it never stores raw fingerprints, face scans, or voiceprints on any server, enforces equal-security non-biometric fallbacks for people with disabilities, connects directly to home medical devices without cloud spying, and empowers users to share, audit, or instantly revoke health-telemetry slices.",
+  "plain_english_how_it_works": "1. Strictly Device-Locked WebAuthn Passkeys, Multi-Device USB Portability & Empathy-First Disability Fallbacks (£0.00 Fee — Zero Server Biometric Storage): Unlocks ETHOS-WALLET, ETHOS-KEY, ETHOS-SIGN, and ETHOS-VAULT via local hardware fingerprint, face, or PIN/security-key enclaves across paired backup devices (phone, laptop, offline USB key via ETHOS-BUNDLE)—guaranteeing equal-security non-biometric PIN/hardware-key/guardian fallbacks (ETHOS-HUMAN-PRIME) so limb differences, worn fingerprints, or sensory disabilities never lock anyone out. 2. Zero-Knowledge Human Uniqueness & Anonymized Clinical Outcome Proofs (ETHOS-PROVE + ETHOS-MEDICINE-CURE): Proves '1 real living human = 1 account' for ETHOS-VOTE, ETHOS-DISENFRANCHISE, and open-source ETHOS-MEDICINE-CURE trials without exposing raw biometrics or identity. 3. Zero-Cloud Local Medical Device Ingestion & User-Owned Health Telemetry Vault (ETHOS-VAULT + ETHOS-DRIVE + ETHOS-CLEANSE): Connects directly via local WebBluetooth/WebUSB to home blood-pressure cuffs, glucometers, pulse oximeters, and hearing aids—stripping manufacturer cloud trackers (ETHOS-CLEANSE) and storing encrypted readings locally (AES-GCM-256) with one-tap revocable clinician share links (ETHOS-CLINIC + ETHOS-NOTARY + ETHOS-ERASER). 4. Emergency ICE Medical QR Badge, Duress Decoy Mode, Child/Elder Co-Stewardship & Advance Directive Release: Generates offline paramedic ICE QR lock-screen cards (ETHOS-SCAN + ETHOS-AID), supports anti-coercion decoy PINs/fingers (ETHOS-BYPASS + ETHOS-SANCTUARY), enables M-of-N guardian co-stewardship for children and elders (ETHOS-KEY + ETHOS-CHRONOS), and narrates readings aloud via ETHOS-VOICE.",
+  "plain_english_how_to_use": "1. Open the live Device-Locked Biometric Passkey & Local Health-Telemetry Vault Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Enroll local hardware passkeys, backup USB security keys (ETHOS-BUNDLE), or non-biometric accessibility fallbacks at £0.00 fee—with zero raw biometric data ever leaving your device. 3. Sync home medical devices directly into ETHOS-VAULT, share revocable read-only slices with ETHOS-CLINIC (or revoke and shred shares in one tap via ETHOS-ERASER), print an offline emergency ICE QR card (ETHOS-SCAN), or configure an M-of-N Advance Medical Directive.",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-CHRONOS (EBNF-CHRONOS-056) — Enforces Empathy-First invariants, Zero Raw Biometric Upload, local hardware isolation, and incapacitation/age-transition timers within the 64 KB limit at £0.00 fee.",
+      "ETHOS-KEY (EBNF-KEY-014), ETHOS-IDENTITY (EBNF-IDENTITY-010), ETHOS-VAULT (EBNF-VAULT-024) & ETHOS-DRIVE (EBNF-DRIVE-073) — Binds multi-device WebAuthn passkeys, disability fallbacks, guardian co-stewardship, and AES-GCM-256 encrypted health telemetry on device.",
+      "ETHOS-PROVE (EBNF-PROVE-014), ETHOS-VERACITY (EBNF-VERACITY-041), ETHOS-ERASER (EBNF-ERASER-2930) & ETHOS-CLEANSE (EBNF-CLEANSE-021) — Generates zero-knowledge uniqueness proofs, shreds revoked shares and duress traces, and strips medical-device cloud trackers."
+    ],
+    "links_to": [
+      "ETHOS-CLINIC (EBNF-CLINIC-151), ETHOS-WELLNESS (EBNF-WELLNESS-017), ETHOS-MEDICINE (EBNF-MEDICINE-067) & ETHOS-MEDICINE-CURE (EBNF-MEDICINE-CURE-069) — Shares revocable health-telemetry slices with chosen doctors and anonymized clinical trial outcomes.",
+      "ETHOS-WALLET (EBNF-WALLET-011), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-VOTE (EBNF-VOTE-095) & ETHOS-DISENFRANCHISE (EBNF-DISENFRANCHISE-057) — Authorizes 0.00%-fee payments, contracts, and 1-human-1-vote ballots without exposing biometric templates.",
+      "ETHOS-AID (EBNF-AID-148), ETHOS-SANCTUARY (EBNF-SANCTUARY-150), ETHOS-BYPASS (EBNF-BYPASS-038), ETHOS-SCAN (EBNF-SCAN-052), ETHOS-INTERPRET (EBNF-INTERPRET-085), ETHOS-VOICE (EBNF-VOICE-089) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Powers offline ICE QR badges, duress decoy mode, any-language health translation, and Blind Voice Mode readouts."
+    ],
+    "linked_by": [
+      "ETHOS-KEY (EBNF-KEY-014), ETHOS-CLINIC (EBNF-CLINIC-151), ETHOS-WELLNESS (EBNF-WELLNESS-017), ETHOS-MEDICINE-CURE (EBNF-MEDICINE-CURE-069), ETHOS-VOTE (EBNF-VOTE-095), and ETHOS-WALLET (EBNF-WALLET-011) all verify local device passkeys and user-controlled health telemetry via ETHOS-BIOMETRIC."
+    ]
+  },
+  "summary": "Empathy-First, strictly local hardware-enclave biometric passkey, zero-knowledge liveness, and personal health-telemetry vault (£0.00 platform fee — Zero Raw Biometric Upload) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Enforces non-biometric disability fallbacks, direct zero-cloud medical device sync, one-tap revocable doctor shares, offline ICE QR cards, duress decoy mode, and advance medical directives.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the Empathy-First device-locked biometric passkey and local health-telemetry vault with zero server upload and one-tap revocable doctor sharing.",
+    "cy": "ETHOS, agorwch y gladdgell pasallweddi biometrig a thelemetreg iechyd leol Empathy-First heb uwchlwytho i'r gweinydd a rhannu meddyg y gellir ei ddirymu ar un tap.",
+    "th": "ETHOS เปิดห้องนิรภัยยืนยันตัวตนด้วยอุปกรณ์ส่วนตัวและบันทึกสุขภาพส่วนบุคคล Empathy-First ฟรี 0% ไม่ส่งข้อมูลชีวมิติขึ้นเซิร์ฟเวอร์ เชื่อมต่อเครื่องวัดสุขภาพโดยตรง และยกเลิกการแชร์ข้อมูลกับแพทย์ได้ในปุ่มเดียว",
+    "fr": "ETHOS, ouvre le coffre-fort local de clés biométriques et de télémétrie santé Empathy-First sans envoi serveur et partage médical révocable en un geste.",
+    "de": "ETHOS, öffne den gerätegebundenen Empathy-First-Passkey- und Gesundheitsdaten-Tresor ohne Server-Upload und mit sofort widerrufbarer Arzt-Freigabe.",
+    "es": "ETHOS, abre la bóveda local de llaves biométricas y telemetría de salud Empathy-First sin subida a servidores y con acceso médico revocable en un toque."
+  },
+  "frontend_ebnf": "(* Empathy-First Device-Locked Biometric Passkeys, Zero-Knowledge Liveness & User-Owned Health Telemetry Vault — HIL <= 64 KB *) ETHOS_Biometric_User_Frontend = [ 'BIOMETRIC_ACTION:Enroll_Local_Passkey_And_Fallbacks_£0(WebAuthn_Enclave|MultiDevice_USB_0xBUNDLE|NonBiometric_PIN_Guardian_0xHUMAN_PRIME|Duress_Decoy_0xBYPASS)|Mint_ZK_Liveness_Or_Trial_Proof(0xPROVE|0xMEDICINE_CURE|Zero_Server_Upload)|Sync_Local_Medical_Device_And_Vault(WebBluetooth_WebUSB_0xCLEANSE|0xVAULT_AES256|BP_Glucose_SpO2_ECG)|Manage_Clinician_Shares_And_ICE(Share_Slice_0xCLINIC|OneTap_Revoke_And_Shred_0xERASER|Offline_ICE_QR_0xSCAN|Advance_Directive_0xKEY_0xCHRONOS)|Read_Aloud_0xVOICE|Translate_Any_Language_0xINTERPRET|BIOMETRIC_FEE:0.00%' ] <=> [ 'EMPATHY_FIRST_&_BODY_SOVEREIGNTY_TRUTH:Empathy_First_Across_All_ETHOS+Zero_Raw_Biometric_Upload+Disability_Inclusive_NonBiometric_Fallbacks+User_Owned_0xVAULT_Health_Telemetry+OneTap_Share_Revocation+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-KEY(Hardware_Passkeys)|ETHOS-CLINIC(Revocable_Health_Slices)|ETHOS-VAULT(Local_Encrypted_Telemetry)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* On-Device Enclave Assertion Verifier, Zero-Knowledge Liveness Attestor & Revocable Health-Slice Router *) ETHOS_Biometric_Core_Backend = GenesisAttributionHeader_BM , LocalEnclaveAndZkAttestor , HealthVaultShareAndDirectiveGuard ; GenesisAttributionHeader_BM = [ 'MODULE:ETHOS-BIOMETRIC|ANCHOR:0xBIOMETRIC|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-CHRONOS+ETHOS-KEY+ETHOS-VAULT+ETHOS-PROVE+ETHOS-ERASER+ETHOS-CLEANSE+ETHOS-CLINIC+ETHOS-NOTARY+ETHOS-INTERPRET|FEE:0.00%' ] ; LocalEnclaveAndZkAttestor = [ 'DEVICE_ENCLAVE_ASSERTION_OR_FALLBACK+Scope(AUTH|VOTE|TRIAL_OUTCOME)+Zero_Raw_Biometric_Check' ] ==> [ 'VERIFY_LOCALLY_AND_PROVE:Reject_Any_Raw_Biometric_Payload_Emit_0xPROVE_ZK_Assertion_And_Seal_Local_0xKEY_Session' ] ! ; HealthVaultShareAndDirectiveGuard = [ 'VAULT_SLICE_ID+Action(INGEST_DEVICE|SHARE_CLINIC|REVOKE_SHRED|ICE_QR|ADVANCE_DIRECTIVE)+Target_Any_Lang' ] ==> [ 'ENCRYPT_OR_REVOKE:Store_AES256_In_0xVAULT_Log_0xNOTARY_Access_Or_Wipe_Immediately_Via_0xERASER_And_Translate_Any_Language|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the Empathy-First device-locked biometric passkey and local health-telemetry vault with zero server upload and one-tap revocable doctor sharing.",
+      "steps": [
+        "Unlock your ETHOS identity and wallet using strictly device-locked hardware passkeys, backup USB keys, or disability-inclusive non-biometric fallbacks at £0.00 fee—with zero raw biometric data ever leaving your device.",
+        "Sync home medical devices directly into your encrypted ETHOS-VAULT without cloud spying, share revocable health slices with chosen doctors in any language, or revoke and shred shares in one tap."
+]
+}
+}
+}

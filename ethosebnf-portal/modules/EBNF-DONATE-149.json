@@ -42,7 +42,8 @@
   "voice_guide": {
     "how_to_use": {
       "voice_command": "ETHOS, open the Empathy-First direct giving hub with external charity skim transparency, 100% frontline matching, and zero-fee checkout round-ups.",
-      "Guided by Empathy First across all of ETHOS, inspect any external charity's exact overhead skim percentage and where every penny/satang goes before donating—or switch in one tap to a 100%-frontline ETHOS recipient at £0.00 fee.",
+      "steps": [
+        "Guided by Empathy First across all of ETHOS, inspect any external charity's exact overhead skim percentage and where every penny/satang goes before donating—or switch in one tap to a 100%-frontline ETHOS recipient at £0.00 fee.",
 "Give one-off, recurring (with one-tap cancel), or checkout spare-change round-ups across 160+ world currencies (£0.01 = 1 $ETHOS) and any language, with anonymous giving and sealed tax/Gift-Aid receipts."
 ]
 }

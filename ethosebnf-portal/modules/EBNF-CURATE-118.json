@@ -1,0 +1,51 @@
+{
+  "id": "EBNF-CURATE-118",
+  "module_num": 118,
+  "anchor": "0xCURATE",
+  "name": "ETHOS-CURATE",
+  "category_id": "CAT-K",
+  "dependency_tier": "Tier 8 - Empathy-First Human-Led Curation, Zero-Payola Discovery, Cross-Cultural Bridge & Anthology Royalty Split Engine",
+  "nda_gated": true,
+  "lifecycle_phase": "pre_mainnet",
+  "latest_version": "1.5.0",
+  "primary_language": "en-GB",
+  "creator": "Charles_Fox_0x00-GENESIS-FOX",
+  "plain_english_purpose": "ETHOS-CURATE is an Empathy-First, zero-skim human-led curation, collaborative playlist, community anthology, and zero-payola discovery engine (£0.00 platform fee — 100% of every listener tip, anthology purchase, and optional curator micro-royalty split goes directly to the underlying artists/authors and human curators) across all 160+ world currencies (£0.01 = 1 $ETHOS parity) and in any language worldwide (via ETHOS-TRANSLATE + ETHOS-INTERPRET). Guided by Empathy First across all of ETHOS, it bans undisclosed paid placements (Zero Secret Payola), enforces creator consent and opt-out controls (ETHOS-KEY + ETHOS-SIGN), bridges cultures across the globe, and powers accessibility-first collections and educator syllabi.",
+  "plain_english_how_it_works": "1. Zero-Payola Human Playlists, Anthologies & Multi-Media Collections (£0.00 Platform Fee — 100% Direct Creator & Curator Splits): Empowers DJs, teachers (ETHOS-LEARN), librarians (ETHOS-ARCHIVE), and local guides (ETHOS-GUIDE / ETHOS-MAP) to curate cross-module collections of music and jingle packs (ETHOS-AUDIO), videos (ETHOS-MEDIA), books/guides (ETHOS-PUBLISH / ETHOS-WIKI), games (ETHOS-PLAY), and local places (ETHOS-DINE / ETHOS-STAY)—routing 100% of listener tips or anthology sales (£0.01 = 1 $ETHOS across 160+ currencies) directly to featured creators and optional human curators via zero-dust ETHOS-MATH with 0.00% platform cut. 2. Anti-Payola Integrity, Creator Opt-Out Sovereignty & Human Verification (ETHOS-NOTARY + ETHOS-PROVE + ETHOS-KEY): Strictly prohibits secret payola, verifies human curators via zero-knowledge ETHOS-PROVE (eliminating bot-farm playlists), seals attribution provenance with ETHOS-NOTARY, and lets any artist or author opt out of specific playlists in one tap (ETHOS-KEY). 3. Cross-Cultural Bridge Discovery, Democratic Scene Charts & Live Listening Rooms (ETHOS-CULTURE + ETHOS-VOTE + ETHOS-MEET): Offers an optional Cultural Bridge toggle pairing parallel traditions worldwide with translated liner notes in any language (ETHOS-TRANSLATE), runs 1-member-1-vote community charts (ETHOS-VOTE), and hosts live listening parties (ETHOS-MEET). 4. Accessibility-First Collections, Educator Syllabi & Offline Discovery Bundles: Curates verified Blind Audio-First (ETHOS-VOICE), Deaf Captioned/Sign-Language (ETHOS-CAPTION), Neurodivergent Sensory-Calm, and Easy-Read collections (ETHOS-HUMAN-PRIME), builds structured learning syllabi (ETHOS-LEARN), and exports offline USB/mesh discovery packs (ETHOS-BUNDLE).",
+  "plain_english_how_to_use": "1. Open the live Empathy-First Human Curation & Zero-Payola Discovery Screen by clicking 'Launch Full-Bleed Storefront Screen' above (or speak the trigger command aloud). 2. Browse human-curated playlists, reading lists, film/game collections, and local guides—or create your own curated anthology at £0.00 platform fee, filtering by Language (Any Language), Cultural Bridge mode, and Accessibility (Captioned, Audio-Described, Sensory-Calm, Easy-Read). 3. Tip or buy an entire curated anthology in one tap (100% direct split across 160+ currencies, £0.01 = 1 $ETHOS), vote on community charts (ETHOS-VOTE), or download offline USB/mesh discovery bundles (ETHOS-BUNDLE).",
+  "plain_english_links": {
+    "depends_on": [
+      "ETHOS-IVM (EBNF-IVM-2026), ETHOS-KERNEL (EBNF-KERNEL-005) & ETHOS-MATH (EBNF-MATH-081) — Enforces Empathy-First invariants, the Zero Secret Payola rule, 0.00% platform fees, and exact zero-dust creator/curator splits within the 64 KB limit.",
+      "ETHOS-ASSET-FLOW (EBNF-ASSET-FLOW-030), ETHOS-SIGN (EBNF-SIGN-054), ETHOS-NOTARY (EBNF-NOTARY-053) & ETHOS-PROVE (EBNF-PROVE-014) — Executes instant 100%-direct multi-creator payouts across 160+ currencies (£0.01 = 1 $ETHOS), seals attribution provenance, and blocks bot-farm curation.",
+      "ETHOS-KEY (EBNF-KEY-014), ETHOS-HUMAN-PRIME (EBNF-HUMAN-PRIME-002), ETHOS-TRANSLATE (EBNF-TRANSLATE-055) & ETHOS-VOICE (EBNF-VOICE-089) — Honors creator opt-out controls, enforces accessibility tagging, translates liner notes into any language, and narrates collections aloud."
+    ],
+    "links_to": [
+      "ETHOS-AUDIO (EBNF-AUDIO-117), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-PUBLISH (EBNF-PUBLISH-080), ETHOS-PLAY (EBNF-PLAY-119) & ETHOS-WIKI (EBNF-WIKI-078) — Curates tracks, jingles, films, books, games, and open guides with direct creator attribution and splits.",
+      "ETHOS-CULTURE (EBNF-CULTURE-116), ETHOS-LEARN (EBNF-LEARN-071), ETHOS-INTELLIGENCE (EBNF-INTELLIGENCE-072) & ETHOS-GUIDE (EBNF-GUIDE-126) — Powers cross-cultural bridge discovery, structured learning syllabi, and local neighborhood guides.",
+      "ETHOS-VOTE (EBNF-VOTE-095), ETHOS-MEET (EBNF-MEET-088), ETHOS-PORTFOLIO (EBNF-PORTFOLIO-134) & ETHOS-BUNDLE (EBNF-BUNDLE-006) — Runs democratic community charts, live listening parties, curator portfolios, and offline USB/mesh discovery packs."
+    ],
+    "linked_by": [
+      "ETHOS-AUDIO (EBNF-AUDIO-117), ETHOS-MEDIA (EBNF-MEDIA-076), ETHOS-PUBLISH (EBNF-PUBLISH-080), ETHOS-PLAY (EBNF-PLAY-119), ETHOS-LEARN (EBNF-LEARN-071), and ETHOS-CULTURE (EBNF-CULTURE-116) all surface human-curated discovery and split anthology royalties via ETHOS-CURATE."
+    ]
+  },
+  "summary": "Empathy-First, zero-skim human-led curation, collaborative playlist, community anthology, and zero-payola discovery engine (£0.00 platform fee — 100% direct creator/curator payout) across all 160+ world currencies at £0.01 = 1 $ETHOS parity and in any language worldwide. Bans secret payola, enforces creator opt-out controls, bridges global cultures, and curates accessibility-first collections and educator syllabi.",
+  "native_language_triggers": {
+    "en": "ETHOS, open the Empathy-First human curation and zero-payola discovery hub with 100% creator anthology splits, cultural bridges, and accessibility-first collections.",
+    "cy": "ETHOS, agorwch yr hyb curadu dynol a darganfod dim-payola Empathy-First gyda rhaniadau blodeugerdd crewyr 100%, pontydd diwylliannol a chasgliadau hygyrchedd yn gyntaf.",
+    "th": "ETHOS เปิดศูนย์คัดสรรผลงานโดยมนุษย์และค้นพบสื่อคุณภาพไร้ค่าโฆษณาแอบแฝง Empathy-First ฟรี 0% แบ่งรายได้จากเพลย์ลิสต์และชุดผลงานให้ศิลปินและผู้คัดสรรเต็ม 100% เชื่อมโยงวัฒนธรรมทั่วโลก และคัดกรองสื่อที่เข้าถึงได้สำหรับทุกคน",
+    "fr": "ETHOS, ouvre le hub de curation humaine et découverte sans payola Empathy-First avec partage à 100% aux créateurs, passerelles culturelles et sélections accessibles.",
+    "de": "ETHOS, öffne den Empathy-First-Hub für menschliche Kuration und payola-freie Entdeckung mit 100% Creator-Aufteilung, Kulturbrücken und barrierefreien Sammlungen.",
+    "es": "ETHOS, abre el centro de curaduría humana y descubrimiento sin payola Empathy-First con reparto del 100% a creadores, puentes culturales y colecciones accesibles."
+  },
+  "frontend_ebnf": "(* Empathy-First Human-Led Curation, Zero-Payola Discovery, Cross-Cultural Bridge & Anthology Royalty Split Engine — HIL <= 64 KB *) ETHOS_Curate_User_Frontend = [ 'CURATE_ACTION:Create_Or_Browse_Human_Collection_£0(Music_Jingles_0xAUDIO|Video_0xMEDIA|Books_0xPUBLISH|Games_0xPLAY|Local_Guides_0xGUIDE|Zero_Secret_Payola_0xNOTARY_0xPROVE)|Split_Anthology_Tips_And_Sales_100%(Creator_And_Curator_0xMATH|All_160+_Currencies_£0.01)|Explore_Discovery_Modes(Cultural_Bridge_0xCULTURE|Community_Vote_Chart_0xVOTE|Live_Listening_Room_0xMEET|Edu_Syllabus_0xLEARN|Offline_Pack_0xBUNDLE)|Filter_Accessibility_First(Blind_0xVOICE|Deaf_0xCAPTION|SensoryCalm_EasyRead_0xHUMAN_PRIME)|Enforce_Creator_OptOut_0xKEY|Translate_LinerNotes_0xTRANSLATE|CURATE_FEE:0.00%' ] <=> [ 'DISCOVERY_&_ATTRIBUTION_TRUTH:Empathy_First_Across_All_ETHOS+Zero_Secret_Payola+100%_Direct_Creator_And_Curator_Splits+Creator_OptOut_Sovereignty+Accessibility_First_Discovery+Any_Language_Access' ] , [ 'LINKS_&_A11Y:ETHOS-AUDIO(Playlists_&_Jingles)|ETHOS-CULTURE(CrossCultural_Bridges)|ETHOS-LEARN(Curated_Syllabi)|Accessibility(♿👁️👂🧠)' ] ;",
+  "backend_ebnf": "(* Anti-Payola & Bot-Resistance Verifier, Creator Opt-Out Guard & Multi-Creator Anthology Split Settler *) ETHOS_Curate_Core_Backend = GenesisAttributionHeader_CR , AntiPayolaAndOptOutEngine , AnthologySplitAndChartSettler ; GenesisAttributionHeader_CR = [ 'MODULE:ETHOS-CURATE|ANCHOR:0xCURATE|CREATOR:Charles_Fox_0x00-GENESIS-FOX' ] <=> [ 'SUBSTRATE:ETHOS-IVM+ETHOS-KERNEL+ETHOS-MATH+ETHOS-ASSET-FLOW+ETHOS-SIGN+ETHOS-NOTARY+ETHOS-PROVE+ETHOS-KEY+ETHOS-HUMAN-PRIME+ETHOS-TRANSLATE+ETHOS-VOICE|FEE:0.00%' ] ; AntiPayolaAndOptOutEngine = [ 'COLLECTION_ID+Curator_0xPROVE+Featured_Items+Creator_0xKEY_OptOuts+Target_Any_Lang' ] ==> [ 'VERIFY_AND_FILTER:Enforce_Zero_Payola_Exclude_OptOut_Items_Seal_0xNOTARY_Provenance_And_Translate_LinerNotes_Any_Language' ] ! ; AnthologySplitAndChartSettler = [ 'EVENT(ANTHOLOGY_TIP_OR_SALE|SCENE_CHART_VOTE)+Split_Ratios+Creator_Wallets+Amount_£0.01' ] ==> [ 'DISBURSE_100%_AND_TALLY:Compute_ZeroDust_Splits_Via_0xMATH_Pay_100%_Creators_And_Curator_At_£0.01_Or_Record_0xVOTE|Fee:£0.00' ] ;",
+  "voice_guide": {
+    "how_to_use": {
+      "voice_command": "ETHOS, open the Empathy-First human curation and zero-payola discovery hub with 100% creator anthology splits, cultural bridges, and accessibility-first collections.",
+      "steps": [
+        "Guided by Empathy First across all of ETHOS, discover human-curated playlists, jingle packs, reading lists, films, games, and local guides at £0.00 platform fee—with strictly prohibited secret payola and instant 100% creator/curator splits across 160+ currencies (£0.01 = 1 $ETHOS).",
+        "Toggle Cross-Cultural Bridge discovery, filter for Blind audio-first, Deaf captioned, or sensory-calm collections, vote on community scene charts, and read or hear liner notes in any language worldwide."
+]
+}
+}
+}

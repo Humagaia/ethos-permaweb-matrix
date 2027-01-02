@@ -12372,8 +12372,32 @@ function runTranslate(code) {
 var lang = baseLang(code);
 curLang = lang;
 document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
-var trigInput = document.getElementById('piv-trig-input');
-if (trigInput && trigInput.value) {
+    var dirIntroMap = {
+      es: 'Cada entrada de script documenta la entrada exacta en idioma nativo (voz, texto o documento escaneado) que genera el script, seguida de sus contenedores <strong>EBNF Frontend</strong> (HIL) y <strong>EBNF Backend</strong> (AO/HyperBEAM), además de un enlace directo para probar su pantalla frontend en vivo.',
+      th: 'รายการสคริปต์แต่ละรายการจะระบุข้อมูลนำเข้าภาษาท้องถิ่นที่แน่นอน (เสียง ข้อความ หรือเอกสารที่สแกน) ที่ใช้สร้างสคริปต์ ตามด้วยคอนเทนเนอร์ <strong>EBNF ฝั่งหน้าบ้าน</strong> (HIL) และ <strong>EBNF ฝั่งหลังบ้าน</strong> (AO/HyperBEAM) พร้อมลิงก์โดยตรงสำหรับทดสอบหน้าจอใช้งานจริง',
+      fr: 'Chaque entrée de script documente l’entrée exacte en langue maternelle (voix, texte ou document numérisé) qui génère le script, suivie de ses conteneurs <strong>EBNF Frontend</strong> (HIL) et <strong>EBNF Backend</strong> (AO/HyperBEAM), ainsi qu’un lien direct pour tester son écran en direct.',
+      de: 'Jeder Skripteintrag dokumentiert die genaue muttersprachliche Eingabe (Sprache, Text oder gescanntes Dokument), die das Skript erzeugt, gefolgt von seinen <strong>Frontend-EBNF</strong>- (HIL) und <strong>Backend-EBNF</strong>-Containern (AO/HyperBEAM) sowie einem direkten Link zum Testen der Live-Oberfläche.',
+      pt: 'Cada entrada de script documenta a entrada exata em idioma nativo (voz, texto ou documento digitalizado) que gera o script, seguida por seus contêineres <strong>EBNF Frontend</strong> (HIL) e <strong>EBNF Backend</strong> (AO/HyperBEAM), além de um link direto para testar sua tela ao vivo.'
+    };
+    document.querySelectorAll('p').forEach(function (pEl) {
+      if (!pEl.dataset.origHtml && pEl.textContent && pEl.textContent.indexOf('Every script entry documents the exact native-language input') !== -1) {
+        pEl.dataset.origHtml = pEl.innerHTML;
+      }
+      if (pEl.dataset.origHtml) {
+        if (lang === 'en') {
+          if (pEl.innerHTML !== pEl.dataset.origHtml) pEl.innerHTML = pEl.dataset.origHtml;
+        } else if (dirIntroMap[lang]) {
+          if (pEl.innerHTML !== dirIntroMap[lang]) pEl.innerHTML = dirIntroMap[lang];
+        } else {
+          translateRemote(pEl.textContent.trim(), lang).then(function (tr) {
+            if (curLang === lang && tr) pEl.textContent = tr;
+          });
+        }
+      }
+    });
+
+    var trigInput = document.getElementById('piv-trig-input');
+    if (trigInput && trigInput.value) {
 if (!trigInput.dataset.origTrig) trigInput.dataset.origTrig = trigInput.value;
 if (lang === 'en') {
 trigInput.value = trigInput.dataset.origTrig;

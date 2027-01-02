@@ -12005,10 +12005,11 @@ bindStorefrontVoiceOverride();
     </script>
   <script id="ethos-full-site-translator">
 (function () {
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'SELECT', 'OPTION']);
   const RTL_LANGS = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
-  const CACHE_PREFIX = 'ethos_tr_v2_';
+  const CACHE_PREFIX = 'ethos_tr_v3_';
   const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
   const inFlight = new Map();
   let currentLang = 'en';
   let sweepTimer = null;
@@ -12029,6 +12030,7 @@ bindStorefrontVoiceOverride();
       'Stop': 'Detener',
       'High Contrast': 'Alto Contraste',
       'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda',
+      'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
       'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios'
     },
     th: {
@@ -12046,6 +12048,7 @@ bindStorefrontVoiceOverride();
       'Stop': 'หยุด',
       'High Contrast': 'คอนทราสต์สูง',
       'Launch Full-Bleed Storefront Screen': 'เปิดหน้าจอร้านค้าแบบเต็มจอ',
+      'Inspect Script & Live Screen': 'ตรวจสอบสคริปต์และหน้าจอสด',
       'Zero Trackers • Zero Ads': 'ไม่มีตัวติดตาม • ไม่มีโฆษณา'
     },
     fr: {
@@ -12129,22 +12132,40 @@ bindStorefrontVoiceOverride();
 
     const promise = (async () => {
       try {
-        const endpoint = 'https://googleapis.com' +
+        const gUrl = 'https://googleapis.com' +
           encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
-        const res = await fetch(endpoint);
-        if (!res.ok) return text;
-        const data = await res.json();
-        const out = Array.isArray(data && data[0])
-          ? data[0].map(part => (part && part[0]) ? part[0] : '').join('')
-          : text;
-        if (out && out !== text) setCachedTranslation(targetLang, text, out);
-        return out || text;
-      } catch (_) {
-        return text;
-      } finally {
-        inFlight.delete(key);
-      }
-    })();
+        const res = await fetch(gUrl);
+        if (res.ok) {
+          const data = await res.json();
+          const out = Array.isArray(data && data[0])
+            ? data[0].map(part => (part && part[0]) ? part[0] : '').join('')
+            : '';
+          if (out && out !== text) {
+            setCachedTranslation(targetLang, text, out);
+            return out;
+          }
+        }
+      } catch (_) {}
+
+      // Fallback endpoint if primary translation endpoint is rate-limited
+      try {
+        const mUrl = 'https://translated.net' +
+          encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+        const mRes = await fetch(mUrl);
+        if (mRes.ok) {
+          const mData = await mRes.json();
+          const mOut = mData?.responseData?.translatedText;
+          if (mOut && mOut !== text) {
+            setCachedTranslation(targetLang, text, mOut);
+            return mOut;
+          }
+        }
+      } catch (_) {}
+
+      return text;
+    })().finally(() => {
+      inFlight.delete(key);
+    });
 
     inFlight.set(key, promise);
     return promise;
@@ -12170,6 +12191,19 @@ bindStorefrontVoiceOverride();
     const base = getBaseLang(langCode);
     currentLang = base;
     document.documentElement.dir = RTL_LANGS.has(base.split('-')[0]) ? 'rtl' : 'ltr';
+
+    // Translate input placeholders too
+    document.querySelectorAll('input[placeholder]').forEach(inp => {
+      if (!originalPlaceholderMap.has(inp)) originalPlaceholderMap.set(inp, inp.placeholder);
+      const origPh = originalPlaceholderMap.get(inp);
+      if (base === 'en') {
+        inp.placeholder = origPh;
+      } else {
+        const cachedPh = getCachedTranslation(base, origPh);
+        if (cachedPh) inp.placeholder = cachedPh;
+        else translateString(origPh, base).then(tr => { if (currentLang === base) inp.placeholder = tr; });
+      }
+    });
 
     const nodes = collectTextNodes(document.body);
     const batch = [];
@@ -12198,7 +12232,7 @@ bindStorefrontVoiceOverride();
     if (base === 'en' || batch.length === 0) return;
 
     const uniqueStrings = [...new Set(batch.map(item => item.trimmed))];
-    const CHUNK = 10;
+    const CHUNK = 12;
     for (let i = 0; i < uniqueStrings.length; i += CHUNK) {
       if (currentLang !== base) return;
       const slice = uniqueStrings.slice(i, i + CHUNK);
@@ -12239,42 +12273,34 @@ bindStorefrontVoiceOverride();
       }
     }, 150);
   }
-
-  // Watch <html lang="..."> changes directly
   const htmlObserver = new MutationObserver(() => scheduleSweep());
-  htmlObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-  // Watch all DOM re-renders (tab switches, category filters, modals, storefront screens)
-  const bodyObserver = new MutationObserver(() => {
-    if (currentLang !== 'en') scheduleSweep();
-  });
-  bodyObserver.observe(document.body, { childList: true, subtree: true });
-
-  // Also hook select changes & Local Languages card clicks immediately
-  document.addEventListener('change', (e) => {
-    if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
-      translatePageTo(e.target.value);
-    }
-  }, true);
-
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('button, a, [role="button"]');
-    if (!el) return;
-    const code = el.getAttribute('data-locale') || el.getAttribute('data-lang');
-    if (code) {
-      translatePageTo(code);
-      return;
-    }
-    const cardText = el.closest('div, article, section')?.textContent || el.textContent || '';
-    const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
-    if (m && /switch|active|español|ไทย|français|deutsch|português|中文|العربية|हिन्दी/i.test(cardText)) {
-      translatePageTo(m[1]);
-    } else {
-      scheduleSweep();
-    }
-  }, true);
-
-  scheduleSweep();
+htmlObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+const bodyObserver = new MutationObserver(() => {
+if (currentLang !== 'en') scheduleSweep();
+});
+bodyObserver.observe(document.body, { childList: true, subtree: true });
+document.addEventListener('change', (e) => {
+if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+translatePageTo(e.target.value);
+}
+}, true);
+document.addEventListener('click', (e) => {
+const el = e.target.closest('button, a, [role="button"]');
+if (!el) return;
+const code = el.getAttribute('data-locale') || el.getAttribute('data-lang');
+if (code) {
+translatePageTo(code);
+return;
+}
+const cardText = el.closest('div, article, section')?.textContent || el.textContent || '';
+const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+if (m && /switch|active|español|ไทย|français|deutsch|português|中文|العربية|हिन्दी/i.test(cardText)) {
+translatePageTo(m[1]);
+} else {
+scheduleSweep();
+}
+}, true);
+scheduleSweep();
 })();
 </script>
 </body>

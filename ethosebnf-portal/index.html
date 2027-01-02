@@ -12241,22 +12241,26 @@ var sel = document.querySelector('select');
 if (sel && sel.value) return sel.value;
 return htmlLang || 'en-GB';
 }
-function scheduleSweep() {
-clearTimeout(sweepTimer);
-sweepTimer = setTimeout(function () {
-var det = detectActiveLocale();
-if (getBaseLang(det) !== 'en' || currentLang !== 'en') translatePageTo(det);
-}, 80);
-}
-new MutationObserver(scheduleSweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
-new MutationObserver(function () { if (currentLang !== 'en') scheduleSweep(); }).observe(document.body, { childList: true, subtree: true });
-document.addEventListener('change', function (e) {
-if (e.target && e.target.tagName === 'SELECT' && e.target.value) translatePageTo(e.target.value);
-}, true);
-document.addEventListener('click', function () { scheduleSweep(); }, true);
-scheduleSweep();
-})();
-</script>
+ function scheduleSweep() {
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(function () {
+        var det = detectActiveLocale();
+        if (getBaseLang(det) !== 'en' || currentLang !== 'en') translatePageTo(det);
+      }, 80);
+    }
+
+    new MutationObserver(scheduleSweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+    new MutationObserver(function () { if (currentLang !== 'en') scheduleSweep(); }).observe(document.body, { childList: true, subtree: true });
+
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.tagName === 'SELECT' && e.target.value) translatePageTo(e.target.value);
+    }, true);
+
+    document.addEventListener('click', function () { scheduleSweep(); }, true);
+
+    scheduleSweep();
+  })();
+  </script>
 </body>
 </html>
 

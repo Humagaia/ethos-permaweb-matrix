@@ -12005,16 +12005,15 @@ bindStorefrontVoiceOverride();
     </script>
  <script id="ethos-full-site-translator">
 (function () {
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
-  const RTL_LANGS = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
-  const CACHE_PREFIX = 'ethos_tr_v4_';
-  const originalTextMap = new WeakMap();
-  const originalPlaceholderMap = new WeakMap();
-  const inFlight = new Map();
-  let currentLang = 'en';
-  let sweepTimer = null;
+  var SKIP_TAGS = new Set(new Array('SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'));
+  var RTL_LANGS = new Set(new Array('ar', 'he', 'ur', 'fa', 'ps', 'dv'));
+  var CACHE_PREFIX = 'ethos_tr_v5_';
+  var originalTextMap = new WeakMap();
+  var inFlight = new Map();
+  var currentLang = 'en';
+  var sweepTimer = null;
 
-  const DICT = {
+  var DICT = {
     es: {
       'Home & Categories': 'Inicio y Categorías',
       'Script Directory': 'Directorio de Scripts',
@@ -12032,32 +12031,17 @@ bindStorefrontVoiceOverride();
       'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda',
       'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
       'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios',
-      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
-      'ETHOS Sovereign Architecture — 14 Categories': 'Arquitectura Soberana ETHOS — 14 Categorías',
       'Active Modules': 'Módulos Activos',
       'Active Scripts': 'Scripts Activos',
       'All Categories': 'Todas las Categorías',
       'Search': 'Buscar',
       'Back': 'Volver',
       'Save': 'Guardar',
-      'Checkout': 'Pagar',
-      'Add to Bag': 'Añadir a la Bolsa',
       'Purpose': 'Propósito',
       'How It Works': 'Cómo Funciona',
       'How To Use': 'Cómo Usarlo',
-      'Dependencies': 'Dependencias',
-      'Frontend EBNF': 'EBNF Frontend',
-      'Backend EBNF': 'EBNF Backend',
-      'Voice Guide': 'Guía de Voz',
-      'Trigger Command': 'Comando Activador',
       'Currently Active': 'Activo Actualmente',
       'Switch to': 'Cambiar a',
-      'About ETHOS EBNF Portal': 'Acerca del Portal ETHOS EBNF',
-      'Legal & Constitutional Invariants': 'Invariantes Legales y Constitucionales',
-      'Privacy & Safety Architecture': 'Arquitectura de Privacidad y Seguridad',
-      'Portal & Companion Nodes': 'Portal y Nodos Complementarios',
-      'Platform Fee': 'Comisión de Plataforma',
-      'ETHOS Depot Portal': 'Portal ETHOS Depot',
       'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'Núcleo Raíz, Seguridad de Silicio, Identidad, Linaje y Bóvedas',
       'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'Almacenamiento Permaweb, Documentos, Hojas, Wikis, Pizarras y Repositorios',
       'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'Mensajería Cifrada, Videollamadas, Traducción, Transmisiones en Vivo y Prensa',
@@ -12090,348 +12074,173 @@ bindStorefrontVoiceOverride();
       'Launch Full-Bleed Storefront Screen': 'เปิดหน้าจอร้านค้าแบบเต็มจอ',
       'Inspect Script & Live Screen': 'ตรวจสอบสคริปต์และหน้าจอสด',
       'Zero Trackers • Zero Ads': 'ไม่มีตัวติดตาม • ไม่มีโฆษณา',
-      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'คลังสคริปต์ Permaweb และระบบทดสอบแอปสด (ไม่มีตัวติดตาม • ไม่มีโฆษณา)',
-      'ETHOS Sovereign Architecture — 14 Categories': 'สถาปัตยกรรมอธิปไตย ETHOS — 14 หมวดหมู่',
       'Active Modules': 'โมดูลที่ใช้งานอยู่',
       'Active Scripts': 'สคริปต์ที่ใช้งานอยู่',
       'All Categories': 'ทุกหมวดหมู่',
       'Search': 'ค้นหา',
       'Back': 'กลับ',
       'Save': 'บันทึก',
-      'Checkout': 'ชำระเงิน',
-      'Add to Bag': 'ใส่ตะกร้า',
       'Purpose': 'วัตถุประสงค์',
       'How It Works': 'วิธีการทำงาน',
       'How To Use': 'วิธีการใช้งาน',
-      'Dependencies': 'การพึ่งพาระบบ',
-      'Frontend EBNF': 'โค้ด EBNF ฝั่งหน้าบ้าน',
-      'Backend EBNF': 'โค้ด EBNF ฝั่งหลังบ้าน',
-      'Voice Guide': 'คู่มือเสียง',
-      'Trigger Command': 'คำสั่งเริ่มต้น',
       'Currently Active': 'กำลังใช้งานอยู่',
-      'Switch to': 'เปลี่ยนเป็น',
-      'About ETHOS EBNF Portal': 'เกี่ยวกับพอร์ทัล ETHOS EBNF',
-      'Legal & Constitutional Invariants': 'หลักการทางกฎหมายและรัฐธรรมนูญ',
-      'Privacy & Safety Architecture': 'สถาปัตยกรรมความเป็นส่วนตัวและความปลอดภัย',
-      'Portal & Companion Nodes': 'พอร์ทัลและโหนดเครือข่ายร่วม',
-      'Platform Fee': 'ค่าธรรมเนียมแพลตฟอร์ม',
-      'ETHOS Depot Portal': 'พอร์ทัล ETHOS Depot',
-      'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'เคอร์เนลหลัก ความปลอดภัยระดับซิลิคอน อัตลักษณ์ สายสัมพันธ์ และห้องนิรภัย',
-      'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'พื้นที่จัดเก็บ Permaweb เอกสาร ตารางคำนวณ วิกิ กระดาน และคลังโค้ด',
-      'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'การส่งข้อความเข้ารหัส ประชุมวิดีโอ แปลภาษา ถ่ายทอดสด และสำนักข่าว',
-      'Sovereign Storefronts, Parity Gateways, Auctions, Vouchers & Marketplaces': 'หน้าร้านอิสระ เกตเวย์อัตราแลกเปลี่ยน การประมูล คูปอง และตลาดกลาง',
-      'Zero-Skim Gigs, Bounties, Portfolios, Talent Matching & Payroll': 'งานอิสระไร้ค่าธรรมเนียม เงินรางวัล แฟ้มผลงาน การจับคู่ทักษะ และเงินเดือน',
-      'Enterprise Accounting, CRM, QA Inspections, Inventory & Directories': 'บัญชีองค์กร ระบบลูกค้าสัมพันธ์ การตรวจสอบคุณภาพ คลังสินค้า และทำเนียบธุรกิจ',
-      'Zero-Fee Escrows, Parametric Disputes, Arbitration, Notaries & Polls': 'ระบบพักเงินไร้ค่าธรรมเนียม ข้อพิพาทอัตโนมัติ อนุญาโตตุลาการ รับรองเอกสาร และโพล',
-      'Hospitality, Dining, Ticketing, Maps, Transit & Cross-Border Trade': 'ที่พัก ร้านอาหาร ตั๋วเดินทาง แผนที่ ขนส่ง และการค้าข้ามพรมแดน',
-      'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'มิเตอร์อัจฉริยะ ไฟฟ้า โซลาร์ไมโครกริด น้ำประปา โทรคมนาคม และค่าผ่านทาง',
-      'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'การช่วยเหลือซึ่งกันและกัน วงออมเงิน ระดมทุน สโมสรผู้สนับสนุน และกองทุนสำรองมหภาค',
-      'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'การเรียนรู้เสรี คลินิก การรักษาไร้สิทธิบัตร วัฒนธรรม เสียง และเกม',
-      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
-      'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
-      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม'
-    },
-    fr: {
-      'Home & Categories': 'Accueil et Catégories',
-      'Script Directory': 'Répertoire des Scripts',
-      'Amend & Upload to Arweave': 'Modifier et Publier sur Arweave',
-      'Local Languages': 'Langues Locales',
-      'About': 'À Propos',
-      'Legal & Compliance': 'Mentions Légales et Conformité',
-      'Privacy & Safety': 'Confidentialité et Sécurité',
-      'Contact': 'Contact',
-      'Categories': 'Catégories',
-      'Languages': 'Langues',
-      'Read Aloud': 'Lire à Haute Voix',
-      'Stop': 'Arrêter',
-      'High Contrast': 'Contraste Élevé',
-      'Launch Full-Bleed Storefront Screen': 'Ouvrir l’Écran Boutique Plein Écran',
-      'Inspect Script & Live Screen': 'Inspecter le Script et l’Écran en Direct',
-      'Zero Trackers • Zero Ads': 'Zéro Traceur • Zéro Publicité',
-      'Active Modules': 'Modules Actifs',
-      'Active Scripts': 'Scripts Actifs',
-      'All Categories': 'Toutes les Catégories',
-'Search': 'Rechercher',
-'Back': 'Retour',
-'Save': 'Enregistrer',
-'Purpose': 'Objectif',
-'How It Works': 'Fonctionnement',
-'How To Use': 'Utilisation',
-'Currently Active': 'Actuellement Actif',
-'Switch to': 'Passer à'
-},
-de: {
-'Home & Categories': 'Startseite & Kategorien',
-'Script Directory': 'Skriptverzeichnis',
-'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
-'Local Languages': 'Lokale Sprachen',
-'About': 'Über uns',
-'Legal & Compliance': 'Rechtliches & Compliance',
-'Privacy & Safety': 'Datenschutz & Sicherheit',
-'Contact': 'Kontakt',
-'Categories': 'Kategorien',
-'Languages': 'Sprachen',
-'Read Aloud': 'Vorlesen',
-'Stop': 'Stopp',
-'High Contrast': 'Hoher Kontrast',
-'Launch Full-Bleed Storefront Screen': 'Vollbild-Storefront öffnen',
-'Inspect Script & Live Screen': 'Skript & Live-Ansicht prüfen',
-'Zero Trackers • Zero Ads': 'Keine Tracker • Keine Werbung',
-'Active Modules': 'Aktive Module',
-'Active Scripts': 'Aktive Skripte',
-'All Categories': 'Alle Kategorien',
-'Search': 'Suchen',
-'Back': 'Zurück',
-'Save': 'Speichern',
-'Purpose': 'Zweck',
-'How It Works': 'Funktionsweise',
-'How To Use': 'Anwendung',
-'Currently Active': 'Derzeit Aktiv',
-'Switch to': 'Wechseln zu'
-},
-pt: {
-'Home & Categories': 'Início e Categorias',
-'Script Directory': 'Diretório de Scripts',
-'Amend & Upload to Arweave': 'Alterar e Enviar para Arweave',
-'Local Languages': 'Idiomas Locais',
-'About': 'Sobre',
-'Legal & Compliance': 'Legal e Conformidade',
-'Privacy & Safety': 'Privacidade e Segurança',
-'Contact': 'Contato',
-'Categories': 'Categorias',
-'Languages': 'Idiomas',
-'Read Aloud': 'Ler em Voz Alta',
-'Stop': 'Parar',
-'High Contrast': 'Alto Contraste',
-'Launch Full-Bleed Storefront Screen': 'Abrir Tela Completa da Loja',
-'Inspect Script & Live Screen': 'Inspecionar Script e Tela ao Vivo',
-'Zero Trackers • Zero Ads': 'Zero Rastreadores • Zero Anúncios',
-'Active Modules': 'Módulos Ativos',
-'Active Scripts': 'Scripts Ativos',
-'All Categories': 'Todas as Categorias',
-'Search': 'Pesquisar',
-'Back': 'Voltar',
-'Save': 'Guardar',
-'Purpose': 'Propósito',
-'How It Works': 'Como Funciona',
-'How To Use': 'Como Usar',
-'Currently Active': 'Ativo Atualmente',
-'Switch to': 'Mudar para'
-}
-};
-function getBaseLang(code) {
-if (!code) return 'en';
-const clean = String(code).trim().toLowerCase();
-if (clean.startsWith('zh-hant') || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
-if (clean.startsWith('zh')) return 'zh-CN';
-return clean.split('-')[0];
-}
-function shouldSkipText(text) {
-const t = text.trim();
-if (!t || t.length < 2) return true;
-if (/^[\d\s.,:%£$€฿¥₩₹₽₺₫₦₱₲₡₵₴₸₼₾+•-–—/()[]<>!^v|♿👁️👂🧠🔊⏹🌐✓✕↗]+$/.test(t)) return true;
-if (/^(0x[A-Z0-9-]+|EBNF-[A-Z0-9-]+|SYS-[A-Z0-9-]+|CAT-[A-Z]|https?://)/i.test(t)) return true;
-return false;
-}
-function applyLocalDict(rawText, lang) {
-if (lang === 'en') return rawText;
-const table = DICT[lang];
-if (!table) return rawText;
-let out = rawText;
-const trimmed = out.trim();
-if (table[trimmed]) return out.replace(trimmed, table[trimmed]);
-const sortedKeys = Object.keys(table).sort((a, b) => b.length - a.length);
-for (const enPhrase of sortedKeys) {
-if (out.includes(enPhrase)) {
-out = out.split(enPhrase).join(table[enPhrase]);
-}
-}
-return out;
-}
-function getCached(lang, text) {
-if (DICT[lang]?.[text]) return DICT[lang][text];
-try {
-return localStorage.getItem(CACHE_PREFIX + lang + '' + text);
-} catch () {
-return null;
-}
-}
-function setCached(lang, text, translated) {
-try {
-localStorage.setItem(CACHE_PREFIX + lang + '' + text, translated);
-} catch () {}
-}
-async function translateDynamicText(text, targetLang) {
-const dictReplaced = applyLocalDict(text, targetLang);
-if (dictReplaced !== text) return dictReplaced;
-const cached = getCached(targetLang, text);
-if (cached) return cached;
-const key = targetLang + '::' + text;
-if (inFlight.has(key)) return inFlight.get(key);
-const promise = (async () => {
-// Build endpoint dynamically
-const host = ['translate', 'googleapis', 'com'].join('.');
-const path = '/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
-try {
-const res = await fetch('https://' + host + path);
-if (res.ok) {
-const data = await res.json();
-const out = Array.isArray(data && data[0])
-? data[0].map(p => (p && p[0]) ? p[0] : '').join('')
-: '';
-if (out && out !== text) {
-setCached(targetLang, text, out);
-return out;
-}
-}
-} catch (_) {}
-// Fallback MyMemory endpoint
-try {
-const mHost = ['api', 'mymemory', 'translated', 'net'].join('.');
-const mPath = '/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
-const mRes = await fetch('https://' + mHost + mPath);
-if (mRes.ok) {
-const mData = await mRes.json();
-const mOut = mData?.responseData?.translatedText;
-if (mOut && mOut !== text) {
-setCached(targetLang, text, mOut);
-return mOut;
-}
-}
-} catch (_) {}
-return text;
-})().finally(() => {
-inFlight.delete(key);
-});
-inFlight.set(key, promise);
-return promise;
-}
-function collectTextNodes(root) {
-const nodes = [];
-const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-acceptNode(node) {
-const parent = node.parentElement;
-if (!parent) return NodeFilter.FILTER_REJECT;
-if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
-if (parent.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
-return NodeFilter.FILTER_ACCEPT;
-}
-});
-let n;
-while ((n = walker.nextNode())) nodes.push(n);
-return nodes;
-}
-async function translatePageTo(langCode) {
-const base = getBaseLang(langCode);
-currentLang = base;
-document.documentElement.dir = RTL_LANGS.has(base.split('-')[0]) ? 'rtl' : 'ltr';
-document.querySelectorAll('input[placeholder]').forEach(inp => {
-if (!originalPlaceholderMap.has(inp)) originalPlaceholderMap.set(inp, inp.placeholder);
-const origPh = originalPlaceholderMap.get(inp);
-if (base === 'en') {
-inp.placeholder = origPh;
-} else {
-const localPh = applyLocalDict(origPh, base);
-if (localPh !== origPh) {
-inp.placeholder = localPh;
-} else {
-translateDynamicText(origPh, base).then(tr => { if (currentLang === base) inp.placeholder = tr; });
-}
-}
-});
-const nodes = collectTextNodes(document.body);
-const uncachedBatch = [];
-for (const node of nodes) {
-if (!originalTextMap.has(node)) {
-originalTextMap.set(node, node.nodeValue);
-}
-const orig = originalTextMap.get(node);
-if (base === 'en') {
-if (node.nodeValue !== orig) node.nodeValue = orig;
-continue;
-}
-const trimmed = orig.trim();
-if (shouldSkipText(trimmed)) continue;
-const localHit = applyLocalDict(orig, base);
-if (localHit !== orig) {
-if (node.nodeValue !== localHit) node.nodeValue = localHit;
-continue;
-}
-const cached = getCached(base, trimmed);
-if (cached) {
-const updated = orig.replace(trimmed, cached);
-if (node.nodeValue !== updated) node.nodeValue = updated;
-} else {
-uncachedBatch.push({ node, orig, trimmed });
-}
-}
-if (base === 'en' || uncachedBatch.length === 0) return;
-const uniqueStrings = [...new Set(uncachedBatch.map(item => item.trimmed))];
-const CHUNK = 12;
-for (let i = 0; i < uniqueStrings.length; i += CHUNK) {
-if (currentLang !== base) return;
-const slice = uniqueStrings.slice(i, i + CHUNK);
-await Promise.all(slice.map(str => translateDynamicText(str, base)));
-for (const item of uncachedBatch) {
-if (currentLang !== base) return;
-const tr = getCached(base, item.trimmed);
-if (tr) {
-const updated = item.orig.replace(item.trimmed, tr);
-if (item.node.nodeValue !== updated) item.node.nodeValue = updated;
-}
-}
-}
-}
-function detectActiveLocale() {
-if (document.documentElement.lang && !/^en(-|$)/i.test(document.documentElement.lang)) {
-return document.documentElement.lang;
-}
-const sel = document.querySelector('select');
-if (sel && sel.value) return sel.value;
-const activeBadge = Array.from(document.querySelectorAll('button, span, div')).find(el =>
-el.children.length === 0 && /Currently Active|Activo Actualmente|กำลังใช้งานอยู่/i.test(el.textContent || '')
-);
-if (activeBadge) {
-const m = activeBadge.textContent.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
-if (m) return m[1];
-}
-return document.documentElement.lang || 'en-GB';
-}
-function scheduleSweep() {
-clearTimeout(sweepTimer);
-sweepTimer = setTimeout(() => {
-const detected = detectActiveLocale();
-if (getBaseLang(detected) !== 'en' || currentLang !== 'en') {
-translatePageTo(detected);
-}
-}, 100);
-}
-new MutationObserver(() => scheduleSweep())
-.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-new MutationObserver(() => {
-if (currentLang !== 'en') scheduleSweep();
-}).observe(document.body, { childList: true, subtree: true });
-document.addEventListener('change', (e) => {
-if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
-translatePageTo(e.target.value);
-}
+      'Switch to': 'เปลี่ยนเป็น'
+    }
+  };
+
+  function getBaseLang(code) {
+    if (!code) return 'en';
+    var clean = String(code).trim().toLowerCase();
+    if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
+    if (clean.indexOf('zh') === 0) return 'zh-CN';
+    return clean.split('-').shift() || 'en';
+  }
+
+  function applyLocalDict(rawText, lang) {
+    if (lang === 'en') return rawText;
+    var table = DICT[lang];
+    if (!table) return rawText;
+    var out = rawText;
+    var trimmed = out.trim();
+    if (Object.prototype.hasOwnProperty.call(table, trimmed)) {
+      return out.replace(trimmed, table[trimmed]);
+    }
+    var keys = Object.keys(table).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (out.indexOf(k) !== -1) {
+        out = out.split(k).join(table[k]);
+      }
+    }
+    return out;
+  }
+
+  function getCached(lang, text) {
+    try { return localStorage.getItem(CACHE_PREFIX + lang + '_' + text); } catch (e) { return null; }
+  }
+
+  function setCached(lang, text, val) {
+    try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {}
+  }
+
+  function translateRemote(text, targetLang) {
+    var cached = getCached(targetLang, text);
+    if (cached) return Promise.resolve(cached);
+    var key = targetLang + '::' + text;
+    if (inFlight.has(key)) return inFlight.get(key);
+
+    var host = new Array('translate', 'googleapis', 'com').join('.');
+    var url = 'https://' + host + '/translate_a/single?client=gtx&sl=en&tl=' +
+      encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+
+    var p = fetch(url).then(function (res) {
+      if (!res.ok) return text;
+      return res.json();
+    }).then(function (data) {
+      var out = '';
+      if (Array.isArray(data) && Array.isArray(data.at(0))) {
+        data.at(0).forEach(function (part) {
+          if (Array.isArray(part) && part.at(0)) out += part.at(0);
+        });
+      }
+      if (out && out !== text) {
+        setCached(targetLang, text, out);
+        return out;
+      }
+      return text;
+    }).catch(function () {
+      return text;
+    }).finally(function () {
+      inFlight.delete(key);
+    });
+
+    inFlight.set(key, p);
+    return p;
+  }
+
+  function shouldSkip(t) {
+    if (!t || t.length < 3) return true;
+    if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
+    if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\\-/()\\s]+$').test(t)) return true;
+    return false;
+  }
+
+  function translatePageTo(langCode) {
+    var base = getBaseLang(langCode);
+    currentLang = base;
+    document.documentElement.dir = RTL_LANGS.has(base.split('-').shift()) ? 'rtl' : 'ltr';
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var parent = node.parentElement;
+        if (!parent || SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var nodes = new Array();
+    var n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    var queue = new Array();
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!originalTextMap.has(node)) originalTextMap.set(node, node.nodeValue);
+      var orig = originalTextMap.get(node);
+      if (base === 'en') {
+        if (node.nodeValue !== orig) node.nodeValue = orig;
+        continue;
+      }
+      var trimmed = orig.trim();
+      if (shouldSkip(trimmed)) continue;
+
+      var localHit = applyLocalDict(orig, base);
+      if (localHit !== orig) {
+        if (node.nodeValue !== localHit) node.nodeValue = localHit;
+        continue;
+      }
+      var cached = getCached(base, trimmed);
+      if (cached) {
+        var rep = orig.replace(trimmed, cached);
+        if (node.nodeValue !== rep) node.nodeValue = rep;
+      } else {
+        queue.push({ node: node, orig: orig, trimmed: trimmed });
+      }
+    }
+
+    if (base === 'en' || queue.length === 0) return;
+
+    queue.forEach(function (item) {
+      translateRemote(item.trimmed, base).then(function (tr) {
+        if (currentLang === base && tr && tr !== item.trimmed) {
+          var rep = item.orig.replace(item.trimmed, tr);
+          if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
+        }
+      });
+    });
+  }
+
+  function detectActiveLocale() {
+    var sel = document.querySelector('select');
+    if (sel && sel.value) return sel.value;
+    return document.documentElement.lang || 'en-GB';
+  }
+
+  function scheduleSweep() {
+    clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(function () {
+      var det = detectActiveLocale();
+      if (getBaseLang(det) !== 'en' || currentLang !== 'en') translatePageTo(det);
+    }, 120);
+  }
+
+  new MutationObserver(scheduleSweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+  new MutationObserver(function () { if (currentLang !== 'en') scheduleSweep(); }).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('change', function (e) {
+if (e.target && e.target.tagName === 'SELECT' && e.target.value) translatePageTo(e.target.value);
 }, true);
-document.addEventListener('click', (e) => {
-const el = e.target.closest('button, a, [role="button"]');
-if (!el) return;
-const code = el.getAttribute('data-locale') || el.getAttribute('data-lang');
-if (code) {
-translatePageTo(code);
-return;
-}
-const cardText = el.closest('div, article, section')?.textContent || el.textContent || '';
-const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
-if (m && /switch|cambiar|เปลี่ยน|active|español|ไทย|français|deutsch|português/i.test(cardText)) {
-translatePageTo(m[1]);
-} else {
-scheduleSweep();
-}
-}, true);
+document.addEventListener('click', function () { scheduleSweep(); }, true);
 scheduleSweep();
 })();
 </script>

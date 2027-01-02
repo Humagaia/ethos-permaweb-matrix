@@ -12278,30 +12278,64 @@ if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
 if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\-/()\s]+$').test(t)) return true;
 return false;
 }
-function translateRemote(text, targetLang) {
-var cached = getCached(targetLang, text);
+function translateChunk(chunk, targetLang) {
+var cached = getCached(targetLang, chunk);
 if (cached) return Promise.resolve(cached);
-var key = targetLang + '::' + text;
+var key = targetLang + '::' + chunk;
 if (inFlight.has(key)) return inFlight.get(key);
-var url = 'translated.net' +
-encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+
+var host = new Array('api', 'mymemory', 'translated', 'net').join('.');
+var url = 'https://' + host + '/get?q=' + encodeURIComponent(chunk) + '&langpair=en|' + encodeURIComponent(targetLang);
+
 var p = fetch(url).then(function (res) {
-if (!res.ok) return text;
+if (!res.ok) return chunk;
 return res.json();
 }).then(function (data) {
 var out = data && data.responseData ? data.responseData.translatedText : '';
-if (out && out !== text && out.indexOf('MYMEMORY WARNING') === -1) {
-setCached(targetLang, text, out);
+if (out && out !== chunk && out.indexOf('MYMEMORY WARNING') === -1 && out.indexOf('PLEASE SELECT TWO DISTINCT LANGUAGES') === -1) {
+setCached(targetLang, chunk, out);
 return out;
 }
-return text;
+return chunk;
 }).catch(function () {
-return text;
+return chunk;
 }).finally(function () {
 inFlight.delete(key);
 });
+
 inFlight.set(key, p);
 return p;
+}
+
+function translateRemote(text, targetLang) {
+var cachedFull = getCached(targetLang, text);
+if (cachedFull) return Promise.resolve(cachedFull);
+
+if (text.length <= 450) {
+return translateChunk(text, targetLang);
+}
+
+// Split long paragraphs on About / Legal / Privacy / Contact pages into <=450-char chunks
+var parts = text.match(new RegExp('[^.!?]+[.!?]+\\s*|[^.!?]+$', 'g')) || new Array(text);
+var chunks = new Array();
+var buf = '';
+for (var i = 0; i < parts.length; i++) {
+if ((buf + parts[i]).length > 450 && buf.length > 0) {
+chunks.push(buf.trim());
+buf = parts[i];
+} else {
+buf += parts[i];
+}
+}
+if (buf.trim().length > 0) chunks.push(buf.trim());
+
+return Promise.all(chunks.map(function (c) {
+return translateChunk(c, targetLang);
+})).then(function (translatedParts) {
+var joined = translatedParts.join(' ');
+if (joined && joined !== text) setCached(targetLang, text, joined);
+return joined || text;
+});
 }
 function runTranslate(code) {
 var lang = baseLang(code);

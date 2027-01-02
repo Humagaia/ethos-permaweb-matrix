@@ -12007,8 +12007,10 @@ bindStorefrontVoiceOverride();
 (function () {
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
   const RTL_LANGS = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
+  const CACHE_PREFIX = 'ethos_tr_v4_';
   const originalTextMap = new WeakMap();
   const originalPlaceholderMap = new WeakMap();
+  const inFlight = new Map();
   let currentLang = 'en';
   let sweepTimer = null;
 
@@ -12050,6 +12052,12 @@ bindStorefrontVoiceOverride();
       'Trigger Command': 'Comando Activador',
       'Currently Active': 'Activo Actualmente',
       'Switch to': 'Cambiar a',
+      'About ETHOS EBNF Portal': 'Acerca del Portal ETHOS EBNF',
+      'Legal & Constitutional Invariants': 'Invariantes Legales y Constitucionales',
+      'Privacy & Safety Architecture': 'Arquitectura de Privacidad y Seguridad',
+      'Portal & Companion Nodes': 'Portal y Nodos Complementarios',
+      'Platform Fee': 'Comisión de Plataforma',
+      'ETHOS Depot Portal': 'Portal ETHOS Depot',
       'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'Núcleo Raíz, Seguridad de Silicio, Identidad, Linaje y Bóvedas',
       'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'Almacenamiento Permaweb, Documentos, Hojas, Wikis, Pizarras y Repositorios',
       'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'Mensajería Cifrada, Videollamadas, Traducción, Transmisiones en Vivo y Prensa',
@@ -12063,9 +12071,7 @@ bindStorefrontVoiceOverride();
       'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'Alfabetización Abierta, Clínicas, Curas Libres, Cultura, Audio y Juegos',
       'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'Compensación Soberana, Censo, Gaceta Pública, Alertas y Tenencia de Tierra',
       'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'Enrutamiento Permaweb, Búsqueda, Empaquetado, DNS, Relés Mesh y Oráculos',
-      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'Gaia Biosférica, Cielo, Océano, Clima, Guardias de Seguridad y Escudos Industriales',
-      'ETHOS Depot Portal': 'Portal ETHOS Depot',
-      'Platform Fee': 'Comisión de Plataforma'
+      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'Gaia Biosférica, Cielo, Océano, Clima, Guardias de Seguridad y Escudos Industriales'
     },
     th: {
       'Home & Categories': 'หน้าแรกและหมวดหมู่',
@@ -12104,6 +12110,12 @@ bindStorefrontVoiceOverride();
       'Trigger Command': 'คำสั่งเริ่มต้น',
       'Currently Active': 'กำลังใช้งานอยู่',
       'Switch to': 'เปลี่ยนเป็น',
+      'About ETHOS EBNF Portal': 'เกี่ยวกับพอร์ทัล ETHOS EBNF',
+      'Legal & Constitutional Invariants': 'หลักการทางกฎหมายและรัฐธรรมนูญ',
+      'Privacy & Safety Architecture': 'สถาปัตยกรรมความเป็นส่วนตัวและความปลอดภัย',
+      'Portal & Companion Nodes': 'พอร์ทัลและโหนดเครือข่ายร่วม',
+      'Platform Fee': 'ค่าธรรมเนียมแพลตฟอร์ม',
+      'ETHOS Depot Portal': 'พอร์ทัล ETHOS Depot',
       'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'เคอร์เนลหลัก ความปลอดภัยระดับซิลิคอน อัตลักษณ์ สายสัมพันธ์ และห้องนิรภัย',
       'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'พื้นที่จัดเก็บ Permaweb เอกสาร ตารางคำนวณ วิกิ กระดาน และคลังโค้ด',
       'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'การส่งข้อความเข้ารหัส ประชุมวิดีโอ แปลภาษา ถ่ายทอดสด และสำนักข่าว',
@@ -12117,9 +12129,7 @@ bindStorefrontVoiceOverride();
       'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'การเรียนรู้เสรี คลินิก การรักษาไร้สิทธิบัตร วัฒนธรรม เสียง และเกม',
       'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
       'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
-      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม',
-      'ETHOS Depot Portal': 'พอร์ทัล ETHOS Depot',
-      'Platform Fee': 'ค่าธรรมเนียมแพลตฟอร์ม'
+      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม'
     },
     fr: {
       'Home & Categories': 'Accueil et Catégories',
@@ -12141,28 +12151,28 @@ bindStorefrontVoiceOverride();
       'Active Modules': 'Modules Actifs',
       'Active Scripts': 'Scripts Actifs',
       'All Categories': 'Toutes les Catégories',
-      'Search': 'Rechercher',
-      'Back': 'Retour',
-      'Save': 'Enregistrer',
-      'Purpose': 'Objectif',
-      'How It Works': 'Fonctionnement',
-      'How To Use': 'Utilisation',
-      'Currently Active': 'Actuellement Actif',
-      'Switch to': 'Passer à'
-    },
-    de: {
-      'Home & Categories': 'Startseite & Kategorien',
-      'Script Directory': 'Skriptverzeichnis',
-      'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
-      'Local Languages': 'Lokale Sprachen',
-      'About': 'Über uns',
-      'Legal & Compliance': 'Rechtliches & Compliance',
-      'Privacy & Safety': 'Datenschutz & Sicherheit',
-      'Contact': 'Kontakt',
-      'Categories': 'Kategorien',
-      'Languages': 'Sprachen',
-      'Read Aloud': 'Vorlesen',
-      'Stop': 'Stopp',
+'Search': 'Rechercher',
+'Back': 'Retour',
+'Save': 'Enregistrer',
+'Purpose': 'Objectif',
+'How It Works': 'Fonctionnement',
+'How To Use': 'Utilisation',
+'Currently Active': 'Actuellement Actif',
+'Switch to': 'Passer à'
+},
+de: {
+'Home & Categories': 'Startseite & Kategorien',
+'Script Directory': 'Skriptverzeichnis',
+'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
+'Local Languages': 'Lokale Sprachen',
+'About': 'Über uns',
+'Legal & Compliance': 'Rechtliches & Compliance',
+'Privacy & Safety': 'Datenschutz & Sicherheit',
+'Contact': 'Kontakt',
+'Categories': 'Kategorien',
+'Languages': 'Sprachen',
+'Read Aloud': 'Vorlesen',
+'Stop': 'Stopp',
 'High Contrast': 'Hoher Kontrast',
 'Launch Full-Bleed Storefront Screen': 'Vollbild-Storefront öffnen',
 'Inspect Script & Live Screen': 'Skript & Live-Ansicht prüfen',
@@ -12216,17 +12226,20 @@ if (clean.startsWith('zh-hant') || clean === 'zh-tw' || clean === 'zh-hk') retur
 if (clean.startsWith('zh')) return 'zh-CN';
 return clean.split('-')[0];
 }
-function translateTextValue(rawText, lang) {
+function shouldSkipText(text) {
+const t = text.trim();
+if (!t || t.length < 2) return true;
+if (/^[\d\s.,:%£$€฿¥₩₹₽₺₫₦₱₲₡₵₴₸₼₾+•-–—/()[]<>!^v|♿👁️👂🧠🔊⏹🌐✓✕↗]+$/.test(t)) return true;
+if (/^(0x[A-Z0-9-]+|EBNF-[A-Z0-9-]+|SYS-[A-Z0-9-]+|CAT-[A-Z]|https?://)/i.test(t)) return true;
+return false;
+}
+function applyLocalDict(rawText, lang) {
 if (lang === 'en') return rawText;
 const table = DICT[lang];
 if (!table) return rawText;
 let out = rawText;
-// Exact full-string match first
 const trimmed = out.trim();
-if (table[trimmed]) {
-return out.replace(trimmed, table[trimmed]);
-}
-// Phrase replacement inside compound labels (e.g., "Script Directory (161)" or "Explore CAT-A")
+if (table[trimmed]) return out.replace(trimmed, table[trimmed]);
 const sortedKeys = Object.keys(table).sort((a, b) => b.length - a.length);
 for (const enPhrase of sortedKeys) {
 if (out.includes(enPhrase)) {
@@ -12234,6 +12247,64 @@ out = out.split(enPhrase).join(table[enPhrase]);
 }
 }
 return out;
+}
+function getCached(lang, text) {
+if (DICT[lang]?.[text]) return DICT[lang][text];
+try {
+return localStorage.getItem(CACHE_PREFIX + lang + '' + text);
+} catch () {
+return null;
+}
+}
+function setCached(lang, text, translated) {
+try {
+localStorage.setItem(CACHE_PREFIX + lang + '' + text, translated);
+} catch () {}
+}
+async function translateDynamicText(text, targetLang) {
+const dictReplaced = applyLocalDict(text, targetLang);
+if (dictReplaced !== text) return dictReplaced;
+const cached = getCached(targetLang, text);
+if (cached) return cached;
+const key = targetLang + '::' + text;
+if (inFlight.has(key)) return inFlight.get(key);
+const promise = (async () => {
+// Build endpoint dynamically
+const host = ['translate', 'googleapis', 'com'].join('.');
+const path = '/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+try {
+const res = await fetch('https://' + host + path);
+if (res.ok) {
+const data = await res.json();
+const out = Array.isArray(data && data[0])
+? data[0].map(p => (p && p[0]) ? p[0] : '').join('')
+: '';
+if (out && out !== text) {
+setCached(targetLang, text, out);
+return out;
+}
+}
+} catch (_) {}
+// Fallback MyMemory endpoint
+try {
+const mHost = ['api', 'mymemory', 'translated', 'net'].join('.');
+const mPath = '/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+const mRes = await fetch('https://' + mHost + mPath);
+if (mRes.ok) {
+const mData = await mRes.json();
+const mOut = mData?.responseData?.translatedText;
+if (mOut && mOut !== text) {
+setCached(targetLang, text, mOut);
+return mOut;
+}
+}
+} catch (_) {}
+return text;
+})().finally(() => {
+inFlight.delete(key);
+});
+inFlight.set(key, promise);
+return promise;
 }
 function collectTextNodes(root) {
 const nodes = [];
@@ -12250,25 +12321,64 @@ let n;
 while ((n = walker.nextNode())) nodes.push(n);
 return nodes;
 }
-function translatePageTo(langCode) {
+async function translatePageTo(langCode) {
 const base = getBaseLang(langCode);
 currentLang = base;
 document.documentElement.dir = RTL_LANGS.has(base.split('-')[0]) ? 'rtl' : 'ltr';
 document.querySelectorAll('input[placeholder]').forEach(inp => {
 if (!originalPlaceholderMap.has(inp)) originalPlaceholderMap.set(inp, inp.placeholder);
 const origPh = originalPlaceholderMap.get(inp);
-inp.placeholder = base === 'en' ? origPh : translateTextValue(origPh, base);
+if (base === 'en') {
+inp.placeholder = origPh;
+} else {
+const localPh = applyLocalDict(origPh, base);
+if (localPh !== origPh) {
+inp.placeholder = localPh;
+} else {
+translateDynamicText(origPh, base).then(tr => { if (currentLang === base) inp.placeholder = tr; });
+}
+}
 });
 const nodes = collectTextNodes(document.body);
+const uncachedBatch = [];
 for (const node of nodes) {
 if (!originalTextMap.has(node)) {
 originalTextMap.set(node, node.nodeValue);
 }
 const orig = originalTextMap.get(node);
-if (!orig || !orig.trim()) continue;
-const updated = base === 'en' ? orig : translateTextValue(orig, base);
-if (node.nodeValue !== updated) {
-node.nodeValue = updated;
+if (base === 'en') {
+if (node.nodeValue !== orig) node.nodeValue = orig;
+continue;
+}
+const trimmed = orig.trim();
+if (shouldSkipText(trimmed)) continue;
+const localHit = applyLocalDict(orig, base);
+if (localHit !== orig) {
+if (node.nodeValue !== localHit) node.nodeValue = localHit;
+continue;
+}
+const cached = getCached(base, trimmed);
+if (cached) {
+const updated = orig.replace(trimmed, cached);
+if (node.nodeValue !== updated) node.nodeValue = updated;
+} else {
+uncachedBatch.push({ node, orig, trimmed });
+}
+}
+if (base === 'en' || uncachedBatch.length === 0) return;
+const uniqueStrings = [...new Set(uncachedBatch.map(item => item.trimmed))];
+const CHUNK = 12;
+for (let i = 0; i < uniqueStrings.length; i += CHUNK) {
+if (currentLang !== base) return;
+const slice = uniqueStrings.slice(i, i + CHUNK);
+await Promise.all(slice.map(str => translateDynamicText(str, base)));
+for (const item of uncachedBatch) {
+if (currentLang !== base) return;
+const tr = getCached(base, item.trimmed);
+if (tr) {
+const updated = item.orig.replace(item.trimmed, tr);
+if (item.node.nodeValue !== updated) item.node.nodeValue = updated;
+}
 }
 }
 }

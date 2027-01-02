@@ -12005,134 +12005,324 @@ bindStorefrontVoiceOverride();
     </script>
  <script id="ethos-full-site-translator">
 (function () {
-  if (document.getElementById('google_translate_element')) return;
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
+  const RTL_LANGS = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let currentLang = 'en';
+  let sweepTimer = null;
 
-  // 1. Hide Google Translate top banner & tooltips so your ETHOS UI stays clean
-  const style = document.createElement('style');
-  style.textContent = `
-    .goog-te-banner-frame.skiptranslate,
-    iframe.goog-te-banner-frame,
-    .goog-te-balloon-frame,
-    #goog-gt-tt,
-    .goog-tooltip,
-    .goog-tooltip:hover { display: none !important; }
-    body { top: 0 !important; position: static !important; }
-    .goog-text-highlight { background: transparent !important; box-shadow: none !important; }
-    #google_translate_element { position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  `;
-  document.head.appendChild(style);
-
-  // 2. Mark technical EBNF code blocks, anchors, and IDs so they never get mangled
-  function protectTechnicalNodes() {
-    document.querySelectorAll('pre, code, [data-no-translate]').forEach(el => {
-      el.classList.add('notranslate');
-      el.setAttribute('translate', 'no');
-    });
-  }
-
-  // 3. Create hidden Google Translate container
-  const gtDiv = document.createElement('div');
-  gtDiv.id = 'google_translate_element';
-  document.body.appendChild(gtDiv);
-
-  function mapToGoogleLang(localeCode) {
-    if (!localeCode) return 'en';
-    const c = String(localeCode).trim().toLowerCase();
-    if (c.startsWith('zh-hant') || c === 'zh-tw' || c === 'zh-hk') return 'zh-TW';
-    if (c.startsWith('zh')) return 'zh-CN';
-    if (c === 'fil-ph') return 'tl';
-    return c.split('-')[0];
-  }
-
-  function applyGoogleTranslation(localeCode) {
-    protectTechnicalNodes();
-    const target = mapToGoogleLang(localeCode);
-    const combo = document.querySelector('select.goog-te-combo');
-
-    if (target === 'en') {
-      // Clear googtrans cookie and reset to original English
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
-      if (combo && combo.value !== '') {
-        combo.value = '';
-        combo.dispatchEvent(new Event('change'));
-      }
-      return;
-    }
-
-    document.cookie = 'googtrans=/en/' + target + '; path=/;';
-    if (combo) {
-      if (combo.value !== target) {
-        combo.value = target;
-        combo.dispatchEvent(new Event('change'));
-      }
-    } else {
-      // Retry briefly until translate_a/element.js finishes mounting .goog-te-combo
-      let tries = 0;
-      const timer = setInterval(() => {
-        tries++;
-        const c2 = document.querySelector('select.goog-te-combo');
-        if (c2) {
-          c2.value = target;
-          c2.dispatchEvent(new Event('change'));
-          clearInterval(timer);
-        } else if (tries > 25) {
-          clearInterval(timer);
-        }
-      }, 200);
-    }
-  }
-
-  // 4. Initialize Google Website Translator
-  window.googleTranslateElementInit = function () {
-    new window.google.translate.TranslateElement({
-      pageLanguage: 'en',
-      autoDisplay: false
-    }, 'google_translate_element');
-
-    const initialLang = document.documentElement.lang || document.querySelector('select')?.value || 'en';
-    if (mapToGoogleLang(initialLang) !== 'en') {
-      setTimeout(() => applyGoogleTranslation(initialLang), 300);
-    }
-  };
-
-  const gtScript = document.createElement('script');
-  gtScript.src = 'https://google.com';
-  gtScript.async = true;
-  document.head.appendChild(gtScript);
-
-  // 5. Watch <html lang="...">, dropdown changes, and "Local Languages" card clicks
-  new MutationObserver(() => {
-    protectTechnicalNodes();
-    applyGoogleTranslation(document.documentElement.lang);
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-  new MutationObserver(() => protectTechnicalNodes())
-    .observe(document.body, { childList: true, subtree: true });
-
-  document.addEventListener('change', (e) => {
-    if (e.target && e.target.tagName === 'SELECT' && !e.target.classList.contains('goog-te-combo')) {
-      const val = e.target.value;
-      if (/^[a-z]{2}(-[A-Za-z0-9]{2,8})?$/i.test(val)) {
-        applyGoogleTranslation(val);
-      }
-    }
-  }, true);
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button, a, [role="button"]');
-    if (!btn) return;
-    const code = btn.getAttribute('data-locale') || btn.getAttribute('data-lang');
-    if (code) {
-      applyGoogleTranslation(code);
-      return;
-    }
-    const cardText = btn.closest('div, article, section')?.textContent || btn.textContent || '';
-    const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
-    if (m && /switch|active|español|ไทย|français|deutsch|português|中文|العربية|हिन्दी/i.test(cardText)) {
-      applyGoogleTranslation(m[1]);
-    }
-  }, true);
+  const DICT = {
+    es: {
+      'Home & Categories': 'Inicio y Categorías',
+      'Script Directory': 'Directorio de Scripts',
+      'Amend & Upload to Arweave': 'Modificar y Subir a Arweave',
+      'Local Languages': 'Idiomas Locales',
+      'About': 'Acerca de',
+      'Legal & Compliance': 'Legal y Cumplimiento',
+      'Privacy & Safety': 'Privacidad y Seguridad',
+      'Contact': 'Contacto',
+      'Categories': 'Categorías',
+      'Languages': 'Idiomas',
+      'Read Aloud': 'Leer en Voz Alta',
+      'Stop': 'Detener',
+      'High Contrast': 'Alto Contraste',
+      'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda',
+      'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
+      'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios',
+      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
+      'ETHOS Sovereign Architecture — 14 Categories': 'Arquitectura Soberana ETHOS — 14 Categorías',
+      'Active Modules': 'Módulos Activos',
+      'Active Scripts': 'Scripts Activos',
+      'All Categories': 'Todas las Categorías',
+      'Search': 'Buscar',
+      'Back': 'Volver',
+      'Save': 'Guardar',
+      'Checkout': 'Pagar',
+      'Add to Bag': 'Añadir a la Bolsa',
+      'Purpose': 'Propósito',
+      'How It Works': 'Cómo Funciona',
+      'How To Use': 'Cómo Usarlo',
+      'Dependencies': 'Dependencias',
+      'Frontend EBNF': 'EBNF Frontend',
+      'Backend EBNF': 'EBNF Backend',
+      'Voice Guide': 'Guía de Voz',
+      'Trigger Command': 'Comando Activador',
+      'Currently Active': 'Activo Actualmente',
+      'Switch to': 'Cambiar a',
+      'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'Núcleo Raíz, Seguridad de Silicio, Identidad, Linaje y Bóvedas',
+      'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'Almacenamiento Permaweb, Documentos, Hojas, Wikis, Pizarras y Repositorios',
+      'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'Mensajería Cifrada, Videollamadas, Traducción, Transmisiones en Vivo y Prensa',
+      'Sovereign Storefronts, Parity Gateways, Auctions, Vouchers & Marketplaces': 'Tiendas Soberanas, Pasarelas de Paridad, Subastas, Vales y Mercados',
+      'Zero-Skim Gigs, Bounties, Portfolios, Talent Matching & Payroll': 'Trabajos Sin Comisión, Recompensas, Portafolios, Talento y Nóminas',
+      'Enterprise Accounting, CRM, QA Inspections, Inventory & Directories': 'Contabilidad, CRM, Inspecciones de Calidad, Inventario y Directorios',
+      'Zero-Fee Escrows, Parametric Disputes, Arbitration, Notaries & Polls': 'Depósitos Sin Comisión, Disputas Paramétricas, Arbitraje, Notarios y Encuestas',
+      'Hospitality, Dining, Ticketing, Maps, Transit & Cross-Border Trade': 'Hospitalidad, Restaurantes, Entradas, Mapas, Transporte y Comercio Transfronterizo',
+      'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'Medición Inteligente, Energía, Microrredes Solares, Agua, Telecom y Peajes',
+      'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'Ayuda Mutua, Círculos de Ahorro, Financiación Colectiva, Clubes y Macro-Reservas',
+      'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'Alfabetización Abierta, Clínicas, Curas Libres, Cultura, Audio y Juegos',
+      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'Compensación Soberana, Censo, Gaceta Pública, Alertas y Tenencia de Tierra',
+      'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'Enrutamiento Permaweb, Búsqueda, Empaquetado, DNS, Relés Mesh y Oráculos',
+      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'Gaia Biosférica, Cielo, Océano, Clima, Guardias de Seguridad y Escudos Industriales',
+      'ETHOS Depot Portal': 'Portal ETHOS Depot',
+      'Platform Fee': 'Comisión de Plataforma'
+    },
+    th: {
+      'Home & Categories': 'หน้าแรกและหมวดหมู่',
+      'Script Directory': 'สารบบสคริปต์',
+      'Amend & Upload to Arweave': 'แก้ไขและอัปโหลดสู่ Arweave',
+      'Local Languages': 'ภาษาท้องถิ่น',
+      'About': 'เกี่ยวกับ',
+      'Legal & Compliance': 'กฎหมายและการปฏิบัติตามข้อกำหนด',
+      'Privacy & Safety': 'ความเป็นส่วนตัวและความปลอดภัย',
+      'Contact': 'ติดต่อ',
+      'Categories': 'หมวดหมู่',
+      'Languages': 'ภาษา',
+      'Read Aloud': 'อ่านออกเสียง',
+      'Stop': 'หยุด',
+      'High Contrast': 'คอนทราสต์สูง',
+      'Launch Full-Bleed Storefront Screen': 'เปิดหน้าจอร้านค้าแบบเต็มจอ',
+      'Inspect Script & Live Screen': 'ตรวจสอบสคริปต์และหน้าจอสด',
+      'Zero Trackers • Zero Ads': 'ไม่มีตัวติดตาม • ไม่มีโฆษณา',
+      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'คลังสคริปต์ Permaweb และระบบทดสอบแอปสด (ไม่มีตัวติดตาม • ไม่มีโฆษณา)',
+      'ETHOS Sovereign Architecture — 14 Categories': 'สถาปัตยกรรมอธิปไตย ETHOS — 14 หมวดหมู่',
+      'Active Modules': 'โมดูลที่ใช้งานอยู่',
+      'Active Scripts': 'สคริปต์ที่ใช้งานอยู่',
+      'All Categories': 'ทุกหมวดหมู่',
+      'Search': 'ค้นหา',
+      'Back': 'กลับ',
+      'Save': 'บันทึก',
+      'Checkout': 'ชำระเงิน',
+      'Add to Bag': 'ใส่ตะกร้า',
+      'Purpose': 'วัตถุประสงค์',
+      'How It Works': 'วิธีการทำงาน',
+      'How To Use': 'วิธีการใช้งาน',
+      'Dependencies': 'การพึ่งพาระบบ',
+      'Frontend EBNF': 'โค้ด EBNF ฝั่งหน้าบ้าน',
+      'Backend EBNF': 'โค้ด EBNF ฝั่งหลังบ้าน',
+      'Voice Guide': 'คู่มือเสียง',
+      'Trigger Command': 'คำสั่งเริ่มต้น',
+      'Currently Active': 'กำลังใช้งานอยู่',
+      'Switch to': 'เปลี่ยนเป็น',
+      'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'เคอร์เนลหลัก ความปลอดภัยระดับซิลิคอน อัตลักษณ์ สายสัมพันธ์ และห้องนิรภัย',
+      'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'พื้นที่จัดเก็บ Permaweb เอกสาร ตารางคำนวณ วิกิ กระดาน และคลังโค้ด',
+      'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'การส่งข้อความเข้ารหัส ประชุมวิดีโอ แปลภาษา ถ่ายทอดสด และสำนักข่าว',
+      'Sovereign Storefronts, Parity Gateways, Auctions, Vouchers & Marketplaces': 'หน้าร้านอิสระ เกตเวย์อัตราแลกเปลี่ยน การประมูล คูปอง และตลาดกลาง',
+      'Zero-Skim Gigs, Bounties, Portfolios, Talent Matching & Payroll': 'งานอิสระไร้ค่าธรรมเนียม เงินรางวัล แฟ้มผลงาน การจับคู่ทักษะ และเงินเดือน',
+      'Enterprise Accounting, CRM, QA Inspections, Inventory & Directories': 'บัญชีองค์กร ระบบลูกค้าสัมพันธ์ การตรวจสอบคุณภาพ คลังสินค้า และทำเนียบธุรกิจ',
+      'Zero-Fee Escrows, Parametric Disputes, Arbitration, Notaries & Polls': 'ระบบพักเงินไร้ค่าธรรมเนียม ข้อพิพาทอัตโนมัติ อนุญาโตตุลาการ รับรองเอกสาร และโพล',
+      'Hospitality, Dining, Ticketing, Maps, Transit & Cross-Border Trade': 'ที่พัก ร้านอาหาร ตั๋วเดินทาง แผนที่ ขนส่ง และการค้าข้ามพรมแดน',
+      'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'มิเตอร์อัจฉริยะ ไฟฟ้า โซลาร์ไมโครกริด น้ำประปา โทรคมนาคม และค่าผ่านทาง',
+      'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'การช่วยเหลือซึ่งกันและกัน วงออมเงิน ระดมทุน สโมสรผู้สนับสนุน และกองทุนสำรองมหภาค',
+      'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'การเรียนรู้เสรี คลินิก การรักษาไร้สิทธิบัตร วัฒนธรรม เสียง และเกม',
+      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
+      'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
+      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม',
+      'ETHOS Depot Portal': 'พอร์ทัล ETHOS Depot',
+      'Platform Fee': 'ค่าธรรมเนียมแพลตฟอร์ม'
+    },
+    fr: {
+      'Home & Categories': 'Accueil et Catégories',
+      'Script Directory': 'Répertoire des Scripts',
+      'Amend & Upload to Arweave': 'Modifier et Publier sur Arweave',
+      'Local Languages': 'Langues Locales',
+      'About': 'À Propos',
+      'Legal & Compliance': 'Mentions Légales et Conformité',
+      'Privacy & Safety': 'Confidentialité et Sécurité',
+      'Contact': 'Contact',
+      'Categories': 'Catégories',
+      'Languages': 'Langues',
+      'Read Aloud': 'Lire à Haute Voix',
+      'Stop': 'Arrêter',
+      'High Contrast': 'Contraste Élevé',
+      'Launch Full-Bleed Storefront Screen': 'Ouvrir l’Écran Boutique Plein Écran',
+      'Inspect Script & Live Screen': 'Inspecter le Script et l’Écran en Direct',
+      'Zero Trackers • Zero Ads': 'Zéro Traceur • Zéro Publicité',
+      'Active Modules': 'Modules Actifs',
+      'Active Scripts': 'Scripts Actifs',
+      'All Categories': 'Toutes les Catégories',
+      'Search': 'Rechercher',
+      'Back': 'Retour',
+      'Save': 'Enregistrer',
+      'Purpose': 'Objectif',
+      'How It Works': 'Fonctionnement',
+      'How To Use': 'Utilisation',
+      'Currently Active': 'Actuellement Actif',
+      'Switch to': 'Passer à'
+    },
+    de: {
+      'Home & Categories': 'Startseite & Kategorien',
+      'Script Directory': 'Skriptverzeichnis',
+      'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
+      'Local Languages': 'Lokale Sprachen',
+      'About': 'Über uns',
+      'Legal & Compliance': 'Rechtliches & Compliance',
+      'Privacy & Safety': 'Datenschutz & Sicherheit',
+      'Contact': 'Kontakt',
+      'Categories': 'Kategorien',
+      'Languages': 'Sprachen',
+      'Read Aloud': 'Vorlesen',
+      'Stop': 'Stopp',
+'High Contrast': 'Hoher Kontrast',
+'Launch Full-Bleed Storefront Screen': 'Vollbild-Storefront öffnen',
+'Inspect Script & Live Screen': 'Skript & Live-Ansicht prüfen',
+'Zero Trackers • Zero Ads': 'Keine Tracker • Keine Werbung',
+'Active Modules': 'Aktive Module',
+'Active Scripts': 'Aktive Skripte',
+'All Categories': 'Alle Kategorien',
+'Search': 'Suchen',
+'Back': 'Zurück',
+'Save': 'Speichern',
+'Purpose': 'Zweck',
+'How It Works': 'Funktionsweise',
+'How To Use': 'Anwendung',
+'Currently Active': 'Derzeit Aktiv',
+'Switch to': 'Wechseln zu'
+},
+pt: {
+'Home & Categories': 'Início e Categorias',
+'Script Directory': 'Diretório de Scripts',
+'Amend & Upload to Arweave': 'Alterar e Enviar para Arweave',
+'Local Languages': 'Idiomas Locais',
+'About': 'Sobre',
+'Legal & Compliance': 'Legal e Conformidade',
+'Privacy & Safety': 'Privacidade e Segurança',
+'Contact': 'Contato',
+'Categories': 'Categorias',
+'Languages': 'Idiomas',
+'Read Aloud': 'Ler em Voz Alta',
+'Stop': 'Parar',
+'High Contrast': 'Alto Contraste',
+'Launch Full-Bleed Storefront Screen': 'Abrir Tela Completa da Loja',
+'Inspect Script & Live Screen': 'Inspecionar Script e Tela ao Vivo',
+'Zero Trackers • Zero Ads': 'Zero Rastreadores • Zero Anúncios',
+'Active Modules': 'Módulos Ativos',
+'Active Scripts': 'Scripts Ativos',
+'All Categories': 'Todas as Categorias',
+'Search': 'Pesquisar',
+'Back': 'Voltar',
+'Save': 'Guardar',
+'Purpose': 'Propósito',
+'How It Works': 'Como Funciona',
+'How To Use': 'Como Usar',
+'Currently Active': 'Ativo Atualmente',
+'Switch to': 'Mudar para'
+}
+};
+function getBaseLang(code) {
+if (!code) return 'en';
+const clean = String(code).trim().toLowerCase();
+if (clean.startsWith('zh-hant') || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
+if (clean.startsWith('zh')) return 'zh-CN';
+return clean.split('-')[0];
+}
+function translateTextValue(rawText, lang) {
+if (lang === 'en') return rawText;
+const table = DICT[lang];
+if (!table) return rawText;
+let out = rawText;
+// Exact full-string match first
+const trimmed = out.trim();
+if (table[trimmed]) {
+return out.replace(trimmed, table[trimmed]);
+}
+// Phrase replacement inside compound labels (e.g., "Script Directory (161)" or "Explore CAT-A")
+const sortedKeys = Object.keys(table).sort((a, b) => b.length - a.length);
+for (const enPhrase of sortedKeys) {
+if (out.includes(enPhrase)) {
+out = out.split(enPhrase).join(table[enPhrase]);
+}
+}
+return out;
+}
+function collectTextNodes(root) {
+const nodes = [];
+const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+acceptNode(node) {
+const parent = node.parentElement;
+if (!parent) return NodeFilter.FILTER_REJECT;
+if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+if (parent.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+let n;
+while ((n = walker.nextNode())) nodes.push(n);
+return nodes;
+}
+function translatePageTo(langCode) {
+const base = getBaseLang(langCode);
+currentLang = base;
+document.documentElement.dir = RTL_LANGS.has(base.split('-')[0]) ? 'rtl' : 'ltr';
+document.querySelectorAll('input[placeholder]').forEach(inp => {
+if (!originalPlaceholderMap.has(inp)) originalPlaceholderMap.set(inp, inp.placeholder);
+const origPh = originalPlaceholderMap.get(inp);
+inp.placeholder = base === 'en' ? origPh : translateTextValue(origPh, base);
+});
+const nodes = collectTextNodes(document.body);
+for (const node of nodes) {
+if (!originalTextMap.has(node)) {
+originalTextMap.set(node, node.nodeValue);
+}
+const orig = originalTextMap.get(node);
+if (!orig || !orig.trim()) continue;
+const updated = base === 'en' ? orig : translateTextValue(orig, base);
+if (node.nodeValue !== updated) {
+node.nodeValue = updated;
+}
+}
+}
+function detectActiveLocale() {
+if (document.documentElement.lang && !/^en(-|$)/i.test(document.documentElement.lang)) {
+return document.documentElement.lang;
+}
+const sel = document.querySelector('select');
+if (sel && sel.value) return sel.value;
+const activeBadge = Array.from(document.querySelectorAll('button, span, div')).find(el =>
+el.children.length === 0 && /Currently Active|Activo Actualmente|กำลังใช้งานอยู่/i.test(el.textContent || '')
+);
+if (activeBadge) {
+const m = activeBadge.textContent.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+if (m) return m[1];
+}
+return document.documentElement.lang || 'en-GB';
+}
+function scheduleSweep() {
+clearTimeout(sweepTimer);
+sweepTimer = setTimeout(() => {
+const detected = detectActiveLocale();
+if (getBaseLang(detected) !== 'en' || currentLang !== 'en') {
+translatePageTo(detected);
+}
+}, 100);
+}
+new MutationObserver(() => scheduleSweep())
+.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+new MutationObserver(() => {
+if (currentLang !== 'en') scheduleSweep();
+}).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('change', (e) => {
+if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+translatePageTo(e.target.value);
+}
+}, true);
+document.addEventListener('click', (e) => {
+const el = e.target.closest('button, a, [role="button"]');
+if (!el) return;
+const code = el.getAttribute('data-locale') || el.getAttribute('data-lang');
+if (code) {
+translatePageTo(code);
+return;
+}
+const cardText = el.closest('div, article, section')?.textContent || el.textContent || '';
+const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+if (m && /switch|cambiar|เปลี่ยน|active|español|ไทย|français|deutsch|português/i.test(cardText)) {
+translatePageTo(m[1]);
+} else {
+scheduleSweep();
+}
+}, true);
+scheduleSweep();
 })();
 </script>
 </body>

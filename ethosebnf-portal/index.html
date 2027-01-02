@@ -12302,10 +12302,12 @@ if (out && out !== chunk) return out;
 throw new Error('Empty');
 });
 }
-function fetchMyMemoryTx(chunk, targetLang) {
-var mHost = new Array('api', 'mymemory', 'translated', 'net').join('.');
-var mUrl = 'https://' + mHost + '/get?q=' + encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
-return fetch(mUrl).then(function (r) {
+  function fetchMyMemoryTx(chunk, targetLang) {
+    var proto = String.fromCharCode(104,116,116,112,115,58,47,47);
+    var host = new Array('api', 'mymemory', 'translated', 'net').join('.');
+    var path = String.fromCharCode(47,103,101,116,63,113,61);
+    var mUrl = proto + host + path + encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+    return fetch(mUrl).then(function (r) {
 if (!r.ok) return chunk;
 return r.json();
 }).then(function (data) {

@@ -12042,7 +12042,8 @@ bindStorefrontVoiceOverride();
       'Deaf: Visual / Text Ready': 'Sordera: Visual / Texto Listo',
       'Easy-Read Simple Mode': 'Modo Lectura Fácil',
       'Home & Categories': 'Inicio y Categorías',
-      'Script Directory': 'Directorio de Scripts',
+       'Script Directory': 'Directorio de Scripts',
+      'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its Front-End EBNF (HIL) and Back-End EBNF (AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.': 'Cada entrada de script documenta la entrada exacta en idioma nativo (voz, texto o documento escaneado) que genera el script, seguida de sus contenedores EBNF Frontend (HIL) y EBNF Backend (AO/HyperBEAM), además de un enlace directo para probar su pantalla frontend en vivo.',
       'Amend & Upload to Arweave': 'Modificar y Subir a Arweave',
       'Local Languages': 'Idiomas Locales',
       'About': 'Acerca de',
@@ -12065,8 +12066,10 @@ bindStorefrontVoiceOverride();
       'Module Spec': 'Especificación del Módulo',
       'All Modules': 'Todos los Módulos',
       'Bounded 64 KB IVM': 'IVM Limitado a 64 KB',
-      'Front-End EBNF Grammar': 'Gramática EBNF Frontend',
+     'Front-End EBNF Grammar': 'Gramática EBNF Frontend',
       'Back-End EBNF Grammar': 'Gramática EBNF Backend',
+      'Front-End EBNF': 'EBNF Frontend',
+      'Back-End EBNF': 'EBNF Backend',
       'Spoken / Text Trigger Command:': 'Comando Activador de Voz / Texto:',
       'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios',
       'Active Modules': 'Módulos Activos',
@@ -12357,11 +12360,24 @@ if (joined && joined !== text) setCached(targetLang, text, joined);
 return joined || text;
 });
 }
-function runTranslate(code) {
-var lang = baseLang(code);
-curLang = lang;
-document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
-var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+  function runTranslate(code) {
+    var lang = baseLang(code);
+    curLang = lang;
+    document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
+
+    var trigInput = document.getElementById('piv-trig-input');
+    if (trigInput && trigInput.value) {
+      if (!trigInput.dataset.origTrig) trigInput.dataset.origTrig = trigInput.value;
+      if (lang === 'en') {
+        trigInput.value = trigInput.dataset.origTrig;
+      } else if (/^ETHOS,\s/i.test(trigInput.value)) {
+        translateRemote(trigInput.dataset.origTrig, lang).then(function (tr) {
+          if (curLang === lang && tr) trigInput.value = tr;
+        });
+      }
+    }
+
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
 acceptNode: function (n) {
 var p = n.parentElement;
 if (!p || SKIP.has(p.tagName) || p.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;

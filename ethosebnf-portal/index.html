@@ -12494,6 +12494,16 @@ if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
     }
   }, 4000);
 
+    function extractCodeFromNode(el) {
+    if (!el) return null;
+    var attr = el.getAttribute('data-locale') || el.getAttribute('data-lang') || el.getAttribute('value');
+    if (attr && new RegExp('^[a-z]{2}(-[A-Za-z0-9]{2,8})?$', 'i').test(attr.trim())) return attr.trim();
+    var container = el.closest('.script-card, .card, div, li, article, section') || el;
+    var txt = container.textContent || '';
+    var m = txt.match(new RegExp('\\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\\)'));
+    return m ? m.at(1) : null;
+  }
+
   new MutationObserver(function () {
     sweep();
     updateParityPill(document.documentElement.lang);
@@ -12503,12 +12513,28 @@ if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
 
   document.addEventListener('change', function (e) {
     if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+      document.documentElement.lang = e.target.value;
       runTranslate(e.target.value);
       updateParityPill(e.target.value);
     }
   }, true);
 
-  document.addEventListener('click', sweep, true);
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button, a, [role="button"]');
+    if (btn && new RegExp('Switch to|Currently Active|Cambiar a|Passer à|Wechseln zu|Mudar para|เปลี่ยนเป็น', 'i').test(btn.textContent || '')) {
+      var code = extractCodeFromNode(btn);
+      if (code) {
+        document.documentElement.lang = code;
+        setTimeout(function () {
+          runTranslate(code);
+          updateParityPill(code);
+        }, 40);
+        return;
+      }
+    }
+    sweep();
+  }, true);
+
   sweep();
   updateParityPill(document.documentElement.lang);
 })();

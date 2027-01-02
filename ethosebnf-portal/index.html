@@ -12017,16 +12017,30 @@ bindStorefrontVoiceOverride();
     loadAllRegistries();
     loadGlobalCore().then(loadSharedLanguages).then(loadAllRegistries);
     </script>
- <script id="ethos-full-site-translator">
+<script id="ethos-full-site-translator">
 (function () {
   var SKIP = new Set(new Array('SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'));
   var RTL = new Set(new Array('ar', 'he', 'ur', 'fa', 'ps', 'dv'));
+  var CACHE_PREFIX = 'ethos_mm_v1_';
   var origMap = new WeakMap();
+  var inFlight = new Map();
   var curLang = 'en';
   var timer = null;
 
   var DICT = {
     es: {
+      'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
+      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
+      'ETHOS EBNF Repository': 'Repositorio ETHOS EBNF',
+      'Syntax Standard v1.0.0': 'Estándar de Sintaxis v1.0.0',
+      'Max 64 KB': 'Máx. 64 KB',
+      'Universal Accessibility:': 'Accesibilidad Universal:',
+      'Universal Accessibility': 'Accesibilidad Universal',
+      'Wheelchair / Step-Free': 'Silla de Ruedas / Sin Escalones',
+      'Accessible Restroom': 'Baño Adaptado',
+      'Blind: Audio & Tactile': 'Ceguera: Audio y Guía Táctil',
+      'Deaf: Visual / Text Ready': 'Sordera: Visual / Texto Listo',
+      'Easy-Read Simple Mode': 'Modo Lectura Fácil',
       'Home & Categories': 'Inicio y Categorías',
       'Script Directory': 'Directorio de Scripts',
       'Amend & Upload to Arweave': 'Modificar y Subir a Arweave',
@@ -12040,12 +12054,61 @@ bindStorefrontVoiceOverride();
       'Read Aloud': 'Leer en Voz Alta',
       'Stop': 'Detener',
       'High Contrast': 'Alto Contraste',
+      'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda',
+      'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
       'Test Live App': 'Probar Aplicación en Vivo',
+      'Live Protocol & Invariant Sandbox': 'Entorno en Vivo de Protocolo e Invariantes',
+      'Natural-Language Trigger & Deterministic IVM Execution': 'Activador de Lenguaje Natural y Ejecución Determinista IVM',
+      'Execute Bounded 64 KB IVM Check': 'Ejecutar Verificación IVM Limitada a 64 KB',
+      'Speak Trigger Aloud': 'Leer Activador en Voz Alta',
+      'Module Spec': 'Especificación del Módulo',
+      'All Modules': 'Todos los Módulos',
+      'Bounded 64 KB IVM': 'IVM Limitado a 64 KB',
+      'Front-End EBNF Grammar': 'Gramática EBNF Frontend',
+      'Back-End EBNF Grammar': 'Gramática EBNF Backend',
       'Spoken / Text Trigger Command:': 'Comando Activador de Voz / Texto:',
+      'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios',
+      'Active Modules': 'Módulos Activos',
+      'Active Scripts': 'Scripts Activos',
+      'All Categories': 'Todas las Categorías',
+      'Search': 'Buscar',
+      'Back': 'Volver',
+      'Save': 'Guardar',
+      'Close': 'Cerrar',
+      'Purpose': 'Propósito',
+      'How It Works': 'Cómo Funciona',
+      'How To Use': 'Cómo Usarlo',
+      'Dependencies': 'Dependencias',
       'Currently Active': 'Activo Actualmente',
-      'Switch to': 'Cambiar a'
+      'Switch to': 'Cambiar a',
+      'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'Núcleo Raíz, Seguridad de Silicio, Identidad, Linaje y Bóvedas',
+      'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'Almacenamiento Permaweb, Documentos, Hojas, Wikis, Pizarras y Repositorios',
+      'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'Mensajería Cifrada, Videollamadas, Traducción, Transmisiones en Vivo y Prensa',
+      'Sovereign Storefronts, Parity Gateways, Auctions, Vouchers & Marketplaces': 'Tiendas Soberanas, Pasarelas de Paridad, Subastas, Vales y Mercados',
+      'Zero-Skim Gigs, Bounties, Portfolios, Talent Matching & Payroll': 'Trabajos Sin Comisión, Recompensas, Portafolios, Talento y Nóminas',
+      'Enterprise Accounting, CRM, QA Inspections, Inventory & Directories': 'Contabilidad, CRM, Inspecciones de Calidad, Inventario y Directorios',
+      'Zero-Fee Escrows, Parametric Disputes, Arbitration, Notaries & Polls': 'Depósitos Sin Comisión, Disputas Paramétricas, Arbitraje, Notarios y Encuestas',
+      'Hospitality, Dining, Ticketing, Maps, Transit & Cross-Border Trade': 'Hospitalidad, Restaurantes, Entradas, Mapas, Transporte y Comercio Transfronterizo',
+      'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'Medición Inteligente, Energía, Microrredes Solares, Agua, Telecom y Peajes',
+      'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'Ayuda Mutua, Círculos de Ahorro, Financiación Colectiva, Clubes y Macro-Reservas',
+      'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'Alfabetización Abierta, Clínicas, Curas Libres, Cultura, Audio y Juegos',
+      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'Compensación Soberana, Censo, Gaceta Pública, Alertas y Tenencia de Tierra',
+      'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'Enrutamiento Permaweb, Búsqueda, Empaquetado, DNS, Relés Mesh y Oráculos',
+      'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'Gaia Biosférica, Cielo, Océano, Clima, Guardias de Seguridad y Escudos Industriales'
     },
     th: {
+      'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — คลังสคริปต์ Permaweb และระบบทดสอบแอปสด (ไม่มีตัวติดตาม • ไม่มีโฆษณา)',
+      'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'คลังสคริปต์ Permaweb และระบบทดสอบแอปสด (ไม่มีตัวติดตาม • ไม่มีโฆษณา)',
+      'ETHOS EBNF Repository': 'คลังสคริปต์ ETHOS EBNF',
+      'Syntax Standard v1.0.0': 'มาตรฐานไวยากรณ์ v1.0.0',
+      'Max 64 KB': 'สูงสุด 64 KB',
+      'Universal Accessibility:': 'การเข้าถึงสำหรับทุกคน:',
+      'Universal Accessibility': 'การเข้าถึงสำหรับทุกคน',
+      'Wheelchair / Step-Free': 'ทางลาดรถเข็น / ไม่มีขั้นบันได',
+      'Accessible Restroom': 'ห้องน้ำผู้พิการ',
+      'Blind: Audio & Tactile': 'เสียงนำทางและอักษรเบรลล์',
+      'Deaf: Visual / Text Ready': 'จอข้อความและภาษามือ',
+      'Easy-Read Simple Mode': 'โหมดอ่านง่ายและภาพสัญลักษณ์',
       'Home & Categories': 'หน้าแรกและหมวดหมู่',
       'Script Directory': 'สารบบสคริปต์',
       'Amend & Upload to Arweave': 'แก้ไขและอัปโหลดสู่ Arweave',
@@ -12059,115 +12122,250 @@ bindStorefrontVoiceOverride();
       'Read Aloud': 'อ่านออกเสียง',
       'Stop': 'หยุด',
       'High Contrast': 'คอนทราสต์สูง',
+      'Launch Full-Bleed Storefront Screen': 'เปิดหน้าจอร้านค้าแบบเต็มจอ',
+      'Inspect Script & Live Screen': 'ตรวจสอบสคริปต์และหน้าจอสด',
       'Test Live App': 'ทดสอบแอปสด',
+      'Live Protocol & Invariant Sandbox': 'ระบบทดสอบโปรโตคอลและข้อกำหนดสด',
+      'Natural-Language Trigger & Deterministic IVM Execution': 'คำสั่งภาษาธรรมชาติและการประมวลผล IVM เชิงกำหนด',
+      'Execute Bounded 64 KB IVM Check': 'ตรวจสอบขอบเขต IVM 64 KB',
+      'Speak Trigger Aloud': 'อ่านคำสั่งออกเสียง',
+      'Module Spec': 'รายละเอียดโมดูล',
+      'All Modules': 'โมดูลทั้งหมด',
+      'Bounded 64 KB IVM': 'ขอบเขต IVM 64 KB',
+      'Front-End EBNF Grammar': 'ไวยากรณ์ EBNF ฝั่งหน้าบ้าน',
+      'Back-End EBNF Grammar': 'ไวยากรณ์ EBNF ฝั่งหลังบ้าน',
       'Spoken / Text Trigger Command:': 'คำสั่งเสียง / ข้อความเริ่มต้น:',
+      'Zero Trackers • Zero Ads': 'ไม่มีตัวติดตาม • ไม่มีโฆษณา',
+      'Active Modules': 'โมดูลที่ใช้งานอยู่',
+      'Active Scripts': 'สคริปต์ที่ใช้งานอยู่',
+      'All Categories': 'ทุกหมวดหมู่',
+      'Search': 'ค้นหา',
+      'Back': 'กลับ',
+      'Save': 'บันทึก',
+      'Close': 'ปิด',
+      'Purpose': 'วัตถุประสงค์',
+      'How It Works': 'วิธีการทำงาน',
+      'How To Use': 'วิธีการใช้งาน',
+      'Dependencies': 'การพึ่งพาระบบ',
       'Currently Active': 'กำลังใช้งานอยู่',
-      'Switch to': 'เปลี่ยนเป็น'
-    },
-    fr: {
-      'Home & Categories': 'Accueil et Catégories',
-      'Script Directory': 'Répertoire des Scripts',
-      'Amend & Upload to Arweave': 'Modifier et Publier sur Arweave',
-      'Local Languages': 'Langues Locales',
-      'About': 'À Propos',
-      'Legal & Compliance': 'Mentions Légales et Conformité',
-      'Privacy & Safety': 'Confidentialité et Sécurité',
-      'Contact': 'Contact',
-      'Read Aloud': 'Lire à Haute Voix',
-      'Stop': 'Arrêter',
-      'High Contrast': 'Contraste Élevé',
-      'Spoken / Text Trigger Command:': 'Commande Vocale / Texte :',
-      'Currently Active': 'Actuellement Actif',
-      'Switch to': 'Passer à'
-    },
-    de: {
-      'Home & Categories': 'Startseite & Kategorien',
-      'Script Directory': 'Skriptverzeichnis',
-      'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
-      'Local Languages': 'Lokale Sprachen',
-      'About': 'Über uns',
-      'Legal & Compliance': 'Rechtliches & Compliance',
-      'Privacy & Safety': 'Datenschutz & Sicherheit',
-      'Contact': 'Kontakt',
-      'Read Aloud': 'Vorlesen',
-      'Stop': 'Stopp',
-      'High Contrast': 'Hoher Kontrast',
-      'Spoken / Text Trigger Command:': 'Sprach- / Text-Auslösebefehl:',
-      'Currently Active': 'Derzeit Aktiv',
-      'Switch to': 'Wechseln zu'
-    },
-    pt: {
-      'Home & Categories': 'Início e Categorias',
-      'Script Directory': 'Diretório de Scripts',
-      'Amend & Upload to Arweave': 'Alterar e Enviar para Arweave',
-      'Local Languages': 'Idiomas Locais',
-      'About': 'Sobre',
-      'Legal & Compliance': 'Legal e Conformidade',
-      'Privacy & Safety': 'Privacidade e Segurança',
-      'Contact': 'Contato',
-      'Read Aloud': 'Ler em Voz Alta',
-      'Stop': 'Parar',
-      'High Contrast': 'Alto Contraste',
-      'Spoken / Text Trigger Command:': 'Comando Ativador por Voz / Texto:',
-      'Currently Active': 'Ativo Atualmente',
-      'Switch to': 'Mudar para'
-    }
-  };
-
-  function baseLang(c) {
-    return c ? String(c).trim().toLowerCase().split('-').shift() : 'en';
-  }
-
-  function translateStr(txt, lang) {
-    var tbl = DICT[lang];
-    if (!tbl || lang === 'en') return txt;
-    var out = txt;
-    var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
-    for (var i = 0; i < keys.length; i++) {
-      if (out.indexOf(keys[i]) !== -1) out = out.split(keys[i]).join(tbl[keys[i]]);
-    }
-    return out;
-  }
-
-  function runTranslate(code) {
-    var lang = baseLang(code);
-    curLang = lang;
-    document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        var p = n.parentElement;
-        if (!p || SKIP.has(p.tagName) || p.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var node;
-    while ((node = w.nextNode())) {
-      if (!origMap.has(node)) origMap.set(node, node.nodeValue);
-      var orig = origMap.get(node);
-      if (!orig || !orig.trim()) continue;
-      var next = lang === 'en' ? orig : translateStr(orig, lang);
-      if (node.nodeValue !== next) node.nodeValue = next;
-    }
-  }
-
-  function sweep() {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      var sel = document.querySelector('select');
-      var active = (document.documentElement.lang && !/^en(-|$)/i.test(document.documentElement.lang))
-        ? document.documentElement.lang
-        : (sel && sel.value ? sel.value : 'en');
-      if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
-    }, 80);
-  }
-
-  new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
-  new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
-  document.addEventListener('change', function (e) { if (e.target && e.target.tagName === 'SELECT' && e.target.value) runTranslate(e.target.value); }, true);
-  document.addEventListener('click', sweep, true);
-  sweep();
+      'Switch to': 'เปลี่ยนเป็น',
+      'Root Kernel, Silicon Safety, Identity, Lineage & Vaults': 'เคอร์เนลหลัก ความปลอดภัยระดับซิลิคอน อัตลักษณ์ สายสัมพันธ์ และห้องนิรภัย',
+      'Permaweb Storage, Docs, Sheets, Wikis, Boards & Code Repos': 'พื้นที่จัดเก็บ Permaweb เอกสาร ตารางคำนวณ วิกิ กระดาน และคลังโค้ด',
+      'Encrypted Messaging, Video Meetings, Translation, Live Streams & Press': 'การส่งข้อความเข้ารหัส ประชุมวิดีโอ แปลภาษา ถ่ายทอดสด และสำนักข่าว',
+      'Sovereign Storefronts, Parity Gateways, Auctions, Vouchers & Marketplaces': 'หน้าร้านอิสระ เกตเวย์อัตราแลกเปลี่ยน การประมูล คูปอง และตลาดกลาง',
+      'Zero-Skim Gigs, Bounties, Portfolios, Talent Matching & Payroll': 'งานอิสระไร้ค่าธรรมเนียม เงินรางวัล แฟ้มผลงาน การจับคู่ทักษะ และเงินเดือน',
+      'Enterprise Accounting, CRM, QA Inspections, Inventory & Directories': 'บัญชีองค์กร ระบบลูกค้าสัมพันธ์ การตรวจสอบคุณภาพ คลังสินค้า และทำเนียบธุรกิจ',
+      'Zero-Fee Escrows, Parametric Disputes, Arbitration, Notaries & Polls': 'ระบบพักเงินไร้ค่าธรรมเนียม ข้อพิพาทอัตโนมัติ อนุญาโตตุลาการ รับรองเอกสาร และโพล',
+      'Hospitality, Dining, Ticketing, Maps, Transit & Cross-Border Trade': 'ที่พัก ร้านอาหาร ตั๋วเดินทาง แผนที่ ขนส่ง และการค้าข้ามพรมแดน',
+      'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'มิเตอร์อัจฉริยะ ไฟฟ้า โซลาร์ไมโครกริด น้ำประปา โทรคมนาคม และค่าผ่านทาง',
+      'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'การช่วยเหลือซึ่งกันและกัน วงออมเงิน ระดมทุน สโมสรผู้สนับสนุน และกองทุนสำรองมหภาค',
+      'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'การเรียนรู้เสรี คลินิก การรักษาไร้สิทธิบัตร วัฒนธรรม เสียง และเกม',
+      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
+'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
+'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม'
+},
+fr: {
+'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — Référentiel de Scripts Permaweb et Bac à Sable (Zéro Traceur • Zéro Publicité)',
+'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Référentiel de Scripts Permaweb et Bac à Sable (Zéro Traceur • Zéro Publicité)',
+'ETHOS EBNF Repository': 'Référentiel ETHOS EBNF',
+'Syntax Standard v1.0.0': 'Standard de Syntaxe v1.0.0',
+'Max 64 KB': 'Max 64 Ko',
+'Universal Accessibility:': 'Accessibilité Universelle :',
+'Universal Accessibility': 'Accessibilité Universelle',
+'Home & Categories': 'Accueil et Catégories',
+'Script Directory': 'Répertoire des Scripts',
+'Amend & Upload to Arweave': 'Modifier et Publier sur Arweave',
+'Local Languages': 'Langues Locales',
+'About': 'À Propos',
+'Legal & Compliance': 'Mentions Légales et Conformité',
+'Privacy & Safety': 'Confidentialité et Sécurité',
+'Contact': 'Contact',
+'Categories': 'Catégories',
+'Languages': 'Langues',
+'Read Aloud': 'Lire à Haute Voix',
+'Stop': 'Arrêter',
+'High Contrast': 'Contraste Élevé',
+'Launch Full-Bleed Storefront Screen': 'Ouvrir l’Écran Boutique Plein Écran',
+'Inspect Script & Live Screen': 'Inspecter le Script et l’Écran en Direct',
+'Test Live App': 'Tester l’Application en Direct',
+'Spoken / Text Trigger Command:': 'Commande Vocale / Texte :',
+'Currently Active': 'Actuellement Actif',
+'Switch to': 'Passer à'
+},
+de: {
+'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — Permaweb-Skript-Repository & Live-Testumgebung (Keine Tracker • Keine Werbung)',
+'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Permaweb-Skript-Repository & Live-Testumgebung (Keine Tracker • Keine Werbung)',
+'ETHOS EBNF Repository': 'ETHOS EBNF Repository',
+'Syntax Standard v1.0.0': 'Syntax-Standard v1.0.0',
+'Max 64 KB': 'Max. 64 KB',
+'Universal Accessibility:': 'Barrierefreiheit:',
+'Universal Accessibility': 'Barrierefreiheit',
+'Home & Categories': 'Startseite & Kategorien',
+'Script Directory': 'Skriptverzeichnis',
+'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen',
+'Local Languages': 'Lokale Sprachen',
+'About': 'Über uns',
+'Legal & Compliance': 'Rechtliches & Compliance',
+'Privacy & Safety': 'Datenschutz & Sicherheit',
+'Contact': 'Kontakt',
+'Categories': 'Kategorien',
+'Languages': 'Sprachen',
+'Read Aloud': 'Vorlesen',
+'Stop': 'Stopp',
+'High Contrast': 'Hoher Kontrast',
+'Launch Full-Bleed Storefront Screen': 'Vollbild-Storefront öffnen',
+'Inspect Script & Live Screen': 'Skript & Live-Ansicht prüfen',
+'Test Live App': 'Live-App testen',
+'Spoken / Text Trigger Command:': 'Sprach- / Text-Auslösebefehl:',
+'Currently Active': 'Derzeit Aktiv',
+'Switch to': 'Wechseln zu'
+},
+pt: {
+'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — Repositório de Scripts Permaweb e Ambiente de Testes (Zero Rastreadores • Zero Anúncios)',
+'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Repositório de Scripts Permaweb e Ambiente de Testes (Zero Rastreadores • Zero Anúncios)',
+'ETHOS EBNF Repository': 'Repositório ETHOS EBNF',
+'Syntax Standard v1.0.0': 'Padrão de Sintaxe v1.0.0',
+'Max 64 KB': 'Máx. 64 KB',
+'Universal Accessibility:': 'Acessibilidade Universal:',
+'Universal Accessibility': 'Acessibilidade Universal',
+'Home & Categories': 'Início e Categorias',
+'Script Directory': 'Diretório de Scripts',
+'Amend & Upload to Arweave': 'Alterar e Enviar para Arweave',
+'Local Languages': 'Idiomas Locais',
+'About': 'Sobre',
+'Legal & Compliance': 'Legal e Conformidade',
+'Privacy & Safety': 'Privacidade e Segurança',
+'Contact': 'Contato',
+'Categories': 'Categorias',
+'Languages': 'Idiomas',
+'Read Aloud': 'Ler em Voz Alta',
+'Stop': 'Parar',
+'High Contrast': 'Alto Contraste',
+'Launch Full-Bleed Storefront Screen': 'Abrir Tela Completa da Loja',
+'Inspect Script & Live Screen': 'Inspecionar Script e Tela ao Vivo',
+'Test Live App': 'Testar Aplicativo ao Vivo',
+'Spoken / Text Trigger Command:': 'Comando Ativador por Voz / Texto:',
+'Currently Active': 'Ativo Atualmente',
+'Switch to': 'Mudar para'
+}
+};
+function baseLang(c) {
+if (!c) return 'en';
+var clean = String(c).trim().toLowerCase();
+if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
+if (clean.indexOf('zh') === 0) return 'zh-CN';
+return clean.split('-').shift() || 'en';
+}
+function translateStr(txt, lang) {
+var tbl = DICT[lang];
+if (!tbl || lang === 'en') return txt;
+var out = txt;
+var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
+for (var i = 0; i < keys.length; i++) {
+if (out.indexOf(keys[i]) !== -1) out = out.split(keys[i]).join(tbl[keys[i]]);
+}
+return out;
+}
+function getCached(lang, text) {
+try { return localStorage.getItem(CACHE_PREFIX + lang + '_' + text); } catch (e) { return null; }
+}
+function setCached(lang, text, val) {
+try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {}
+}
+function shouldSkipRemote(t) {
+if (!t || t.length < 4) return true;
+if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
+if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\-/()\s]+$').test(t)) return true;
+return false;
+}
+function translateRemote(text, targetLang) {
+var cached = getCached(targetLang, text);
+if (cached) return Promise.resolve(cached);
+var key = targetLang + '::' + text;
+if (inFlight.has(key)) return inFlight.get(key);
+var url = 'translated.net' +
+encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+var p = fetch(url).then(function (res) {
+if (!res.ok) return text;
+return res.json();
+}).then(function (data) {
+var out = data && data.responseData ? data.responseData.translatedText : '';
+if (out && out !== text && out.indexOf('MYMEMORY WARNING') === -1) {
+setCached(targetLang, text, out);
+return out;
+}
+return text;
+}).catch(function () {
+return text;
+}).finally(function () {
+inFlight.delete(key);
+});
+inFlight.set(key, p);
+return p;
+}
+function runTranslate(code) {
+var lang = baseLang(code);
+curLang = lang;
+document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
+var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+acceptNode: function (n) {
+var p = n.parentElement;
+if (!p || SKIP.has(p.tagName) || p.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+var node;
+var remoteQueue = new Array();
+while ((node = w.nextNode())) {
+if (!origMap.has(node)) origMap.set(node, node.nodeValue);
+var orig = origMap.get(node);
+if (!orig || !orig.trim()) continue;
+if (lang === 'en') {
+if (node.nodeValue !== orig) node.nodeValue = orig;
+continue;
+}
+var next = translateStr(orig, lang);
+if (next !== orig) {
+if (node.nodeValue !== next) node.nodeValue = next;
+continue;
+}
+var trimmed = orig.trim();
+if (shouldSkipRemote(trimmed)) continue;
+var cached = getCached(lang, trimmed);
+if (cached) {
+var rep = orig.replace(trimmed, cached);
+if (node.nodeValue !== rep) node.nodeValue = rep;
+} else {
+remoteQueue.push({ node: node, orig: orig, trimmed: trimmed });
+}
+}
+if (lang === 'en' || remoteQueue.length === 0) return;
+remoteQueue.forEach(function (item) {
+translateRemote(item.trimmed, lang).then(function (tr) {
+if (curLang === lang && tr && tr !== item.trimmed) {
+var rep = item.orig.replace(item.trimmed, tr);
+if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
+}
+});
+});
+}
+function sweep() {
+clearTimeout(timer);
+timer = setTimeout(function () {
+var sel = document.querySelector('select');
+var active = (document.documentElement.lang && !/^en(-|$)/i.test(document.documentElement.lang))
+? document.documentElement.lang
+: (sel && sel.value ? sel.value : 'en');
+if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
+}, 80);
+}
+new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('change', function (e) { if (e.target && e.target.tagName === 'SELECT' && e.target.value) runTranslate(e.target.value); }, true);
+document.addEventListener('click', sweep, true);
+sweep();
 })();
-</script>
+  </script>
 </body>
 </html>
 

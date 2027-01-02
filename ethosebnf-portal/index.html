@@ -12393,13 +12393,37 @@ return NodeFilter.FILTER_ACCEPT;
 var node;
 var remoteQueue = new Array();
 while ((node = w.nextNode())) {
-if (!origMap.has(node)) origMap.set(node, node.nodeValue);
-var orig = origMap.get(node);
-if (!orig || !orig.trim()) continue;
-if (lang === 'en') {
-if (node.nodeValue !== orig) node.nodeValue = orig;
-continue;
-}
+      if (!origMap.has(node)) origMap.set(node, node.nodeValue);
+      var orig = origMap.get(node);
+      if (!orig || !orig.trim()) continue;
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        } else {
+          var trCur = orig.trim();
+          var revHit = null;
+          Object.keys(DICT).forEach(function (lKey) {
+            var tbl = DICT[lKey];
+            Object.keys(tbl).forEach(function (enKey) {
+              if (tbl[enKey] === trCur) revHit = orig.replace(trCur, enKey);
+            });
+          });
+          if (!revHit) {
+            for (var sIdx = 0; sIdx < localStorage.length; sIdx++) {
+              var kName = localStorage.key(sIdx);
+              if (kName && kName.indexOf(CACHE_PREFIX) === 0 && localStorage.getItem(kName) === trCur) {
+                var extractedEn = kName.replace(new RegExp('^' + CACHE_PREFIX + '[a-zA-Z-]+_'), '');
+                if (extractedEn) { revHit = orig.replace(trCur, extractedEn); break; }
+              }
+            }
+          }
+          if (revHit && node.nodeValue !== revHit) {
+            node.nodeValue = revHit;
+            origMap.set(node, revHit);
+          }
+        }
+        continue;
+      }
 var next = translateStr(orig, lang);
 if (next !== orig) {
 if (node.nodeValue !== next) node.nodeValue = next;

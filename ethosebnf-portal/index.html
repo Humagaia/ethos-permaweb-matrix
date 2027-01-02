@@ -12481,15 +12481,28 @@ if (node.nodeValue !== rep) node.nodeValue = rep;
 remoteQueue.push({ node: node, orig: orig, trimmed: trimmed });
 }
 }
-if (lang === 'en' || remoteQueue.length === 0) return;
-remoteQueue.forEach(function (item) {
-translateRemote(item.trimmed, lang).then(function (tr) {
-if (curLang === lang && tr && tr !== item.trimmed) {
-var rep = item.orig.replace(item.trimmed, tr);
-if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
-}
-});
-});
+    if (lang === 'en' || remoteQueue.length === 0) return;
+
+    // Rate-limited batch queue (3 concurrent, 140ms pacing) prevents HTTP 429 blocks on 161-module pages
+    var idx = 0;
+    function processBatch() {
+      if (curLang !== lang || idx >= remoteQueue.length) return;
+      var slice = remoteQueue.slice(idx, idx + 3);
+      idx += 3;
+      Promise.all(slice.map(function (item) {
+        return translateRemote(item.trimmed, lang).then(function (tr) {
+          if (curLang === lang && tr && tr !== item.trimmed) {
+            var rep = item.orig.replace(item.trimmed, tr);
+            if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
+          }
+        });
+      })).then(function () {
+        if (curLang === lang && idx < remoteQueue.length) {
+          setTimeout(processBatch, 140);
+        }
+      });
+    }
+    processBatch();
 }
 function sweep() {
 clearTimeout(timer);

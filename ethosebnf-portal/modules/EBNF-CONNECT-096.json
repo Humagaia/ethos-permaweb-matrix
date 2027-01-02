@@ -3,7 +3,7 @@
   "module_num": 96,
   "anchor": "0xCONNECT",
   "name": "ETHOS-CONNECT",
-  "category_id": "CAT-N",
+  "category_id": "CAT-A",
   "dependency_tier": "Tier 8 - Double-Foolproofed Empathy-First Sovereign Peer-to-Peer Connectivity, Multi-Transport Mesh & Anti-Blackout Router",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",

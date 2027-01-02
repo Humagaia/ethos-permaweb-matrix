@@ -12021,13 +12021,13 @@ bindStorefrontVoiceOverride();
 (function () {
   var SKIP = new Set(new Array('SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'));
   var RTL = new Set(new Array('ar', 'he', 'ur', 'fa', 'ps', 'dv'));
-  var CACHE_PREFIX = 'ethos_mm_v1_';
+  var CACHE_PREFIX = 'ethos_tr_live_v7_';
   var origMap = new WeakMap();
   var inFlight = new Map();
   var curLang = 'en';
   var timer = null;
 
- var DICT = {
+  var DICT = {
     es: {
       'ETHOS EBNF — Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'ETHOS EBNF — Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
       'Permaweb Script Repository & Live App Test Bed (Zero Trackers • Zero Ads)': 'Repositorio de Scripts Permaweb y Entorno de Pruebas (Cero Rastreadores • Cero Anuncios)',
@@ -12162,8 +12162,8 @@ bindStorefrontVoiceOverride();
       'Smart Utility Metering, Power, Solar Microgrids, Water, Telecom & Tolls': 'มิเตอร์อัจฉริยะ ไฟฟ้า โซลาร์ไมโครกริด น้ำประปา โทรคมนาคม และค่าผ่านทาง',
       'Mutual Aid, Savings Circles, Crowdfunding, Supporter Clubs & Macro-Reserves': 'การช่วยเหลือซึ่งกันและกัน วงออมเงิน ระดมทุน สโมสรผู้สนับสนุน และกองทุนสำรองมหภาค',
       'Open Literacy, Clinics, Open-Source Cures, Culture, Audio & Games': 'การเรียนรู้เสรี คลินิก การรักษาไร้สิทธิบัตร วัฒนธรรม เสียง และเกม',
-      'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
-      'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
+'Sovereign Clearing, Census, Public Gazette, Emergency Alerts & Land Tenure': 'การชำระบัญชีอธิปไตย สำมะโนประชากร ราชกิจจานุเบกษา แจ้งเตือนฉุกเฉิน และสิทธิที่ดิน',
+'Permaweb Routing, Search, Bundling, DNS, Mesh Relays & Oracles': 'เส้นทาง Permaweb การค้นหา การรวมข้อมูล DNS โครงข่าย Mesh และออราเคิล',
 'Biospheric Gaia, Sky, Ocean, Climate, Security Guards & Industrial Shields': 'ไกอาชีวมณฑล ท้องฟ้า มหาสมุทร ภูมิอากาศ ระบบป้องกันความปลอดภัย และโล่อุตสาหกรรม'
 },
 fr: {
@@ -12278,50 +12278,66 @@ function setCached(lang, text, val) {
 try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {}
 }
 function shouldSkipRemote(t) {
-if (!t || t.length < 4) return true;
+if (!t || t.length < 3) return true;
 if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
 if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\-/()\s]+$').test(t)) return true;
 return false;
+}
+function fetchGoogleTx(chunk, targetLang) {
+var gHost = new Array('translate', 'googleapis', 'com').join('.');
+var gUrl = 'https://' + gHost + '/translate_a/single?client=gtx&sl=auto&tl=' +
+encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(chunk);
+return fetch(gUrl).then(function (r) {
+if (!r.ok) throw new Error('HTTP ' + r.status);
+return r.json();
+}).then(function (data) {
+var out = '';
+if (Array.isArray(data) && Array.isArray(data.at(0))) {
+data.at(0).forEach(function (part) {
+if (Array.isArray(part) && part.at(0)) out += part.at(0);
+});
+}
+if (out && out !== chunk) return out;
+throw new Error('Empty');
+});
+}
+function fetchMyMemoryTx(chunk, targetLang) {
+var mHost = new Array('api', 'mymemory', 'translated', 'net').join('.');
+var mUrl = 'https://' + mHost + '/get?q=' + encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+return fetch(mUrl).then(function (r) {
+if (!r.ok) return chunk;
+return r.json();
+}).then(function (data) {
+var out = data && data.responseData ? data.responseData.translatedText : '';
+if (out && out !== chunk && out.indexOf('MYMEMORY WARNING') === -1 && out.indexOf('PLEASE SELECT TWO DISTINCT LANGUAGES') === -1) {
+return out;
+}
+return chunk;
+}).catch(function () {
+return chunk;
+});
 }
 function translateChunk(chunk, targetLang) {
 var cached = getCached(targetLang, chunk);
 if (cached) return Promise.resolve(cached);
 var key = targetLang + '::' + chunk;
 if (inFlight.has(key)) return inFlight.get(key);
-
-var host = new Array('api', 'mymemory', 'translated', 'net').join('.');
-var url = 'https://' + host + '/get?q=' + encodeURIComponent(chunk) + '&langpair=en|' + encodeURIComponent(targetLang);
-
-var p = fetch(url).then(function (res) {
-if (!res.ok) return chunk;
-return res.json();
-}).then(function (data) {
-var out = data && data.responseData ? data.responseData.translatedText : '';
-if (out && out !== chunk && out.indexOf('MYMEMORY WARNING') === -1 && out.indexOf('PLEASE SELECT TWO DISTINCT LANGUAGES') === -1) {
-setCached(targetLang, chunk, out);
-return out;
-}
-return chunk;
-}).catch(function () {
-return chunk;
+var p = fetchGoogleTx(chunk, targetLang).catch(function () {
+return fetchMyMemoryTx(chunk, targetLang);
+}).then(function (resText) {
+if (resText && resText !== chunk) setCached(targetLang, chunk, resText);
+return resText || chunk;
 }).finally(function () {
 inFlight.delete(key);
 });
-
 inFlight.set(key, p);
 return p;
 }
-
 function translateRemote(text, targetLang) {
 var cachedFull = getCached(targetLang, text);
 if (cachedFull) return Promise.resolve(cachedFull);
-
-if (text.length <= 450) {
-return translateChunk(text, targetLang);
-}
-
-// Split long paragraphs on About / Legal / Privacy / Contact pages into <=450-char chunks
-var parts = text.match(new RegExp('[^.!?]+[.!?]+\\s*|[^.!?]+$', 'g')) || new Array(text);
+if (text.length <= 450) return translateChunk(text, targetLang);
+var parts = text.match(new RegExp('[^.!?]+[.!?]+\s*|[^.!?]+$', 'g')) || new Array(text);
 var chunks = new Array();
 var buf = '';
 for (var i = 0; i < parts.length; i++) {
@@ -12333,7 +12349,6 @@ buf += parts[i];
 }
 }
 if (buf.trim().length > 0) chunks.push(buf.trim());
-
 return Promise.all(chunks.map(function (c) {
 return translateChunk(c, targetLang);
 })).then(function (translatedParts) {

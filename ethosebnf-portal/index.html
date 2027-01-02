@@ -12042,7 +12042,11 @@ bindStorefrontVoiceOverride();
       'Stop': 'Detener', 'High Contrast': 'Alto Contraste', 'Universal Accessibility:': 'Accesibilidad Universal:',
       'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda', 'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
       'View Public Spec': 'Ver Especificación Pública', 'Test Live App': 'Probar Aplicación en Vivo',
-      'Front-End EBNF': 'EBNF Frontend', 'Back-End EBNF': 'EBNF Backend', 'Spoken / Text Trigger Command:': 'Comando Activador de Voz / Texto:',
+            'Front-End EBNF': 'EBNF Frontend', 'Back-End EBNF': 'EBNF Backend',
+      'Every script entry documents the exact native-language input (voice, text, or scanned document) that generates the script, followed by its': 'Cada entrada de script documenta la entrada exacta en idioma nativo (voz, texto o documento escaneado) que genera el script, seguida de sus contenedores',
+      '(HIL) and': '(HIL) y',
+      '(AO/HyperBEAM) containers, plus a direct link to test its live front-end screen.': '(AO/HyperBEAM), además de un enlace directo para probar su pantalla frontend en vivo.',
+      'Spoken / Text Trigger Command:': 'Comando Activador de Voz / Texto:',
       'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios', 'Search': 'Buscar', 'Back': 'Volver', 'Save': 'Guardar', 'Close': 'Cerrar',
       'Currently Active': 'Activo Actualmente', 'Switch to': 'Cambiar a'
     },
@@ -12262,16 +12266,20 @@ if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') re
 if (clean.indexOf('zh') === 0) return 'zh-CN';
 return clean.split('-').shift() || 'en';
 }
-function translateStr(txt, lang) {
-var tbl = DICT[lang];
-if (!tbl || lang === 'en') return txt;
-var out = txt;
-var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
-for (var i = 0; i < keys.length; i++) {
-if (out.indexOf(keys[i]) !== -1) out = out.split(keys[i]).join(tbl[keys[i]]);
-}
-return out;
-}
+  function translateStr(txt, lang) {
+    var tbl = DICT[lang];
+    if (!tbl || lang === 'en') return txt;
+    var out = txt;
+    var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (out.indexOf(k) !== -1) {
+        if (k === 'Back' && out.indexOf('Back-End') !== -1) continue;
+        out = out.split(k).join(tbl[k]);
+      }
+    }
+    return out;
+  }
 function getCached(lang, text) {
 try { return localStorage.getItem(CACHE_PREFIX + lang + '_' + text); } catch (e) { return null; }
 }

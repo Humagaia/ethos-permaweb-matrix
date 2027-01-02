@@ -12025,9 +12025,9 @@ bindStorefrontVoiceOverride();
     </script>
 <script id="ethos-full-site-translator">
 (function () {
-  var SKIP = new Set(new Array('SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'));
-  var RTL = new Set(new Array('ar', 'he', 'ur', 'fa', 'ps', 'dv'));
-  var CACHE_PREFIX = 'ethos_tr_v11_';
+  var SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
+  var RTL = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
+  var CACHE_PREFIX = 'ethos_tr_v12_';
   var origMap = new WeakMap();
   var inFlight = new Map();
   var curLang = 'en';
@@ -12120,7 +12120,7 @@ if (!c) return 'en';
 var clean = String(c).trim().toLowerCase();
 if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
 if (clean.indexOf('zh') === 0) return 'zh-CN';
-return clean.split('-').shift() || 'en';
+return clean.split('-')[0] || 'en';
 }
 function translateStr(txt, lang) {
 var tbl = DICT[lang];
@@ -12144,8 +12144,8 @@ try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {
 }
 function shouldSkipRemote(t) {
 if (!t || t.length < 3) return true;
-if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
-if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\-/()\s]+$').test(t)) return true;
+if (/^(0x|EBNF-|SYS-|CAT-|https?:)/i.test(t)) return true;
+if (/^[0-9.,:%£$€฿¥₩₹•+-/()\s]+$/.test(t)) return true;
 return false;
 }
 function translateChunk(chunk, targetLang) {
@@ -12153,25 +12153,25 @@ var cached = getCached(targetLang, chunk);
 if (cached) return Promise.resolve(cached);
 var key = targetLang + '::' + chunk;
 if (inFlight.has(key)) return inFlight.get(key);
-var proto = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
-var h1 = new Array('translate', 'googleapis', 'com').join('.');
-var p1 = String.fromCharCode(47, 116, 114, 97, 110, 115, 108, 97, 116, 101, 95, 97, 47, 115, 105, 110, 103, 108, 101, 63);
-var q1 = 'client=gtx&sl=en&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(chunk);
+var proto = 'https://';
+var h1 = ['translate', 'googleapis', 'com'].join('.');
+var p1 = '/translate_a/single?client=gtx&sl=en&tl=';
+var q1 = encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(chunk);
 var p = fetch(proto + h1 + p1 + q1).then(function (r) {
 if (!r.ok) throw new Error('HTTP ' + r.status);
 return r.json();
 }).then(function (data) {
 var out = '';
-if (Array.isArray(data) && Array.isArray(data.at(0))) {
-data.at(0).forEach(function (part) {
-if (Array.isArray(part) && part.at(0)) out += part.at(0);
+if (Array.isArray(data) && Array.isArray(data[0])) {
+data[0].forEach(function (part) {
+if (Array.isArray(part) && part[0]) out += part[0];
 });
 }
 if (out && out !== chunk) return out;
 throw new Error('Empty');
 }).catch(function () {
-var h2 = new Array('api', 'mymemory', 'translated', 'net').join('.');
-var p2 = String.fromCharCode(47, 103, 101, 116, 63, 113, 61);
+var h2 = ['api', 'mymemory', 'translated', 'net'].join('.');
+var p2 = '/get?q=';
 var q2 = encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
 return fetch(proto + h2 + p2 + q2).then(function (r2) {
 if (!r2.ok) return chunk;
@@ -12194,8 +12194,8 @@ function translateRemote(text, targetLang) {
 var cachedFull = getCached(targetLang, text);
 if (cachedFull) return Promise.resolve(cachedFull);
 if (text.length <= 450) return translateChunk(text, targetLang);
-var parts = text.match(new RegExp('[^.!?]+[.!?]+\s*|[^.!?]+$', 'g')) || new Array(text);
-var chunks = new Array();
+var parts = text.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) || [text];
+var chunks = [];
 var buf = '';
 for (var i = 0; i < parts.length; i++) {
 if ((buf + parts[i]).length > 450 && buf.length > 0) {
@@ -12224,7 +12224,7 @@ return NodeFilter.FILTER_ACCEPT;
 }
 });
 var node;
-var remoteQueue = new Array();
+var remoteQueue = [];
 while ((node = w.nextNode())) {
 if (!origMap.has(node)) origMap.set(node, node.nodeValue);
 var orig = origMap.get(node);
@@ -12278,13 +12278,13 @@ if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
 function extractCodeFromNode(el) {
 if (!el) return null;
 var attr = el.getAttribute('data-locale') || el.getAttribute('data-lang') || el.getAttribute('value');
-if (attr && new RegExp('^[a-z]{2}(-[A-Za-z0-9]{2,8})?$', 'i').test(attr.trim())) return attr.trim();
+if (attr && /^[a-z]{2}(-[A-Za-z0-9]{2,8})?$/i.test(attr.trim())) return attr.trim();
 var container = el.closest('.script-card, .card, div, li, article, section') || el;
 var txt = container.textContent || '';
-var m = txt.match(new RegExp('\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)'));
-return m ? m.at(1) : null;
+var m = txt.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+return m ? m[1] : null;
 }
-new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('change', function (e) {
 if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
@@ -12296,7 +12296,7 @@ document.addEventListener('click', function (e) {
 var btn = e.target.closest('button, a, [role="button"]');
 if (btn) {
 var code = extractCodeFromNode(btn);
-if (code && (btn.closest('.script-card, .card') || new RegExp('Switch|Active|Cambiar|Passer|Wechseln|Mudar|เปลี่ยน|切换|切換|التبديل|स्विच|تبدیل|Tukar|Переключить|Overschakelen|전환|மாற்று|Badili|Passa|切り替え|Chuyển|Przełącz|Byt|Skift|Geçiş|পরিবর্তন|Lumipat', 'i').test(btn.textContent || ''))) {
+if (code && (btn.closest('.script-card, .card') || /Switch|Active|Cambiar|Passer|Wechseln|Mudar|เปลี่ยน|切换|切換|التبديل|स्विच|تبدیل|Tukar|Переключить|Overschakelen|전환|மாற்று|Badili|Passa|切り替え|Chuyển|Przełącz|Byt|Skift|Geçiş|পরিবর্তন|Lumipat/i.test(btn.textContent || ''))) {
 document.documentElement.lang = code;
 setTimeout(function () { runTranslate(code); }, 40);
 return;

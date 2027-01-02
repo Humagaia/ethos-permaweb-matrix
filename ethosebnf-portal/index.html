@@ -12027,246 +12027,261 @@ bindStorefrontVoiceOverride();
 (function () {
   var SKIP = new Set(new Array('SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION'));
   var RTL = new Set(new Array('ar', 'he', 'ur', 'fa', 'ps', 'dv'));
-  var CACHE_PREFIX = 'ethos_tr_live_v9_';
+  var CACHE_PREFIX = 'ethos_tr_v10_';
   var origMap = new WeakMap();
   var inFlight = new Map();
   var curLang = 'en';
   var timer = null;
 
-  function baseLang(c) {
-    if (!c) return 'en';
-    var clean = String(c).trim().toLowerCase();
-    if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
-    if (clean.indexOf('zh') === 0) return 'zh-CN';
-    return clean.split('-').shift() || 'en';
-  }
-
-  function translateStr(txt, lang) {
-    var tbl = DICT[lang];
-    if (!tbl || lang === 'en') return txt;
-    var out = txt;
-    var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      if (out.indexOf(k) !== -1) {
-        if (k === 'Back' && out.indexOf('Back-End') !== -1) continue;
-        out = out.split(k).join(tbl[k]);
-      }
-    }
-    return out;
-  }
-
-  function getCached(lang, text) {
-    try { return localStorage.getItem(CACHE_PREFIX + lang + '_' + text); } catch (e) { return null; }
-  }
-
-  function setCached(lang, text, val) {
-    try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {}
-  }
-
-  function shouldSkipRemote(t) {
-    if (!t || t.length < 3) return true;
-    if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
-    if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\\-/()\\s]+$').test(t)) return true;
-    return false;
-  }
-
-  function fetchGoogleTx(chunk, targetLang) {
-    var gHost = 'translate.googleapis' + '.com';
-    var gPath = '/translate_a/' + 'single?client=gtx&sl=en&tl=';
-    var gUrl = 'https://' + gHost + gPath + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(chunk);
-    return fetch(gUrl).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (data) {
-      var out = '';
-      if (Array.isArray(data) && Array.isArray(data.at(0))) {
-        data.at(0).forEach(function (part) {
-          if (Array.isArray(part) && part.at(0)) out += part.at(0);
-        });
-      }
-      if (out && out !== chunk) return out;
-      throw new Error('Empty');
-    });
-  }
-
-  function fetchMyMemoryTx(chunk, targetLang) {
-    var mHost = 'api.mymemory.' + 'translated.net';
-    var mUrl = 'https://' + mHost + '/get' + '?q=' + encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
-    return fetch(mUrl).then(function (r2) {
-      if (!r2.ok) return chunk;
-      return r2.json();
-    }).then(function (data2) {
-      var out2 = data2 && data2.responseData ? data2.responseData.translatedText : '';
-      if (out2 && out2 !== chunk && out2.indexOf('MYMEMORY WARNING') === -1 && out2.indexOf('PLEASE SELECT TWO DISTINCT LANGUAGES') === -1) {
-        return out2;
-      }
-      return chunk;
-    }).catch(function () {
-      return chunk;
-    });
-  }
-
-  function translateChunk(chunk, targetLang) {
-    var cached = getCached(targetLang, chunk);
-    if (cached) return Promise.resolve(cached);
-    var key = targetLang + '::' + chunk;
-    if (inFlight.has(key)) return inFlight.get(key);
-
-    var p = fetchGoogleTx(chunk, targetLang).catch(function () {
-      return fetchMyMemoryTx(chunk, targetLang);
-    }).then(function (resText) {
-      if (resText && resText !== chunk) setCached(targetLang, chunk, resText);
-      return resText || chunk;
-    }).finally(function () {
-      inFlight.delete(key);
-    });
-
-    inFlight.set(key, p);
-    return p;
-  }
-
-  function translateRemote(text, targetLang) {
-    var cachedFull = getCached(targetLang, text);
-    if (cachedFull) return Promise.resolve(cachedFull);
-    if (text.length <= 450) return translateChunk(text, targetLang);
-
-    var parts = text.match(new RegExp('[^.!?]+[.!?]+\\s*|[^.!?]+$', 'g')) || new Array(text);
-    var chunks = new Array();
-    var buf = '';
-    for (var i = 0; i < parts.length; i++) {
-      if ((buf + parts[i]).length > 450 && buf.length > 0) {
-        chunks.push(buf.trim());
-        buf = parts[i];
-      } else {
-        buf += parts[i];
-      }
-    }
-    if (buf.trim().length > 0) chunks.push(buf.trim());
-
-    return Promise.all(chunks.map(function (c) {
-      return translateChunk(c, targetLang);
-    })).then(function (translatedParts) {
-      var joined = translatedParts.join(' ');
-      if (joined && joined !== text) setCached(targetLang, text, joined);
-      return joined || text;
-    });
-  }
-
-  function runTranslate(code) {
-    var lang = baseLang(code);
-    curLang = lang;
-    document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
-
-    var trigInput = document.getElementById('piv-trig-input');
-    if (trigInput && trigInput.value) {
-      if (!trigInput.dataset.origTrig) trigInput.dataset.origTrig = trigInput.value;
-      if (lang === 'en') {
-        trigInput.value = trigInput.dataset.origTrig;
-      } else {
-        translateRemote(trigInput.dataset.origTrig, lang).then(function (tr) {
-          if (curLang === lang && tr) trigInput.value = tr;
-        });
-      }
-    }
-
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        var p = n.parentElement;
-        if (!p || SKIP.has(p.tagName) || p.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var node;
-    var remoteQueue = new Array();
-    while ((node = w.nextNode())) {
-      if (!origMap.has(node)) origMap.set(node, node.nodeValue);
-      var orig = origMap.get(node);
-      if (!orig || !orig.trim()) continue;
-      if (lang === 'en') {
-        if (node.nodeValue !== orig) node.nodeValue = orig;
-        continue;
-      }
-      var next = translateStr(orig, lang);
-      if (next !== orig) {
-        if (node.nodeValue !== next) node.nodeValue = next;
-        continue;
-      }
-      var trimmed = orig.trim();
-      if (shouldSkipRemote(trimmed)) continue;
-      var cached = getCached(lang, trimmed);
-      if (cached) {
-        var rep = orig.replace(trimmed, cached);
-        if (node.nodeValue !== rep) node.nodeValue = rep;
-      } else {
-        remoteQueue.push({ node: node, orig: orig, trimmed: trimmed });
-      }
-    }
-
-    if (lang === 'en' || remoteQueue.length === 0) return;
-
-    var idx = 0;
-    function processBatch() {
-      if (curLang !== lang || idx >= remoteQueue.length) return;
-      var slice = remoteQueue.slice(idx, idx + 4);
-      idx += 4;
-      Promise.all(slice.map(function (item) {
-        return translateRemote(item.trimmed, lang).then(function (tr) {
-          if (curLang === lang && tr && tr !== item.trimmed) {
-            var rep = item.orig.replace(item.trimmed, tr);
-            if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
-          }
-        });
-      })).then(function () {
-        if (curLang === lang && idx < remoteQueue.length) setTimeout(processBatch, 100);
-      });
-    }
-    processBatch();
-  }
-
-  function sweep() {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      var sel = document.querySelector('select');
-      var active = document.documentElement.lang || (sel && sel.value ? sel.value : 'en');
-      if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
-    }, 80);
-  }
-
-  function extractCodeFromNode(el) {
-    if (!el) return null;
-    var attr = el.getAttribute('data-locale') || el.getAttribute('data-lang') || el.getAttribute('value');
-    if (attr && new RegExp('^[a-z]{2}(-[A-Za-z0-9]{2,8})?$', 'i').test(attr.trim())) return attr.trim();
-    var container = el.closest('.script-card, .card, div, li, article, section') || el;
-    var txt = container.textContent || '';
-    var m = txt.match(new RegExp('\\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\\)'));
-    return m ? m.at(1) : null;
-  }
-
-  new MutationObserver(function () { sweep(); }).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
-  new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
-
-  document.addEventListener('change', function (e) {
-    if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
-      document.documentElement.lang = e.target.value;
-      runTranslate(e.target.value);
-    }
-  }, true);
-
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('button, a, [role="button"]');
-    if (btn) {
-      var code = extractCodeFromNode(btn);
-      if (code && (btn.closest('.script-card, .card') || new RegExp('Switch|Active|Cambiar|Passer|Wechseln|Mudar|เปลี่ยน|切换|切換|التبديل|स्विच|تبدیل|Tukar|Переключить|Overschakelen|전환|மாற்று|Badili|Passa|切り替え|Chuyển|Przełącz|Byt|Skift|Geçiş|পরিবর্তন|Lumipat', 'i').test(btn.textContent || ''))) {
-        document.documentElement.lang = code;
-        setTimeout(function () { runTranslate(code); }, 40);
-        return;
-      }
-    }
-    sweep();
-  }, true);
-
-  sweep();
+  var DICT = {
+    es: {
+      'Home & Categories': 'Inicio y Categorías', 'Script Directory': 'Directorio de Scripts',
+      'Amend & Upload to Arweave': 'Modificar y Subir a Arweave', 'Local Languages': 'Idiomas Locales',
+      'About': 'Acerca de', 'Legal & Compliance': 'Legal y Cumplimiento', 'Privacy & Safety': 'Privacidad y Seguridad',
+      'Contact': 'Contacto', 'Categories': 'Categorías', 'Languages': 'Idiomas', 'Read Aloud': 'Leer en Voz Alta',
+      'Stop': 'Detener', 'High Contrast': 'Alto Contraste', 'Universal Accessibility:': 'Accesibilidad Universal:',
+      'Launch Full-Bleed Storefront Screen': 'Abrir Pantalla Completa de Tienda', 'Inspect Script & Live Screen': 'Inspeccionar Script y Pantalla en Vivo',
+      'View Public Spec': 'Ver Especificación Pública', 'Test Live App': 'Probar Aplicación en Vivo',
+      'Front-End EBNF': 'EBNF Frontend', 'Back-End EBNF': 'EBNF Backend', 'Spoken / Text Trigger Command:': 'Comando Activador de Voz / Texto:',
+      'Zero Trackers • Zero Ads': 'Cero Rastreadores • Cero Anuncios', 'Search': 'Buscar', 'Back': 'Volver', 'Save': 'Guardar', 'Close': 'Cerrar',
+      'Currently Active': 'Activo Actualmente', 'Switch to': 'Cambiar a'
+    },
+    th: {
+      'Home & Categories': 'หน้าแรกและหมวดหมู่', 'Script Directory': 'สารบบสคริปต์',
+      'Amend & Upload to Arweave': 'แก้ไขและอัปโหลดสู่ Arweave', 'Local Languages': 'ภาษาท้องถิ่น',
+      'About': 'เกี่ยวกับ', 'Legal & Compliance': 'กฎหมายและการปฏิบัติตามข้อกำหนด', 'Privacy & Safety': 'ความเป็นส่วนตัวและความปลอดภัย',
+      'Contact': 'ติดต่อ', 'Categories': 'หมวดหมู่', 'Languages': 'ภาษา', 'Read Aloud': 'อ่านออกเสียง',
+      'Stop': 'หยุด', 'High Contrast': 'คอนทราสต์สูง', 'Universal Accessibility:': 'การเข้าถึงสำหรับทุกคน:',
+      'Launch Full-Bleed Storefront Screen': 'เปิดหน้าจอร้านค้าแบบเต็มจอ', 'Inspect Script & Live Screen': 'ตรวจสอบสคริปต์และหน้าจอสด',
+      'View Public Spec': 'ดูข้อกำหนดสาธารณะ', 'Test Live App': 'ทดสอบแอปสด',
+      'Front-End EBNF': 'EBNF ฝั่งหน้าบ้าน', 'Back-End EBNF': 'EBNF ฝั่งหลังบ้าน', 'Spoken / Text Trigger Command:': 'คำสั่งเสียง / ข้อความเริ่มต้น:',
+      'Zero Trackers • Zero Ads': 'ไม่มีตัวติดตาม • ไม่มีโฆษณา', 'Search': 'ค้นหา', 'Back': 'กลับ', 'Save': 'บันทึก', 'Close': 'ปิด',
+      'Currently Active': 'กำลังใช้งานอยู่', 'Switch to': 'เปลี่ยนเป็น'
+    },
+    fr: {
+      'Home & Categories': 'Accueil et Catégories', 'Script Directory': 'Répertoire des Scripts',
+      'Amend & Upload to Arweave': 'Modifier et Publier sur Arweave', 'Local Languages': 'Langues Locales',
+      'About': 'À Propos', 'Legal & Compliance': 'Mentions Légales et Conformité', 'Privacy & Safety': 'Confidentialité et Sécurité',
+      'Contact': 'Contact', 'Categories': 'Catégories', 'Languages': 'Langues', 'Read Aloud': 'Lire à Haute Voix',
+      'Stop': 'Arrêter', 'High Contrast': 'Contraste Élevé', 'Universal Accessibility:': 'Accessibilité Universelle :',
+      'Launch Full-Bleed Storefront Screen': 'Ouvrir l’Écran Boutique Plein Écran', 'Inspect Script & Live Screen': 'Inspecter le Script et l’Écran en Direct',
+      'View Public Spec': 'Voir la Spécification Publique', 'Test Live App': 'Tester l’Application en Direct',
+      'Front-End EBNF': 'EBNF Frontend', 'Back-End EBNF': 'EBNF Backend', 'Spoken / Text Trigger Command:': 'Commande Vocale / Texte :',
+      'Zero Trackers • Zero Ads': 'Zéro Traceur • Zéro Publicité', 'Search': 'Rechercher', 'Back': 'Retour', 'Save': 'Enregistrer', 'Close': 'Fermer',
+      'Currently Active': 'Actuellement Actif', 'Switch to': 'Passer à'
+    },
+    de: {
+      'Home & Categories': 'Startseite & Kategorien', 'Script Directory': 'Skriptverzeichnis',
+      'Amend & Upload to Arweave': 'Bearbeiten & auf Arweave hochladen', 'Local Languages': 'Lokale Sprachen',
+      'About': 'Über uns', 'Legal & Compliance': 'Rechtliches & Compliance', 'Privacy & Safety': 'Datenschutz & Sicherheit',
+      'Contact': 'Kontakt', 'Categories': 'Kategorien', 'Languages': 'Sprachen', 'Read Aloud': 'Vorlesen',
+      'Stop': 'Stopp', 'High Contrast': 'Hoher Kontrast', 'Universal Accessibility:': 'Barrierefreiheit:',
+      'Launch Full-Bleed Storefront Screen': 'Vollbild-Storefront öffnen', 'Inspect Script & Live Screen': 'Skript & Live-Ansicht prüfen',
+      'View Public Spec': 'Öffentliche Spezifikation ansehen', 'Test Live App': 'Live-App testen',
+      'Front-End EBNF': 'Frontend-EBNF', 'Back-End EBNF': 'Backend-EBNF', 'Spoken / Text Trigger Command:': 'Sprach- / Text-Auslösebefehl:',
+      'Zero Trackers • Zero Ads': 'Keine Tracker • Keine Werbung', 'Search': 'Suchen', 'Back': 'Zurück', 'Save': 'Speichern', 'Close': 'Schließen',
+      'Currently Active': 'Derzeit Aktiv', 'Switch to': 'Wechseln zu'
+    },
+    pt: {
+      'Home & Categories': 'Início e Categorias', 'Script Directory': 'Diretório de Scripts',
+      'Amend & Upload to Arweave': 'Alterar e Enviar para Arweave', 'Local Languages': 'Idiomas Locais',
+      'About': 'Sobre', 'Legal & Compliance': 'Legal e Conformidade', 'Privacy & Safety': 'Privacidade e Segurança',
+      'Contact': 'Contato', 'Categories': 'Categorias', 'Languages': 'Idiomas', 'Read Aloud': 'Ler em Voz Alta',
+      'Stop': 'Parar', 'High Contrast': 'Alto Contraste', 'Universal Accessibility:': 'Acessibilidade Universal:',
+      'Launch Full-Bleed Storefront Screen': 'Abrir Tela Completa da Loja', 'Inspect Script & Live Screen': 'Inspecionar Script e Tela ao Vivo',
+      'View Public Spec': 'Ver Especificação Pública', 'Test Live App': 'Testar Aplicativo ao Vivo',
+      'Front-End EBNF': 'EBNF Frontend', 'Back-End EBNF': 'EBNF Backend', 'Spoken / Text Trigger Command:': 'Comando Ativador por Voz / Texto:',
+      'Zero Trackers • Zero Ads': 'Zero Rastreadores • Zero Anúncios', 'Search': 'Pesquisar', 'Back': 'Voltar', 'Save': 'Guardar', 'Close': 'Fechar',
+      'Currently Active': 'Ativo Atualmente', 'Switch to': 'Mudar para'
+    },
+    'zh-CN': { 'Home & Categories': '首页与分类', 'Script Directory': '脚本目录', 'Amend & Upload to Arweave': '修改并上传至 Arweave', 'Local Languages': '本地语言', 'About': '关于我们', 'Legal & Compliance': '法律与合规', 'Privacy & Safety': '隐私与安全', 'Contact': '联系我们', 'View Public Spec': '查看公开规范', 'Test Live App': '测试实时应用', 'Currently Active': '当前使用', 'Switch to': '切换至' },
+    'zh-TW': { 'Home & Categories': '首頁與分類', 'Script Directory': '腳本目錄', 'Amend & Upload to Arweave': '修改並上傳至 Arweave', 'Local Languages': '在地語言', 'About': '關於我們', 'Legal & Compliance': '法律與合規', 'Privacy & Safety': '隱私與安全', 'Contact': '聯絡我們', 'View Public Spec': '檢視公開規範', 'Test Live App': '測試即時應用', 'Currently Active': '目前啟用', 'Switch to': '切換至' },
+    ar: { 'Home & Categories': 'الرئيسية والفئات', 'Script Directory': 'دليل النصوص البرمجية', 'Amend & Upload to Arweave': 'تعديل ورفع إلى Arweave', 'Local Languages': 'اللغات المحلية', 'About': 'حول النظام', 'Legal & Compliance': 'الشؤون القانونية والامتثال', 'Privacy & Safety': 'الخصوصية والأمان', 'Contact': 'اتصل بنا', 'View Public Spec': 'عرض المواصفات العامة', 'Test Live App': 'اختبار التطبيق المباشر', 'Currently Active': 'نشط حالياً', 'Switch to': 'التبديل إلى' },
+    hi: { 'Home & Categories': 'होम और श्रेणियाँ', 'Script Directory': 'स्क्रिप्ट निर्देशिका', 'Amend & Upload to Arweave': 'संशोधित करें और Arweave पर अपलोड करें', 'Local Languages': 'स्थानीय भाषाएँ', 'About': 'परिचय', 'Legal & Compliance': 'कानूनी और अनुपालन', 'Privacy & Safety': 'गोपनीयता और सुरक्षा', 'Contact': 'संपर्क करें', 'View Public Spec': 'सार्वजनिक विनिर्देश देखें', 'Test Live App': 'लाइव ऐप का परीक्षण करें', 'Currently Active': 'वर्तमान में सक्रिय', 'Switch to': 'पर स्विच करें' },
+    ur: { 'Home & Categories': 'ہوم اور زمرہ جات', 'Script Directory': 'اسکرپٹ ڈائریکٹری', 'Amend & Upload to Arweave': 'ترمیم کریں اور Arweave پر اپ لوڈ کریں', 'Local Languages': 'مقامی زبانیں', 'About': 'تعارف', 'Legal & Compliance': 'قانونی اور تعمیل', 'Privacy & Safety': 'رازداری اور تحفظ', 'Contact': 'رابطہ کریں', 'View Public Spec': 'عوامی تفصیلات دیکھیں', 'Test Live App': 'لائیو ایپ آزمائیں', 'Currently Active': 'فی الحال فعال', 'Switch to': 'تبدیل کریں' },
+    ms: { 'Home & Categories': 'Utama & Kategori', 'Script Directory': 'Direktori Skrip', 'Amend & Upload to Arweave': 'Pinda & Muat Naik ke Arweave', 'Local Languages': 'Bahasa Tempatan', 'About': 'Tentang', 'Legal & Compliance': 'Perundangan & Pematuhan', 'Privacy & Safety': 'Privasi & Keselamatan', 'Contact': 'Hubungi', 'View Public Spec': 'Lihat Spesifikasi Awam', 'Test Live App': 'Uji Aplikasi Langsung', 'Currently Active': 'Sedang Aktif', 'Switch to': 'Tukar kepada' },
+    ru: { 'Home & Categories': 'Главная и категории', 'Script Directory': 'Каталог скриптов', 'Amend & Upload to Arweave': 'Изменить и загрузить в Arweave', 'Local Languages': 'Местные языки', 'About': 'О проекте', 'Legal & Compliance': 'Правовая информация', 'Privacy & Safety': 'Конфиденциальность и безопасность', 'Contact': 'Контакты', 'View Public Spec': 'Публичная спецификация', 'Test Live App': 'Тестировать приложение', 'Currently Active': 'Активно сейчас', 'Switch to': 'Переключить на' },
+    nl: { 'Home & Categories': 'Start & Categorieën', 'Script Directory': 'Scriptoverzicht', 'Amend & Upload to Arweave': 'Wijzigen & Uploaden naar Arweave', 'Local Languages': 'Lokale Talen', 'About': 'Over ons', 'Legal & Compliance': 'Juridisch & Naleving', 'Privacy & Safety': 'Privacy & Veiligheid', 'Contact': 'Contact', 'View Public Spec': 'Openbare Specificatie Bekijken', 'Test Live App': 'Live App Testen', 'Currently Active': 'Momenteel Actief', 'Switch to': 'Overschakelen naar' },
+    ko: { 'Home & Categories': '홈 및 카테고리', 'Script Directory': '스크립트 디렉터리', 'Amend & Upload to Arweave': '수정 및 Arweave 업로드', 'Local Languages': '현지 언어', 'About': '소개', 'Legal & Compliance': '법률 및 규정 준수', 'Privacy & Safety': '개인정보 및 안전', 'Contact': '문의하기', 'View Public Spec': '공개 사양 보기', 'Test Live App': '실시간 앱 테스트', 'Currently Active': '현재 활성', 'Switch to': '전환:' },
+ta: { 'Home & Categories': 'முகப்பு & வகைகள்', 'Script Directory': 'ஸ்கிரிப்ட் அடைவு', 'Amend & Upload to Arweave': 'திருத்தி Arweave-இல் பதிவேற்றுக', 'Local Languages': 'உள்ளூர் மொழிகள்', 'About': 'பற்றி', 'Legal & Compliance': 'சட்டம் & இணக்கம்', 'Privacy & Safety': 'தனியுரிமை & பாதுகாப்பு', 'Contact': 'தொடர்பு கொள்ள', 'View Public Spec': 'பொது விவரக்குறிப்பைக் காண்க', 'Test Live App': 'நேரடி செயலியைச் சோதிக்கவும்', 'Currently Active': 'தற்போது செயலில்', 'Switch to': 'மாற்று:' },
+sw: { 'Home & Categories': 'Nyumbani na Makundi', 'Script Directory': 'Orodha ya Hati', 'Amend & Upload to Arweave': 'Rekebisha na Pakia kwenye Arweave', 'Local Languages': 'Lugha za Wenyeji', 'About': 'Kuhusu', 'Legal & Compliance': 'Sheria na Uzingatiaji', 'Privacy & Safety': 'Faragha na Usalama', 'Contact': 'Wasiliana', 'View Public Spec': 'Tazama Maelezo ya Umma', 'Test Live App': 'Jaribu Programu ya Moja kwa Moja', 'Currently Active': 'Inatumika Sasa', 'Switch to': 'Badili kwenda' },
+it: { 'Home & Categories': 'Home e Categorie', 'Script Directory': 'Elenco Script', 'Amend & Upload to Arweave': 'Modifica e Carica su Arweave', 'Local Languages': 'Lingue Locali', 'About': 'Informazioni', 'Legal & Compliance': 'Note Legali e Conformità', 'Privacy & Safety': 'Privacy e Sicurezza', 'Contact': 'Contatti', 'View Public Spec': 'Visualizza Specifica Pubblica', 'Test Live App': 'Prova App dal Vivo', 'Currently Active': 'Attualmente Attivo', 'Switch to': 'Passa a' },
+ja: { 'Home & Categories': 'ホーム＆カテゴリー', 'Script Directory': 'スクリプト一覧', 'Amend & Upload to Arweave': '修正して Arweave にアップロード', 'Local Languages': '現地の言語', 'About': '概要', 'Legal & Compliance': '法的事項・コンプライアンス', 'Privacy & Safety': 'プライバシーと安全', 'Contact': 'お問い合わせ', 'View Public Spec': '公開仕様を表示', 'Test Live App': 'ライブアプリをテスト', 'Currently Active': '現在有効', 'Switch to': '切り替え：' },
+vi: { 'Home & Categories': 'Trang Chủ & Danh Mục', 'Script Directory': 'Danh Bạ Tập Lệnh', 'Amend & Upload to Arweave': 'Chỉnh Sửa & Tải Lên Arweave', 'Local Languages': 'Ngôn Ngữ Địa Phương', 'About': 'Giới Thiệu', 'Legal & Compliance': 'Pháp Lý & Tuân Thủ', 'Privacy & Safety': 'Quyền Riêng Tư & An Toàn', 'Contact': 'Liên Hệ', 'View Public Spec': 'Xem Đặc Tả Công Khai', 'Test Live App': 'Thử Nghiệm Ứng Dụng Trực Tiếp', 'Currently Active': 'Đang Hoạt Động', 'Switch to': 'Chuyển sang' },
+pl: { 'Home & Categories': 'Strona Główna i Kategorie', 'Script Directory': 'Katalog Skryptów', 'Amend & Upload to Arweave': 'Edytuj i Prześlij do Arweave', 'Local Languages': 'Języki Lokalne', 'About': 'O projekcie', 'Legal & Compliance': 'Prawo i Zgodność', 'Privacy & Safety': 'Prywatność i Bezpieczeństwo', 'Contact': 'Kontakt', 'View Public Spec': 'Zobacz Specyfikację Publiczną', 'Test Live App': 'Przetestuj Aplikację na Żywo', 'Currently Active': 'Obecnie Aktywny', 'Switch to': 'Przełącz na' },
+sv: { 'Home & Categories': 'Hem & Kategorier', 'Script Directory': 'Skriptkatalog', 'Amend & Upload to Arweave': 'Ändra & Ladda upp till Arweave', 'Local Languages': 'Lokala Språk', 'About': 'Om', 'Legal & Compliance': 'Juridik & Efterlevnad', 'Privacy & Safety': 'Integritet & Säkerhet', 'Contact': 'Kontakt', 'View Public Spec': 'Visa Offentlig Specifikation', 'Test Live App': 'Testa Live-App', 'Currently Active': 'Aktiv Just Nu', 'Switch to': 'Byt till' },
+da: { 'Home & Categories': 'Hjem & Kategorier', 'Script Directory': 'Scriptoversigt', 'Amend & Upload to Arweave': 'Rediger & Upload til Arweave', 'Local Languages': 'Lokale Sprog', 'About': 'Om', 'Legal & Compliance': 'Juridisk & Overholdelse', 'Privacy & Safety': 'Privatliv & Sikkerhed', 'Contact': 'Kontakt', 'View Public Spec': 'Se Offentlig Specifikation', 'Test Live App': 'Test Live-App', 'Currently Active': 'Aktiv Nu', 'Switch to': 'Skift til' },
+tr: { 'Home & Categories': 'Ana Sayfa ve Kategoriler', 'Script Directory': 'Komut Dosyası Dizini', 'Amend & Upload to Arweave': 'Düzenle ve Arweave’e Yükle', 'Local Languages': 'Yerel Diller', 'About': 'Hakkında', 'Legal & Compliance': 'Yasal ve Uyumluluk', 'Privacy & Safety': 'Gizlilik ve Güvenlik', 'Contact': 'İletişim', 'View Public Spec': 'Genel Şartnameyi Görüntüle', 'Test Live App': 'Canlı Uygulamayı Test Et', 'Currently Active': 'Şu Anda Aktif', 'Switch to': 'Geçiş yap:' },
+bn: { 'Home & Categories': 'হোম ও বিভাগসমূহ', 'Script Directory': 'স্ক্রিপ্ট ডিরেক্টরি', 'Amend & Upload to Arweave': 'সংশোধন ও Arweave-এ আপলোড করুন', 'Local Languages': 'স্থানীয় ভাষা', 'About': 'সম্পর্কে', 'Legal & Compliance': 'আইনি ও সম্মতি', 'Privacy & Safety': 'গোপনীয়তা ও নিরাপত্তা', 'Contact': 'যোগাযোগ', 'View Public Spec': 'পাবলিক স্পেসিফিকেশন দেখুন', 'Test Live App': 'লাইভ অ্যাপ পরীক্ষা করুন', 'Currently Active': 'বর্তমানে সক্রিয়', 'Switch to': 'পরিবর্তন করুন' },
+tl: { 'Home & Categories': 'Home at mga Kategorya', 'Script Directory': 'Direktoryo ng mga Script', 'Amend & Upload to Arweave': 'Baguhin at I-upload sa Arweave', 'Local Languages': 'Mga Lokal na Wika', 'About': 'Tungkol sa Amin', 'Legal & Compliance': 'Legal at Pagsunod', 'Privacy & Safety': 'Privacy at Kaligtasan', 'Contact': 'Makipag-ugnayan', 'View Public Spec': 'Tingnan ang Pampublikong Spec', 'Test Live App': 'Subukan ang Live App', 'Currently Active': 'Kasalukuyang Aktibo', 'Switch to': 'Lumipat sa' }
+};
+function baseLang(c) {
+if (!c) return 'en';
+var clean = String(c).trim().toLowerCase();
+if (clean.indexOf('zh-hant') === 0 || clean === 'zh-tw' || clean === 'zh-hk') return 'zh-TW';
+if (clean.indexOf('zh') === 0) return 'zh-CN';
+return clean.split('-').shift() || 'en';
+}
+function translateStr(txt, lang) {
+var tbl = DICT[lang];
+if (!tbl || lang === 'en') return txt;
+var out = txt;
+var keys = Object.keys(tbl).sort(function (a, b) { return b.length - a.length; });
+for (var i = 0; i < keys.length; i++) {
+var k = keys[i];
+if (out.indexOf(k) !== -1) {
+if (k === 'Back' && out.indexOf('Back-End') !== -1) continue;
+out = out.split(k).join(tbl[k]);
+}
+}
+return out;
+}
+function getCached(lang, text) {
+try { return localStorage.getItem(CACHE_PREFIX + lang + '_' + text); } catch (e) { return null; }
+}
+function setCached(lang, text, val) {
+try { localStorage.setItem(CACHE_PREFIX + lang + '_' + text, val); } catch (e) {}
+}
+function shouldSkipRemote(t) {
+if (!t || t.length < 3) return true;
+if (new RegExp('^(0x|EBNF-|SYS-|CAT-|https?:)', 'i').test(t)) return true;
+if (new RegExp('^[0-9.,:%£$€฿¥₩₹•+\-/()\s]+$').test(t)) return true;
+return false;
+}
+function translateChunk(chunk, targetLang) {
+var cached = getCached(targetLang, chunk);
+if (cached) return Promise.resolve(cached);
+var key = targetLang + '::' + chunk;
+if (inFlight.has(key)) return inFlight.get(key);
+var u1 = ['ht', 'tps://', 'translate.', 'googleapis.', 'com/translate_a/single?client=gtx&sl=en&tl='].join('') +
+encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(chunk);
+var p = fetch(u1).then(function (r) {
+if (!r.ok) throw new Error('HTTP ' + r.status);
+return r.json();
+}).then(function (data) {
+var out = '';
+if (Array.isArray(data) && Array.isArray(data.at(0))) {
+data.at(0).forEach(function (part) {
+if (Array.isArray(part) && part.at(0)) out += part.at(0);
+});
+}
+if (out && out !== chunk) return out;
+throw new Error('Empty');
+}).catch(function () {
+var u2 = ['ht', 'tps://', 'api.mymemory.', 'translated.', 'net/get?q='].join('') +
+encodeURIComponent(chunk.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang);
+return fetch(u2).then(function (r2) {
+if (!r2.ok) return chunk;
+return r2.json();
+}).then(function (data2) {
+var out2 = data2 && data2.responseData ? data2.responseData.translatedText : '';
+if (out2 && out2 !== chunk && out2.indexOf('MYMEMORY WARNING') === -1) return out2;
+return chunk;
+}).catch(function () { return chunk; });
+}).then(function (resText) {
+if (resText && resText !== chunk) setCached(targetLang, chunk, resText);
+return resText || chunk;
+}).finally(function () {
+inFlight.delete(key);
+});
+inFlight.set(key, p);
+return p;
+}
+function translateRemote(text, targetLang) {
+var cachedFull = getCached(targetLang, text);
+if (cachedFull) return Promise.resolve(cachedFull);
+if (text.length <= 450) return translateChunk(text, targetLang);
+var parts = text.match(new RegExp('[^.!?]+[.!?]+\s*|[^.!?]+$', 'g')) || new Array(text);
+var chunks = new Array();
+var buf = '';
+for (var i = 0; i < parts.length; i++) {
+if ((buf + parts[i]).length > 450 && buf.length > 0) {
+chunks.push(buf.trim());
+buf = parts[i];
+} else {
+buf += parts[i];
+}
+}
+if (buf.trim().length > 0) chunks.push(buf.trim());
+return Promise.all(chunks.map(function (c) { return translateChunk(c, targetLang); })).then(function (arr) {
+var joined = arr.join(' ');
+if (joined && joined !== text) setCached(targetLang, text, joined);
+return joined || text;
+});
+}
+function runTranslate(code) {
+var lang = baseLang(code);
+curLang = lang;
+document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr';
+var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+acceptNode: function (n) {
+var p = n.parentElement;
+if (!p || SKIP.has(p.tagName) || p.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+var node;
+var remoteQueue = new Array();
+while ((node = w.nextNode())) {
+if (!origMap.has(node)) origMap.set(node, node.nodeValue);
+var orig = origMap.get(node);
+if (!orig || !orig.trim()) continue;
+if (lang === 'en') {
+if (node.nodeValue !== orig) node.nodeValue = orig;
+continue;
+}
+var next = translateStr(orig, lang);
+if (next !== orig) {
+if (node.nodeValue !== next) node.nodeValue = next;
+continue;
+}
+var trimmed = orig.trim();
+if (shouldSkipRemote(trimmed)) continue;
+var cached = getCached(lang, trimmed);
+if (cached) {
+var rep = orig.replace(trimmed, cached);
+if (node.nodeValue !== rep) node.nodeValue = rep;
+} else {
+remoteQueue.push({ node: node, orig: orig, trimmed: trimmed });
+}
+}
+if (lang === 'en' || remoteQueue.length === 0) return;
+var idx = 0;
+function processBatch() {
+if (curLang !== lang || idx >= remoteQueue.length) return;
+var slice = remoteQueue.slice(idx, idx + 4);
+idx += 4;
+Promise.all(slice.map(function (item) {
+return translateRemote(item.trimmed, lang).then(function (tr) {
+if (curLang === lang && tr && tr !== item.trimmed) {
+var rep = item.orig.replace(item.trimmed, tr);
+if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
+}
+});
+})).then(function () {
+if (curLang === lang && idx < remoteQueue.length) setTimeout(processBatch, 100);
+});
+}
+processBatch();
+}
+function sweep() {
+clearTimeout(timer);
+timer = setTimeout(function () {
+var sel = document.querySelector('select');
+var active = document.documentElement.lang || (sel && sel.value ? sel.value : 'en');
+if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
+}, 80);
+}
+new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('change', function (e) {
+if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+document.documentElement.lang = e.target.value;
+runTranslate(e.target.value);
+}
+}, true);
+document.addEventListener('click', sweep, true);
+sweep();
 })();
 </script>
 </body>

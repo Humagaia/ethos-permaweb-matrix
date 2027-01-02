@@ -43,10 +43,12 @@
       height: 34px;
       flex-shrink: 0;
       border-radius: 50%;
-      box-shadow: 0 2px 8px rgba(4, 34, 46, 0.22);
+      box-shadow: 0 2px 8px rgba(4, 34, 46, 0.25);
+      background-color: #071324;
+      background-image: url("./ethos-logo.jpg");
       background-repeat: no-repeat;
-      background-size: contain;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 200 200'%3Ecx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%230d7a75'/%3E%3Cstop offset='65%25' stop-color='%23063746'/%3E%3Cstop offset='100%25' stop-color='%23041e29'/%3E%3C/radialGradient%3E%3ClinearGradient id='ring' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235eead4'/%3E%3Cstop offset='50%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3Cpath id='topArc' d='M 26,100 A 74,74 0 1,1 174,100'/%3E%3Cpath id='botArc' d='M 22,102 A 78,78 0 0,0 178,102'/%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='url(%23bg)' stroke='url(%23ring)' stroke-width='4.5'/%3E%3Ccircle cx='100' cy='100' r='62' fill='%23041e29' stroke='url(%23ring)' stroke-width='2.5'/%3E%3Ctext fill='%23ccfbf1' font-family='Georgia,serif' font-size='19' font-weight='700' letter-spacing='6'%3E%3CtextPath href='%23topArc' startOffset='50%25' text-anchor='middle'%3EETHOS%3C/textPath%3E%3C/text%3E%3Ctext fill='%235eead4' font-family='system-ui,sans-serif' font-size='17' font-weight='800' letter-spacing='3.5'%3E%3CtextPath href='%23botArc' startOffset='50%25' text-anchor='middle'%3E%24ETHOS%3C/textPath%3E%3C/text%3E%3Cpath d='M86 146 L86 131 C73 128 67 118 68 106 L63 102 C62 100 63 97 66 95 L70 89 C70 71 84 58 103 58 C123 58 136 72 135 92 C134 107 125 118 114 123 L114 146 Z' fill='%23083d4f' stroke='%235eead4' stroke-width='2.2'/%3E%3Cpath d='M84 88 C84 74 96 66 110 68 C122 70 128 80 126 92 C124 102 115 107 104 106 C93 105 84 98 84 88 Z' fill='%230d9488' fill-opacity='0.5' stroke='%2399f6e4' stroke-width='1.5'/%3E%3Cg stroke='%235eead4' stroke-width='1.6' stroke-linecap='round'%3E%3Cline x1='96' y1='84' x2='108' y2='78'/%3E%3Cline x1='108' y1='78' x2='118' y2='88'/%3E%3Cline x1='96' y1='84' x2='104' y2='96'/%3E%3Cline x1='104' y1='96' x2='118' y2='88'/%3E%3Cline x1='108' y1='78' x2='139' y2='66'/%3E%3Cline x1='118' y1='88' x2='148' y2='86'/%3E%3Cline x1='115' y1='99' x2='144' y2='108'/%3E%3Cline x1='95' y1='72' x2='124' y2='54'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='96' cy='84' r='3'/%3E%3Ccircle cx='108' cy='78' r='3.5'/%3E%3Ccircle cx='118' cy='88' r='3'/%3E%3Ccircle cx='104' cy='96' r='2.8'/%3E%3Ccircle cx='139' cy='66' r='3.5' fill='%235eead4'/%3E%3Ccircle cx='148' cy='86' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='144' cy='108' r='3.2' fill='%235eead4'/%3E%3Ccircle cx='124' cy='54' r='3' fill='%23a7f3d0'/%3E%3C/g%3E%3C/svg%3E");
+      background-position: center;
+      background-size: 136%;
     }
     .parity-pill { background: var(--badge-bg); color: var(--badge-text); padding: 0.22rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; line-height: 1.25; }
     nav { display: flex; flex-wrap: wrap; gap: 0.28rem; }
@@ -12433,13 +12435,62 @@ var active = (document.documentElement.lang && !/^en(-|$)/i.test(document.docume
 if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
 }, 80);
 }
-new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
-new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
-document.addEventListener('change', function (e) { if (e.target && e.target.tagName === 'SELECT' && e.target.value) runTranslate(e.target.value); }, true);
-document.addEventListener('click', sweep, true);
-sweep();
+  // Live £0.01 = 1 $ETHOS parity updater across 160+ currencies using global_invariants.json
+  var _invCache = null;
+  function updateParityPill(localeCode) {
+    var pill = document.querySelector('.parity-pill');
+    if (!pill) return;
+    var loadInv = _invCache
+      ? Promise.resolve(_invCache)
+      : fetch('./global_invariants.json').then(function (r) { return r.ok ? r.json() : fetch('./data/global_invariants.json').then(function (r2) { return r2.ok ? r2.json() : null; }); }).then(function (d) { _invCache = d; return d; }).catch(function () { return null; });
+
+    loadInv.then(function (inv) {
+      if (!inv || !inv.countries) return;
+      var code = String(localeCode || 'en-GB').trim();
+      var base = code.split('-').shift().toLowerCase();
+      var rule = (inv.language_to_currency_rules && inv.language_to_currency_rules[base]) || {};
+      var iso = (rule.country_variants && rule.country_variants[code]) || rule.default_country || 'GB';
+      var c = inv.countries[iso] || inv.countries.GB;
+      if (!c || !c.currency) return;
+      var cur = c.currency;
+      var val = Number(cur.per_ethos).toFixed(cur.decimals);
+      var localStr = cur.symbol_position === 'after' ? (val + ' ' + cur.symbol) : (cur.symbol + val);
+      pill.textContent = '1 $ETHOS = £0.01 GBP (' + localStr + ' ' + cur.code + ' • £0.00 Fee)';
+    });
+  }
+
+  // Watchdog: if main app container stays stuck on "Loading..." after 4s, surface exact diagnostic
+  setTimeout(function () {
+    var mainEl = document.querySelector('main');
+    if (mainEl && mainEl.textContent && mainEl.textContent.indexOf('Loading ETHOS EBNF Script Repository') !== -1) {
+      fetch('./ethosebnf_scripts_registry.json').then(function (r) {
+        if (!r.ok) throw new Error('Registry HTTP ' + r.status);
+        return r.json();
+      }).catch(function (err) {
+        mainEl.innerHTML = '<div class="warn-box"><strong>Portal Load Notice:</strong> ' + err.message + '. Verify <code>ethosebnf_scripts_registry.json</code> is served over HTTP/HTTPS (not <code>file://</code>).</div>';
+      });
+    }
+  }, 4000);
+
+  new MutationObserver(function () {
+    sweep();
+    updateParityPill(document.documentElement.lang);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: new Array('lang') });
+
+  new MutationObserver(function () { if (curLang !== 'en') sweep(); }).observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+      runTranslate(e.target.value);
+      updateParityPill(e.target.value);
+    }
+  }, true);
+
+  document.addEventListener('click', sweep, true);
+  sweep();
+  updateParityPill(document.documentElement.lang);
 })();
-  </script>
+</script>
 </body>
 </html>
 

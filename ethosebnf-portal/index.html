@@ -12425,16 +12425,14 @@ if (item.node.nodeValue !== rep) item.node.nodeValue = rep;
 });
 });
 }
-function sweep() {
-clearTimeout(timer);
-timer = setTimeout(function () {
-var sel = document.querySelector('select');
-var active = (document.documentElement.lang && !/^en(-|$)/i.test(document.documentElement.lang))
-? document.documentElement.lang
-: (sel && sel.value ? sel.value : 'en');
-if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
-}, 80);
-}
+  function sweep() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var sel = document.querySelector('select');
+      var active = document.documentElement.lang || (sel && sel.value ? sel.value : 'en');
+      if (baseLang(active) !== 'en' || curLang !== 'en') runTranslate(active);
+    }, 80);
+  }
   // Live £0.01 = 1 $ETHOS parity updater across 160+ currencies using global_invariants.json
   var _invCache = null;
   function updateParityPill(localeCode) {

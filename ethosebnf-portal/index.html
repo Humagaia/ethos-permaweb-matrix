@@ -12007,14 +12007,12 @@ bindStorefrontVoiceOverride();
 (function () {
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION']);
   const RTL_LANGS = new Set(['ar', 'he', 'ur', 'fa', 'ps', 'dv']);
-  const CACHE_PREFIX = 'ethos_tr_v1_';
+  const CACHE_PREFIX = 'ethos_tr_v2_';
   const originalTextMap = new WeakMap();
   const inFlight = new Map();
   let currentLang = 'en';
-  let observer = null;
   let sweepTimer = null;
 
-  // Instant built-in dictionary for core portal navigation & labels
   const INSTANT_DICT = {
     es: {
       'Home & Categories': 'Inicio y Categorías',
@@ -12102,7 +12100,6 @@ bindStorefrontVoiceOverride();
   function shouldSkipText(text) {
     const t = text.trim();
     if (!t || t.length < 2) return true;
-    // Preserve pure numbers, currency symbols, anchors (0x...), IDs (EBNF-...), and URLs
     if (/^[\d\s.,:%£$€฿¥₩₹₽₺₫₦₱₲₡₵₴₸₼₾+•\-–—/()[\]<>!^v|♿👁️👂🧠🔊⏹🌐✓✕↗]+$/.test(t)) return true;
     if (/^(0x[A-Z0-9-]+|EBNF-[A-Z0-9-]+|SYS-[A-Z0-9-]+|CAT-[A-Z]|https?:\/\/)/i.test(t)) return true;
     return false;
@@ -12132,11 +12129,14 @@ bindStorefrontVoiceOverride();
 
     const promise = (async () => {
       try {
-        const url = `https://googleapis.com{encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
-        const res = await fetch(url);
+        const endpoint = 'https://googleapis.com' +
+          encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+        const res = await fetch(endpoint);
         if (!res.ok) return text;
         const data = await res.json();
-        const out = Array.isArray(data?.[0]) ? data[0].map(part => part[0] || '').join('') : text;
+        const out = Array.isArray(data && data[0])
+          ? data[0].map(part => (part && part[0]) ? part[0] : '').join('')
+          : text;
         if (out && out !== text) setCachedTranslation(targetLang, text, out);
         return out || text;
       } catch (_) {
@@ -12154,9 +12154,10 @@ bindStorefrontVoiceOverride();
     const nodes = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
-        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
-        if (SKIP_TAGS.has(node.parentElement.tagName)) return NodeFilter.FILTER_REJECT;
-        if (node.parentElement.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('pre, code, [data-no-translate]')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -12196,11 +12197,10 @@ bindStorefrontVoiceOverride();
 
     if (base === 'en' || batch.length === 0) return;
 
-    // Translate unique uncached strings in small concurrent chunks
     const uniqueStrings = [...new Set(batch.map(item => item.trimmed))];
-    const CHUNK = 8;
+    const CHUNK = 10;
     for (let i = 0; i < uniqueStrings.length; i += CHUNK) {
-      if (currentLang !== base) return; // User switched language mid-flight
+      if (currentLang !== base) return;
       const slice = uniqueStrings.slice(i, i + CHUNK);
       await Promise.all(slice.map(str => translateString(str, base)));
       for (const item of batch) {
@@ -12214,52 +12214,67 @@ bindStorefrontVoiceOverride();
     }
   }
 
+  function detectActiveLocale() {
+    if (document.documentElement.lang && document.documentElement.lang !== 'en' && document.documentElement.lang !== 'en-GB') {
+      return document.documentElement.lang;
+    }
+    const sel = document.querySelector('select');
+    if (sel && sel.value) return sel.value;
+    const activeBadge = Array.from(document.querySelectorAll('button, span, div')).find(el =>
+      el.children.length === 0 && /Currently Active/i.test(el.textContent || '')
+    );
+    if (activeBadge) {
+      const m = activeBadge.textContent.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+      if (m) return m[1];
+    }
+    return document.documentElement.lang || 'en-GB';
+  }
+
   function scheduleSweep() {
     clearTimeout(sweepTimer);
     sweepTimer = setTimeout(() => {
-      if (currentLang !== 'en') translatePageTo(currentLang);
-    }, 120);
-  }
-
-  function detectActiveLocale() {
-    const sel = document.querySelector('select');
-    if (sel && sel.value) return sel.value;
-    if (document.documentElement.lang) return document.documentElement.lang;
-    return 'en-GB';
-  }
-
-  // Listen to any language dropdown change or "Local Languages" switch button
-  document.addEventListener('change', (e) => {
-    if (e.target && e.target.tagName === 'SELECT') {
-      const val = e.target.value;
-      if (/^[a-z]{2}(-[A-Za-z0-9]{2,8})?$/.test(val)) {
-        translatePageTo(val);
+      const detected = detectActiveLocale();
+      if (getBaseLang(detected) !== 'en' || currentLang !== 'en') {
+        translatePageTo(detected);
       }
+    }, 150);
+  }
+
+  // Watch <html lang="..."> changes directly
+  const htmlObserver = new MutationObserver(() => scheduleSweep());
+  htmlObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  // Watch all DOM re-renders (tab switches, category filters, modals, storefront screens)
+  const bodyObserver = new MutationObserver(() => {
+    if (currentLang !== 'en') scheduleSweep();
+  });
+  bodyObserver.observe(document.body, { childList: true, subtree: true });
+
+  // Also hook select changes & Local Languages card clicks immediately
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.tagName === 'SELECT' && e.target.value) {
+      translatePageTo(e.target.value);
     }
   }, true);
 
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button, a');
-    if (!btn) return;
-    const codeAttr = btn.getAttribute('data-locale') || btn.getAttribute('data-lang');
-    if (codeAttr) {
-      translatePageTo(codeAttr);
+    const el = e.target.closest('button, a, [role="button"]');
+    if (!el) return;
+    const code = el.getAttribute('data-locale') || el.getAttribute('data-lang');
+    if (code) {
+      translatePageTo(code);
       return;
     }
-    const match = (btn.textContent || '').match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
-    if (match) translatePageTo(match[1]);
-    else scheduleSweep();
+    const cardText = el.closest('div, article, section')?.textContent || el.textContent || '';
+    const m = cardText.match(/\(([a-z]{2}-[A-Z]{2}|zh-[A-Za-z]+-[A-Z]{2})\)/);
+    if (m && /switch|active|español|ไทย|français|deutsch|português|中文|العربية|हिन्दी/i.test(cardText)) {
+      translatePageTo(m[1]);
+    } else {
+      scheduleSweep();
+    }
   }, true);
 
-  // Re-translate dynamically rendered tabs, modals, and storefront screens
-  observer = new MutationObserver(() => {
-    if (currentLang !== 'en') scheduleSweep();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-
-  // Initial check in case a non-English locale is already active on load
-  const initial = detectActiveLocale();
-  if (getBaseLang(initial) !== 'en') translatePageTo(initial);
+  scheduleSweep();
 })();
 </script>
 </body>

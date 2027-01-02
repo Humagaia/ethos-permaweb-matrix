@@ -3,7 +3,7 @@
   "module_num": 56,
   "anchor": "0xCHRONOS",
   "name": "ETHOS-CHRONOS",
-  "category_id": "CAT-N",
+  "category_id": "CAT-M",
   "dependency_tier": "Tier 8 - Double-Foolproofed Empathy-First Deterministic Temporal Oracle, Anti-Rollback Clock & Non-Custodial Milestone Scheduler",
   "nda_gated": true,
   "lifecycle_phase": "pre_mainnet",

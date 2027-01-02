@@ -1362,7 +1362,8 @@ return [
     function renderProtocolInvariantSandboxApp(s) {
       var h = new Array();
       var trigMap = s.native_language_triggers || {};
-      var sampleTrig = trigMap.en || trigMap[s.primary_language || "th"] || ("ETHOS, execute " + s.name + " invariant verification.");
+      var _bLang = (document.documentElement.lang || 'en').split('-').shift().toLowerCase();
+      var sampleTrig = trigMap[document.documentElement.lang] || trigMap[_bLang] || trigMap.en || ("ETHOS, execute " + s.name + " invariant verification.");
       h.push('<div class="sf-shell">');
       h.push('<div class="sf-topbar">');
       h.push('<div class="cta-row" style="margin:0;">');
@@ -1380,24 +1381,20 @@ return [
       h.push('<div class="sf-main">');
       h.push('<div class="card" style="border:2px solid var(--primary);margin-bottom:1rem;">');
       h.push('<h2>🎙 Natural-Language Trigger &amp; Deterministic IVM Execution</h2>');
-     var _trigLabels = {
-  en: 'Spoken / Text Trigger Command:',
-  es: 'Comando Activador de Voz / Texto:',
-  th: 'คำสั่งเสียง / ข้อความเริ่มต้น:',
-  fr: 'Commande Vocale / Texte :',
-  de: 'Sprach- / Text-Auslösebefehl:',
-  pt: 'Comando Ativador por Voz / Texto:',
-  zh: '语音 / 文本触发指令：',
-  ar: 'أمر التشغيل الصوتي / النصي:',
-  hi: 'आवाज़ / टेक्स्ट ट्रिगर कमांड:',
-  ja: '音声 / テキストトリガーコマンド：',
-  ko: '음성 / 텍스트 트리거 명령:'
-};
-var _bLang = (document.documentElement.lang || 'en').split('-').shift().toLowerCase();
-h.push('<label for="piv-trig-input"><strong>' + (_trigLabels[_bLang] || _trigLabels.en) + '</strong></label>');
-};
-var _bLang = (document.documentElement.lang || 'en').split('-').shift().toLowerCase();
-h.push('<label for="piv-trig-input"><strong>' + (_trigLabels[_bLang] || _trigLabels.en) + '</strong></label>');
+      var _trigLabels = {
+        en: 'Spoken / Text Trigger Command:',
+        es: 'Comando Activador de Voz / Texto:',
+        th: 'คำสั่งเสียง / ข้อความเริ่มต้น:',
+        fr: 'Commande Vocale / Texte :',
+        de: 'Sprach- / Text-Auslösebefehl:',
+        pt: 'Comando Ativador por Voz / Texto:',
+        zh: '语音 / 文本触发指令：',
+        ar: 'أمر التشغيل الصوتي / النصي:',
+        hi: 'आवाज़ / टेक्स्ट ट्रिगर कमांड:',
+        ja: '音声 / テキストトリガーコマンド：',
+        ko: '음성 / 텍스트 트리거 명령:'
+      };
+      h.push('<label for="piv-trig-input"><strong>' + (_trigLabels[_bLang] || _trigLabels.en) + '</strong></label>');
       h.push('<input type="text" id="piv-trig-input" class="form-input" value="' + escapeHtml(sampleTrig) + '" />');
       h.push('<div class="cta-row">');
       h.push('<button type="button" class="btn btn-accent" id="btn-piv-exec">⚡ Execute Bounded 64 KB IVM Check</button>');
